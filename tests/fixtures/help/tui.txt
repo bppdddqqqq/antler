@@ -1,0 +1,28 @@
+browse issues, pull requests and wiki pages in a terminal UI
+
+Usage:
+  antler tui [flags]
+
+Flags:
+      --fixtures string    read canned JSON from this directory instead of
+                           calling the network
+      --read-only          browse only: every write key is refused before
+                           it runs
+      --no-quote-context   don't quote the parent comment or the marked
+                           lines into $EDITOR's template
+      --issue string       start on this issue, as though walked to; Esc
+                           goes back
+      --pr string          start on this pull request, as though walked
+                           to; Esc goes back
+      --repo string        the repository --pr is in (default: from config)
+      --mouse              capture the mouse, so the wheel scrolls the
+                           pane under it (a plain drag then selects no text)
+  -h, --help               help for tui
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

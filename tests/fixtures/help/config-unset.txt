@@ -1,0 +1,14 @@
+remove one key from your config.json
+
+Usage:
+  antler config unset <key> [flags]
+
+Arguments:
+  key   a dotted key path, such as tui.refetchMinutes or projects.<name>.roots
+
+Flags:
+  -h, --help   help for unset
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

@@ -1,0 +1,28 @@
+{
+  "provenance": "measured 2026-11-12 on Jira Data Center, anonymised; read with --limit 50, the request here is the default 200; at most 8 issues kept, total set to the kept count; the request's JQL edited by hand to carry the two-week Done window (decided after the measurement), the response kept as measured",
+  "request": {
+    "method": "GET",
+    "path": "/rest/agile/1.0/board/1/sprint/101/issue",
+    "params": {
+      "fields": "summary,status,issuetype,assignee,priority,updated,customfield_10002",
+      "maxResults": "200",
+      "jql": "(statusCategory != Done OR updated >= -14d) AND (assignee = currentUser())"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "expand": null,
+    "startAt": 0,
+    "maxResults": 200,
+    "total": 0,
+    "maxResultWindow": null,
+    "warningMessages": null,
+    "names": null,
+    "schema": null,
+    "issues": []
+  }
+}

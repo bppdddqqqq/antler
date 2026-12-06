@@ -1,0 +1,12 @@
+‹[Another rather long one (2)] ›        
+━ Another rather … ━ ─ #823 ────────────
+▌ #823   open     r… #823 Fix the thing 
+  #812   draft    d…                    
+                     Branch feature/x → 
+                     master             
+                     Author Pat Sample  
+                     State    open      
+                     Reviews 0/1        
+                     approved           
+                                        
+  Another r…   2 rows, just now   ? help

@@ -1,0 +1,19 @@
+search the Bitbucket directory for a login
+
+Usage:
+  antler users <query> [flags]
+
+Arguments:
+  query   name, login or mail fragment
+
+Flags:
+  -n, --limit int   at most N users (default 25)
+  -h, --help        help for users
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

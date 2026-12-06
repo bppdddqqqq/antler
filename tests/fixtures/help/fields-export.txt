@@ -1,0 +1,18 @@
+write this deployment's custom-field name-to-id map as a profile fragment
+
+Usage:
+  antler fields export [flags]
+
+Flags:
+      --org string      organisation to write the block under (default:
+                        the resolved one)
+  -o, --output string   write to a file instead of stdout
+  -h, --help            help for export
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

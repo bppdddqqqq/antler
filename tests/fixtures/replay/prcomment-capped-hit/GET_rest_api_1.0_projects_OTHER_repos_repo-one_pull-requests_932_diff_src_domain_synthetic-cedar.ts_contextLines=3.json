@@ -1,0 +1,79 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/1.0/projects/OTHER/repos/repo-one/pull-requests/932/diff/src/domain/synthetic-cedar.ts",
+    "params": {
+      "contextLines": "3"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8",
+    "X-AUSERNAME": "gum.fixture"
+  },
+  "body": {
+    "fromHash": "synthetic0000",
+    "toHash": "synthetic1111",
+    "contextLines": 3,
+    "whitespace": "SHOW",
+    "diffs": [
+      {
+        "source": {
+          "toString": "src/domain/synthetic-cedar.ts"
+        },
+        "destination": {
+          "toString": "src/domain/synthetic-cedar.ts"
+        },
+        "hunks": [
+          {
+            "sourceLine": 10,
+            "sourceSpan": 3,
+            "destinationLine": 10,
+            "destinationSpan": 5,
+            "segments": [
+              {
+                "type": "CONTEXT",
+                "lines": [
+                  {
+                    "source": 10,
+                    "destination": 10,
+                    "line": "synthetic context 0"
+                  },
+                  {
+                    "source": 11,
+                    "destination": 11,
+                    "line": "synthetic context 1"
+                  },
+                  {
+                    "source": 12,
+                    "destination": 12,
+                    "line": "synthetic context 2"
+                  }
+                ]
+              },
+              {
+                "type": "ADDED",
+                "lines": [
+                  {
+                    "source": 13,
+                    "destination": 13,
+                    "line": "synthetic added 0"
+                  },
+                  {
+                    "source": 13,
+                    "destination": 14,
+                    "line": "synthetic added 1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "truncated": false,
+        "lineComments": []
+      }
+    ],
+    "truncated": false
+  }
+}

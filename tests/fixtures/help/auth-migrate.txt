@@ -1,0 +1,16 @@
+copy credentials from the OS credential store into the vault
+
+Usage:
+  antler auth migrate [flags]
+
+Flags:
+      --dry-run   print what would be copied and copy nothing
+      --verify    re-read each copy and compare it to the original
+      --prune     delete the originals; requires --verify in the same run
+      --all       migrate every profile's credentials, not only the
+                  resolved organisation's
+  -h, --help      help for migrate
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

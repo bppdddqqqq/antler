@@ -1,0 +1,23 @@
+resolve and reopen review comment threads
+
+Usage:
+  antler comment [flags]
+  antler comment [command]
+
+Available Commands:
+  resolve       WRITE: mark a review comment thread as resolved
+  unresolve     WRITE: mark a review comment thread as open again
+  edit          WRITE: change the text or severity of a comment you posted
+
+Flags:
+  -h, --help   help for comment
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)
+
+Use "antler comment [command] --help" for more information about a command.

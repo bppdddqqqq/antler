@@ -1,0 +1,20 @@
+WRITE: queue a new build of a job with the exact parameters build <n> ran with
+
+Usage:
+  antler ci rebuild <build> [flags]
+
+Arguments:
+  build   <job path>#<n>, or the job path alone for its last build
+
+Flags:
+      --yes       skip the confirmation prompt (required non-interactively)
+      --dry-run   print the request that would be sent, and send nothing
+  -h, --help      help for rebuild
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

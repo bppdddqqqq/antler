@@ -1,0 +1,29 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/repos/walk-org/repo-one",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 3008,
+    "name": "repo-one",
+    "full_name": "walk-org/repo-one",
+    "private": false,
+    "owner": {
+      "login": "walk-org",
+      "id": 2001,
+      "type": "Organization",
+      "url": "https://api.github.com/users/walk-org",
+      "html_url": "https://github.com/walk-org"
+    },
+    "description": "Synthetic oak body line one.",
+    "html_url": "https://github.com/walk-org/repo-one",
+    "default_branch": "main",
+    "updated_at": "2026-11-28T09:00:00Z"
+  }
+}

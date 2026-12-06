@@ -1,0 +1,4445 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/1.0/projects/OTHER/repos/repo-one/pull-requests/936/activities",
+    "params": {
+      "limit": "100"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8",
+    "X-AUSERNAME": "gum.fixture"
+  },
+  "body": {
+    "size": 20,
+    "limit": 100,
+    "isLastPage": true,
+    "values": [
+      {
+        "id": 14227733,
+        "createdDate": 1788948872752,
+        "user": {
+          "name": "gum.fixture",
+          "emailAddress": "dogwood.58@example.invalid",
+          "active": true,
+          "displayName": "Gum Fixture",
+          "id": 348552,
+          "slug": "gum.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/cedar/347"
+              }
+            ]
+          }
+        },
+        "action": "synthetic oak 574",
+        "commentAction": "synthetic nutmeg 663",
+        "comment": {
+          "properties": {
+            "repositoryId": 32388
+          },
+          "id": 694724,
+          "version": 0,
+          "text": "Synthetic ilex body line one.\r\nSecond line, 374 chars in the original.\r\nThird line.",
+          "author": {
+            "name": "ilex.fixture",
+            "emailAddress": "dogwood.58@example.invalid",
+            "active": true,
+            "displayName": "Dogwood Fixture",
+            "id": 348552,
+            "slug": "juniper.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/maple/27"
+                }
+              ]
+            }
+          },
+          "createdDate": 1788948872751,
+          "updatedDate": 1788948872751,
+          "comments": [],
+          "threadResolved": false,
+          "severity": "NORMAL",
+          "state": "OPEN",
+          "permittedOperations": {
+            "editable": true,
+            "transitionable": true,
+            "deletable": true
+          }
+        }
+      },
+      {
+        "id": 14227732,
+        "createdDate": 1788948865450,
+        "user": {
+          "name": "hazel.fixture",
+          "emailAddress": "ilex.78@example.invalid",
+          "active": true,
+          "displayName": "Alder Fixture",
+          "id": 348552,
+          "slug": "hazel.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/alder/755"
+              }
+            ]
+          }
+        },
+        "action": "synthetic gum 676",
+        "commentAction": "synthetic gum 811",
+        "comment": {
+          "properties": {
+            "repositoryId": 32388
+          },
+          "id": 694723,
+          "version": 0,
+          "text": "Synthetic alder body line one.\r\nSecond line, 110 chars in the original.\r\nThird line.",
+          "author": {
+            "name": "maple.fixture",
+            "emailAddress": "nutmeg.28@example.invalid",
+            "active": true,
+            "displayName": "Dogwood Fixture",
+            "id": 348552,
+            "slug": "oak.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/nutmeg/103"
+                }
+              ]
+            }
+          },
+          "createdDate": 1788948865448,
+          "updatedDate": 1788948865448,
+          "comments": [],
+          "anchor": {
+            "fromHash": "synthetic fir 0",
+            "toHash": "synthetic maple 242",
+            "line": 151,
+            "lineType": "ADDED",
+            "fileType": "TO",
+            "path": "synthetic nutmeg 608",
+            "srcPath": "synthetic larch 336",
+            "diffType": "synthetic elm 774",
+            "orphaned": false
+          },
+          "threadResolved": false,
+          "severity": "NORMAL",
+          "state": "OPEN",
+          "permittedOperations": {
+            "editable": true,
+            "transitionable": true,
+            "deletable": true
+          }
+        },
+        "commentAnchor": {
+          "fromHash": "synthetic nutmeg 183",
+          "toHash": "synthetic ilex 863",
+          "line": 151,
+          "lineType": "ADDED",
+          "fileType": "TO",
+          "path": "synthetic kauri 920",
+          "srcPath": "synthetic gum 461",
+          "diffType": "synthetic maple 287",
+          "orphaned": false
+        },
+        "diff": {
+          "source": {
+            "components": [
+              "synthetic birch 626",
+              "synthetic gum 356",
+              "synthetic birch 536"
+            ],
+            "parent": "synthetic elm 614",
+            "name": "juniper.fixture",
+            "extension": "synthetic ilex 668",
+            "toString": "synthetic kauri 245"
+          },
+          "destination": {
+            "components": [
+              "synthetic cedar 582",
+              "synthetic maple 457",
+              "synthetic maple 452"
+            ],
+            "parent": "synthetic maple 717",
+            "name": "nutmeg.fixture",
+            "extension": "synthetic maple 917",
+            "toString": "synthetic maple 77"
+          },
+          "hunks": [
+            {
+              "sourceLine": 0,
+              "sourceSpan": 0,
+              "destinationLine": 141,
+              "destinationSpan": 21,
+              "segments": [
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 141,
+                      "source": 0,
+                      "line": "synthetic maple 662",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 142,
+                      "source": 0,
+                      "line": "synthetic ilex 598",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 143,
+                      "source": 0,
+                      "line": "synthetic birch 776",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 144,
+                      "source": 0,
+                      "line": "synthetic fir 200",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 145,
+                      "source": 0,
+                      "line": "Synthetic oak body line one.\r\nSecond line, 97 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 146,
+                      "source": 0,
+                      "line": "Synthetic dogwood body line one.\r\nSecond line, 82 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 147,
+                      "source": 0,
+                      "line": "synthetic nutmeg 788",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 148,
+                      "source": 0,
+                      "line": "synthetic oak 749",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 149,
+                      "source": 0,
+                      "line": "Synthetic larch body line one.\r\nSecond line, 75 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 150,
+                      "source": 0,
+                      "line": "synthetic dogwood 683",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 151,
+                      "source": 0,
+                      "line": "synthetic oak 484",
+                      "truncated": false,
+                      "commentIds": [
+                        694723
+                      ]
+                    },
+                    {
+                      "destination": 152,
+                      "source": 0,
+                      "line": "Synthetic birch body line one.\r\nSecond line, 95 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 153,
+                      "source": 0,
+                      "line": "synthetic alder 965",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 154,
+                      "source": 0,
+                      "line": "synthetic kauri 215",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 155,
+                      "source": 0,
+                      "line": "Synthetic maple body line one.\r\nSecond line, 94 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 156,
+                      "source": 0,
+                      "line": "synthetic hazel 87",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 157,
+                      "source": 0,
+                      "line": "synthetic gum 241",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 158,
+                      "source": 0,
+                      "line": "synthetic kauri 765",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 159,
+                      "source": 0,
+                      "line": "synthetic birch 771",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 160,
+                      "source": 0,
+                      "line": "synthetic nutmeg 458",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 161,
+                      "source": 0,
+                      "line": "synthetic ilex 738",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                }
+              ],
+              "truncated": false
+            }
+          ],
+          "truncated": false,
+          "properties": {
+            "toHash": "synthetic kauri 720",
+            "current": true,
+            "fromHash": "synthetic fir 680"
+          }
+        }
+      },
+      {
+        "id": 14227728,
+        "createdDate": 1788948858250,
+        "user": {
+          "name": "nutmeg.fixture",
+          "emailAddress": "gum.1@example.invalid",
+          "active": true,
+          "displayName": "Hazel Fixture",
+          "id": 348552,
+          "slug": "alder.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/dogwood/653"
+              }
+            ]
+          }
+        },
+        "action": "synthetic gum 176",
+        "commentAction": "synthetic hazel 52",
+        "comment": {
+          "properties": {
+            "repositoryId": 32388
+          },
+          "id": 694722,
+          "version": 0,
+          "text": "Synthetic maple body line one.\r\nSecond line, 289 chars in the original.\r\nThird line.",
+          "author": {
+            "name": "birch.fixture",
+            "emailAddress": "larch.6@example.invalid",
+            "active": true,
+            "displayName": "Larch Fixture",
+            "id": 348552,
+            "slug": "nutmeg.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/kauri/990"
+                }
+              ]
+            }
+          },
+          "createdDate": 1788948858247,
+          "updatedDate": 1788948858247,
+          "comments": [],
+          "anchor": {
+            "fromHash": "synthetic kauri 70",
+            "toHash": "synthetic juniper 739",
+            "line": 212,
+            "lineType": "ADDED",
+            "fileType": "TO",
+            "path": "synthetic fir 465",
+            "srcPath": "synthetic cedar 557",
+            "diffType": "synthetic dogwood 23",
+            "orphaned": false
+          },
+          "threadResolved": false,
+          "severity": "NORMAL",
+          "state": "OPEN",
+          "permittedOperations": {
+            "editable": true,
+            "transitionable": true,
+            "deletable": true
+          }
+        },
+        "commentAnchor": {
+          "fromHash": "synthetic juniper 714",
+          "toHash": "synthetic ilex 723",
+          "line": 212,
+          "lineType": "ADDED",
+          "fileType": "TO",
+          "path": "synthetic larch 246",
+          "srcPath": "synthetic maple 887",
+          "diffType": "synthetic juniper 219",
+          "orphaned": false
+        },
+        "diff": {
+          "source": {
+            "components": [
+              "synthetic juniper 659",
+              "synthetic birch 1",
+              "synthetic dogwood 793"
+            ],
+            "parent": "synthetic gum 741",
+            "name": "oak.fixture",
+            "extension": "synthetic maple 892",
+            "toString": "synthetic dogwood 273"
+          },
+          "destination": {
+            "components": [
+              "synthetic maple 202",
+              "synthetic juniper 844",
+              "synthetic elm 54"
+            ],
+            "parent": "synthetic birch 981",
+            "name": "gum.fixture",
+            "extension": "synthetic ilex 148",
+            "toString": "synthetic hazel 992"
+          },
+          "hunks": [
+            {
+              "sourceLine": 0,
+              "sourceSpan": 0,
+              "destinationLine": 202,
+              "destinationSpan": 21,
+              "segments": [
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 202,
+                      "source": 0,
+                      "line": "synthetic larch 61",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 203,
+                      "source": 0,
+                      "line": "synthetic elm 664",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 204,
+                      "source": 0,
+                      "line": "synthetic cedar 722",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 205,
+                      "source": 0,
+                      "line": "synthetic hazel 517",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 206,
+                      "source": 0,
+                      "line": "Synthetic alder body line one.\r\nSecond line, 65 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 207,
+                      "source": 0,
+                      "line": "synthetic hazel 647",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 208,
+                      "source": 0,
+                      "line": "synthetic oak 759",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 209,
+                      "source": 0,
+                      "line": "synthetic ilex 483",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 210,
+                      "source": 0,
+                      "line": "synthetic dogwood 973",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 211,
+                      "source": 0,
+                      "line": "synthetic elm 289",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 212,
+                      "source": 0,
+                      "line": "synthetic dogwood 933",
+                      "truncated": false,
+                      "commentIds": [
+                        694722
+                      ]
+                    },
+                    {
+                      "destination": 213,
+                      "source": 0,
+                      "line": "synthetic hazel 12",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 214,
+                      "source": 0,
+                      "line": "synthetic maple 877",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 215,
+                      "source": 0,
+                      "line": "synthetic oak 19",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 216,
+                      "source": 0,
+                      "line": "synthetic nutmeg 538",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 217,
+                      "source": 0,
+                      "line": "synthetic elm 174",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 218,
+                      "source": 0,
+                      "line": "synthetic birch 511",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 219,
+                      "source": 0,
+                      "line": "synthetic oak 209",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 220,
+                      "source": 0,
+                      "line": "synthetic maple 587",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 221,
+                      "source": 0,
+                      "line": "synthetic nutmeg 478",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 222,
+                      "source": 0,
+                      "line": "synthetic hazel 627",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                }
+              ],
+              "truncated": false
+            }
+          ],
+          "truncated": false,
+          "properties": {
+            "toHash": "synthetic elm 144",
+            "current": true,
+            "fromHash": "synthetic ilex 38"
+          }
+        }
+      },
+      {
+        "id": 14227726,
+        "createdDate": 1788948849991,
+        "user": {
+          "name": "oak.fixture",
+          "emailAddress": "birch.81@example.invalid",
+          "active": true,
+          "displayName": "Nutmeg Fixture",
+          "id": 348552,
+          "slug": "maple.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/hazel/682"
+              }
+            ]
+          }
+        },
+        "action": "synthetic juniper 799",
+        "commentAction": "synthetic larch 246",
+        "comment": {
+          "properties": {
+            "repositoryId": 32388
+          },
+          "id": 694721,
+          "version": 0,
+          "text": "Synthetic cedar body line one.\r\nSecond line, 251 chars in the original.\r\nThird line.",
+          "author": {
+            "name": "cedar.fixture",
+            "emailAddress": "elm.59@example.invalid",
+            "active": true,
+            "displayName": "Birch Fixture",
+            "id": 348552,
+            "slug": "gum.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/kauri/265"
+                }
+              ]
+            }
+          },
+          "createdDate": 1788948849989,
+          "updatedDate": 1788948849989,
+          "comments": [],
+          "anchor": {
+            "fromHash": "synthetic dogwood 18",
+            "toHash": "synthetic alder 560",
+            "line": 369,
+            "lineType": "ADDED",
+            "fileType": "TO",
+            "path": "synthetic birch 651",
+            "srcPath": "synthetic alder 160",
+            "diffType": "synthetic birch 66",
+            "orphaned": false
+          },
+          "threadResolved": false,
+          "severity": "NORMAL",
+          "state": "OPEN",
+          "permittedOperations": {
+            "editable": true,
+            "transitionable": true,
+            "deletable": true
+          }
+        },
+        "commentAnchor": {
+          "fromHash": "synthetic ilex 53",
+          "toHash": "synthetic alder 55",
+          "line": 369,
+          "lineType": "ADDED",
+          "fileType": "TO",
+          "path": "synthetic maple 307",
+          "srcPath": "synthetic oak 184",
+          "diffType": "synthetic larch 931",
+          "orphaned": false
+        },
+        "diff": {
+          "source": {
+            "components": [
+              "synthetic gum 96",
+              "synthetic hazel 392",
+              "synthetic oak 79"
+            ],
+            "parent": "synthetic hazel 222",
+            "name": "alder.fixture",
+            "extension": "synthetic kauri 160",
+            "toString": "synthetic gum 66"
+          },
+          "destination": {
+            "components": [
+              "synthetic kauri 950",
+              "synthetic maple 677",
+              "synthetic alder 205"
+            ],
+            "parent": "synthetic elm 974",
+            "name": "oak.fixture",
+            "extension": "synthetic oak 464",
+            "toString": "synthetic juniper 874"
+          },
+          "hunks": [
+            {
+              "context": "synthetic birch 851",
+              "sourceLine": 275,
+              "sourceSpan": 13,
+              "destinationLine": 359,
+              "destinationSpan": 21,
+              "segments": [
+                {
+                  "type": "CONTEXT",
+                  "lines": [
+                    {
+                      "destination": 359,
+                      "source": 275,
+                      "line": "synthetic nutmeg 278",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 360,
+                      "source": 276,
+                      "line": "synthetic nutmeg 348",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 361,
+                      "source": 277,
+                      "line": "synthetic elm 84",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 362,
+                      "source": 278,
+                      "line": "synthetic fir 410",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 363,
+                      "source": 279,
+                      "line": "synthetic alder 145",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 364,
+                      "source": 280,
+                      "line": "Synthetic dogwood body line one.\r\nSecond line, 78 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 365,
+                      "source": 281,
+                      "line": "synthetic fir 170",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                },
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 366,
+                      "source": 282,
+                      "line": "synthetic hazel 482",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 367,
+                      "source": 282,
+                      "line": "synthetic alder 980",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 368,
+                      "source": 282,
+                      "line": "Synthetic kauri body line one.\r\nSecond line, 104 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 369,
+                      "source": 282,
+                      "line": "Synthetic gum body line one.\r\nSecond line, 61 chars in the original.\r\nThird line.",
+                      "truncated": false,
+                      "commentIds": [
+                        694721
+                      ]
+                    },
+                    {
+                      "destination": 370,
+                      "source": 282,
+                      "line": "synthetic elm 969",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 371,
+                      "source": 282,
+                      "line": "synthetic elm 214",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 372,
+                      "source": 282,
+                      "line": "synthetic ilex 13",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                },
+                {
+                  "type": "CONTEXT",
+                  "lines": [
+                    {
+                      "destination": 373,
+                      "source": 282,
+                      "line": "synthetic elm 229",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 374,
+                      "source": 283,
+                      "line": "synthetic fir 880",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 375,
+                      "source": 284,
+                      "line": "Synthetic larch body line one.\r\nSecond line, 83 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                },
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 376,
+                      "source": 285,
+                      "line": "Synthetic maple body line one.\r\nSecond line, 86 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                },
+                {
+                  "type": "CONTEXT",
+                  "lines": [
+                    {
+                      "destination": 377,
+                      "source": 285,
+                      "line": "synthetic cedar 87",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 378,
+                      "source": 286,
+                      "line": "synthetic fir 10",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 379,
+                      "source": 287,
+                      "line": "synthetic fir 860",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                }
+              ],
+              "truncated": false
+            }
+          ],
+          "truncated": false,
+          "properties": {
+            "toHash": "synthetic nutmeg 578",
+            "current": true,
+            "fromHash": "synthetic birch 591"
+          }
+        }
+      },
+      {
+        "id": 14227722,
+        "createdDate": 1788948842509,
+        "user": {
+          "name": "hazel.fixture",
+          "emailAddress": "hazel.92@example.invalid",
+          "active": true,
+          "displayName": "Fir Fixture",
+          "id": 348552,
+          "slug": "birch.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/juniper/399"
+              }
+            ]
+          }
+        },
+        "action": "synthetic hazel 802",
+        "commentAction": "synthetic nutmeg 493",
+        "comment": {
+          "properties": {
+            "repositoryId": 32388
+          },
+          "id": 694720,
+          "version": 0,
+          "text": "Synthetic gum body line one.\r\nSecond line, 329 chars in the original.\r\nThird line.",
+          "author": {
+            "name": "juniper.fixture",
+            "emailAddress": "dogwood.13@example.invalid",
+            "active": true,
+            "displayName": "Gum Fixture",
+            "id": 348552,
+            "slug": "elm.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/ilex/33"
+                }
+              ]
+            }
+          },
+          "createdDate": 1788948842507,
+          "updatedDate": 1788948842507,
+          "comments": [],
+          "anchor": {
+            "fromHash": "synthetic dogwood 623",
+            "toHash": "synthetic gum 201",
+            "line": 160,
+            "lineType": "ADDED",
+            "fileType": "TO",
+            "path": "synthetic larch 496",
+            "srcPath": "synthetic alder 780",
+            "diffType": "synthetic kauri 540",
+            "orphaned": false
+          },
+          "threadResolved": false,
+          "severity": "BLOCKER",
+          "state": "OPEN",
+          "permittedOperations": {
+            "editable": true,
+            "transitionable": true,
+            "deletable": true
+          }
+        },
+        "commentAnchor": {
+          "fromHash": "synthetic elm 894",
+          "toHash": "synthetic alder 615",
+          "line": 160,
+          "lineType": "ADDED",
+          "fileType": "TO",
+          "path": "synthetic elm 874",
+          "srcPath": "synthetic kauri 830",
+          "diffType": "synthetic cedar 92",
+          "orphaned": false
+        },
+        "diff": {
+          "source": {
+            "components": [
+              "synthetic birch 51",
+              "synthetic maple 892",
+              "synthetic birch 71",
+              "synthetic hazel 582"
+            ],
+            "parent": "synthetic cedar 612",
+            "name": "ilex.fixture",
+            "extension": "synthetic elm 599",
+            "toString": "synthetic larch 36"
+          },
+          "destination": {
+            "components": [
+              "synthetic kauri 800",
+              "synthetic maple 637",
+              "synthetic dogwood 348",
+              "synthetic hazel 507"
+            ],
+            "parent": "synthetic gum 711",
+            "name": "larch.fixture",
+            "extension": "synthetic larch 426",
+            "toString": "synthetic nutmeg 293"
+          },
+          "hunks": [
+            {
+              "sourceLine": 0,
+              "sourceSpan": 0,
+              "destinationLine": 150,
+              "destinationSpan": 17,
+              "segments": [
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 150,
+                      "source": 0,
+                      "line": "synthetic nutmeg 248",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 151,
+                      "source": 0,
+                      "line": "synthetic maple 157",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 152,
+                      "source": 0,
+                      "line": "synthetic cedar 902",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 153,
+                      "source": 0,
+                      "line": "synthetic hazel 487",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 154,
+                      "source": 0,
+                      "line": "synthetic gum 811",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 155,
+                      "source": 0,
+                      "line": "Synthetic nutmeg body line one.\r\nSecond line, 93 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 156,
+                      "source": 0,
+                      "line": "synthetic fir 515",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 157,
+                      "source": 0,
+                      "line": "synthetic nutmeg 558",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 158,
+                      "source": 0,
+                      "line": "synthetic birch 361",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 159,
+                      "source": 0,
+                      "line": "synthetic nutmeg 378",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 160,
+                      "source": 0,
+                      "line": "synthetic ilex 843",
+                      "truncated": false,
+                      "commentIds": [
+                        694720
+                      ]
+                    },
+                    {
+                      "destination": 161,
+                      "source": 0,
+                      "line": "synthetic cedar 867",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 162,
+                      "source": 0,
+                      "line": "synthetic elm 839",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 163,
+                      "source": 0,
+                      "line": "synthetic gum 616",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 164,
+                      "source": 0,
+                      "line": "synthetic kauri 695",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 165,
+                      "source": 0,
+                      "line": "synthetic birch 121",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 166,
+                      "source": 0,
+                      "line": "synthetic juniper 844",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                }
+              ],
+              "truncated": false
+            }
+          ],
+          "truncated": false,
+          "properties": {
+            "toHash": "synthetic oak 549",
+            "current": true,
+            "fromHash": "synthetic juniper 879"
+          }
+        }
+      },
+      {
+        "id": 14211800,
+        "createdDate": 1788808319844,
+        "user": {
+          "name": "alder.fixture",
+          "emailAddress": "hazel.22@example.invalid",
+          "active": true,
+          "displayName": "Nutmeg Fixture",
+          "id": 75001,
+          "slug": "ilex.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/oak/154"
+              }
+            ]
+          }
+        },
+        "action": "synthetic juniper 324",
+        "commentAction": "synthetic birch 591",
+        "comment": {
+          "properties": {
+            "repositoryId": 32388
+          },
+          "id": 693663,
+          "version": 0,
+          "text": "Synthetic fir body line one.\r\nSecond line, 218 chars in the original.\r\nThird line.",
+          "author": {
+            "name": "ilex.fixture",
+            "emailAddress": "birch.86@example.invalid",
+            "active": true,
+            "displayName": "Cedar Fixture",
+            "id": 75001,
+            "slug": "cedar.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/maple/462"
+                }
+              ]
+            }
+          },
+          "createdDate": 1788808319842,
+          "updatedDate": 1788808319842,
+          "comments": [],
+          "threadResolved": false,
+          "severity": "NORMAL",
+          "state": "OPEN",
+          "permittedOperations": {
+            "editable": false,
+            "transitionable": true,
+            "deletable": false
+          }
+        }
+      },
+      {
+        "id": 14207945,
+        "createdDate": 1788782019745,
+        "user": {
+          "name": "larch.fixture",
+          "emailAddress": "dogwood.48@example.invalid",
+          "active": true,
+          "displayName": "Birch Fixture",
+          "id": 348552,
+          "slug": "fir.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/nutmeg/808"
+              }
+            ]
+          }
+        },
+        "action": "synthetic cedar 512",
+        "commentAction": "synthetic alder 205",
+        "comment": {
+          "properties": {
+            "repositoryId": 32388
+          },
+          "id": 693400,
+          "version": 1,
+          "text": "Synthetic birch body line one.\r\nSecond line, 334 chars in the original.\r\nThird line.",
+          "author": {
+            "name": "fir.fixture",
+            "emailAddress": "elm.54@example.invalid",
+            "active": true,
+            "displayName": "Kauri Fixture",
+            "id": 348552,
+            "slug": "fir.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/oak/369"
+                }
+              ]
+            }
+          },
+          "createdDate": 1788782019742,
+          "updatedDate": 1788782019742,
+          "comments": [
+            {
+              "properties": {
+                "repositoryId": 32388
+              },
+              "id": 693467,
+              "version": 1,
+              "text": "Synthetic elm body line one.\r\nSecond line, 199 chars in the original.\r\nThird line.",
+              "author": {
+                "name": "kauri.fixture",
+                "emailAddress": "kauri.80@example.invalid",
+                "active": true,
+                "displayName": "Hazel Fixture",
+                "id": 75001,
+                "slug": "juniper.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/dogwood/943"
+                    }
+                  ]
+                }
+              },
+              "createdDate": 1788787547998,
+              "updatedDate": 1788787788877,
+              "comments": [
+                {
+                  "properties": {
+                    "repositoryId": 32388
+                  },
+                  "id": 693479,
+                  "version": 0,
+                  "text": "Synthetic kauri body line one.\r\nSecond line, 213 chars in the original.\r\nThird line.",
+                  "author": {
+                    "name": "oak.fixture",
+                    "emailAddress": "cedar.62@example.invalid",
+                    "active": true,
+                    "displayName": "Larch Fixture",
+                    "id": 75001,
+                    "slug": "alder.fixture",
+                    "type": "NORMAL",
+                    "links": {
+                      "self": [
+                        {
+                          "href": "https://jira.example.invalid/rest/api/2/larch/271"
+                        }
+                      ]
+                    }
+                  },
+                  "createdDate": 1788788204703,
+                  "updatedDate": 1788788204703,
+                  "comments": [],
+                  "anchor": {
+                    "fromHash": "synthetic oak 604",
+                    "toHash": "synthetic alder 660",
+                    "line": 135,
+                    "lineType": "ADDED",
+                    "fileType": "TO",
+                    "path": "synthetic gum 861",
+                    "srcPath": "synthetic cedar 82",
+                    "diffType": "synthetic hazel 227",
+                    "orphaned": true
+                  },
+                  "threadResolved": false,
+                  "severity": "NORMAL",
+                  "state": "OPEN",
+                  "permittedOperations": {
+                    "editable": false,
+                    "transitionable": true,
+                    "deletable": false
+                  }
+                }
+              ],
+              "anchor": {
+                "fromHash": "synthetic larch 861",
+                "toHash": "synthetic larch 396",
+                "line": 135,
+                "lineType": "ADDED",
+                "fileType": "TO",
+                "path": "synthetic alder 125",
+                "srcPath": "synthetic oak 204",
+                "diffType": "synthetic fir 260",
+                "orphaned": true
+              },
+              "threadResolved": false,
+              "severity": "NORMAL",
+              "state": "OPEN",
+              "permittedOperations": {
+                "editable": false,
+                "transitionable": true,
+                "deletable": false
+              }
+            }
+          ],
+          "anchor": {
+            "fromHash": "synthetic alder 185",
+            "toHash": "synthetic alder 665",
+            "line": 135,
+            "lineType": "ADDED",
+            "fileType": "TO",
+            "path": "synthetic nutmeg 258",
+            "srcPath": "synthetic alder 35",
+            "diffType": "synthetic alder 685",
+            "orphaned": true
+          },
+          "threadResolved": false,
+          "severity": "BLOCKER",
+          "state": "RESOLVED",
+          "permittedOperations": {
+            "editable": true,
+            "transitionable": true,
+            "deletable": true
+          },
+          "resolvedDate": 1788788105275,
+          "resolver": {
+            "name": "fir.fixture",
+            "emailAddress": "dogwood.33@example.invalid",
+            "active": true,
+            "displayName": "Elm Fixture",
+            "id": 75001,
+            "slug": "nutmeg.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/kauri/250"
+                }
+              ]
+            }
+          }
+        },
+        "commentAnchor": {
+          "fromHash": "synthetic elm 594",
+          "toHash": "synthetic cedar 207",
+          "line": 135,
+          "lineType": "ADDED",
+          "fileType": "TO",
+          "path": "synthetic maple 667",
+          "srcPath": "synthetic dogwood 528",
+          "diffType": "synthetic dogwood 308",
+          "orphaned": true
+        },
+        "diff": {
+          "source": {
+            "components": [
+              "synthetic gum 266",
+              "synthetic larch 556",
+              "synthetic maple 427"
+            ],
+            "parent": "synthetic larch 966",
+            "name": "fir.fixture",
+            "extension": "synthetic birch 971",
+            "toString": "synthetic elm 709"
+          },
+          "destination": {
+            "components": [
+              "synthetic maple 237",
+              "synthetic nutmeg 413",
+              "synthetic larch 791"
+            ],
+            "parent": "synthetic larch 131",
+            "name": "nutmeg.fixture",
+            "extension": "synthetic elm 459",
+            "toString": "synthetic gum 181"
+          },
+          "hunks": [
+            {
+              "context": "synthetic birch 686",
+              "sourceLine": 122,
+              "sourceSpan": 14,
+              "destinationLine": 125,
+              "destinationSpan": 21,
+              "segments": [
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 125,
+                      "source": 122,
+                      "line": "Synthetic kauri body line one.\r\nSecond line, 95 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 126,
+                      "source": 122,
+                      "line": "synthetic fir 80",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 127,
+                      "source": 122,
+                      "line": "Synthetic hazel body line one.\r\nSecond line, 93 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                },
+                {
+                  "type": "CONTEXT",
+                  "lines": [
+                    {
+                      "destination": 128,
+                      "source": 122,
+                      "line": "synthetic nutmeg 628",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 129,
+                      "source": 123,
+                      "line": "synthetic larch 81",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                },
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 130,
+                      "source": 124,
+                      "line": "synthetic cedar 162",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                },
+                {
+                  "type": "CONTEXT",
+                  "lines": [
+                    {
+                      "destination": 131,
+                      "source": 124,
+                      "line": "synthetic juniper 264",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 132,
+                      "source": 125,
+                      "line": "synthetic birch 226",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                },
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 133,
+                      "source": 126,
+                      "line": "synthetic birch 696",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 134,
+                      "source": 126,
+                      "line": "synthetic juniper 959",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 135,
+                      "source": 126,
+                      "line": "synthetic alder 925",
+                      "truncated": false,
+                      "commentIds": [
+                        693400
+                      ]
+                    }
+                  ],
+                  "truncated": false
+                },
+                {
+                  "type": "CONTEXT",
+                  "lines": [
+                    {
+                      "destination": 136,
+                      "source": 126,
+                      "line": "synthetic fir 375",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 137,
+                      "source": 127,
+                      "line": "synthetic alder 645",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 138,
+                      "source": 128,
+                      "line": "synthetic ilex 958",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 139,
+                      "source": 129,
+                      "line": "synthetic alder 475",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 140,
+                      "source": 130,
+                      "line": "synthetic alder 280",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 141,
+                      "source": 131,
+                      "line": "synthetic hazel 412",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 142,
+                      "source": 132,
+                      "line": "synthetic larch 326",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 143,
+                      "source": 133,
+                      "line": "synthetic alder 955",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 144,
+                      "source": 134,
+                      "line": "synthetic hazel 282",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 145,
+                      "source": 135,
+                      "line": "synthetic ilex 183",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                }
+              ],
+              "truncated": false
+            }
+          ],
+          "truncated": false,
+          "properties": {
+            "toHash": "synthetic gum 241",
+            "current": false,
+            "fromHash": "synthetic birch 66"
+          }
+        }
+      },
+      {
+        "id": 14207951,
+        "createdDate": 1788782048091,
+        "user": {
+          "name": "hazel.fixture",
+          "emailAddress": "kauri.25@example.invalid",
+          "active": true,
+          "displayName": "Hazel Fixture",
+          "id": 348552,
+          "slug": "nutmeg.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/gum/851"
+              }
+            ]
+          }
+        },
+        "action": "synthetic fir 580",
+        "commentAction": "synthetic nutmeg 238",
+        "comment": {
+          "properties": {
+            "repositoryId": 32388
+          },
+          "id": 693403,
+          "version": 0,
+          "text": "Synthetic nutmeg body line one.\r\nSecond line, 367 chars in the original.\r\nThird line.",
+          "author": {
+            "name": "birch.fixture",
+            "emailAddress": "alder.75@example.invalid",
+            "active": true,
+            "displayName": "Maple Fixture",
+            "id": 348552,
+            "slug": "larch.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/fir/395"
+                }
+              ]
+            }
+          },
+          "createdDate": 1788782048088,
+          "updatedDate": 1788782048088,
+          "comments": [
+            {
+              "properties": {
+                "repositoryId": 32388
+              },
+              "id": 693471,
+              "version": 0,
+              "text": "Synthetic maple body line one.\r\nSecond line, 266 chars in the original.\r\nThird line.",
+              "author": {
+                "name": "larch.fixture",
+                "emailAddress": "alder.45@example.invalid",
+                "active": true,
+                "displayName": "Alder Fixture",
+                "id": 75001,
+                "slug": "cedar.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/gum/896"
+                    }
+                  ]
+                }
+              },
+              "createdDate": 1788787660708,
+              "updatedDate": 1788787660708,
+              "comments": [],
+              "anchor": {
+                "fromHash": "synthetic kauri 240",
+                "toHash": "synthetic maple 27",
+                "line": 183,
+                "lineType": "ADDED",
+                "fileType": "TO",
+                "path": "synthetic juniper 384",
+                "srcPath": "synthetic elm 249",
+                "diffType": "synthetic nutmeg 573",
+                "orphaned": true
+              },
+              "threadResolved": false,
+              "severity": "NORMAL",
+              "state": "OPEN",
+              "permittedOperations": {
+                "editable": false,
+                "transitionable": true,
+                "deletable": false
+              }
+            }
+          ],
+          "anchor": {
+            "fromHash": "synthetic dogwood 138",
+            "toHash": "synthetic larch 326",
+            "line": 183,
+            "lineType": "ADDED",
+            "fileType": "TO",
+            "path": "synthetic juniper 189",
+            "srcPath": "synthetic kauri 630",
+            "diffType": "synthetic birch 656",
+            "orphaned": true
+          },
+          "threadResolved": false,
+          "severity": "NORMAL",
+          "state": "OPEN",
+          "permittedOperations": {
+            "editable": true,
+            "transitionable": true,
+            "deletable": true
+          }
+        },
+        "commentAnchor": {
+          "fromHash": "synthetic cedar 197",
+          "toHash": "synthetic maple 247",
+          "line": 183,
+          "lineType": "ADDED",
+          "fileType": "TO",
+          "path": "synthetic fir 515",
+          "srcPath": "synthetic cedar 577",
+          "diffType": "synthetic birch 761",
+          "orphaned": true
+        },
+        "diff": {
+          "source": {
+            "components": [
+              "synthetic kauri 940",
+              "synthetic maple 227",
+              "synthetic fir 325"
+            ],
+            "parent": "synthetic maple 732",
+            "name": "cedar.fixture",
+            "extension": "synthetic oak 74",
+            "toString": "synthetic elm 509"
+          },
+          "destination": {
+            "components": [
+              "synthetic larch 931",
+              "synthetic oak 774",
+              "synthetic ilex 483"
+            ],
+            "parent": "synthetic ilex 753",
+            "name": "elm.fixture",
+            "extension": "synthetic nutmeg 43",
+            "toString": "synthetic alder 980"
+          },
+          "hunks": [
+            {
+              "sourceLine": 0,
+              "sourceSpan": 0,
+              "destinationLine": 173,
+              "destinationSpan": 21,
+              "segments": [
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 173,
+                      "source": 0,
+                      "line": "Synthetic birch body line one.\r\nSecond line, 93 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 174,
+                      "source": 0,
+                      "line": "synthetic juniper 19",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 175,
+                      "source": 0,
+                      "line": "synthetic gum 251",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 176,
+                      "source": 0,
+                      "line": "synthetic alder 835",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 177,
+                      "source": 0,
+                      "line": "Synthetic hazel body line one.\r\nSecond line, 90 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 178,
+                      "source": 0,
+                      "line": "synthetic fir 640",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 179,
+                      "source": 0,
+                      "line": "synthetic nutmeg 168",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 180,
+                      "source": 0,
+                      "line": "synthetic larch 806",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 181,
+                      "source": 0,
+                      "line": "Synthetic larch body line one.\r\nSecond line, 98 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 182,
+                      "source": 0,
+                      "line": "synthetic hazel 952",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 183,
+                      "source": 0,
+                      "line": "synthetic dogwood 323",
+                      "truncated": false,
+                      "commentIds": [
+                        693403
+                      ]
+                    },
+                    {
+                      "destination": 184,
+                      "source": 0,
+                      "line": "synthetic alder 465",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 185,
+                      "source": 0,
+                      "line": "Synthetic birch body line one.\r\nSecond line, 85 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 186,
+                      "source": 0,
+                      "line": "synthetic kauri 835",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 187,
+                      "source": 0,
+                      "line": "synthetic fir 545",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 188,
+                      "source": 0,
+                      "line": "synthetic kauri 820",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 189,
+                      "source": 0,
+                      "line": "synthetic juniper 509",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 190,
+                      "source": 0,
+                      "line": "synthetic dogwood 428",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 191,
+                      "source": 0,
+                      "line": "synthetic ilex 898",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 192,
+                      "source": 0,
+                      "line": "synthetic gum 706",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 193,
+                      "source": 0,
+                      "line": "Synthetic alder body line one.\r\nSecond line, 65 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                }
+              ],
+              "truncated": false
+            }
+          ],
+          "truncated": false,
+          "properties": {
+            "toHash": "synthetic gum 291",
+            "current": false,
+            "fromHash": "synthetic maple 947"
+          }
+        }
+      },
+      {
+        "id": 14207949,
+        "createdDate": 1788782035327,
+        "user": {
+          "name": "juniper.fixture",
+          "emailAddress": "ilex.43@example.invalid",
+          "active": true,
+          "displayName": "Gum Fixture",
+          "id": 348552,
+          "slug": "dogwood.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/ilex/453"
+              }
+            ]
+          }
+        },
+        "action": "synthetic alder 270",
+        "commentAction": "synthetic cedar 702",
+        "comment": {
+          "properties": {
+            "repositoryId": 32388
+          },
+          "id": 693402,
+          "version": 0,
+          "text": "Synthetic kauri body line one.\r\nSecond line, 444 chars in the original.\r\nThird line.",
+          "author": {
+            "name": "hazel.fixture",
+            "emailAddress": "elm.69@example.invalid",
+            "active": true,
+            "displayName": "Gum Fixture",
+            "id": 348552,
+            "slug": "maple.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/fir/975"
+                }
+              ]
+            }
+          },
+          "createdDate": 1788782035325,
+          "updatedDate": 1788782035325,
+          "comments": [
+            {
+              "properties": {
+                "repositoryId": 32388
+              },
+              "id": 693470,
+              "version": 0,
+              "text": "Synthetic maple body line one.\r\nSecond line, 489 chars in the original.\r\nThird line.",
+              "author": {
+                "name": "cedar.fixture",
+                "emailAddress": "cedar.47@example.invalid",
+                "active": true,
+                "displayName": "Cedar Fixture",
+                "id": 75001,
+                "slug": "maple.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/nutmeg/203"
+                    }
+                  ]
+                }
+              },
+              "createdDate": 1788787644233,
+              "updatedDate": 1788787644233,
+              "comments": [],
+              "anchor": {
+                "fromHash": "synthetic maple 772",
+                "toHash": "synthetic maple 842",
+                "line": 45,
+                "lineType": "ADDED",
+                "fileType": "TO",
+                "path": "Synthetic maple body line one.\r\nSecond line, 64 chars in the original.\r\nThird line.",
+                "srcPath": "Synthetic cedar body line one.\r\nSecond line, 64 chars in the original.\r\nThird line.",
+                "diffType": "synthetic juniper 859",
+                "orphaned": true
+              },
+              "threadResolved": false,
+              "severity": "NORMAL",
+              "state": "OPEN",
+              "permittedOperations": {
+                "editable": false,
+                "transitionable": true,
+                "deletable": false
+              }
+            }
+          ],
+          "anchor": {
+            "fromHash": "synthetic maple 632",
+            "toHash": "synthetic kauri 460",
+            "line": 45,
+            "lineType": "ADDED",
+            "fileType": "TO",
+            "path": "Synthetic elm body line one.\r\nSecond line, 64 chars in the original.\r\nThird line.",
+            "srcPath": "Synthetic cedar body line one.\r\nSecond line, 64 chars in the original.\r\nThird line.",
+            "diffType": "synthetic hazel 222",
+            "orphaned": true
+          },
+          "threadResolved": false,
+          "severity": "NORMAL",
+          "state": "OPEN",
+          "permittedOperations": {
+            "editable": true,
+            "transitionable": true,
+            "deletable": true
+          }
+        },
+        "commentAnchor": {
+          "fromHash": "synthetic dogwood 253",
+          "toHash": "synthetic nutmeg 283",
+          "line": 45,
+          "lineType": "ADDED",
+          "fileType": "TO",
+          "path": "Synthetic nutmeg body line one.\r\nSecond line, 64 chars in the original.\r\nThird line.",
+          "srcPath": "Synthetic juniper body line one.\r\nSecond line, 64 chars in the original.\r\nThird line.",
+          "diffType": "synthetic maple 377",
+          "orphaned": true
+        },
+        "diff": {
+          "source": {
+            "components": [
+              "synthetic gum 186",
+              "synthetic hazel 537",
+              "synthetic elm 584",
+              "synthetic elm 734"
+            ],
+            "parent": "synthetic oak 599",
+            "name": "oak.fixture",
+            "extension": "synthetic birch 691",
+            "toString": "Synthetic maple body line one.\r\nSecond line, 64 chars in the original.\r\nThird line."
+          },
+          "destination": {
+            "components": [
+              "synthetic kauri 415",
+              "synthetic elm 609",
+              "synthetic larch 136",
+              "synthetic fir 635"
+            ],
+            "parent": "synthetic nutmeg 113",
+            "name": "kauri.fixture",
+            "extension": "synthetic cedar 77",
+            "toString": "Synthetic maple body line one.\r\nSecond line, 64 chars in the original.\r\nThird line."
+          },
+          "hunks": [
+            {
+              "sourceLine": 0,
+              "sourceSpan": 0,
+              "destinationLine": 35,
+              "destinationSpan": 16,
+              "segments": [
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 35,
+                      "source": 0,
+                      "line": "synthetic kauri 220",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 36,
+                      "source": 0,
+                      "line": "synthetic maple 102",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 37,
+                      "source": 0,
+                      "line": "synthetic kauri 985",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 38,
+                      "source": 0,
+                      "line": "Synthetic birch body line one.\r\nSecond line, 106 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 39,
+                      "source": 0,
+                      "line": "synthetic fir 175",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 40,
+                      "source": 0,
+                      "line": "synthetic cedar 407",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 41,
+                      "source": 0,
+                      "line": "synthetic nutmeg 143",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 42,
+                      "source": 0,
+                      "line": "synthetic hazel 357",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 43,
+                      "source": 0,
+                      "line": "synthetic birch 826",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 44,
+                      "source": 0,
+                      "line": "Synthetic birch body line one.\r\nSecond line, 69 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 45,
+                      "source": 0,
+                      "line": "synthetic alder 675",
+                      "truncated": false,
+                      "commentIds": [
+                        693402
+                      ]
+                    },
+                    {
+                      "destination": 46,
+                      "source": 0,
+                      "line": "synthetic oak 14",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 47,
+                      "source": 0,
+                      "line": "synthetic larch 766",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 48,
+                      "source": 0,
+                      "line": "synthetic gum 181",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 49,
+                      "source": 0,
+                      "line": "synthetic elm 944",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 50,
+                      "source": 0,
+                      "line": "synthetic kauri 115",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                }
+              ],
+              "truncated": false
+            }
+          ],
+          "truncated": false,
+          "properties": {
+            "toHash": "synthetic kauri 230",
+            "current": false,
+            "fromHash": "synthetic nutmeg 438"
+          }
+        }
+      },
+      {
+        "id": 14207947,
+        "createdDate": 1788782027127,
+        "user": {
+          "name": "nutmeg.fixture",
+          "emailAddress": "maple.32@example.invalid",
+          "active": true,
+          "displayName": "Alder Fixture",
+          "id": 348552,
+          "slug": "kauri.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/gum/56"
+              }
+            ]
+          }
+        },
+        "action": "synthetic dogwood 188",
+        "commentAction": "synthetic ilex 558",
+        "comment": {
+          "properties": {
+            "repositoryId": 32388
+          },
+          "id": 693401,
+          "version": 1,
+          "text": "Synthetic dogwood body line one.\r\nSecond line, 406 chars in the original.\r\nThird line.",
+          "author": {
+            "name": "juniper.fixture",
+            "emailAddress": "larch.6@example.invalid",
+            "active": true,
+            "displayName": "Kauri Fixture",
+            "id": 348552,
+            "slug": "cedar.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/fir/605"
+                }
+              ]
+            }
+          },
+          "createdDate": 1788782027125,
+          "updatedDate": 1788782027125,
+          "comments": [
+            {
+              "properties": {
+                "repositoryId": 32388
+              },
+              "id": 693469,
+              "version": 0,
+              "text": "Synthetic ilex body line one.\r\nSecond line, 388 chars in the original.\r\nThird line.",
+              "author": {
+                "name": "oak.fixture",
+                "emailAddress": "oak.44@example.invalid",
+                "active": true,
+                "displayName": "Elm Fixture",
+                "id": 75001,
+                "slug": "larch.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/ilex/803"
+                    }
+                  ]
+                }
+              },
+              "createdDate": 1788787632112,
+              "updatedDate": 1788787632112,
+              "comments": [],
+              "anchor": {
+                "fromHash": "synthetic dogwood 353",
+                "toHash": "synthetic cedar 22",
+                "line": 60,
+                "lineType": "ADDED",
+                "fileType": "TO",
+                "path": "synthetic alder 590",
+                "srcPath": "synthetic alder 785",
+                "diffType": "synthetic maple 147",
+                "orphaned": true
+              },
+              "threadResolved": false,
+              "severity": "NORMAL",
+              "state": "OPEN",
+              "permittedOperations": {
+                "editable": false,
+                "transitionable": true,
+                "deletable": false
+              }
+            }
+          ],
+          "anchor": {
+            "fromHash": "synthetic cedar 157",
+            "toHash": "synthetic kauri 875",
+            "line": 60,
+            "lineType": "ADDED",
+            "fileType": "TO",
+            "path": "synthetic elm 224",
+            "srcPath": "synthetic maple 272",
+            "diffType": "synthetic kauri 270",
+            "orphaned": true
+          },
+          "threadResolved": false,
+          "severity": "BLOCKER",
+          "state": "RESOLVED",
+          "permittedOperations": {
+            "editable": true,
+            "transitionable": true,
+            "deletable": true
+          },
+          "resolvedDate": 1788788113714,
+          "resolver": {
+            "name": "fir.fixture",
+            "emailAddress": "maple.82@example.invalid",
+            "active": true,
+            "displayName": "Juniper Fixture",
+            "id": 75001,
+            "slug": "ilex.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/ilex/913"
+                }
+              ]
+            }
+          }
+        },
+        "commentAnchor": {
+          "fromHash": "synthetic alder 70",
+          "toHash": "synthetic birch 16",
+          "line": 60,
+          "lineType": "ADDED",
+          "fileType": "TO",
+          "path": "synthetic elm 154",
+          "srcPath": "synthetic gum 86",
+          "diffType": "synthetic dogwood 263",
+          "orphaned": true
+        },
+        "diff": {
+          "source": {
+            "components": [
+              "synthetic alder 915",
+              "synthetic juniper 389",
+              "synthetic dogwood 558"
+            ],
+            "parent": "synthetic cedar 842",
+            "name": "larch.fixture",
+            "extension": "synthetic fir 590",
+            "toString": "synthetic nutmeg 223"
+          },
+          "destination": {
+            "components": [
+              "synthetic nutmeg 123",
+              "synthetic birch 941",
+              "synthetic elm 399"
+            ],
+            "parent": "synthetic kauri 780",
+            "name": "gum.fixture",
+            "extension": "synthetic fir 475",
+            "toString": "synthetic dogwood 938"
+          },
+          "hunks": [
+            {
+              "sourceLine": 0,
+              "sourceSpan": 0,
+              "destinationLine": 50,
+              "destinationSpan": 21,
+              "segments": [
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 50,
+                      "source": 0,
+                      "line": "Synthetic elm body line one.\r\nSecond line, 85 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 51,
+                      "source": 0,
+                      "line": "Synthetic maple body line one.\r\nSecond line, 97 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 52,
+                      "source": 0,
+                      "line": "synthetic hazel 842",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 53,
+                      "source": 0,
+                      "line": "synthetic birch 196",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 54,
+                      "source": 0,
+                      "line": "Synthetic maple body line one.\r\nSecond line, 96 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 55,
+                      "source": 0,
+                      "line": "Synthetic kauri body line one.\r\nSecond line, 97 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 56,
+                      "source": 0,
+                      "line": "Synthetic hazel body line one.\r\nSecond line, 66 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 57,
+                      "source": 0,
+                      "line": "Synthetic nutmeg body line one.\r\nSecond line, 96 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 58,
+                      "source": 0,
+                      "line": "Synthetic birch body line one.\r\nSecond line, 98 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 59,
+                      "source": 0,
+                      "line": "synthetic nutmeg 343",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 60,
+                      "source": 0,
+                      "line": "synthetic ilex 288",
+                      "truncated": false,
+                      "commentIds": [
+                        693401
+                      ]
+                    },
+                    {
+                      "destination": 61,
+                      "source": 0,
+                      "line": "synthetic gum 276",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 62,
+                      "source": 0,
+                      "line": "synthetic alder 50",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 63,
+                      "source": 0,
+                      "line": "synthetic cedar 522",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 64,
+                      "source": 0,
+                      "line": "Synthetic larch body line one.\r\nSecond line, 71 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 65,
+                      "source": 0,
+                      "line": "synthetic dogwood 838",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 66,
+                      "source": 0,
+                      "line": "synthetic fir 810",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 67,
+                      "source": 0,
+                      "line": "synthetic hazel 757",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 68,
+                      "source": 0,
+                      "line": "synthetic juniper 434",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 69,
+                      "source": 0,
+                      "line": "synthetic maple 792",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 70,
+                      "source": 0,
+                      "line": "synthetic kauri 680",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                }
+              ],
+              "truncated": false
+            }
+          ],
+          "truncated": false,
+          "properties": {
+            "toHash": "synthetic dogwood 43",
+            "current": false,
+            "fromHash": "synthetic hazel 932"
+          }
+        }
+      },
+      {
+        "id": 14209418,
+        "createdDate": 1788787514853,
+        "user": {
+          "name": "hazel.fixture",
+          "emailAddress": "juniper.19@example.invalid",
+          "active": true,
+          "displayName": "Nutmeg Fixture",
+          "id": 75001,
+          "slug": "dogwood.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/fir/275"
+              }
+            ]
+          }
+        },
+        "action": "synthetic nutmeg 128",
+        "fromHash": "synthetic birch 291",
+        "previousFromHash": "synthetic maple 122",
+        "previousToHash": "synthetic ilex 728",
+        "toHash": "synthetic juniper 379",
+        "added": {
+          "commits": [
+            {
+              "id": "synthetic nutmeg 238",
+              "displayId": "synthetic nutmeg 903",
+              "author": {
+                "name": "cedar.fixture",
+                "emailAddress": "elm.14@example.invalid",
+                "active": true,
+                "displayName": "Juniper Fixture",
+                "id": 75001,
+                "slug": "maple.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/alder/945"
+                    }
+                  ]
+                }
+              },
+              "authorTimestamp": 1788787499000,
+              "committer": {
+                "name": "kauri.fixture",
+                "emailAddress": "kauri.0@example.invalid",
+                "active": true,
+                "displayName": "Gum Fixture",
+                "id": 75001,
+                "slug": "kauri.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/cedar/42"
+                    }
+                  ]
+                }
+              },
+              "committerTimestamp": 1788787499000,
+              "message": "Synthetic larch body line one.\r\nSecond line, 572 chars in the original.\r\nThird line.",
+              "parents": [
+                {
+                  "id": "synthetic ilex 148",
+                  "displayId": "synthetic oak 684"
+                }
+              ],
+              "properties": {
+                "jira-key": [
+                  "OTHER-1760"
+                ]
+              }
+            },
+            {
+              "id": "synthetic maple 662",
+              "displayId": "synthetic birch 36",
+              "author": {
+                "name": "juniper.fixture",
+                "emailAddress": "birch.66@example.invalid",
+                "active": true,
+                "displayName": "Dogwood Fixture",
+                "id": 75001,
+                "slug": "ilex.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/alder/575"
+                    }
+                  ]
+                }
+              },
+              "authorTimestamp": 1788787461000,
+              "committer": {
+                "name": "hazel.fixture",
+                "emailAddress": "dogwood.68@example.invalid",
+                "active": true,
+                "displayName": "Elm Fixture",
+                "id": 75001,
+                "slug": "alder.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/dogwood/73"
+                    }
+                  ]
+                }
+              },
+              "committerTimestamp": 1788787461000,
+              "message": "Synthetic birch body line one.\r\nSecond line, 621 chars in the original.\r\nThird line.",
+              "parents": [
+                {
+                  "id": "synthetic hazel 162",
+                  "displayId": "synthetic ilex 948"
+                }
+              ],
+              "properties": {
+                "jira-key": [
+                  "OTHER-1760"
+                ]
+              }
+            },
+            {
+              "id": "synthetic alder 310",
+              "displayId": "synthetic juniper 519",
+              "author": {
+                "name": "elm.fixture",
+                "emailAddress": "elm.29@example.invalid",
+                "active": true,
+                "displayName": "Cedar Fixture",
+                "id": 75001,
+                "slug": "hazel.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/larch/366"
+                    }
+                  ]
+                }
+              },
+              "authorTimestamp": 1788787315000,
+              "committer": {
+                "name": "dogwood.fixture",
+                "emailAddress": "hazel.97@example.invalid",
+                "active": true,
+                "displayName": "Oak Fixture",
+                "id": 75001,
+                "slug": "fir.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/ilex/893"
+                    }
+                  ]
+                }
+              },
+              "committerTimestamp": 1788787315000,
+              "message": "Synthetic dogwood body line one.\r\nSecond line, 679 chars in the original.\r\nThird line.",
+              "parents": [
+                {
+                  "id": "synthetic larch 136",
+                  "displayId": "synthetic dogwood 873"
+                }
+              ],
+              "properties": {
+                "jira-key": [
+                  "OTHER-1760"
+                ]
+              }
+            },
+            {
+              "id": "synthetic birch 191",
+              "displayId": "synthetic dogwood 633",
+              "author": {
+                "name": "gum.fixture",
+                "emailAddress": "birch.41@example.invalid",
+                "active": true,
+                "displayName": "Cedar Fixture",
+                "id": 75001,
+                "slug": "ilex.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/nutmeg/828"
+                    }
+                  ]
+                }
+              },
+              "authorTimestamp": 1788787292000,
+              "committer": {
+                "name": "elm.fixture",
+                "emailAddress": "larch.76@example.invalid",
+                "active": true,
+                "displayName": "Elm Fixture",
+                "id": 75001,
+                "slug": "birch.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/fir/45"
+                    }
+                  ]
+                }
+              },
+              "committerTimestamp": 1788787292000,
+              "message": "Synthetic larch body line one.\r\nSecond line, 614 chars in the original.\r\nThird line.",
+              "parents": [
+                {
+                  "id": "synthetic elm 284",
+                  "displayId": "synthetic birch 41"
+                }
+              ],
+              "properties": {
+                "jira-key": [
+                  "OTHER-1760"
+                ]
+              }
+            },
+            {
+              "id": "synthetic hazel 802",
+              "displayId": "synthetic gum 621",
+              "author": {
+                "name": "dogwood.fixture",
+                "emailAddress": "cedar.92@example.invalid",
+                "active": true,
+                "displayName": "Larch Fixture",
+                "id": 75001,
+                "slug": "elm.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/cedar/522"
+                    }
+                  ]
+                }
+              },
+              "authorTimestamp": 1788787277000,
+              "committer": {
+                "name": "elm.fixture",
+                "emailAddress": "oak.34@example.invalid",
+                "active": true,
+                "displayName": "Alder Fixture",
+                "id": 75001,
+                "slug": "birch.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/oak/564"
+                    }
+                  ]
+                }
+              },
+              "committerTimestamp": 1788787277000,
+              "message": "Synthetic elm body line one.\r\nSecond line, 522 chars in the original.\r\nThird line.",
+              "parents": [
+                {
+                  "id": "synthetic larch 771",
+                  "displayId": "synthetic dogwood 638"
+                }
+              ],
+              "properties": {
+                "jira-key": [
+                  "OTHER-1760"
+                ]
+              }
+            }
+          ],
+          "total": 5
+        },
+        "removed": {
+          "commits": [],
+          "total": 0
+        }
+      },
+      {
+        "id": 14207941,
+        "createdDate": 1788782012217,
+        "user": {
+          "name": "fir.fixture",
+          "emailAddress": "cedar.87@example.invalid",
+          "active": true,
+          "displayName": "Hazel Fixture",
+          "id": 348552,
+          "slug": "ilex.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/larch/841"
+              }
+            ]
+          }
+        },
+        "action": "synthetic elm 209",
+        "commentAction": "synthetic elm 474",
+        "comment": {
+          "properties": {
+            "repositoryId": 32388
+          },
+          "id": 693399,
+          "version": 0,
+          "text": "Synthetic elm body line one.\r\nSecond line, 929 chars in the original.\r\nThird line.",
+          "author": {
+            "name": "nutmeg.fixture",
+            "emailAddress": "ilex.18@example.invalid",
+            "active": true,
+            "displayName": "Elm Fixture",
+            "id": 348552,
+            "slug": "elm.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/juniper/324"
+                }
+              ]
+            }
+          },
+          "createdDate": 1788782012216,
+          "updatedDate": 1788782012216,
+          "comments": [
+            {
+              "properties": {
+                "repositoryId": 32388
+              },
+              "id": 693425,
+              "version": 0,
+              "text": "Synthetic fir body line one.\r\nSecond line, 109 chars in the original.\r\nThird line.",
+              "author": {
+                "name": "dogwood.fixture",
+                "emailAddress": "cedar.37@example.invalid",
+                "active": true,
+                "displayName": "Larch Fixture",
+                "id": 75001,
+                "slug": "cedar.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/alder/580"
+                    }
+                  ]
+                }
+              },
+              "createdDate": 1788783515794,
+              "updatedDate": 1788783515794,
+              "comments": [],
+              "threadResolved": false,
+              "severity": "NORMAL",
+              "state": "OPEN",
+              "permittedOperations": {
+                "editable": false,
+                "transitionable": true,
+                "deletable": false
+              }
+            }
+          ],
+          "threadResolved": false,
+          "severity": "NORMAL",
+          "state": "OPEN",
+          "permittedOperations": {
+            "editable": true,
+            "transitionable": true,
+            "deletable": true
+          }
+        }
+      },
+      {
+        "id": 14207952,
+        "createdDate": 1788782056323,
+        "user": {
+          "name": "hazel.fixture",
+          "emailAddress": "fir.90@example.invalid",
+          "active": true,
+          "displayName": "Kauri Fixture",
+          "id": 348552,
+          "slug": "cedar.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/birch/486"
+              }
+            ]
+          }
+        },
+        "action": "synthetic juniper 529",
+        "commentAction": "synthetic birch 6",
+        "comment": {
+          "properties": {
+            "repositoryId": 32388
+          },
+          "id": 693404,
+          "version": 0,
+          "text": "Synthetic alder body line one.\r\nSecond line, 314 chars in the original.\r\nThird line.",
+          "author": {
+            "name": "gum.fixture",
+            "emailAddress": "ilex.53@example.invalid",
+            "active": true,
+            "displayName": "Oak Fixture",
+            "id": 348552,
+            "slug": "nutmeg.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/alder/600"
+                }
+              ]
+            }
+          },
+          "createdDate": 1788782056321,
+          "updatedDate": 1788782056321,
+          "comments": [
+            {
+              "properties": {
+                "repositoryId": 32388
+              },
+              "id": 693422,
+              "version": 0,
+              "text": "synthetic oak 724",
+              "author": {
+                "name": "ilex.fixture",
+                "emailAddress": "birch.91@example.invalid",
+                "active": true,
+                "displayName": "Kauri Fixture",
+                "id": 75001,
+                "slug": "birch.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/fir/475"
+                    }
+                  ]
+                }
+              },
+              "createdDate": 1788783242913,
+              "updatedDate": 1788783242913,
+              "comments": [],
+              "anchor": {
+                "fromHash": "synthetic oak 384",
+                "toHash": "synthetic larch 81",
+                "line": 155,
+                "lineType": "ADDED",
+                "fileType": "TO",
+                "path": "synthetic oak 854",
+                "srcPath": "synthetic maple 757",
+                "diffType": "synthetic elm 579",
+                "orphaned": false
+              },
+              "threadResolved": false,
+              "severity": "NORMAL",
+              "state": "OPEN",
+              "permittedOperations": {
+                "editable": false,
+                "transitionable": true,
+                "deletable": false
+              }
+            }
+          ],
+          "anchor": {
+            "fromHash": "synthetic kauri 855",
+            "toHash": "synthetic kauri 695",
+            "line": 155,
+            "lineType": "ADDED",
+            "fileType": "TO",
+            "path": "synthetic juniper 984",
+            "srcPath": "synthetic larch 121",
+            "diffType": "synthetic kauri 115",
+            "orphaned": false
+          },
+          "threadResolved": false,
+          "severity": "NORMAL",
+          "state": "OPEN",
+          "permittedOperations": {
+            "editable": true,
+            "transitionable": true,
+            "deletable": true
+          }
+        },
+        "commentAnchor": {
+          "fromHash": "synthetic oak 259",
+          "toHash": "synthetic ilex 343",
+          "line": 155,
+          "lineType": "ADDED",
+          "fileType": "TO",
+          "path": "synthetic juniper 554",
+          "srcPath": "synthetic cedar 502",
+          "diffType": "synthetic kauri 370",
+          "orphaned": false
+        },
+        "diff": {
+          "source": {
+            "components": [
+              "synthetic larch 786",
+              "synthetic nutmeg 913",
+              "synthetic ilex 453"
+            ],
+            "parent": "synthetic dogwood 238",
+            "name": "elm.fixture",
+            "extension": "synthetic alder 545",
+            "toString": "synthetic larch 66"
+          },
+          "destination": {
+            "components": [
+              "synthetic birch 931",
+              "synthetic juniper 264",
+              "synthetic birch 371"
+            ],
+            "parent": "synthetic elm 364",
+            "name": "juniper.fixture",
+            "extension": "synthetic ilex 338",
+            "toString": "synthetic alder 195"
+          },
+          "hunks": [
+            {
+              "sourceLine": 0,
+              "sourceSpan": 0,
+              "destinationLine": 145,
+              "destinationSpan": 21,
+              "segments": [
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 145,
+                      "source": 0,
+                      "line": "synthetic maple 727",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 146,
+                      "source": 0,
+                      "line": "synthetic fir 890",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 147,
+                      "source": 0,
+                      "line": "Synthetic birch body line one.\r\nSecond line, 71 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 148,
+                      "source": 0,
+                      "line": "synthetic alder 705",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 149,
+                      "source": 0,
+                      "line": "Synthetic elm body line one.\r\nSecond line, 78 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 150,
+                      "source": 0,
+                      "line": "synthetic larch 226",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 151,
+                      "source": 0,
+                      "line": "synthetic elm 569",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 152,
+                      "source": 0,
+                      "line": "synthetic ilex 173",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 153,
+                      "source": 0,
+                      "line": "synthetic maple 187",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 154,
+                      "source": 0,
+                      "line": "Synthetic gum body line one.\r\nSecond line, 90 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 155,
+                      "source": 0,
+                      "line": "synthetic juniper 939",
+                      "truncated": false,
+                      "commentIds": [
+                        693404
+                      ]
+                    },
+                    {
+                      "destination": 156,
+                      "source": 0,
+                      "line": "Synthetic oak body line one.\r\nSecond line, 75 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 157,
+                      "source": 0,
+                      "line": "synthetic juniper 389",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 158,
+                      "source": 0,
+                      "line": "Synthetic birch body line one.\r\nSecond line, 98 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 159,
+                      "source": 0,
+                      "line": "synthetic elm 619",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 160,
+                      "source": 0,
+                      "line": "synthetic birch 441",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 161,
+                      "source": 0,
+                      "line": "synthetic ilex 808",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 162,
+                      "source": 0,
+                      "line": "synthetic dogwood 433",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 163,
+                      "source": 0,
+                      "line": "synthetic hazel 272",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 164,
+                      "source": 0,
+                      "line": "Synthetic birch body line one.\r\nSecond line, 94 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 165,
+                      "source": 0,
+                      "line": "Synthetic nutmeg body line one.\r\nSecond line, 94 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                }
+              ],
+              "truncated": false
+            }
+          ],
+          "truncated": false,
+          "properties": {
+            "toHash": "synthetic birch 656",
+            "current": true,
+            "fromHash": "synthetic ilex 443"
+          }
+        }
+      },
+      {
+        "id": 14207955,
+        "createdDate": 1788782063266,
+        "user": {
+          "name": "ilex.fixture",
+          "emailAddress": "kauri.85@example.invalid",
+          "active": true,
+          "displayName": "Cedar Fixture",
+          "id": 348552,
+          "slug": "birch.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/juniper/264"
+              }
+            ]
+          }
+        },
+        "action": "synthetic alder 610",
+        "commentAction": "synthetic birch 856",
+        "comment": {
+          "properties": {
+            "repositoryId": 32388
+          },
+          "id": 693405,
+          "version": 0,
+          "text": "Synthetic fir body line one.\r\nSecond line, 306 chars in the original.\r\nThird line.",
+          "author": {
+            "name": "gum.fixture",
+            "emailAddress": "fir.75@example.invalid",
+            "active": true,
+            "displayName": "Birch Fixture",
+            "id": 348552,
+            "slug": "alder.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/birch/526"
+                }
+              ]
+            }
+          },
+          "createdDate": 1788782063264,
+          "updatedDate": 1788782063264,
+          "comments": [
+            {
+              "properties": {
+                "repositoryId": 32388
+              },
+              "id": 693419,
+              "version": 0,
+              "text": "synthetic hazel 172",
+              "author": {
+                "name": "larch.fixture",
+                "emailAddress": "maple.47@example.invalid",
+                "active": true,
+                "displayName": "Dogwood Fixture",
+                "id": 75001,
+                "slug": "birch.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/hazel/792"
+                    }
+                  ]
+                }
+              },
+              "createdDate": 1788783205634,
+              "updatedDate": 1788783205634,
+              "comments": [],
+              "anchor": {
+                "fromHash": "synthetic dogwood 968",
+                "toHash": "synthetic hazel 812",
+                "line": 130,
+                "lineType": "ADDED",
+                "fileType": "TO",
+                "path": "synthetic alder 145",
+                "srcPath": "synthetic nutmeg 523",
+                "diffType": "synthetic dogwood 208",
+                "orphaned": false
+              },
+              "threadResolved": false,
+              "severity": "NORMAL",
+              "state": "OPEN",
+              "permittedOperations": {
+                "editable": false,
+                "transitionable": true,
+                "deletable": false
+              }
+            }
+          ],
+          "anchor": {
+            "fromHash": "synthetic ilex 98",
+            "toHash": "synthetic birch 451",
+            "line": 130,
+            "lineType": "ADDED",
+            "fileType": "TO",
+            "path": "synthetic kauri 920",
+            "srcPath": "synthetic oak 839",
+            "diffType": "synthetic larch 516",
+            "orphaned": false
+          },
+          "threadResolved": false,
+          "severity": "NORMAL",
+          "state": "OPEN",
+          "permittedOperations": {
+            "editable": true,
+            "transitionable": true,
+            "deletable": true
+          }
+        },
+        "commentAnchor": {
+          "fromHash": "synthetic dogwood 773",
+          "toHash": "synthetic oak 929",
+          "line": 130,
+          "lineType": "ADDED",
+          "fileType": "TO",
+          "path": "synthetic gum 256",
+          "srcPath": "synthetic fir 130",
+          "diffType": "synthetic larch 331",
+          "orphaned": false
+        },
+        "diff": {
+          "source": {
+            "components": [
+              "synthetic juniper 259",
+              "synthetic ilex 83",
+              "synthetic birch 666"
+            ],
+            "parent": "synthetic oak 709",
+            "name": "hazel.fixture",
+            "extension": "synthetic gum 611",
+            "toString": "synthetic cedar 612"
+          },
+          "destination": {
+            "components": [
+              "synthetic oak 269",
+              "synthetic dogwood 193",
+              "synthetic birch 326"
+            ],
+            "parent": "synthetic birch 701",
+            "name": "fir.fixture",
+            "extension": "synthetic hazel 182",
+            "toString": "synthetic nutmeg 933"
+          },
+          "hunks": [
+            {
+              "context": "synthetic hazel 762",
+              "sourceLine": 120,
+              "sourceSpan": 10,
+              "destinationLine": 120,
+              "destinationSpan": 21,
+              "segments": [
+                {
+                  "type": "CONTEXT",
+                  "lines": [
+                    {
+                      "destination": 120,
+                      "source": 120,
+                      "line": "synthetic hazel 57",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 121,
+                      "source": 121,
+                      "line": "synthetic hazel 432",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                },
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 122,
+                      "source": 122,
+                      "line": "Synthetic elm body line one.\r\nSecond line, 95 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 123,
+                      "source": 122,
+                      "line": "Synthetic elm body line one.\r\nSecond line, 92 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 124,
+                      "source": 122,
+                      "line": "Synthetic birch body line one.\r\nSecond line, 92 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 125,
+                      "source": 122,
+                      "line": "Synthetic hazel body line one.\r\nSecond line, 95 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 126,
+                      "source": 122,
+                      "line": "synthetic birch 331",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 127,
+                      "source": 122,
+                      "line": "Synthetic elm body line one.\r\nSecond line, 93 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                },
+                {
+                  "type": "CONTEXT",
+                  "lines": [
+                    {
+                      "destination": 128,
+                      "source": 122,
+                      "line": "synthetic dogwood 193",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 129,
+                      "source": 123,
+                      "line": "synthetic gum 526",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                },
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 130,
+                      "source": 124,
+                      "line": "synthetic gum 936",
+                      "truncated": false,
+                      "commentIds": [
+                        693405
+                      ]
+                    }
+                  ],
+                  "truncated": false
+                },
+                {
+                  "type": "CONTEXT",
+                  "lines": [
+                    {
+                      "destination": 131,
+                      "source": 124,
+                      "line": "synthetic fir 55",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 132,
+                      "source": 125,
+                      "line": "synthetic juniper 834",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                },
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 133,
+                      "source": 126,
+                      "line": "synthetic oak 369",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 134,
+                      "source": 126,
+                      "line": "synthetic fir 165",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 135,
+                      "source": 126,
+                      "line": "synthetic gum 286",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 136,
+                      "source": 126,
+                      "line": "synthetic oak 649",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                },
+                {
+                  "type": "CONTEXT",
+                  "lines": [
+                    {
+                      "destination": 137,
+                      "source": 126,
+                      "line": "synthetic ilex 328",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 138,
+                      "source": 127,
+                      "line": "synthetic ilex 808",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 139,
+                      "source": 128,
+                      "line": "synthetic juniper 634",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 140,
+                      "source": 129,
+                      "line": "synthetic fir 55",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                }
+              ],
+              "truncated": false
+            }
+          ],
+          "truncated": false,
+          "properties": {
+            "toHash": "synthetic elm 544",
+            "current": true,
+            "fromHash": "synthetic ilex 473"
+          }
+        }
+      },
+      {
+        "id": 14207958,
+        "createdDate": 1788782070231,
+        "user": {
+          "name": "oak.fixture",
+          "emailAddress": "alder.40@example.invalid",
+          "active": true,
+          "displayName": "Oak Fixture",
+          "id": 348552,
+          "slug": "alder.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/birch/36"
+              }
+            ]
+          }
+        },
+        "action": "synthetic hazel 17",
+        "commentAction": "synthetic nutmeg 928",
+        "comment": {
+          "properties": {
+            "repositoryId": 32388
+          },
+          "id": 693406,
+          "version": 0,
+          "text": "Synthetic kauri body line one.\r\nSecond line, 229 chars in the original.\r\nThird line.",
+          "author": {
+            "name": "alder.fixture",
+            "emailAddress": "maple.77@example.invalid",
+            "active": true,
+            "displayName": "Alder Fixture",
+            "id": 348552,
+            "slug": "dogwood.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/kauri/260"
+                }
+              ]
+            }
+          },
+          "createdDate": 1788782070229,
+          "updatedDate": 1788782070229,
+          "comments": [
+            {
+              "properties": {
+                "repositoryId": 32388
+              },
+              "id": 693418,
+              "version": 0,
+              "text": "Synthetic ilex body line one.\r\nSecond line, 81 chars in the original.\r\nThird line.",
+              "author": {
+                "name": "cedar.fixture",
+                "emailAddress": "fir.55@example.invalid",
+                "active": true,
+                "displayName": "Fir Fixture",
+                "id": 75001,
+                "slug": "kauri.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/maple/392"
+                    }
+                  ]
+                }
+              },
+              "createdDate": 1788783144481,
+              "updatedDate": 1788783144481,
+              "comments": [],
+              "anchor": {
+                "fromHash": "synthetic maple 897",
+                "toHash": "synthetic oak 984",
+                "line": 275,
+                "lineType": "ADDED",
+                "fileType": "TO",
+                "path": "synthetic maple 417",
+                "srcPath": "synthetic ilex 528",
+                "diffType": "synthetic birch 356",
+                "orphaned": false
+              },
+              "threadResolved": false,
+              "severity": "NORMAL",
+              "state": "OPEN",
+              "permittedOperations": {
+                "editable": false,
+                "transitionable": true,
+                "deletable": false
+              }
+            }
+          ],
+          "anchor": {
+            "fromHash": "synthetic elm 319",
+            "toHash": "synthetic oak 9",
+            "line": 275,
+            "lineType": "ADDED",
+            "fileType": "TO",
+            "path": "synthetic juniper 309",
+            "srcPath": "synthetic gum 276",
+            "diffType": "synthetic gum 211",
+            "orphaned": false
+          },
+          "threadResolved": false,
+          "severity": "NORMAL",
+          "state": "OPEN",
+          "permittedOperations": {
+            "editable": true,
+            "transitionable": true,
+            "deletable": true
+          }
+        },
+        "commentAnchor": {
+          "fromHash": "synthetic juniper 109",
+          "toHash": "synthetic dogwood 523",
+          "line": 275,
+          "lineType": "ADDED",
+          "fileType": "TO",
+          "path": "synthetic fir 195",
+          "srcPath": "synthetic nutmeg 658",
+          "diffType": "synthetic kauri 990",
+          "orphaned": false
+        },
+        "diff": {
+          "source": {
+            "components": [
+              "synthetic oak 214",
+              "synthetic elm 844",
+              "synthetic dogwood 808"
+            ],
+            "parent": "synthetic juniper 199",
+            "name": "maple.fixture",
+            "extension": "synthetic maple 862",
+            "toString": "synthetic birch 911"
+          },
+          "destination": {
+            "components": [
+              "synthetic fir 600",
+              "synthetic cedar 222",
+              "synthetic hazel 62"
+            ],
+            "parent": "synthetic fir 75",
+            "name": "nutmeg.fixture",
+            "extension": "synthetic ilex 988",
+            "toString": "synthetic fir 660"
+          },
+          "hunks": [
+            {
+              "sourceLine": 0,
+              "sourceSpan": 0,
+              "destinationLine": 265,
+              "destinationSpan": 21,
+              "segments": [
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 265,
+                      "source": 0,
+                      "line": "synthetic dogwood 318",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 266,
+                      "source": 0,
+                      "line": "synthetic gum 311",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 267,
+                      "source": 0,
+                      "line": "Synthetic birch body line one.\r\nSecond line, 74 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 268,
+                      "source": 0,
+                      "line": "Synthetic ilex body line one.\r\nSecond line, 90 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 269,
+                      "source": 0,
+                      "line": "Synthetic gum body line one.\r\nSecond line, 93 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 270,
+                      "source": 0,
+                      "line": "Synthetic cedar body line one.\r\nSecond line, 65 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 271,
+                      "source": 0,
+                      "line": "synthetic elm 509",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 272,
+                      "source": 0,
+                      "line": "synthetic ilex 133",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 273,
+                      "source": 0,
+                      "line": "synthetic dogwood 428",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 274,
+                      "source": 0,
+                      "line": "synthetic larch 516",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 275,
+                      "source": 0,
+                      "line": "Synthetic larch body line one.\r\nSecond line, 88 chars in the original.\r\nThird line.",
+                      "truncated": false,
+                      "commentIds": [
+                        693406
+                      ]
+                    },
+                    {
+                      "destination": 276,
+                      "source": 0,
+                      "line": "synthetic juniper 59",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 277,
+                      "source": 0,
+                      "line": "synthetic cedar 427",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 278,
+                      "source": 0,
+                      "line": "synthetic fir 555",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 279,
+                      "source": 0,
+                      "line": "synthetic hazel 327",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 280,
+                      "source": 0,
+                      "line": "synthetic larch 651",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 281,
+                      "source": 0,
+                      "line": "synthetic larch 571",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 282,
+                      "source": 0,
+                      "line": "synthetic fir 270",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 283,
+                      "source": 0,
+                      "line": "synthetic birch 421",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 284,
+                      "source": 0,
+                      "line": "synthetic hazel 537",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 285,
+                      "source": 0,
+                      "line": "synthetic nutmeg 238",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                }
+              ],
+              "truncated": false
+            }
+          ],
+          "truncated": false,
+          "properties": {
+            "toHash": "synthetic kauri 90",
+            "current": true,
+            "fromHash": "synthetic juniper 789"
+          }
+        }
+      },
+      {
+        "id": 14207961,
+        "createdDate": 1788782076870,
+        "user": {
+          "name": "oak.fixture",
+          "emailAddress": "larch.81@example.invalid",
+          "active": true,
+          "displayName": "Oak Fixture",
+          "id": 348552,
+          "slug": "oak.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/kauri/950"
+              }
+            ]
+          }
+        },
+        "action": "synthetic gum 806",
+        "commentAction": "synthetic nutmeg 983",
+        "comment": {
+          "properties": {
+            "repositoryId": 32388
+          },
+          "id": 693407,
+          "version": 0,
+          "text": "Synthetic fir body line one.\r\nSecond line, 232 chars in the original.\r\nThird line.",
+          "author": {
+            "name": "ilex.fixture",
+            "emailAddress": "kauri.40@example.invalid",
+            "active": true,
+            "displayName": "Juniper Fixture",
+            "id": 348552,
+            "slug": "maple.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/oak/239"
+                }
+              ]
+            }
+          },
+          "createdDate": 1788782076868,
+          "updatedDate": 1788782076868,
+          "comments": [
+            {
+              "properties": {
+                "repositoryId": 32388
+              },
+              "id": 693416,
+              "version": 1,
+              "text": "Synthetic maple body line one.\r\nSecond line, 154 chars in the original.\r\nThird line.",
+              "author": {
+                "name": "juniper.fixture",
+                "emailAddress": "elm.59@example.invalid",
+                "active": true,
+                "displayName": "Fir Fixture",
+                "id": 75001,
+                "slug": "larch.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/nutmeg/13"
+                    }
+                  ]
+                }
+              },
+              "createdDate": 1788783047523,
+              "updatedDate": 1788783088323,
+              "comments": [],
+              "anchor": {
+                "fromHash": "synthetic maple 237",
+                "toHash": "synthetic elm 969",
+                "line": 501,
+                "lineType": "ADDED",
+                "fileType": "TO",
+                "path": "synthetic oak 389",
+                "srcPath": "synthetic alder 980",
+                "diffType": "synthetic hazel 57",
+                "orphaned": false
+              },
+              "threadResolved": false,
+              "severity": "NORMAL",
+              "state": "OPEN",
+              "permittedOperations": {
+                "editable": false,
+                "transitionable": true,
+                "deletable": false
+              }
+            }
+          ],
+          "anchor": {
+            "fromHash": "synthetic birch 121",
+            "toHash": "synthetic alder 515",
+            "line": 501,
+            "lineType": "ADDED",
+            "fileType": "TO",
+            "path": "synthetic alder 670",
+            "srcPath": "synthetic cedar 892",
+            "diffType": "synthetic juniper 619",
+            "orphaned": false
+          },
+          "threadResolved": false,
+          "severity": "NORMAL",
+          "state": "OPEN",
+          "permittedOperations": {
+            "editable": true,
+            "transitionable": true,
+            "deletable": true
+          }
+        },
+        "commentAnchor": {
+          "fromHash": "synthetic cedar 217",
+          "toHash": "synthetic cedar 912",
+          "line": 501,
+          "lineType": "ADDED",
+          "fileType": "TO",
+          "path": "synthetic juniper 534",
+          "srcPath": "synthetic birch 646",
+          "diffType": "synthetic dogwood 183",
+          "orphaned": false
+        },
+        "diff": {
+          "source": {
+            "components": [
+              "synthetic maple 122",
+              "synthetic kauri 445"
+            ],
+            "parent": "synthetic oak 559",
+            "name": "ilex.fixture",
+            "extension": "synthetic birch 586",
+            "toString": "synthetic kauri 245"
+          },
+          "destination": {
+            "components": [
+              "synthetic hazel 137",
+              "synthetic hazel 602"
+            ],
+            "parent": "synthetic dogwood 923",
+            "name": "kauri.fixture",
+            "extension": "synthetic juniper 354",
+            "toString": "synthetic cedar 802"
+          },
+          "hunks": [
+            {
+              "sourceLine": 0,
+              "sourceSpan": 0,
+              "destinationLine": 491,
+              "destinationSpan": 21,
+              "segments": [
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "destination": 491,
+                      "source": 0,
+                      "line": "Synthetic elm body line one.\r\nSecond line, 93 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 492,
+                      "source": 0,
+                      "line": "synthetic larch 81",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 493,
+                      "source": 0,
+                      "line": "Synthetic kauri body line one.\r\nSecond line, 96 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 494,
+                      "source": 0,
+                      "line": "Synthetic hazel body line one.\r\nSecond line, 86 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 495,
+                      "source": 0,
+                      "line": "Synthetic ilex body line one.\r\nSecond line, 96 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 496,
+                      "source": 0,
+                      "line": "synthetic juniper 324",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 497,
+                      "source": 0,
+                      "line": "Synthetic elm body line one.\r\nSecond line, 83 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 498,
+                      "source": 0,
+                      "line": "synthetic juniper 144",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 499,
+                      "source": 0,
+                      "line": "Synthetic larch body line one.\r\nSecond line, 96 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 500,
+                      "source": 0,
+                      "line": "Synthetic cedar body line one.\r\nSecond line, 91 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 501,
+                      "source": 0,
+                      "line": "Synthetic ilex body line one.\r\nSecond line, 93 chars in the original.\r\nThird line.",
+                      "truncated": false,
+                      "commentIds": [
+                        693407
+                      ]
+                    },
+                    {
+                      "destination": 502,
+                      "source": 0,
+                      "line": "synthetic nutmeg 748",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 503,
+                      "source": 0,
+                      "line": "synthetic dogwood 528",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 504,
+                      "source": 0,
+                      "line": "synthetic birch 76",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 505,
+                      "source": 0,
+                      "line": "synthetic cedar 517",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 506,
+                      "source": 0,
+                      "line": "synthetic birch 751",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 507,
+                      "source": 0,
+                      "line": "synthetic hazel 732",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 508,
+                      "source": 0,
+                      "line": "synthetic kauri 955",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 509,
+                      "source": 0,
+                      "line": "Synthetic kauri body line one.\r\nSecond line, 97 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 510,
+                      "source": 0,
+                      "line": "Synthetic hazel body line one.\r\nSecond line, 96 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    },
+                    {
+                      "destination": 511,
+                      "source": 0,
+                      "line": "Synthetic gum body line one.\r\nSecond line, 97 chars in the original.\r\nThird line.",
+                      "truncated": false
+                    }
+                  ],
+                  "truncated": false
+                }
+              ],
+              "truncated": false
+            }
+          ],
+          "truncated": false,
+          "properties": {
+            "toHash": "synthetic larch 261",
+            "current": true,
+            "fromHash": "synthetic gum 591"
+          }
+        }
+      },
+      {
+        "id": 14207082,
+        "createdDate": 1788778990818,
+        "user": {
+          "name": "ilex.fixture",
+          "emailAddress": "cedar.72@example.invalid",
+          "active": true,
+          "displayName": "Juniper Fixture",
+          "id": 75001,
+          "slug": "oak.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/oak/244"
+              }
+            ]
+          }
+        },
+        "action": "synthetic kauri 330",
+        "fromHash": "synthetic hazel 852",
+        "previousFromHash": "synthetic juniper 394",
+        "previousToHash": "synthetic maple 12",
+        "toHash": "synthetic birch 61",
+        "added": {
+          "commits": [
+            {
+              "id": "synthetic alder 320",
+              "displayId": "synthetic gum 146",
+              "author": {
+                "name": "maple.fixture",
+                "emailAddress": "oak.34@example.invalid",
+                "active": true,
+                "displayName": "Alder Fixture",
+                "id": 75001,
+                "slug": "kauri.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/kauri/710"
+                    }
+                  ]
+                }
+              },
+              "authorTimestamp": 1788778973000,
+              "committer": {
+                "name": "maple.fixture",
+                "emailAddress": "oak.39@example.invalid",
+                "active": true,
+                "displayName": "Birch Fixture",
+                "id": 75001,
+                "slug": "gum.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/cedar/887"
+                    }
+                  ]
+                }
+              },
+              "committerTimestamp": 1788778973000,
+              "message": "Synthetic birch body line one.\r\nSecond line, 591 chars in the original.\r\nThird line.",
+              "parents": [
+                {
+                  "id": "synthetic nutmeg 333",
+                  "displayId": "synthetic fir 115"
+                }
+              ],
+              "properties": {
+                "jira-key": [
+                  "OTHER-1760"
+                ]
+              }
+            }
+          ],
+          "total": 1
+        },
+        "removed": {
+          "commits": [],
+          "total": 0
+        }
+      },
+      {
+        "id": 14206612,
+        "createdDate": 1788776663853,
+        "user": {
+          "name": "maple.fixture",
+          "emailAddress": "oak.34@example.invalid",
+          "active": true,
+          "displayName": "Juniper Fixture",
+          "id": 75001,
+          "slug": "juniper.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/hazel/922"
+              }
+            ]
+          }
+        },
+        "action": "synthetic fir 840",
+        "fromHash": "synthetic alder 595",
+        "previousFromHash": "synthetic cedar 612",
+        "previousToHash": "synthetic hazel 47",
+        "toHash": "synthetic elm 224",
+        "added": {
+          "commits": [
+            {
+              "id": "synthetic oak 944",
+              "displayId": "synthetic hazel 277",
+              "author": {
+                "name": "larch.fixture",
+                "emailAddress": "larch.71@example.invalid",
+                "active": true,
+                "displayName": "Alder Fixture",
+                "id": 75001,
+                "slug": "hazel.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/elm/814"
+                    }
+                  ]
+                }
+              },
+              "authorTimestamp": 1788776661000,
+              "committer": {
+                "name": "larch.fixture",
+                "emailAddress": "larch.11@example.invalid",
+                "active": true,
+                "displayName": "Alder Fixture",
+                "id": 75001,
+                "slug": "fir.fixture",
+                "type": "NORMAL",
+                "links": {
+                  "self": [
+                    {
+                      "href": "https://jira.example.invalid/rest/api/2/maple/622"
+                    }
+                  ]
+                }
+              },
+              "committerTimestamp": 1788776661000,
+              "message": "Synthetic maple body line one.\r\nSecond line, 600 chars in the original.\r\nThird line.",
+              "parents": [
+                {
+                  "id": "synthetic ilex 963",
+                  "displayId": "synthetic oak 789"
+                }
+              ],
+              "properties": {
+                "jira-key": [
+                  "OTHER-1760"
+                ]
+              }
+            }
+          ],
+          "total": 1
+        },
+        "removed": {
+          "commits": [],
+          "total": 0
+        }
+      },
+      {
+        "id": 14206491,
+        "createdDate": 1788776026239,
+        "user": {
+          "name": "nutmeg.fixture",
+          "emailAddress": "nutmeg.78@example.invalid",
+          "active": true,
+          "displayName": "Dogwood Fixture",
+          "id": 75001,
+          "slug": "larch.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/birch/651"
+              }
+            ]
+          }
+        },
+        "action": "synthetic oak 354",
+        "addedReviewers": [
+          {
+            "name": "oak.fixture",
+            "emailAddress": "hazel.37@example.invalid",
+            "active": true,
+            "displayName": "Alder Fixture",
+            "id": 348781,
+            "slug": "hazel.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/elm/259"
+                }
+              ]
+            }
+          },
+          {
+            "name": "elm.fixture",
+            "emailAddress": "oak.64@example.invalid",
+            "active": true,
+            "displayName": "Maple Fixture",
+            "id": 2770,
+            "slug": "nutmeg.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/cedar/232"
+                }
+              ]
+            }
+          },
+          {
+            "name": "birch.fixture",
+            "emailAddress": "oak.4@example.invalid",
+            "active": true,
+            "displayName": "Cedar Fixture",
+            "id": 349667,
+            "slug": "dogwood.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/cedar/592"
+                }
+              ]
+            }
+          },
+          {
+            "name": "maple.fixture",
+            "emailAddress": "alder.65@example.invalid",
+            "active": true,
+            "displayName": "Gum Fixture",
+            "id": 75378,
+            "slug": "fir.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/dogwood/703"
+                }
+              ]
+            }
+          },
+          {
+            "name": "kauri.fixture",
+            "emailAddress": "alder.35@example.invalid",
+            "active": true,
+            "displayName": "Larch Fixture",
+            "id": 349048,
+            "slug": "ilex.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/larch/516"
+                }
+              ]
+            }
+          },
+          {
+            "name": "juniper.fixture",
+            "emailAddress": "gum.16@example.invalid",
+            "active": true,
+            "displayName": "Fir Fixture",
+            "id": 348552,
+            "slug": "dogwood.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/maple/2"
+                }
+              ]
+            }
+          },
+          {
+            "name": "juniper.fixture",
+            "emailAddress": "juniper.44@example.invalid",
+            "active": true,
+            "displayName": "Ilex Fixture",
+            "id": 269286,
+            "slug": "maple.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/maple/497"
+                }
+              ]
+            }
+          },
+          {
+            "name": "juniper.fixture",
+            "emailAddress": "maple.57@example.invalid",
+            "active": true,
+            "displayName": "Elm Fixture",
+            "id": 340283,
+            "slug": "oak.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/kauri/155"
+                }
+              ]
+            }
+          },
+          {
+            "name": "oak.fixture",
+            "emailAddress": "birch.81@example.invalid",
+            "active": true,
+            "displayName": "Oak Fixture",
+            "id": 340280,
+            "slug": "kauri.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/maple/787"
+                }
+              ]
+            }
+          },
+          {
+            "name": "oak.fixture",
+            "emailAddress": "oak.34@example.invalid",
+            "active": true,
+            "displayName": "Larch Fixture",
+            "id": 351303,
+            "slug": "maple.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/kauri/70"
+                }
+              ]
+            }
+          }
+        ],
+        "removedReviewers": []
+      },
+      {
+        "id": 14206461,
+        "createdDate": 1788775929108,
+        "user": {
+          "name": "cedar.fixture",
+          "emailAddress": "cedar.17@example.invalid",
+          "active": true,
+          "displayName": "Dogwood Fixture",
+          "id": 75001,
+          "slug": "alder.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/larch/86"
+              }
+            ]
+          }
+        },
+        "action": "synthetic larch 71"
+      }
+    ],
+    "start": 0
+  }
+}

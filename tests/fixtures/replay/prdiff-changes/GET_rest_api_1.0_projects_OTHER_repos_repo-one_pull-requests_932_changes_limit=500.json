@@ -1,0 +1,57 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/1.0/projects/OTHER/repos/repo-one/pull-requests/932/changes",
+    "params": {
+      "limit": "500"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8",
+    "X-AUSERNAME": "gum.fixture"
+  },
+  "body": {
+    "fromHash": "synthetic0000",
+    "toHash": "synthetic1111",
+    "size": 4,
+    "limit": 500,
+    "start": 0,
+    "isLastPage": true,
+    "nextPageStart": null,
+    "values": [
+      {
+        "path": {
+          "toString": "generated/api/synthetic-alder.ts"
+        },
+        "type": "MODIFY",
+        "nodeType": "FILE"
+      },
+      {
+        "path": {
+          "toString": "generated/api/synthetic-birch.ts"
+        },
+        "type": "MODIFY",
+        "nodeType": "FILE"
+      },
+      {
+        "path": {
+          "toString": "src/domain/synthetic-cedar.ts"
+        },
+        "type": "MODIFY",
+        "nodeType": "FILE"
+      },
+      {
+        "path": {
+          "toString": "src/domain/synthetic-spruce.ts"
+        },
+        "srcPath": {
+          "toString": "src/domain/synthetic-pine.ts"
+        },
+        "type": "MOVE",
+        "nodeType": "FILE"
+      }
+    ]
+  }
+}

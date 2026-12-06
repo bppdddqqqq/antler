@@ -1,0 +1,38 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v4/groups/walk-group/projects",
+    "params": {
+      "per_page": "100"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 601,
+      "name": "repo-one",
+      "path": "repo-one",
+      "path_with_namespace": "walk-group/repo-one",
+      "description": "Synthetic oak body line one.",
+      "default_branch": "main",
+      "web_url": "https://gitlab.com/walk-group/repo-one",
+      "last_activity_at": "2026-11-28T09:00:00.000Z",
+      "visibility": "private"
+    },
+    {
+      "id": 603,
+      "name": "repo-three",
+      "path": "repo-three",
+      "path_with_namespace": "walk-group/repo-three",
+      "description": "Synthetic oak body line one.",
+      "default_branch": "main",
+      "web_url": "https://gitlab.com/walk-group/repo-three",
+      "last_activity_at": "2026-11-28T09:00:00.000Z",
+      "visibility": "private"
+    }
+  ]
+}

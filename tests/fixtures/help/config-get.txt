@@ -1,0 +1,15 @@
+print one key as your config.json has it (antler config shows the effective
+view)
+
+Usage:
+  antler config get <key> [flags]
+
+Arguments:
+  key   a dotted key path, such as tui.refetchMinutes or projects.<name>.roots
+
+Flags:
+  -h, --help   help for get
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

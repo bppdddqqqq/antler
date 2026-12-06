@@ -1,0 +1,505 @@
+{
+ "wiki_to_lines": [
+  {
+   "in": "",
+   "out": []
+  },
+  {
+   "in": "plain line",
+   "out": [
+    [
+     "plain line",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "h1. Heading one\nbody",
+   "out": [
+    [
+     "Heading one",
+     "heading"
+    ],
+    [
+     "body",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "h3. Trailing spaces   \nnext",
+   "out": [
+    [
+     "Trailing spaces",
+     "heading"
+    ],
+    [
+     "next",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "h7. Not a heading",
+   "out": [
+    [
+     "h7. Not a heading",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "* one\n* two",
+   "out": [
+    [
+     "  - one",
+     null
+    ],
+    [
+     "  - two",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "** nested\n*** clamped to two",
+   "out": [
+    [
+     "    - nested",
+     null
+    ],
+    [
+     "    - clamped to two",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "*  extra space after the star",
+   "out": [
+    [
+     "  - extra space after the star",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "not a bullet*",
+   "out": [
+    [
+     "not a bullet*",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "line one\r\nline two\r\nline three",
+   "out": [
+    [
+     "line one",
+     null
+    ],
+    [
+     "line two",
+     null
+    ],
+    [
+     "line three",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "before\r\n{code}\r\n* not a bullet\r\nh1. not a heading\r\n{code}\r\nafter",
+   "out": [
+    [
+     "before",
+     null
+    ],
+    [
+     "```",
+     null
+    ],
+    [
+     "* not a bullet",
+     null
+    ],
+    [
+     "h1. not a heading",
+     null
+    ],
+    [
+     "```",
+     null
+    ],
+    [
+     "after",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "{code:java}\nSystem.out.println();\n{code}",
+   "out": [
+    [
+     "```",
+     null
+    ],
+    [
+     "System.out.println();",
+     null
+    ],
+    [
+     "```",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "{noformat}\nraw\n{noformat}",
+   "out": [
+    [
+     "```",
+     null
+    ],
+    [
+     "raw",
+     null
+    ],
+    [
+     "```",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "{color:red}red text{color} and back",
+   "out": [
+    [
+     "red text and back",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "see !screenshot.png! here",
+   "out": [
+    [
+     "see [image: screenshot.png] here",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "see !screenshot.png|thumbnail! here",
+   "out": [
+    [
+     "see [image: screenshot.png] here",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "It crashed! Then it burned!",
+   "out": [
+    [
+     "It crashed! Then it burned!",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "!name with spaces.png!",
+   "out": [
+    [
+     "!name with spaces.png!",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "  h1. indented heading is not one",
+   "out": [
+    [
+     "indented heading is not one",
+     "heading"
+    ]
+   ]
+  },
+  {
+   "in": "```\nalready fenced\n* still not a bullet\n```",
+   "out": [
+    [
+     "```",
+     null
+    ],
+    [
+     "already fenced",
+     null
+    ],
+    [
+     "* still not a bullet",
+     null
+    ],
+    [
+     "```",
+     null
+    ]
+   ]
+  },
+  {
+   "in": "unclosed {code}\n* bullet after an unclosed fence",
+   "out": [
+    [
+     "unclosed ```",
+     null
+    ],
+    [
+     "  - bullet after an unclosed fence",
+     null
+    ]
+   ]
+  }
+ ],
+ "wiki_to_text": [
+  {
+   "in": "",
+   "out": ""
+  },
+  {
+   "in": "plain line",
+   "out": "plain line"
+  },
+  {
+   "in": "h1. Heading one\nbody",
+   "out": "Heading one\nbody"
+  },
+  {
+   "in": "h3. Trailing spaces   \nnext",
+   "out": "Trailing spaces\nnext"
+  },
+  {
+   "in": "h7. Not a heading",
+   "out": "h7. Not a heading"
+  },
+  {
+   "in": "* one\n* two",
+   "out": "  - one\n  - two"
+  },
+  {
+   "in": "** nested\n*** clamped to two",
+   "out": "    - nested\n    - clamped to two"
+  },
+  {
+   "in": "*  extra space after the star",
+   "out": "  - extra space after the star"
+  },
+  {
+   "in": "not a bullet*",
+   "out": "not a bullet*"
+  },
+  {
+   "in": "line one\r\nline two\r\nline three",
+   "out": "line one\nline two\nline three"
+  },
+  {
+   "in": "before\r\n{code}\r\n* not a bullet\r\nh1. not a heading\r\n{code}\r\nafter",
+   "out": "before\n```\n* not a bullet\nh1. not a heading\n```\nafter"
+  },
+  {
+   "in": "{code:java}\nSystem.out.println();\n{code}",
+   "out": "```\nSystem.out.println();\n```"
+  },
+  {
+   "in": "{noformat}\nraw\n{noformat}",
+   "out": "```\nraw\n```"
+  },
+  {
+   "in": "{color:red}red text{color} and back",
+   "out": "red text and back"
+  },
+  {
+   "in": "see !screenshot.png! here",
+   "out": "see [image: screenshot.png] here"
+  },
+  {
+   "in": "see !screenshot.png|thumbnail! here",
+   "out": "see [image: screenshot.png] here"
+  },
+  {
+   "in": "It crashed! Then it burned!",
+   "out": "It crashed! Then it burned!"
+  },
+  {
+   "in": "!name with spaces.png!",
+   "out": "!name with spaces.png!"
+  },
+  {
+   "in": "  h1. indented heading is not one",
+   "out": "indented heading is not one"
+  },
+  {
+   "in": "```\nalready fenced\n* still not a bullet\n```",
+   "out": "```\nalready fenced\n* still not a bullet\n```"
+  },
+  {
+   "in": "unclosed {code}\n* bullet after an unclosed fence",
+   "out": "unclosed ```\n  - bullet after an unclosed fence"
+  }
+ ],
+ "trunc": [
+  {
+   "in": "",
+   "n": 5,
+   "out": ""
+  },
+  {
+   "in": "short",
+   "n": 10,
+   "out": "short"
+  },
+  {
+   "in": "exactly-ten",
+   "n": 11,
+   "out": "exactly-ten"
+  },
+  {
+   "in": "abcdefghij",
+   "n": 3,
+   "out": "abc... [+7 chars]"
+  },
+  {
+   "in": "multi\nline\ntext here",
+   "n": 8,
+   "out": "multi\nli... [+12 chars]"
+  },
+  {
+   "in": "unicode éééé",
+   "n": 9,
+   "out": "unicode é... [+3 chars]"
+  },
+  {
+   "in": "abcdefghij",
+   "n": 0,
+   "out": "abcdefghij"
+  },
+  {
+   "in": "",
+   "n": 0,
+   "out": ""
+  },
+  {
+   "in": "unicode éééé",
+   "n": -1,
+   "out": "unicode éééé"
+  }
+ ],
+ "human_size": [
+  {
+   "in": 0,
+   "out": "0 B"
+  },
+  {
+   "in": 1,
+   "out": "1 B"
+  },
+  {
+   "in": 512,
+   "out": "512 B"
+  },
+  {
+   "in": 1023,
+   "out": "1023 B"
+  },
+  {
+   "in": 1024,
+   "out": "1.0 KB"
+  },
+  {
+   "in": 1536,
+   "out": "1.5 KB"
+  },
+  {
+   "in": 1048576,
+   "out": "1.0 MB"
+  },
+  {
+   "in": 1572864,
+   "out": "1.5 MB"
+  },
+  {
+   "in": 1073741824,
+   "out": "1.0 GB"
+  },
+  {
+   "in": 5368709120,
+   "out": "5.0 GB"
+  },
+  {
+   "in": 999,
+   "out": "999 B"
+  },
+  {
+   "in": null,
+   "out": "?"
+  }
+ ],
+ "ts": [
+  {
+   "in": 0,
+   "out": ""
+  },
+  {
+   "in": 1,
+   "out": "1970-01-01"
+  },
+  {
+   "in": 1000,
+   "out": "1970-01-01"
+  },
+  {
+   "in": 1704067200000,
+   "out": "2024-01-01"
+  },
+  {
+   "in": 1757376000000,
+   "out": "2025-09-09"
+  },
+  {
+   "in": 946684800000,
+   "out": "2000-01-01"
+  }
+ ],
+ "tilde": [
+  {
+   "in": "/Users/someone",
+   "home": "/Users/someone",
+   "out": "~"
+  },
+  {
+   "in": "/Users/someone/x/y",
+   "home": "/Users/someone",
+   "out": "~/x/y"
+  },
+  {
+   "in": "/Users/someone-notmine/z",
+   "home": "/Users/someone",
+   "out": "~-notmine/z"
+  },
+  {
+   "in": "/tmp/elsewhere",
+   "home": "/Users/someone",
+   "out": "/tmp/elsewhere"
+  },
+  {
+   "in": "",
+   "home": "/Users/someone",
+   "out": ""
+  },
+  {
+   "in": "~/already",
+   "home": "/Users/someone",
+   "out": "~/already"
+  }
+ ]
+}

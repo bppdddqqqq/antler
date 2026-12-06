@@ -1,0 +1,6 @@
+{"_class":"com.cloudbees.hudson.plugins.folder.Folder","jobs":[
+ {"_class":"org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject","name":"repo-one.pullrequests","url":"https://ci.example.invalid/job/team-folder/job/repo-one.pullrequests/","buildable":true},
+ {"_class":"hudson.model.FreeStyleProject","name":"old-docs","url":"https://ci.example.invalid/job/team-folder/job/old-docs/","buildable":false,"color":"disabled","disabled":true},
+ {"_class":"org.jenkinsci.plugins.workflow.job.WorkflowJob","name":"deploy-one","url":"https://ci.example.invalid/job/team-folder/job/deploy-one/","buildable":true,"color":"blue_anime","lastBuild":{"number":12,"result":null,"building":true,"timestamp":1760000000000,"duration":0}},
+ {"_class":"com.cloudbees.hudson.plugins.folder.Folder","name":"sub-folder","url":"https://ci.example.invalid/job/team-folder/job/sub-folder/"}
+]}

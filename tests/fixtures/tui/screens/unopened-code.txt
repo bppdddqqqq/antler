@@ -1,0 +1,24 @@
+┏━ the code host ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ Cannot open ──────────────────────────────────╮
+┃▌   cannot open: source "the-code" is kind      ┃│source "the-code" is kind "bitbucket" under     │
+┃    "bitbucket" under contract                  ┃│contract "bitbucket-cloud", which cannot fill   │
+┃    "bitbucket-cloud", which cannot fill the    ┃│the code role in this build                     │
+┃    code role in this build                     ┃│                                                │
+┃                                                ┃│The rest of antler tui works without it. antler │
+┃                                                ┃│context shows which source fills each role; fix │
+┃                                                ┃│that source, then start antler tui again.       │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰────────────────────────────────────────────────╯
+  antler › the code host   1 row   q quit  j/k move  Esc back  Tab pane  r refresh  ? help          

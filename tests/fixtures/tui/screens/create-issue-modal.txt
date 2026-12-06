@@ -1,0 +1,24 @@
+┏━ My issues 2 ━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ PROJ-100 ───────────────────────────╮
+┃▌ PROJ-100      In Progress The first…┃│PROJ-100  The first ticket            │
+┃  PROJ-101      Open        The secon…┃│                                      │
+┃                                      ┃│Type      Bug                         │
+┃                                      ┃│Status    In Progress                 │
+┃                                      ┃│Priority  High                        │
+┃                                      ┃│Assignee  Ann                         │
+┃                                      ┃│Reporter  Bo                          │
+┃                                      ┃│Updated   2026-09-14                  │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+-- create an issue in PROJ -----------------------------------------------------
+  Create an issue in PROJ                                                       
+  on example.invalid                                                            
+                                                                                
+  CREATE a Task in Jira project PROJ?                                           
+                                                                                
+  The summary:                                                                  
+    It broke                                                                    
+                                                                                
+  The description:                                                              
+    why                                                                         
+  Preview — nothing sent yet.  ·  r: show the request                           
+  type yes and press Enter to send · Esc cancels:                               
+  … › My issues   2 rows, just now   Enter send · Esc cancel · r request        

@@ -1,0 +1,103 @@
+{
+ "request": {
+  "method": "GET",
+  "path": "/rest/api/1.0/projects/OTHER/repos/repo-one/pull-requests/932/activities",
+  "params": {"limit": "100"},
+  "body": null
+ },
+ "status": 200,
+ "headers": {
+  "Content-Type": "application/json;charset=UTF-8",
+  "X-AUSERNAME": "adam.fixture"
+ },
+ "body": {
+  "size": 2,
+  "limit": 100,
+  "isLastPage": true,
+  "values": [
+   {
+    "id": 900100,
+    "createdDate": 1788700000000,
+    "user": {
+     "name": "reviewer.fixture",
+     "emailAddress": "reviewer@example.invalid",
+     "active": true,
+     "displayName": "Reviewer Fixture",
+     "id": 1,
+     "slug": "reviewer.fixture",
+     "type": "NORMAL"
+    },
+    "action": "APPROVED"
+   },
+   {
+    "id": 900101,
+    "createdDate": 1788700100000,
+    "user": {
+     "name": "author.fixture",
+     "emailAddress": "author@example.invalid",
+     "active": true,
+     "displayName": "Author Fixture",
+     "id": 2,
+     "slug": "author.fixture",
+     "type": "NORMAL"
+    },
+    "action": "COMMENTED",
+    "commentAction": "ADDED",
+    "commentAnchor": {
+     "fromHash": "aaaa1111",
+     "toHash": "bbbb2222",
+     "fileType": "TO",
+     "path": "src/grid.go",
+     "srcPath": "src/grid.go",
+     "diffType": "EFFECTIVE",
+     "orphaned": true
+    },
+    "comment": {
+     "properties": {"repositoryId": 1},
+     "id": 700001,
+     "version": 0,
+     "text": "this line moved out from under me",
+     "author": {
+      "name": "author.fixture",
+      "emailAddress": "author@example.invalid",
+      "active": true,
+      "displayName": "Author Fixture",
+      "id": 2,
+      "slug": "author.fixture",
+      "type": "NORMAL"
+     },
+     "createdDate": 1788700100000,
+     "updatedDate": 1788700100000,
+     "comments": [
+      {
+       "properties": {"repositoryId": 1},
+       "id": 700002,
+       "version": 0,
+       "text": "fixed",
+       "author": {
+        "name": "reviewer.fixture",
+        "emailAddress": "reviewer@example.invalid",
+        "active": true,
+        "displayName": "Reviewer Fixture",
+        "id": 1,
+        "slug": "reviewer.fixture",
+        "type": "NORMAL"
+       },
+       "createdDate": 1788700200000,
+       "updatedDate": 1788700200000,
+       "comments": [],
+       "threadResolved": true,
+       "severity": "NORMAL",
+       "state": "RESOLVED",
+       "permittedOperations": {"editable": true, "transitionable": true, "deletable": true}
+      }
+     ],
+     "threadResolved": false,
+     "severity": "NORMAL",
+     "state": "OPEN",
+     "permittedOperations": {"editable": true, "transitionable": true, "deletable": true}
+    }
+   }
+  ]
+ }
+}

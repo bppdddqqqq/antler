@@ -1,0 +1,17 @@
+{
+  "schema": 2, "name": "example",
+  "description": "Example placeholder profile.",
+  "sources": {
+    "example-issues": { "kind": "jira", "host": "jira.example", "credentialKey": "example-jira-pat" }
+  },
+  "organisations": {
+    "example": {
+      "roles": { "issues": "example-issues" },
+      "alwaysShowFields": ["Example Field"],
+      "defaults": { "jira": { "project": "EXAMPLE", "fields": {} } }
+    }
+  },
+  "projects": {
+    "example-project": { "organisation": "example", "roots": ["/nowhere/example"] }
+  }
+}

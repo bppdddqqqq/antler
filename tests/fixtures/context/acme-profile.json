@@ -1,0 +1,39 @@
+{
+  "schema": 2,
+  "name": "acme",
+  "description": "Acme placeholder profile.",
+  "sources": {
+    "acme-jira": {
+      "kind": "jira",
+      "host": "jira.acme.example",
+      "credentialKey": "acme-jira-pat"
+    },
+    "acme-code": {
+      "kind": "gerrit",
+      "host": "github.example",
+      "credentialKey": "acme-gh-pat"
+    }
+  },
+  "organisations": {
+    "acme": {
+      "roles": {
+        "issues": "acme-jira",
+        "code": "acme-code"
+      },
+      "defaults": {
+        "jira": {
+          "project": "ACME",
+          "fields": {}
+        }
+      }
+    }
+  },
+  "projects": {
+    "widget": {
+      "organisation": "acme",
+      "roots": [
+        "/nowhere/widget"
+      ]
+    }
+  }
+}

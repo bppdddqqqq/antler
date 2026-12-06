@@ -1,0 +1,14 @@
+show which credentials are configured, where each lives, and who it
+authenticates as
+
+Usage:
+  antler auth list [flags]
+
+Flags:
+      --all    list every profile's credentials, not only the resolved
+               organisation's
+  -h, --help   help for list
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

@@ -1,0 +1,38 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/1.0/projects",
+    "params": {
+      "limit": "1"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8",
+    "X-AUSERNAME": "gum.fixture"
+  },
+  "body": {
+    "size": 1,
+    "limit": 1,
+    "isLastPage": false,
+    "values": [
+      {
+        "key": "synthetic alder 765",
+        "id": 6363,
+        "name": "elm.fixture",
+        "public": false,
+        "type": "NORMAL",
+        "links": {
+          "self": [
+            {
+              "href": "https://jira.example.invalid/rest/api/2/larch/346"
+            }
+          ]
+        }
+      }
+    ],
+    "start": 0,
+    "nextPageStart": 21
+  }
+}

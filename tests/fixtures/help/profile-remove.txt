@@ -1,0 +1,14 @@
+delete one installed profile
+
+Usage:
+  antler profile remove <name> [flags]
+
+Arguments:
+  name   the installed profile's own name
+
+Flags:
+  -h, --help   help for remove
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

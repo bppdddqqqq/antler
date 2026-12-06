@@ -1,0 +1,24 @@
+╭─ Help ───────────────────────────────╮┏━ Help ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+│▏   ? or Esc closes the help          │┃This screen:                          ┃
+│                                      │┃  r            refresh this screen    ┃
+│                                      │┃  R            refresh everything     ┃
+│                                      │┃  s            next PR state or sort  ┃
+│                                      │┃  o            open in a browser      ┃
+│                                      │┃  y            copy the row's antler  ┃
+│                                      │┃               command                ┃
+│                                      │┃  Y            copy the row's URL     ┃
+│                                      │┃  i            copy the row's PR      ┃
+│                                      │┃               number or key          ┃
+│                                      │┃  V            range-select diff lines┃
+│                                      │┃  p            hide or show the detail┃
+│                                      │┃  b            board: columns or list ┃
+│                                      │┃  ?            this help              ┃
+│                                      │┃  !            the last error, in full┃
+│                                      │┃  q            quit                   ┃
+│                                      │┃  t            the command listing an ┃
+│                                      │┃               issue's moves          ┃
+│                                      │┃                                      ┃
+│                                      │┃Writing (pull requests):              ┃
+│                                      │┃  v            approve                ┃
+╰──────────────────────────────────────╯┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+  … › Help   1 row   q quit  j/k move  Esc back  Tab pane  r refresh  ? close   

@@ -1,0 +1,5 @@
+{
+  "schema": "3.3",
+  "name": "sharer",
+  "organisations": { "sharer": { "roles": { "issues": "inhouse-gitlab" }, "trace": "tracked" } }
+}

@@ -1,0 +1,35 @@
+what changed since you last looked (my issues, my PRs, watched)
+
+Usage:
+  antler log [flags]
+  antler log [command]
+
+Available Commands:
+  watch         pin an entity in antler log (local state only)
+  unwatch       unpin an entity in antler log (local state only)
+  ping          record that you chased an entity out of band (local state only)
+  unping        forget that you chased an entity out of band (local state only)
+
+Flags:
+      --project string     the project: a Bitbucket project key, a GitHub
+                           owner or a GitLab group (default: from config)
+      --repo stringArray   repo slug; repeatable. Default: remembered
+                           repos from config
+      --seen               mark everything in scope as seen (writes local
+                           state, not the server)
+      --stale float        hours of silence before a row counts as waiting
+                           (overrides both config defaults)
+  -n, --limit int          at most N items per source (default 30)
+      --all-orgs           read every organisation this project binds,
+                           primary first; rows carry their refs
+  -h, --help               help for log
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)
+
+Use "antler log [command] --help" for more information about a command.

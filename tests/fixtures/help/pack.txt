@@ -1,0 +1,24 @@
+install, update and remove packs of organisation profiles and skills
+
+Usage:
+  antler pack [flags]
+  antler pack [command]
+
+Available Commands:
+  add           install a pack from a git repository or a downloaded
+                .zip/.tar.gz, after showing what it declares
+  update        fetch a git pack's tracked branch or tag, show what changed, and
+                swap it in after asking
+  list          every installed pack, where it came from, its version and when
+                it was installed
+  remove        remove an installed pack, its profiles and its plugins, after
+                asking
+
+Flags:
+  -h, --help   help for pack
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text
+
+Use "antler pack [command] --help" for more information about a command.

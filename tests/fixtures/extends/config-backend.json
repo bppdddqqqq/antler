@@ -1,0 +1,26 @@
+{
+  "path": "<CONFIG>",
+  "exists": false,
+  "effective": {
+    "jira": {
+      "project": "BE",
+      "issueKeyPrefixes": [
+        "CO"
+      ]
+    },
+    "bitbucket": {
+      "project": "CO",
+      "repos": [
+        "co-app"
+      ]
+    },
+    "output": {
+      "pretty": "auto"
+    },
+    "gitlab": {
+      "repos": [
+        "company/backend"
+      ]
+    }
+  }
+}

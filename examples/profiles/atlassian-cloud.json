@@ -1,0 +1,35 @@
+{
+  "schema": "3.7",
+  "name": "atlassian",
+  "confidential": false,
+  "description": "Jira Cloud and Confluence Cloud on one Atlassian site: an example to start from. After antler profile import, edit the installed copy (antler profile list says where): replace \"your-site.atlassian.net\" in both sources with your site's address, and \"YOURKEY\" under defaults.jira.project with the key of the Jira project antler issues should list. Then store one API token, for both sources, under \"atlassian-cloud-token\" with antler auth setup, which asks for your account email too. Select it with --for atlassian, or set \"defaultOrganisation\": \"atlassian\" in ~/.config/antler/config.json once a second organisation is installed.",
+  "sources": {
+    "atlassian-jira": {
+      "kind": "jira",
+      "host": "your-site.atlassian.net",
+      "credentialKey": "atlassian-cloud-token",
+      "contract": "jira-cloud",
+      "sharedDomain": "atlassian.net"
+    },
+    "atlassian-confluence": {
+      "kind": "confluence",
+      "host": "your-site.atlassian.net",
+      "credentialKey": "atlassian-cloud-token",
+      "contract": "confluence-cloud",
+      "sharedDomain": "atlassian.net"
+    }
+  },
+  "organisations": {
+    "atlassian": {
+      "roles": {
+        "issues": "atlassian-jira",
+        "wiki": "atlassian-confluence"
+      },
+      "defaults": {
+        "jira": {
+          "project": "YOURKEY"
+        }
+      }
+    }
+  }
+}

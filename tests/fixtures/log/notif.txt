@@ -1,0 +1,36 @@
+
+8 change(s) since last seen; 0 on others, 0 on you; 8 in scope, 0 watched
+
+  NEW  OTHER-1783    Synthetic oak body line one. Second line, 61 chars in the ... [+21 chars]
+                     In Progress · <AGO>
+                     https://jira.example/browse/OTHER-1783
+
+  NEW  PR #932       Synthetic elm body line one. Second line, 71 chars in the ... [+21 chars]
+                     repo-one · 0/8 approved · <AGO>
+                     https://code.example/projects/OTHER/repos/repo-one/pull-requests/932
+
+  NEW  PR #112       Synthetic juniper body line one. Second line, 96 chars in ... [+25 chars]
+                     repo-two · 0/4 approved · <AGO>
+                     https://code.example/projects/OTHER/repos/repo-two/pull-requests/112
+
+  NEW  PROJ-432      Synthetic maple body line one. Second line, 119 chars in t... [+24 chars]
+                     In External Fixing · <AGO>
+                     https://jira.example/browse/PROJ-432
+
+  NEW  PROJ-455      synthetic kauri 370
+                     In External Fixing · <AGO>
+                     https://jira.example/browse/PROJ-455
+
+  NEW  PR #936       Synthetic fir body line one. Second line, 82 chars in the ... [+21 chars]
+                     repo-one · 0/10 approved · <AGO>
+                     https://code.example/projects/OTHER/repos/repo-one/pull-requests/936
+
+  NEW  OTHER-1788    Synthetic birch body line one. Second line, 73 chars in th... [+23 chars]
+                     To Do · <AGO>
+                     https://jira.example/browse/OTHER-1788
+
+  NEW  PROJ-448      Synthetic elm body line one. Second line, 80 chars in the ... [+21 chars]
+                     In External Fixing · <AGO>
+                     https://jira.example/browse/PROJ-448
+
+  mark seen with:  antler log --seen

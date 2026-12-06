@@ -1,0 +1,39 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/2/myself",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "x-ausername": "nutmeg.fixture",
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "self": "https://jira.example.invalid/rest/api/2/juniper/74",
+    "key": "synthetic kauri 635",
+    "name": "juniper.fixture",
+    "emailAddress": "maple.97@example.invalid",
+    "avatarUrls": {
+      "48x48": "Synthetic nutmeg body line one.\r\nSecond line, 65 chars in the original.\r\nThird line.",
+      "24x24": "Synthetic juniper body line one.\r\nSecond line, 76 chars in the original.\r\nThird line.",
+      "16x16": "Synthetic fir body line one.\r\nSecond line, 77 chars in the original.\r\nThird line.",
+      "32x32": "Synthetic juniper body line one.\r\nSecond line, 77 chars in the original.\r\nThird line."
+    },
+    "displayName": "Cedar Fixture",
+    "active": true,
+    "deleted": false,
+    "timeZone": "synthetic kauri 15",
+    "locale": "synthetic cedar 62",
+    "groups": {
+      "size": 4,
+      "items": []
+    },
+    "applicationRoles": {
+      "size": 1,
+      "items": []
+    },
+    "expand": "synthetic larch 686"
+  }
+}

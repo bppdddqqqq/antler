@@ -1,0 +1,8 @@
+{
+  "name": "main",
+  "commit": {
+    "sha": "c5b97d5ae6c19d5c5df71a34c7fbeeda2479ccbc",
+    "url": "https://api.github.invalid/repos/octo-org/repo-one/commits/c5b97d5ae6c19d5c5df71a34c7fbeeda2479ccbc"
+  },
+  "protected": true
+}

@@ -1,0 +1,17 @@
+make a workspace the one antler acts for when nothing else selects one
+
+Usage:
+  antler setup default <name> [flags]
+
+Arguments:
+  name   the workspace's name: any installed organisation
+
+Flags:
+      --yes       go ahead without asking (required when stdin is not a
+                  terminal)
+      --dry-run   show what would change, and change nothing
+  -h, --help      help for default
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

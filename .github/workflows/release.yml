@@ -1,0 +1,241 @@
+name: release
+
+# A pushed tag v<x.y.z> makes a GitHub Release: an archive per target built by
+# dev/dist.sh (the build go.yml's dist job proves on every push), their
+# SHA256SUMS, the Homebrew formula, and the version's CHANGELOG.md section as
+# the notes. docs/releasing.md is the checklist around it. A branch never runs
+# this; its builds and their artifacts are go.yml's.
+on:
+  push:
+    tags: ['v*']
+
+# Least privilege: every job reads the repository. Only the job that publishes
+# the release asks for contents: write, on its own; the tap is another
+# repository, written with a token of its own and never this one's.
+#
+# Only bppdddqqqq/antler publishes. This file is developed in a private
+# repository first, and a v* tag pushed there would publish a release whose
+# formula names that repository -- and, with a TAP_TOKEN set, commit it to the
+# public tap. Elsewhere check and build still run, and check says that nothing
+# was published. A fork that means to publish changes the condition on release
+# and tap.
+permissions:
+  contents: read
+
+jobs:
+  # Refuses the tag before anything is built (dev/release-check.sh): it must
+  # be v<internal/version.Number>, CHANGELOG.md must have notes for that
+  # version, and the tagged commit must be on master. Then what go.yml's
+  # build and public-tree jobs run: go.yml runs on this same push, but in
+  # parallel, and nothing else would stop a tag on a commit whose suite fails.
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      # The whole history, so master's can be searched for the tagged commit.
+      # Nothing here pushes, so the token is not left in .git/config for the
+      # suites below.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: the tag is v<version.Number>, and CHANGELOG.md has its notes
+        id: check
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version=$(./dev/release-check.sh "$TAG")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: this repository does not publish
+        if: github.repository != 'bppdddqqqq/antler'
+        run: |
+          echo "::notice title=Not published::Releases are published only from bppdddqqqq/antler. In $GITHUB_REPOSITORY the tag is checked and built, and nothing was published: no release, no formula, no tap commit."
+
+      # A release is a commit master already has: a tag on an unmerged
+      # branch, or on a local commit pushed with it, is refused by name.
+      - name: the tagged commit is on master
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if ! git merge-base --is-ancestor HEAD origin/master; then
+            echo "::error title=Not on master::$TAG is $(git rev-parse --short HEAD), which master does not contain. Tag a commit on master (docs/releasing.md, step 6)."
+            exit 1
+          fi
+
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+
+      - name: vet
+        run: go vet ./...
+
+      - name: go test
+        run: go test ./...
+
+      # The Python suite's front tests ask bin/antler's __guard and skip when
+      # it is absent, so the binary is built first, as go.yml does.
+      - name: build the binary the front's tests need
+        run: ./dev/build-go.sh
+
+      - name: python tests
+        run: python3 -m unittest discover -s tests -t tests
+
+      - name: the suite with no organisation in the tree
+        run: ./dev/check-public-tree.sh
+
+  # go.yml's dist targets, built by the same script (tests/test_release_workflow.py
+  # holds the two lists equal). One failing target fails the release: there is
+  # no partial release.
+  build:
+    needs: check
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        target:
+          - darwin/arm64
+          - darwin/amd64
+          - linux/amd64
+          - linux/arm64
+          - windows/amd64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: build and pack
+        id: build
+        env:
+          MATRIX_TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          archive=$(./dev/dist.sh "$MATRIX_TARGET" dist)
+          name=${archive%.tar.gz}
+          echo "name=${name%.zip}" >> "$GITHUB_OUTPUT"
+          echo "archive=$archive" >> "$GITHUB_OUTPUT"
+
+      # Handed to the release job only; the release is where they are kept.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.build.outputs.name }}
+          path: dist/${{ steps.build.outputs.archive }}
+          if-no-files-found: error
+          retention-days: 1
+
+  release:
+    needs: [check, build]
+    if: github.repository == 'bppdddqqqq/antler'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      # This job's token can write to the repository. gh reads it from the
+      # publishing step's environment, so the checkout does not keep it in
+      # .git/config for the scripts that run before that step.
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: antler_*
+          path: dist
+          merge-multiple: true
+
+      - name: SHA256SUMS
+        run: ./dev/checksums.sh dist
+
+      # The formula's URLs name this repository's release: the public one,
+      # the only repository this job runs in.
+      - name: the Homebrew formula
+        run: python3 dev/gen-formula.py "$VERSION" dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" -o dist/antler.rb
+
+      - name: the notes
+        run: python3 dev/release-notes.py "$VERSION" > "$RUNNER_TEMP/notes.md"
+
+      # gh is on every runner, so publishing needs no third-party action.
+      - name: publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release create "$TAG" --verify-tag --title "antler $VERSION" --notes-file "$RUNNER_TEMP/notes.md" \
+            dist/antler_* dist/SHA256SUMS dist/antler.rb
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: formula
+          path: dist/antler.rb
+          if-no-files-found: error
+          retention-days: 1
+
+  # The tap, <owner>/homebrew-antler (Homebrew's naming, so `brew install
+  # <owner>/antler/antler` finds it), is written with TAP_TOKEN, a token with
+  # contents: write on the tap alone. Without that secret the release is
+  # complete and the tap is left as it was, which the run says;
+  # docs/releasing.md has the hand route. Secrets cannot be read in an if:, so
+  # the first step's output carries whether there is one.
+  tap:
+    needs: [check, release]
+    if: github.repository == 'bppdddqqqq/antler'
+    runs-on: ubuntu-latest
+    env:
+      TAP_REPOSITORY: ${{ github.repository_owner }}/homebrew-antler
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - name: is a tap token configured?
+        id: token
+        env:
+          TAP_TOKEN: ${{ secrets.TAP_TOKEN }}
+        run: |
+          if [ -n "$TAP_TOKEN" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Homebrew tap not updated::No TAP_TOKEN secret is configured, so $TAP_REPOSITORY was not updated. The formula is on the release as antler.rb; docs/releasing.md says how to commit it to the tap by hand."
+          fi
+
+      - if: steps.token.outputs.configured == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: formula
+          path: formula
+
+      - if: steps.token.outputs.configured == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.TAP_REPOSITORY }}
+          token: ${{ secrets.TAP_TOKEN }}
+          path: tap
+
+      - name: commit the formula to the tap
+        if: steps.token.outputs.configured == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p tap/Formula
+          cp formula/antler.rb tap/Formula/antler.rb
+          cd tap
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/antler.rb
+          if git diff --cached --quiet; then
+            echo "the tap already has antler $VERSION"
+            exit 0
+          fi
+          git commit -m "antler $VERSION"
+          git push

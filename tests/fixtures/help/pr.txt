@@ -1,0 +1,50 @@
+fetch a pull request
+
+Usage:
+  antler pr <id> [flags]
+  antler pr [command]
+
+Arguments:
+  id   a pull request id; or a <source>:<repo>#<id> ref
+
+Available Commands:
+  list          list pull requests across the remembered repos
+  diff          changed files, or the diff with code
+  comments      comment threads on a pull request
+  activity      what happened on a pull request after a cursor
+  commits       the commits a pull request would merge, oldest first
+  checks        the CI checks the code host has for a pull request's head commit
+  approve       WRITE: approve a pull request
+  needs-work    WRITE: mark a pull request as needing work
+  unapprove     WRITE: withdraw your review status
+  comment       WRITE: comment on a pull request
+  merge         WRITE: merge a pull request
+  create        WRITE: open a pull request
+  edit          WRITE: retitle an open pull request, set its description,
+                publish a draft
+  watch         WRITE: start watching a pull request
+  unwatch       WRITE: stop watching a pull request
+  decline       WRITE: decline an open pull request
+  reopen        WRITE: reopen a declined pull request
+
+Flags:
+      --project string     the project: a Bitbucket project key, a GitHub
+                           owner or a GitLab group (default: from config)
+      --repo stringArray   repo slug; repeatable. Default: remembered
+                           repos from config
+      --no-merge-check     skip the extra mergeability call on open PRs
+      --no-checks          skip the extra call(s) reading the head
+                           commit's CI checks
+      --issue              print only the issue key the PR's source branch
+                           (else its title) names
+  -h, --help               help for pr
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)
+
+Use "antler pr [command] --help" for more information about a command.

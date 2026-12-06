@@ -1,0 +1,15 @@
+set one key in your config.json, refused unless antler would load the result
+
+Usage:
+  antler config set <key> <value> [flags]
+
+Arguments:
+  key     a dotted key path, such as tui.refetchMinutes or projects.<name>.roots
+  value   JSON, else text; quote it to store JSON-looking text as text: '"123"'
+
+Flags:
+  -h, --help   help for set
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

@@ -1,0 +1,1026 @@
+{
+ "detail": {},
+ "paths": {
+  "/agile/1.0/backlog/issue": [
+   "POST"
+  ],
+  "/agile/1.0/board": [
+   "GET",
+   "POST"
+  ],
+  "/agile/1.0/board/{boardId}": [
+   "DELETE",
+   "GET"
+  ],
+  "/agile/1.0/board/{boardId}/backlog": [
+   "GET"
+  ],
+  "/agile/1.0/board/{boardId}/configuration": [
+   "GET"
+  ],
+  "/agile/1.0/board/{boardId}/epic": [
+   "GET"
+  ],
+  "/agile/1.0/board/{boardId}/epic/none/issue": [
+   "GET"
+  ],
+  "/agile/1.0/board/{boardId}/epic/{epicId}/issue": [
+   "GET"
+  ],
+  "/agile/1.0/board/{boardId}/issue": [
+   "GET"
+  ],
+  "/agile/1.0/board/{boardId}/project": [
+   "GET"
+  ],
+  "/agile/1.0/board/{boardId}/properties": [
+   "GET"
+  ],
+  "/agile/1.0/board/{boardId}/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/agile/1.0/board/{boardId}/settings/refined-velocity": [
+   "GET",
+   "PUT"
+  ],
+  "/agile/1.0/board/{boardId}/sprint": [
+   "GET"
+  ],
+  "/agile/1.0/board/{boardId}/sprint/{sprintId}/issue": [
+   "GET"
+  ],
+  "/agile/1.0/board/{boardId}/version": [
+   "GET"
+  ],
+  "/agile/1.0/epic/none/issue": [
+   "GET",
+   "POST"
+  ],
+  "/agile/1.0/epic/{epicIdOrKey}": [
+   "GET",
+   "POST"
+  ],
+  "/agile/1.0/epic/{epicIdOrKey}/issue": [
+   "GET",
+   "POST"
+  ],
+  "/agile/1.0/epic/{epicIdOrKey}/rank": [
+   "PUT"
+  ],
+  "/agile/1.0/issue/rank": [
+   "PUT"
+  ],
+  "/agile/1.0/issue/{issueIdOrKey}": [
+   "GET"
+  ],
+  "/agile/1.0/issue/{issueIdOrKey}/estimation": [
+   "GET",
+   "PUT"
+  ],
+  "/agile/1.0/sprint": [
+   "POST"
+  ],
+  "/agile/1.0/sprint/unmap": [
+   "PUT"
+  ],
+  "/agile/1.0/sprint/unmap-all": [
+   "PUT"
+  ],
+  "/agile/1.0/sprint/{sprintId}": [
+   "DELETE",
+   "GET",
+   "POST",
+   "PUT"
+  ],
+  "/agile/1.0/sprint/{sprintId}/issue": [
+   "GET",
+   "POST"
+  ],
+  "/agile/1.0/sprint/{sprintId}/properties": [
+   "GET"
+  ],
+  "/agile/1.0/sprint/{sprintId}/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/agile/1.0/sprint/{sprintId}/swap": [
+   "POST"
+  ],
+  "/api/2/application-properties": [
+   "GET"
+  ],
+  "/api/2/application-properties/advanced-settings": [
+   "GET"
+  ],
+  "/api/2/application-properties/{id}": [
+   "PUT"
+  ],
+  "/api/2/applicationrole": [
+   "GET",
+   "PUT"
+  ],
+  "/api/2/applicationrole/{key}": [
+   "GET",
+   "PUT"
+  ],
+  "/api/2/attachment/meta": [
+   "GET"
+  ],
+  "/api/2/attachment/{id}": [
+   "DELETE",
+   "GET"
+  ],
+  "/api/2/attachment/{id}/expand/human": [
+   "GET"
+  ],
+  "/api/2/attachment/{id}/expand/raw": [
+   "GET"
+  ],
+  "/api/2/avatar/{type}/system": [
+   "GET"
+  ],
+  "/api/2/cluster/index-snapshot/{nodeId}": [
+   "PUT"
+  ],
+  "/api/2/cluster/node/{nodeId}": [
+   "DELETE"
+  ],
+  "/api/2/cluster/node/{nodeId}/offline": [
+   "PUT"
+  ],
+  "/api/2/cluster/nodes": [
+   "GET"
+  ],
+  "/api/2/cluster/zdu/approve": [
+   "POST"
+  ],
+  "/api/2/cluster/zdu/cancel": [
+   "POST"
+  ],
+  "/api/2/cluster/zdu/retryUpgrade": [
+   "POST"
+  ],
+  "/api/2/cluster/zdu/start": [
+   "POST"
+  ],
+  "/api/2/cluster/zdu/state": [
+   "GET"
+  ],
+  "/api/2/comment/{commentId}/properties": [
+   "GET"
+  ],
+  "/api/2/comment/{commentId}/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/component": [
+   "POST"
+  ],
+  "/api/2/component/page": [
+   "GET"
+  ],
+  "/api/2/component/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/component/{id}/relatedIssueCounts": [
+   "GET"
+  ],
+  "/api/2/configuration": [
+   "GET"
+  ],
+  "/api/2/customFieldOption/{id}": [
+   "GET"
+  ],
+  "/api/2/customFields": [
+   "DELETE",
+   "GET"
+  ],
+  "/api/2/customFields/{customFieldId}/options": [
+   "GET"
+  ],
+  "/api/2/dashboard": [
+   "GET"
+  ],
+  "/api/2/dashboard/{dashboardId}/items/{itemId}/properties": [
+   "GET"
+  ],
+  "/api/2/dashboard/{dashboardId}/items/{itemId}/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/dashboard/{id}": [
+   "GET"
+  ],
+  "/api/2/email-templates": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/email-templates/apply": [
+   "POST"
+  ],
+  "/api/2/email-templates/revert": [
+   "POST"
+  ],
+  "/api/2/email-templates/types": [
+   "GET"
+  ],
+  "/api/2/field": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/filter": [
+   "POST"
+  ],
+  "/api/2/filter/defaultShareScope": [
+   "GET",
+   "PUT"
+  ],
+  "/api/2/filter/favourite": [
+   "GET"
+  ],
+  "/api/2/filter/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/filter/{id}/columns": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/filter/{id}/permission": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/filter/{id}/permission/{permission-id}": [
+   "DELETE"
+  ],
+  "/api/2/filter/{id}/permission/{permissionId}": [
+   "GET"
+  ],
+  "/api/2/group": [
+   "DELETE",
+   "POST"
+  ],
+  "/api/2/group/member": [
+   "GET"
+  ],
+  "/api/2/group/user": [
+   "DELETE",
+   "POST"
+  ],
+  "/api/2/groups/picker": [
+   "GET"
+  ],
+  "/api/2/groupuserpicker": [
+   "GET"
+  ],
+  "/api/2/index-snapshot": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/index-snapshot/isRunning": [
+   "GET"
+  ],
+  "/api/2/index/summary": [
+   "GET"
+  ],
+  "/api/2/issue": [
+   "POST"
+  ],
+  "/api/2/issue/archive": [
+   "POST"
+  ],
+  "/api/2/issue/bulk": [
+   "POST"
+  ],
+  "/api/2/issue/createmeta/{projectIdOrKey}/issuetypes": [
+   "GET"
+  ],
+  "/api/2/issue/createmeta/{projectIdOrKey}/issuetypes/{issueTypeId}": [
+   "GET"
+  ],
+  "/api/2/issue/picker": [
+   "GET"
+  ],
+  "/api/2/issue/remotelink/reciprocal": [
+   "POST"
+  ],
+  "/api/2/issue/{issueIdOrKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/issue/{issueIdOrKey}/archive": [
+   "PUT"
+  ],
+  "/api/2/issue/{issueIdOrKey}/assignee": [
+   "PUT"
+  ],
+  "/api/2/issue/{issueIdOrKey}/attachments": [
+   "POST"
+  ],
+  "/api/2/issue/{issueIdOrKey}/comment": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/issue/{issueIdOrKey}/comment/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/issue/{issueIdOrKey}/comment/{id}/pin": [
+   "PUT"
+  ],
+  "/api/2/issue/{issueIdOrKey}/editmeta": [
+   "GET"
+  ],
+  "/api/2/issue/{issueIdOrKey}/notify": [
+   "POST"
+  ],
+  "/api/2/issue/{issueIdOrKey}/pinned-comments": [
+   "GET"
+  ],
+  "/api/2/issue/{issueIdOrKey}/properties": [
+   "GET"
+  ],
+  "/api/2/issue/{issueIdOrKey}/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/issue/{issueIdOrKey}/remotelink": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/api/2/issue/{issueIdOrKey}/remotelink/{linkId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/issue/{issueIdOrKey}/restore": [
+   "PUT"
+  ],
+  "/api/2/issue/{issueIdOrKey}/subtask": [
+   "GET"
+  ],
+  "/api/2/issue/{issueIdOrKey}/subtask/move": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/issue/{issueIdOrKey}/transitions": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/issue/{issueIdOrKey}/votes": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/api/2/issue/{issueIdOrKey}/watchers": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/api/2/issue/{issueIdOrKey}/worklog": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/issue/{issueIdOrKey}/worklog/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/issueLink": [
+   "POST"
+  ],
+  "/api/2/issueLink/{linkId}": [
+   "DELETE",
+   "GET"
+  ],
+  "/api/2/issueLinkType": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/issueLinkType/order": [
+   "PUT"
+  ],
+  "/api/2/issueLinkType/{issueLinkTypeId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/issueLinkType/{issueLinkTypeId}/order": [
+   "PUT"
+  ],
+  "/api/2/issuesecurityschemes": [
+   "GET"
+  ],
+  "/api/2/issuesecurityschemes/{id}": [
+   "GET"
+  ],
+  "/api/2/issuetype": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/issuetype/page": [
+   "GET"
+  ],
+  "/api/2/issuetype/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/issuetype/{id}/alternatives": [
+   "GET"
+  ],
+  "/api/2/issuetype/{id}/avatar": [
+   "POST"
+  ],
+  "/api/2/issuetype/{id}/avatar/temporary": [
+   "POST"
+  ],
+  "/api/2/issuetype/{issueTypeId}/properties": [
+   "GET"
+  ],
+  "/api/2/issuetype/{issueTypeId}/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/issuetypescheme": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/issuetypescheme/{schemeId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/issuetypescheme/{schemeId}/associations": [
+   "DELETE",
+   "GET",
+   "POST",
+   "PUT"
+  ],
+  "/api/2/issuetypescheme/{schemeId}/associations/{projIdOrKey}": [
+   "DELETE"
+  ],
+  "/api/2/jql/autocompletedata": [
+   "GET"
+  ],
+  "/api/2/jql/autocompletedata/suggestions": [
+   "GET"
+  ],
+  "/api/2/licenseValidator": [
+   "POST"
+  ],
+  "/api/2/monitoring/app": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/monitoring/ipd": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/monitoring/jmx/areMetricsExposed": [
+   "GET"
+  ],
+  "/api/2/monitoring/jmx/getAvailableMetrics": [
+   "GET"
+  ],
+  "/api/2/monitoring/jmx/startExposing": [
+   "POST"
+  ],
+  "/api/2/monitoring/jmx/stopExposing": [
+   "POST"
+  ],
+  "/api/2/mypermissions": [
+   "GET"
+  ],
+  "/api/2/mypreferences": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/myself": [
+   "GET",
+   "PUT"
+  ],
+  "/api/2/myself/password": [
+   "PUT"
+  ],
+  "/api/2/notificationscheme": [
+   "GET"
+  ],
+  "/api/2/notificationscheme/{id}": [
+   "GET"
+  ],
+  "/api/2/password/policy": [
+   "GET"
+  ],
+  "/api/2/password/policy/createUser": [
+   "POST"
+  ],
+  "/api/2/password/policy/updateUser": [
+   "POST"
+  ],
+  "/api/2/permissions": [
+   "GET"
+  ],
+  "/api/2/permissionscheme": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/permissionscheme/{permissionSchemeId}/attribute/{attributeKey}": [
+   "GET"
+  ],
+  "/api/2/permissionscheme/{permissionSchemeId}/attribute/{key}": [
+   "PUT"
+  ],
+  "/api/2/permissionscheme/{schemeId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/permissionscheme/{schemeId}/permission": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/permissionscheme/{schemeId}/permission/{permissionId}": [
+   "DELETE",
+   "GET"
+  ],
+  "/api/2/priority": [
+   "GET"
+  ],
+  "/api/2/priority/page": [
+   "GET"
+  ],
+  "/api/2/priority/{id}": [
+   "GET"
+  ],
+  "/api/2/priorityschemes": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/priorityschemes/{schemeId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/project": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/project/type": [
+   "GET"
+  ],
+  "/api/2/project/type/{projectTypeKey}": [
+   "GET"
+  ],
+  "/api/2/project/type/{projectTypeKey}/accessible": [
+   "GET"
+  ],
+  "/api/2/project/{projectIdOrKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/project/{projectIdOrKey}/archive": [
+   "PUT"
+  ],
+  "/api/2/project/{projectIdOrKey}/avatar": [
+   "POST",
+   "PUT"
+  ],
+  "/api/2/project/{projectIdOrKey}/avatar/temporary": [
+   "POST"
+  ],
+  "/api/2/project/{projectIdOrKey}/avatar/{id}": [
+   "DELETE"
+  ],
+  "/api/2/project/{projectIdOrKey}/avatars": [
+   "GET"
+  ],
+  "/api/2/project/{projectIdOrKey}/components": [
+   "GET"
+  ],
+  "/api/2/project/{projectIdOrKey}/properties": [
+   "GET"
+  ],
+  "/api/2/project/{projectIdOrKey}/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/project/{projectIdOrKey}/restore": [
+   "PUT"
+  ],
+  "/api/2/project/{projectIdOrKey}/role": [
+   "GET"
+  ],
+  "/api/2/project/{projectIdOrKey}/role/{id}": [
+   "DELETE",
+   "GET",
+   "POST",
+   "PUT"
+  ],
+  "/api/2/project/{projectIdOrKey}/statuses": [
+   "GET"
+  ],
+  "/api/2/project/{projectIdOrKey}/type/{newProjectTypeKey}": [
+   "PUT"
+  ],
+  "/api/2/project/{projectIdOrKey}/version": [
+   "GET"
+  ],
+  "/api/2/project/{projectIdOrKey}/versions": [
+   "GET"
+  ],
+  "/api/2/project/{projectKeyOrId}/issuesecuritylevelscheme": [
+   "GET"
+  ],
+  "/api/2/project/{projectKeyOrId}/notificationscheme": [
+   "GET"
+  ],
+  "/api/2/project/{projectKeyOrId}/permissionscheme": [
+   "GET",
+   "PUT"
+  ],
+  "/api/2/project/{projectKeyOrId}/priorityscheme": [
+   "GET",
+   "PUT"
+  ],
+  "/api/2/project/{projectKeyOrId}/priorityscheme/{schemeId}": [
+   "DELETE"
+  ],
+  "/api/2/project/{projectKeyOrId}/securitylevel": [
+   "GET"
+  ],
+  "/api/2/project/{projectKeyOrId}/workflowscheme": [
+   "GET"
+  ],
+  "/api/2/projectCategory": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/projectCategory/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/projects/picker": [
+   "GET"
+  ],
+  "/api/2/projectvalidate/key": [
+   "GET"
+  ],
+  "/api/2/reindex": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/reindex/issue": [
+   "POST"
+  ],
+  "/api/2/reindex/progress": [
+   "GET"
+  ],
+  "/api/2/reindex/request": [
+   "POST"
+  ],
+  "/api/2/reindex/request/bulk": [
+   "GET"
+  ],
+  "/api/2/reindex/request/{requestId}": [
+   "GET"
+  ],
+  "/api/2/resolution": [
+   "GET"
+  ],
+  "/api/2/resolution/page": [
+   "GET"
+  ],
+  "/api/2/resolution/{id}": [
+   "GET"
+  ],
+  "/api/2/role": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/role/{id}": [
+   "DELETE",
+   "GET",
+   "POST",
+   "PUT"
+  ],
+  "/api/2/role/{id}/actors": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/api/2/screens": [
+   "GET"
+  ],
+  "/api/2/screens/addToDefault/{fieldId}": [
+   "POST"
+  ],
+  "/api/2/screens/{screenId}/availableFields": [
+   "GET"
+  ],
+  "/api/2/screens/{screenId}/tabs": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/screens/{screenId}/tabs/{tabId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/api/2/screens/{screenId}/tabs/{tabId}/fields": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/screens/{screenId}/tabs/{tabId}/fields/{id}": [
+   "DELETE"
+  ],
+  "/api/2/screens/{screenId}/tabs/{tabId}/fields/{id}/move": [
+   "POST"
+  ],
+  "/api/2/screens/{screenId}/tabs/{tabId}/fields/{id}/updateShowWhenEmptyIndicator/{newValue}": [
+   "PUT"
+  ],
+  "/api/2/screens/{screenId}/tabs/{tabId}/move/{pos}": [
+   "POST"
+  ],
+  "/api/2/search": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/search/error/lookup": [
+   "GET"
+  ],
+  "/api/2/searchLimits/maxAggregationBuckets": [
+   "GET"
+  ],
+  "/api/2/searchLimits/maxResultWindow": [
+   "GET"
+  ],
+  "/api/2/securitylevel/{id}": [
+   "GET"
+  ],
+  "/api/2/serverInfo": [
+   "GET"
+  ],
+  "/api/2/settings/baseUrl": [
+   "PUT"
+  ],
+  "/api/2/settings/columns": [
+   "GET",
+   "PUT"
+  ],
+  "/api/2/status": [
+   "GET"
+  ],
+  "/api/2/status/page": [
+   "GET"
+  ],
+  "/api/2/status/{idOrName}": [
+   "GET"
+  ],
+  "/api/2/statuscategory": [
+   "GET"
+  ],
+  "/api/2/statuscategory/{idOrKey}": [
+   "GET"
+  ],
+  "/api/2/terminology/entries": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/terminology/entries/{originalName}": [
+   "GET"
+  ],
+  "/api/2/universal_avatar/type/{type}/owner/{owningObjectId}": [
+   "GET"
+  ],
+  "/api/2/universal_avatar/type/{type}/owner/{owningObjectId}/avatar": [
+   "POST"
+  ],
+  "/api/2/universal_avatar/type/{type}/owner/{owningObjectId}/avatar/{id}": [
+   "DELETE"
+  ],
+  "/api/2/universal_avatar/type/{type}/owner/{owningObjectId}/temp": [
+   "POST"
+  ],
+  "/api/2/upgrade": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/user": [
+   "DELETE",
+   "GET",
+   "POST",
+   "PUT"
+  ],
+  "/api/2/user/a11y/personal-settings": [
+   "GET"
+  ],
+  "/api/2/user/anonymization": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/user/anonymization/progress": [
+   "GET"
+  ],
+  "/api/2/user/anonymization/rerun": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/user/anonymization/unlock": [
+   "DELETE"
+  ],
+  "/api/2/user/application": [
+   "DELETE",
+   "POST"
+  ],
+  "/api/2/user/assignable/multiProjectSearch": [
+   "GET"
+  ],
+  "/api/2/user/assignable/search": [
+   "GET"
+  ],
+  "/api/2/user/avatar": [
+   "POST",
+   "PUT"
+  ],
+  "/api/2/user/avatar/temporary": [
+   "POST"
+  ],
+  "/api/2/user/avatar/{id}": [
+   "DELETE"
+  ],
+  "/api/2/user/avatars": [
+   "GET"
+  ],
+  "/api/2/user/columns": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/user/duplicated/count": [
+   "GET"
+  ],
+  "/api/2/user/duplicated/list": [
+   "GET"
+  ],
+  "/api/2/user/list": [
+   "GET"
+  ],
+  "/api/2/user/password": [
+   "PUT"
+  ],
+  "/api/2/user/permission/search": [
+   "GET"
+  ],
+  "/api/2/user/picker": [
+   "GET"
+  ],
+  "/api/2/user/properties": [
+   "GET"
+  ],
+  "/api/2/user/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/user/search": [
+   "GET"
+  ],
+  "/api/2/user/session/{username}": [
+   "DELETE"
+  ],
+  "/api/2/user/viewissue/search": [
+   "GET"
+  ],
+  "/api/2/version": [
+   "GET",
+   "POST"
+  ],
+  "/api/2/version/remotelink": [
+   "GET"
+  ],
+  "/api/2/version/{id}": [
+   "GET",
+   "PUT"
+  ],
+  "/api/2/version/{id}/mergeto/{moveIssuesTo}": [
+   "PUT"
+  ],
+  "/api/2/version/{id}/move": [
+   "POST"
+  ],
+  "/api/2/version/{id}/relatedIssueCounts": [
+   "GET"
+  ],
+  "/api/2/version/{id}/removeAndSwap": [
+   "POST"
+  ],
+  "/api/2/version/{id}/unresolvedIssueCount": [
+   "GET"
+  ],
+  "/api/2/version/{versionId}/remotelink": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/api/2/version/{versionId}/remotelink/{globalId}": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/api/2/workflow": [
+   "GET"
+  ],
+  "/api/2/workflowscheme": [
+   "POST"
+  ],
+  "/api/2/workflowscheme/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/workflowscheme/{id}/createdraft": [
+   "POST"
+  ],
+  "/api/2/workflowscheme/{id}/default": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/workflowscheme/{id}/draft": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/workflowscheme/{id}/draft/default": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/workflowscheme/{id}/draft/issuetype/{issueType}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/workflowscheme/{id}/draft/workflow": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/workflowscheme/{id}/issuetype/{issueType}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/workflowscheme/{id}/workflow": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/2/worklog/deleted": [
+   "GET"
+  ],
+  "/api/2/worklog/list": [
+   "POST"
+  ],
+  "/api/2/worklog/updated": [
+   "GET"
+  ],
+  "/auth/1/session": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/auth/1/websudo": [
+   "DELETE"
+  ]
+ },
+ "provenance": {
+  "fetched": "2026-09-21",
+  "note": "Pruned by dev/fetch-spec.py. Tier 1 (paths+methods) is complete; tier 2 (detail) covers the prefixes the adapters call. Presence here is weak evidence and absence is none: see D9.",
+  "servers": [
+   "http://{baseurl}/rest"
+  ],
+  "source": "https://dac-static.atlassian.com/server/jira/platform/jira_software_dc_11002_swagger.v3.json",
+  "title": "Jira Software Data Center REST API Reference",
+  "version": "11.2.1"
+ }
+}

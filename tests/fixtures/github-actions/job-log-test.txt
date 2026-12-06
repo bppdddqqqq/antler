@@ -1,0 +1,8 @@
+2026-11-17T11:02:25.0000000Z ##[group]Run go test ./...
+2026-11-17T11:02:25.1000000Z go test ./...
+2026-11-17T11:02:25.2000000Z ##[endgroup]
+2026-11-17T11:06:20.0000000Z ok  	github.invalid/octo-org/repo-one/a	0.010s
+2026-11-17T11:06:21.0000000Z [31m--- FAIL: TestParse (0.00s)[0m
+2026-11-17T11:06:21.1000000Z     parse_test.go:12: want 2, got 3
+2026-11-17T11:06:22.0000000Z FAIL	github.invalid/octo-org/repo-one/b	0.020s
+2026-11-17T11:06:25.0000000Z ##[error]Process completed with exit code 1.

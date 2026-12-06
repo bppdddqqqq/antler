@@ -1,0 +1,51 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/repos/walk-org/repo-one/branches",
+    "params": {
+      "per_page": "50"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "name": "main",
+      "commit": {
+        "sha": "0000000000000000000000000000000000000001"
+      },
+      "protected": true
+    },
+    {
+      "name": "walk/oak-parser",
+      "commit": {
+        "sha": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "protected": false
+    },
+    {
+      "name": "walk/elm-cache",
+      "commit": {
+        "sha": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2"
+      },
+      "protected": false
+    },
+    {
+      "name": "walk/ash-import",
+      "commit": {
+        "sha": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3"
+      },
+      "protected": false
+    },
+    {
+      "name": "walk/stale-spike",
+      "commit": {
+        "sha": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+      },
+      "protected": false
+    }
+  ]
+}

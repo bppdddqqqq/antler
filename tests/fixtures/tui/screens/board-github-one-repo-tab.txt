@@ -1,0 +1,24 @@
+  Overview (0)  [hub-org/repo-one (2)]  repo-one …                                                  
+┏━ hub-org/repo-one 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ PROJ-100 ─────────────────────────────────────╮
+┃▌ PROJ-100      In Progress The first ticket    ┃│PROJ-100  The first ticket                      │
+┃  PROJ-101      Open        The second ticket   ┃│                                                │
+┃                                                ┃│Type      Bug                                   │
+┃                                                ┃│Status    In Progress                           │
+┃                                                ┃│Priority  High                                  │
+┃                                                ┃│Assignee  Ann                                   │
+┃                                                ┃│Reporter  Bo                                    │
+┃                                                ┃│Updated   2026-09-14                            │
+┃                                                ┃│                                                │
+┃                                                ┃│Description                                     │
+┃                                                ┃│What happened                                   │
+┃                                                ┃│  - it broke                                    │
+┃                                                ┃│  - twice                                       │
+┃                                                ┃│                                                │
+┃                                                ┃│Comments (2)                                    │
+┃                                                ┃│Ann · 2026-09-14                                │
+┃                                                ┃│Reproduced on the second run.                   │
+┃                                                ┃│                                                │
+┃                                                ┃│Bo · 2026-09-15                                 │
+┃                                                ┃│Fixed on the branch.                            │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰────────────────────────────────────────────────╯
+  hub-org/repo-one   2 rows, just now   q quit  h/l tab  Enter open  r refresh  a assign me  ? help 

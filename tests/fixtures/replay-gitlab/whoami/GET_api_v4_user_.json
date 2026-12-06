@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v4/user",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 501,
+    "username": "walk-user",
+    "name": "Walk User",
+    "state": "active",
+    "avatar_url": null,
+    "web_url": "https://gitlab.com/walk-user",
+    "email": "walk-user@example.com"
+  }
+}

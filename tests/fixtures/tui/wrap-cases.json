@@ -1,0 +1,278 @@
+[
+ {
+  "why": "short text is one line",
+  "text": "hello",
+  "width": 20,
+  "want": [
+   "hello"
+  ]
+ },
+ {
+  "why": "wraps on a word boundary",
+  "text": "the quick brown fox",
+  "width": 10,
+  "want": [
+   "the quick",
+   "brown fox"
+  ]
+ },
+ {
+  "why": "existing newlines are preserved",
+  "text": "a\nb",
+  "width": 20,
+  "want": [
+   "a",
+   "b"
+  ]
+ },
+ {
+  "why": "a blank line survives -- wiki markup uses them as paragraph breaks",
+  "text": "a\n\nb",
+  "width": 20,
+  "want": [
+   "a",
+   "",
+   "b"
+  ]
+ },
+ {
+  "why": "a word longer than the width is hard broken",
+  "text": "abcdefghij",
+  "width": 4,
+  "want": [
+   "abcd",
+   "efgh",
+   "ij"
+  ]
+ },
+ {
+  "why": "empty text is no lines",
+  "text": "",
+  "width": 10,
+  "want": []
+ },
+ {
+  "why": "a width of zero does not hang",
+  "text": "abc",
+  "width": 0,
+  "want": []
+ },
+ {
+  "why": "a CR never reaches a row; Jira stores CRLF",
+  "text": "short\r\nalso short\r\n",
+  "width": 40,
+  "want": [
+   "short",
+   "also short",
+   ""
+  ]
+ },
+ {
+  "why": "a CRLF blank line still breaks the paragraph",
+  "text": "one\r\n\r\ntwo",
+  "width": 40,
+  "want": [
+   "one",
+   "",
+   "two"
+  ]
+ },
+ {
+  "why": "a lone CR splits the line",
+  "text": "a\rb",
+  "width": 40,
+  "want": [
+   "a",
+   "b"
+  ]
+ },
+ {
+  "why": "a diff line's number column is meaning, not spacing",
+  "text": "+     40  redirect(next)",
+  "width": 60,
+  "want": [
+   "+     40  redirect(next)"
+  ]
+ },
+ {
+  "why": "a line that fits keeps its leading indent",
+  "text": "     done",
+  "width": 60,
+  "want": [
+   "     done"
+  ]
+ },
+ {
+  "why": "a wrapped line carries its indent onto continuations",
+  "text": "    word word word word word word word word word word word word word word word word word word word word ",
+  "width": 24,
+  "want": [
+   "    word word word word",
+   "    word word word word",
+   "    word word word word",
+   "    word word word word",
+   "    word word word word"
+  ]
+ },
+ {
+  "why": "an overlong word is broken within the indent",
+  "text": "  xxxxxxxxxxxxxxxxxxxx",
+  "width": 10,
+  "want": [
+   "  xxxxxxxx",
+   "  xxxxxxxx",
+   "  xxxx"
+  ]
+ },
+ {
+  "why": "an indent wider than the pane does not hang",
+  "text": "                              hello there world",
+  "width": 10,
+  "want": [
+   "hello",
+   "there",
+   "world"
+  ]
+ },
+ {
+  "why": "several wraps in one paragraph",
+  "text": "aaa bbb ccc ddd eee fff",
+  "width": 7,
+  "want": [
+   "aaa bbb",
+   "ccc ddd",
+   "eee fff"
+  ]
+ },
+ {
+  "why": "width of one",
+  "text": "one",
+  "width": 1,
+  "want": [
+   "o",
+   "n",
+   "e"
+  ]
+ },
+ {
+  "why": "indent plus a wrap at a narrow width",
+  "text": "  two words here",
+  "width": 6,
+  "want": [
+   "  two",
+   "  word",
+   "  s",
+   "  here"
+  ]
+ },
+ {
+  "why": "a tab is whitespace to split() but not to len()",
+  "text": "tab\there",
+  "width": 20,
+  "want": [
+   "tab\there"
+  ]
+ },
+ {
+  "why": "trailing whitespace on a line that must wrap",
+  "text": "trailing   ",
+  "width": 5,
+  "want": [
+   "trail",
+   "ing"
+  ]
+ },
+ {
+  "why": "exactly the width",
+  "text": "a b",
+  "width": 3,
+  "want": [
+   "a b"
+  ]
+ },
+ {
+  "why": "one character narrower than it needs",
+  "text": "a b",
+  "width": 2,
+  "want": [
+   "a",
+   "b"
+  ]
+ },
+ {
+  "why": "a URL is hard broken",
+  "text": "http://example.com/a/very/long/path/that/never/ends",
+  "width": 12,
+  "want": [
+   "http://examp",
+   "le.com/a/ver",
+   "y/long/path/",
+   "that/never/e",
+   "nds"
+  ]
+ },
+ {
+  "why": "indent plus a long tail",
+  "text": "   leading and a very long tail that must wrap somewhere",
+  "width": 20,
+  "want": [
+   "   leading and a",
+   "   very long tail",
+   "   that must wrap",
+   "   somewhere"
+  ]
+ },
+ {
+  "why": "consecutive blank lines each survive",
+  "text": "mixed\n\n\nblanks",
+  "width": 10,
+  "want": [
+   "mixed",
+   "",
+   "",
+   "blanks"
+  ]
+ },
+ {
+  "why": "one very long word",
+  "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "width": 7,
+  "want": [
+   "xxxxxxx",
+   "xxxxxxx",
+   "xxxxxxx",
+   "xxxxxxx",
+   "xxxxxxx",
+   "xxxxxxx",
+   "xxxxxxx",
+   "xxxxxxx",
+   "xxxxxxx",
+   "xxxxxxx",
+   "xxxxxxx",
+   "xxxxxxx",
+   "xxxxxxx",
+   "xxxxxxx",
+   "xx"
+  ]
+ },
+ {
+  "why": "multi-byte runes are counted as characters, not bytes",
+  "text": "éééééééééé",
+  "width": 4,
+  "want": [
+   "éééé",
+   "éééé",
+   "éé"
+  ]
+ },
+ {
+  "why": "multi-byte words wrap on their boundaries",
+  "text": "ünïcödé wörds hère",
+  "width": 8,
+  "want": [
+   "ünïcödé",
+   "wörds",
+   "hère"
+  ]
+ }
+]

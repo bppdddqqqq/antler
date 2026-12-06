@@ -1,0 +1,74 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/wiki/rest/api/content/search",
+    "params": {
+      "cql": "space = \"CLD\" ORDER BY lastmodified DESC",
+      "expand": "space,version",
+      "limit": "50"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "results": [
+      {
+        "id": "70001",
+        "type": "page",
+        "status": "current",
+        "title": "Synthetic oak runbook",
+        "space": {
+          "id": 98001,
+          "key": "CLD",
+          "name": "Synthetic cloud space",
+          "type": "global"
+        },
+        "version": {
+          "number": 3,
+          "when": "2026-11-28T10:00:00.000Z",
+          "by": {
+            "accountId": "5f0000000000000000000002",
+            "displayName": "Rowan Fixture"
+          }
+        },
+        "_links": {
+          "webui": "/spaces/CLD/pages/70001"
+        }
+      },
+      {
+        "id": "70002",
+        "type": "page",
+        "status": "current",
+        "title": "Synthetic elm release notes",
+        "space": {
+          "id": 98001,
+          "key": "CLD",
+          "name": "Synthetic cloud space",
+          "type": "global"
+        },
+        "version": {
+          "number": 3,
+          "when": "2026-11-25T10:00:00.000Z",
+          "by": {
+            "accountId": "5f0000000000000000000002",
+            "displayName": "Rowan Fixture"
+          }
+        },
+        "_links": {
+          "webui": "/spaces/CLD/pages/70002"
+        }
+      }
+    ],
+    "start": 0,
+    "limit": 50,
+    "size": 2,
+    "totalSize": 2,
+    "_links": {
+      "base": "https://walk-site.invalid/wiki",
+      "context": "/wiki"
+    }
+  }
+}

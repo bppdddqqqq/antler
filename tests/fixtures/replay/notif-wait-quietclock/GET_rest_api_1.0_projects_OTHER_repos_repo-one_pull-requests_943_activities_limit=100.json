@@ -1,0 +1,66 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/1.0/projects/OTHER/repos/repo-one/pull-requests/943/activities",
+    "params": {
+      "limit": "100"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8",
+    "X-AUSERNAME": "gum.fixture"
+  },
+  "body": {
+    "size": 2,
+    "limit": 100,
+    "isLastPage": true,
+    "values": [
+      {
+        "id": 14227323,
+        "createdDate": 1788947528273,
+        "user": {
+          "name": "gum.fixture",
+          "emailAddress": "dogwood.58@example.invalid",
+          "active": true,
+          "displayName": "Gum Fixture",
+          "id": 348552,
+          "slug": "gum.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/cedar/347"
+              }
+            ]
+          }
+        },
+        "action": "synthetic hazel 687",
+        "draft": true
+      },
+      {
+        "id": 14227315,
+        "createdDate": 1788947522986,
+        "user": {
+          "name": "hazel.fixture",
+          "emailAddress": "ilex.78@example.invalid",
+          "active": true,
+          "displayName": "Alder Fixture",
+          "id": 348552,
+          "slug": "hazel.fixture",
+          "type": "NORMAL",
+          "links": {
+            "self": [
+              {
+                "href": "https://jira.example.invalid/rest/api/2/alder/755"
+              }
+            ]
+          }
+        },
+        "action": "synthetic oak 999"
+      }
+    ],
+    "start": 0
+  }
+}

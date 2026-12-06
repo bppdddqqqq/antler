@@ -1,0 +1,25 @@
+install a pack from a git repository or a downloaded .zip/.tar.gz, after showing
+what it declares
+
+Usage:
+  antler pack add <source> [flags]
+
+Arguments:
+  source   a git URL or path, or a .zip / .tar.gz file
+
+Flags:
+      --ref string      a branch or tag to track (git only; the remote's
+                        default branch otherwise)
+      --sha256 string   the archive's published sha256, checked before
+                        anything is extracted (archive only)
+      --force           replace an installed pack of the same name, or
+                        install an older or equal version of a file pack
+      --yes             install without asking (required when stdin is not
+                        a terminal)
+      --dry-run         validate the pack and show what it declares, and
+                        install nothing
+  -h, --help            help for add
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

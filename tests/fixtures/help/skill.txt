@@ -1,0 +1,17 @@
+generate the organisation-tier skill from a profile
+
+Usage:
+  antler skill [flags]
+  antler skill [command]
+
+Available Commands:
+  emit          write an organisation's SKILL.md from its profile
+
+Flags:
+  -h, --help   help for skill
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text
+
+Use "antler skill [command] --help" for more information about a command.

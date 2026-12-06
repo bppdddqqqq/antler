@@ -1,0 +1,103 @@
+{
+  "sections": [
+    {
+      "title": "Overview",
+      "role": "overview",
+      "limit": 0,
+      "from": "",
+      "issues": {
+        "project": "",
+        "mine": false,
+        "assignee": "",
+        "sprint": false,
+        "jql": ""
+      },
+      "code": {
+        "repos": null,
+        "state": "",
+        "mine": false,
+        "reviewer": "",
+        "reviewerMine": false
+      },
+      "wiki": {
+        "space": "",
+        "cql": ""
+      }
+    },
+    {
+      "title": "public/antler",
+      "role": "issues",
+      "limit": 0,
+      "from": "public",
+      "issues": {
+        "project": "public/antler",
+        "mine": false,
+        "assignee": "",
+        "sprint": false,
+        "jql": ""
+      },
+      "code": {
+        "repos": null,
+        "state": "",
+        "mine": false,
+        "reviewer": "",
+        "reviewerMine": false
+      },
+      "wiki": {
+        "space": "",
+        "cql": ""
+      }
+    },
+    {
+      "title": "Mainline",
+      "role": "issues",
+      "limit": 0,
+      "from": "",
+      "issues": {
+        "project": "",
+        "mine": true,
+        "assignee": "",
+        "sprint": false,
+        "jql": ""
+      },
+      "code": {
+        "repos": null,
+        "state": "",
+        "mine": false,
+        "reviewer": "",
+        "reviewerMine": false
+      },
+      "wiki": {
+        "space": "",
+        "cql": ""
+      }
+    },
+    {
+      "title": "Public reports",
+      "role": "issues",
+      "limit": 0,
+      "from": "public",
+      "issues": {
+        "project": "",
+        "mine": false,
+        "assignee": "",
+        "sprint": false,
+        "jql": ""
+      },
+      "code": {
+        "repos": null,
+        "state": "",
+        "mine": false,
+        "reviewer": "",
+        "reviewerMine": false
+      },
+      "wiki": {
+        "space": "",
+        "cql": ""
+      }
+    }
+  ],
+  "orgs": [
+    "public"
+  ]
+}

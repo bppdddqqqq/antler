@@ -1,0 +1,17 @@
+ask a server, without signing in, which product and deployment answers at an
+address
+
+Usage:
+  antler setup detect <product> [address] [flags]
+
+Arguments:
+  product   jira, confluence, github, gitlab or bitbucket
+  address   the server's address, a URL or a link into it; github.com and
+            gitlab.com when left out for github and gitlab
+
+Flags:
+  -h, --help   help for detect
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

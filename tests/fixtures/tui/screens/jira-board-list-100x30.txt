@@ -1,0 +1,30 @@
+  Overview  [Board One (13)]                                                                        
+ Board One · Sprint 7 ends 2026-11-20                                                               
+┏━ Board One 13 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ SYN-5 ────────────────────────────────────────╮
+┃  To Do (4)                                     ┃│pull request: PROJ/repo-one #12 Do the card     │
+┃  SYN-1    3    Pat Sample                  Sum…┃│1/2 ✓ · CI passed                               │
+┃  SYN-2         Sam Other                   Sum…┃│                                                │
+┃  SYN-3         unassigned                  Sum…┃│SYN-5  Summary of SYN-5                         │
+┃  SYN-4         Pat Sample                  Sum…┃│                                                │
+┃  In Progress (2)                               ┃│Type      Story                                 │
+┃▌ SYN-5         Pat Sample     #12          Sum…┃│Status    In Progress                           │
+┃  SYN-6         Sam Other                   Sum…┃│Assignee  Pat Sample                            │
+┃  Done (7)                                      ┃│                                                │
+┃  SYN-7         Sam Other                   Sum…┃│Description                                     │
+┃  SYN-8         Sam Other                   Sum…┃│The card's description.                         │
+┃  SYN-9         Sam Other                   Sum…┃│                                                │
+┃  SYN-10        Sam Other                   Sum…┃│                                                │
+┃  SYN-11        Sam Other                   Sum…┃│                                                │
+┃  SYN-12        Sam Other                   Sum…┃│                                                │
+┃  SYN-13        Sam Other                   Sum…┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰────────────────────────────────────────────────╯
+  Board One   13 cards, just now   q quit  Enter open  Tab pane  h/l tab  r refresh  ? help         

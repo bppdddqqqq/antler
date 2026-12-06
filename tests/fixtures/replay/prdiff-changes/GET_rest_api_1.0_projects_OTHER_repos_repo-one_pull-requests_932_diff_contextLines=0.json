@@ -1,0 +1,94 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/1.0/projects/OTHER/repos/repo-one/pull-requests/932/diff",
+    "params": {
+      "contextLines": "0"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8",
+    "X-AUSERNAME": "gum.fixture"
+  },
+  "body": {
+    "fromHash": "synthetic0000",
+    "toHash": "synthetic1111",
+    "contextLines": 0,
+    "whitespace": "SHOW",
+    "diffs": [
+      {
+        "source": {
+          "toString": "generated/api/synthetic-alder.ts"
+        },
+        "destination": {
+          "toString": "generated/api/synthetic-alder.ts"
+        },
+        "hunks": [
+          {
+            "sourceLine": 10,
+            "sourceSpan": 0,
+            "destinationLine": 10,
+            "destinationSpan": 2,
+            "segments": [
+              {
+                "type": "ADDED",
+                "lines": [
+                  {
+                    "source": 10,
+                    "destination": 10,
+                    "line": "synthetic added 0"
+                  },
+                  {
+                    "source": 10,
+                    "destination": 11,
+                    "line": "synthetic added 1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "truncated": false,
+        "lineComments": []
+      },
+      {
+        "source": {
+          "toString": "generated/api/synthetic-birch.ts"
+        },
+        "destination": {
+          "toString": "generated/api/synthetic-birch.ts"
+        },
+        "hunks": [
+          {
+            "sourceLine": 10,
+            "sourceSpan": 0,
+            "destinationLine": 10,
+            "destinationSpan": 2,
+            "segments": [
+              {
+                "type": "ADDED",
+                "lines": [
+                  {
+                    "source": 10,
+                    "destination": 10,
+                    "line": "synthetic added 0"
+                  },
+                  {
+                    "source": 10,
+                    "destination": 11,
+                    "line": "synthetic added 1"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "truncated": false,
+        "lineComments": []
+      }
+    ],
+    "truncated": true
+  }
+}

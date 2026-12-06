@@ -1,0 +1,18 @@
+fetch a git pack's tracked branch or tag, show what changed, and swap it in
+after asking
+
+Usage:
+  antler pack update [name] [flags]
+
+Arguments:
+  name   the installed pack to update; every git pack when left out
+
+Flags:
+      --yes       update without asking (required when stdin is not a terminal)
+      --dry-run   fetch into a scratch copy and show what would change,
+                  and swap nothing
+  -h, --help      help for update
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

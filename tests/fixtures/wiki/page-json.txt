@@ -1,0 +1,10 @@
+{
+  "id": "synthetic kauri 230",
+  "title": "Synthetic gum body line one.\r\nSecond line, 83 chars in the original.\r\nThird line.",
+  "space": {
+    "key": "synthetic ilex 573",
+    "name": "larch.fixture"
+  },
+  "version": 8,
+  "body": "Synthetic birch body line one.\nSecond line, 9468 chars in the original.\nThird line."
+}

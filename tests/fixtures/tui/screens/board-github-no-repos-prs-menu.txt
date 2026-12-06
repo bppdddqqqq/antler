@@ -1,0 +1,24 @@
+ [Overview]   +1 notes (?)                                                                          
+┏━ Bitbucket ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ No repository ────────────────────────────────╮
+┃▌ No repository configured                      ┃│This organisation's code host is configured, but│
+┃  Repos in the project                          ┃│no repository of it is, so there are no pull    │
+┃                                                ┃│requests or branches to list. Add one with:     │
+┃                                                ┃│                                                │
+┃                                                ┃│antler config set github.repos '["owner/repo"]' │
+┃                                                ┃│                                                │
+┃                                                ┃│then start antler tui again. Enter puts the     │
+┃                                                ┃│command on the status line, where y copies it.  │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰────────────────────────────────────────────────╯
+  Overview › Bitbucket   2 rows   q quit  Enter open  Esc back  Tab pane  h/l tab  r refresh  ? help

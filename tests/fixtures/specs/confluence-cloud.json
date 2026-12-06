@@ -1,0 +1,535 @@
+{
+ "detail": {},
+ "paths": {
+  "/admin-key": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/app/properties": [
+   "GET"
+  ],
+  "/app/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/attachments": [
+   "GET"
+  ],
+  "/attachments/{attachment-id}/properties": [
+   "GET",
+   "POST"
+  ],
+  "/attachments/{attachment-id}/properties/{property-id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/attachments/{attachment-id}/versions/{version-number}": [
+   "GET"
+  ],
+  "/attachments/{id}": [
+   "DELETE",
+   "GET"
+  ],
+  "/attachments/{id}/footer-comments": [
+   "GET"
+  ],
+  "/attachments/{id}/labels": [
+   "GET"
+  ],
+  "/attachments/{id}/operations": [
+   "GET"
+  ],
+  "/attachments/{id}/thumbnail/download": [
+   "GET"
+  ],
+  "/attachments/{id}/versions": [
+   "GET"
+  ],
+  "/blogposts": [
+   "GET",
+   "POST"
+  ],
+  "/blogposts/{blogpost-id}/properties": [
+   "GET",
+   "POST"
+  ],
+  "/blogposts/{blogpost-id}/properties/{property-id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/blogposts/{blogpost-id}/versions/{version-number}": [
+   "GET"
+  ],
+  "/blogposts/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/blogposts/{id}/attachments": [
+   "GET"
+  ],
+  "/blogposts/{id}/classification-level": [
+   "GET",
+   "PUT"
+  ],
+  "/blogposts/{id}/classification-level/reset": [
+   "POST"
+  ],
+  "/blogposts/{id}/custom-content": [
+   "GET"
+  ],
+  "/blogposts/{id}/footer-comments": [
+   "GET"
+  ],
+  "/blogposts/{id}/inline-comments": [
+   "GET"
+  ],
+  "/blogposts/{id}/labels": [
+   "GET"
+  ],
+  "/blogposts/{id}/likes/count": [
+   "GET"
+  ],
+  "/blogposts/{id}/likes/users": [
+   "GET"
+  ],
+  "/blogposts/{id}/operations": [
+   "GET"
+  ],
+  "/blogposts/{id}/redact": [
+   "POST"
+  ],
+  "/blogposts/{id}/versions": [
+   "GET"
+  ],
+  "/classification-levels": [
+   "GET"
+  ],
+  "/comments/{comment-id}/properties": [
+   "GET",
+   "POST"
+  ],
+  "/comments/{comment-id}/properties/{property-id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/content/convert-ids-to-types": [
+   "POST"
+  ],
+  "/custom-content": [
+   "GET",
+   "POST"
+  ],
+  "/custom-content/{custom-content-id}/properties": [
+   "GET",
+   "POST"
+  ],
+  "/custom-content/{custom-content-id}/properties/{property-id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/custom-content/{custom-content-id}/versions": [
+   "GET"
+  ],
+  "/custom-content/{custom-content-id}/versions/{version-number}": [
+   "GET"
+  ],
+  "/custom-content/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/custom-content/{id}/attachments": [
+   "GET"
+  ],
+  "/custom-content/{id}/children": [
+   "GET"
+  ],
+  "/custom-content/{id}/footer-comments": [
+   "GET"
+  ],
+  "/custom-content/{id}/labels": [
+   "GET"
+  ],
+  "/custom-content/{id}/operations": [
+   "GET"
+  ],
+  "/data-policies/metadata": [
+   "GET"
+  ],
+  "/data-policies/spaces": [
+   "GET"
+  ],
+  "/databases": [
+   "POST"
+  ],
+  "/databases/{database-id}/properties/{property-id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/databases/{id}": [
+   "DELETE",
+   "GET"
+  ],
+  "/databases/{id}/ancestors": [
+   "GET"
+  ],
+  "/databases/{id}/classification-level": [
+   "GET",
+   "PUT"
+  ],
+  "/databases/{id}/classification-level/reset": [
+   "POST"
+  ],
+  "/databases/{id}/descendants": [
+   "GET"
+  ],
+  "/databases/{id}/direct-children": [
+   "GET"
+  ],
+  "/databases/{id}/operations": [
+   "GET"
+  ],
+  "/databases/{id}/properties": [
+   "GET",
+   "POST"
+  ],
+  "/embeds": [
+   "POST"
+  ],
+  "/embeds/{embed-id}/properties/{property-id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/embeds/{id}": [
+   "DELETE",
+   "GET"
+  ],
+  "/embeds/{id}/ancestors": [
+   "GET"
+  ],
+  "/embeds/{id}/descendants": [
+   "GET"
+  ],
+  "/embeds/{id}/direct-children": [
+   "GET"
+  ],
+  "/embeds/{id}/operations": [
+   "GET"
+  ],
+  "/embeds/{id}/properties": [
+   "GET",
+   "POST"
+  ],
+  "/folders": [
+   "POST"
+  ],
+  "/folders/{folder-id}/properties/{property-id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/folders/{id}": [
+   "DELETE",
+   "GET"
+  ],
+  "/folders/{id}/ancestors": [
+   "GET"
+  ],
+  "/folders/{id}/descendants": [
+   "GET"
+  ],
+  "/folders/{id}/direct-children": [
+   "GET"
+  ],
+  "/folders/{id}/operations": [
+   "GET"
+  ],
+  "/folders/{id}/properties": [
+   "GET",
+   "POST"
+  ],
+  "/footer-comments": [
+   "GET",
+   "POST"
+  ],
+  "/footer-comments/{comment-id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/footer-comments/{id}/children": [
+   "GET"
+  ],
+  "/footer-comments/{id}/likes/count": [
+   "GET"
+  ],
+  "/footer-comments/{id}/likes/users": [
+   "GET"
+  ],
+  "/footer-comments/{id}/operations": [
+   "GET"
+  ],
+  "/footer-comments/{id}/versions": [
+   "GET"
+  ],
+  "/footer-comments/{id}/versions/{version-number}": [
+   "GET"
+  ],
+  "/inline-comments": [
+   "GET",
+   "POST"
+  ],
+  "/inline-comments/{comment-id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/inline-comments/{id}/children": [
+   "GET"
+  ],
+  "/inline-comments/{id}/likes/count": [
+   "GET"
+  ],
+  "/inline-comments/{id}/likes/users": [
+   "GET"
+  ],
+  "/inline-comments/{id}/operations": [
+   "GET"
+  ],
+  "/inline-comments/{id}/versions": [
+   "GET"
+  ],
+  "/inline-comments/{id}/versions/{version-number}": [
+   "GET"
+  ],
+  "/labels": [
+   "GET"
+  ],
+  "/labels/{id}/attachments": [
+   "GET"
+  ],
+  "/labels/{id}/blogposts": [
+   "GET"
+  ],
+  "/labels/{id}/pages": [
+   "GET"
+  ],
+  "/pages": [
+   "GET",
+   "POST"
+  ],
+  "/pages/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/pages/{id}/ancestors": [
+   "GET"
+  ],
+  "/pages/{id}/attachments": [
+   "GET"
+  ],
+  "/pages/{id}/children": [
+   "GET"
+  ],
+  "/pages/{id}/classification-level": [
+   "GET",
+   "PUT"
+  ],
+  "/pages/{id}/classification-level/reset": [
+   "POST"
+  ],
+  "/pages/{id}/custom-content": [
+   "GET"
+  ],
+  "/pages/{id}/descendants": [
+   "GET"
+  ],
+  "/pages/{id}/direct-children": [
+   "GET"
+  ],
+  "/pages/{id}/footer-comments": [
+   "GET"
+  ],
+  "/pages/{id}/inline-comments": [
+   "GET"
+  ],
+  "/pages/{id}/labels": [
+   "GET"
+  ],
+  "/pages/{id}/likes/count": [
+   "GET"
+  ],
+  "/pages/{id}/likes/users": [
+   "GET"
+  ],
+  "/pages/{id}/operations": [
+   "GET"
+  ],
+  "/pages/{id}/redact": [
+   "POST"
+  ],
+  "/pages/{id}/title": [
+   "PUT"
+  ],
+  "/pages/{id}/versions": [
+   "GET"
+  ],
+  "/pages/{page-id}/properties": [
+   "GET",
+   "POST"
+  ],
+  "/pages/{page-id}/properties/{property-id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/pages/{page-id}/versions/{version-number}": [
+   "GET"
+  ],
+  "/space-permissions": [
+   "GET"
+  ],
+  "/space-permissions/transition/access-removals": [
+   "POST"
+  ],
+  "/space-permissions/transition/combinations": [
+   "GET",
+   "POST"
+  ],
+  "/space-permissions/transition/role-assignments": [
+   "POST"
+  ],
+  "/space-permissions/transition/tasks/{taskId}": [
+   "GET"
+  ],
+  "/space-role-mode": [
+   "GET"
+  ],
+  "/space-roles": [
+   "GET",
+   "POST"
+  ],
+  "/space-roles/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/spaces": [
+   "GET",
+   "POST"
+  ],
+  "/spaces/{id}": [
+   "GET"
+  ],
+  "/spaces/{id}/blogposts": [
+   "GET"
+  ],
+  "/spaces/{id}/classification-level/default": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/spaces/{id}/content/labels": [
+   "GET"
+  ],
+  "/spaces/{id}/custom-content": [
+   "GET"
+  ],
+  "/spaces/{id}/labels": [
+   "GET"
+  ],
+  "/spaces/{id}/operations": [
+   "GET"
+  ],
+  "/spaces/{id}/pages": [
+   "GET"
+  ],
+  "/spaces/{id}/permissions": [
+   "GET"
+  ],
+  "/spaces/{id}/role-assignments": [
+   "GET",
+   "POST"
+  ],
+  "/spaces/{space-id}/properties": [
+   "GET",
+   "POST"
+  ],
+  "/spaces/{space-id}/properties/{property-id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/tasks": [
+   "GET"
+  ],
+  "/tasks/{id}": [
+   "GET",
+   "PUT"
+  ],
+  "/user/access/check-access-by-email": [
+   "POST"
+  ],
+  "/user/access/invite-by-email": [
+   "POST"
+  ],
+  "/users-bulk": [
+   "POST"
+  ],
+  "/whiteboards": [
+   "POST"
+  ],
+  "/whiteboards/{id}": [
+   "DELETE",
+   "GET"
+  ],
+  "/whiteboards/{id}/ancestors": [
+   "GET"
+  ],
+  "/whiteboards/{id}/classification-level": [
+   "GET",
+   "PUT"
+  ],
+  "/whiteboards/{id}/classification-level/reset": [
+   "POST"
+  ],
+  "/whiteboards/{id}/descendants": [
+   "GET"
+  ],
+  "/whiteboards/{id}/direct-children": [
+   "GET"
+  ],
+  "/whiteboards/{id}/operations": [
+   "GET"
+  ],
+  "/whiteboards/{id}/properties": [
+   "GET",
+   "POST"
+  ],
+  "/whiteboards/{whiteboard-id}/properties/{property-id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ]
+ },
+ "provenance": {
+  "fetched": "2026-09-21",
+  "note": "Pruned by dev/fetch-spec.py. Tier 1 (paths+methods) is complete; tier 2 (detail) covers the prefixes the adapters call. Presence here is weak evidence and absence is none: see D9.",
+  "servers": [
+   "https://{your-domain}/wiki/api/v2"
+  ],
+  "source": "https://dac-static.atlassian.com/cloud/confluence/openapi-v2.v3.json",
+  "title": "The Confluence Cloud REST API v2",
+  "version": "2.0.0"
+ }
+}

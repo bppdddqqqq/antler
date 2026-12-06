@@ -1,0 +1,19 @@
+install a field-mapping fragment so this machine resolves those names
+
+Usage:
+  antler fields import <path> [flags]
+
+Arguments:
+  path   the fragment to import, as written by antler fields export
+
+Flags:
+      --force   replace a profile of the same name
+  -h, --help    help for import
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

@@ -1,0 +1,24 @@
+  Mine (2)   Review …  [Assigned to me (!)]   not shown: Runbooks (? says why)  
+┏━ Assigned to me ━━━━━━━━━━━━━━━━━━━━━┓╭──────────────────────────────────────╮
+┃▌   error: Is the VPN up?             ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+  Is the VPN up?                                                                
+  Assigned to me   read failed   ! error  Enter open  a assign me  ? help       

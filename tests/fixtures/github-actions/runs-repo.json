@@ -1,0 +1,256 @@
+{
+  "total_count": 7,
+  "workflow_runs": [
+    {
+      "id": 801,
+      "name": "CI",
+      "head_branch": "main",
+      "head_sha": "4f2e8c1d9a7b6e5f3c2d1a0b9e8f7d6c5b4a3e2d",
+      "path": ".github/workflows/ci.yml",
+      "run_number": 301,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 161335,
+      "run_attempt": 1,
+      "url": "https://api.github.invalid/repos/octo-org/repo-one/actions/runs/801",
+      "html_url": "https://github.invalid/octo-org/repo-one/actions/runs/801",
+      "pull_requests": [],
+      "created_at": "2026-11-17T10:00:00Z",
+      "updated_at": "2026-11-17T10:04:00Z",
+      "run_started_at": "2026-11-17T10:00:10Z",
+      "actor": {
+        "login": "octocat",
+        "id": 583231
+      },
+      "triggering_actor": {
+        "login": "octocat",
+        "id": 583231
+      },
+      "head_repository": {
+        "name": "repo-one",
+        "full_name": "octo-org/repo-one"
+      },
+      "repository": {
+        "name": "repo-one",
+        "full_name": "octo-org/repo-one"
+      }
+    },
+    {
+      "id": 800,
+      "name": "CI",
+      "head_branch": "dev",
+      "head_sha": "4f2e8c1d9a7b6e5f3c2d1a0b9e8f7d6c5b4a3e2d",
+      "path": ".github/workflows/ci.yml",
+      "run_number": 300,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 161335,
+      "run_attempt": 1,
+      "url": "https://api.github.invalid/repos/octo-org/repo-one/actions/runs/800",
+      "html_url": "https://github.invalid/octo-org/repo-one/actions/runs/800",
+      "pull_requests": [],
+      "created_at": "2026-11-17T10:00:00Z",
+      "updated_at": "2026-11-17T10:04:00Z",
+      "run_started_at": "2026-11-17T10:00:10Z",
+      "actor": {
+        "login": "octocat",
+        "id": 583231
+      },
+      "triggering_actor": {
+        "login": "octocat",
+        "id": 583231
+      },
+      "head_repository": {
+        "name": "repo-one",
+        "full_name": "octo-org/repo-one"
+      },
+      "repository": {
+        "name": "repo-one",
+        "full_name": "octo-org/repo-one"
+      }
+    },
+    {
+      "id": 799,
+      "name": "CI",
+      "head_branch": "main",
+      "head_sha": "4f2e8c1d9a7b6e5f3c2d1a0b9e8f7d6c5b4a3e2d",
+      "path": ".github/workflows/ci.yml",
+      "run_number": 299,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "failure",
+      "workflow_id": 161335,
+      "run_attempt": 1,
+      "url": "https://api.github.invalid/repos/octo-org/repo-one/actions/runs/799",
+      "html_url": "https://github.invalid/octo-org/repo-one/actions/runs/799",
+      "pull_requests": [],
+      "created_at": "2026-11-17T10:00:00Z",
+      "updated_at": "2026-11-17T10:04:00Z",
+      "run_started_at": "2026-11-17T10:00:10Z",
+      "actor": {
+        "login": "octocat",
+        "id": 583231
+      },
+      "triggering_actor": {
+        "login": "octocat",
+        "id": 583231
+      },
+      "head_repository": {
+        "name": "repo-one",
+        "full_name": "octo-org/repo-one"
+      },
+      "repository": {
+        "name": "repo-one",
+        "full_name": "octo-org/repo-one"
+      }
+    },
+    {
+      "id": 798,
+      "name": "CI",
+      "head_branch": "feature/KEY-1-x",
+      "head_sha": "4f2e8c1d9a7b6e5f3c2d1a0b9e8f7d6c5b4a3e2d",
+      "path": ".github/workflows/ci.yml",
+      "run_number": 298,
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 161335,
+      "run_attempt": 1,
+      "url": "https://api.github.invalid/repos/octo-org/repo-one/actions/runs/798",
+      "html_url": "https://github.invalid/octo-org/repo-one/actions/runs/798",
+      "pull_requests": [
+        {
+          "id": 934812,
+          "number": 12,
+          "url": "https://api.github.invalid/repos/octo-org/repo-one/pulls/12"
+        }
+      ],
+      "created_at": "2026-11-17T10:00:00Z",
+      "updated_at": "2026-11-17T10:04:00Z",
+      "run_started_at": "2026-11-17T10:00:10Z",
+      "actor": {
+        "login": "octocat",
+        "id": 583231
+      },
+      "triggering_actor": {
+        "login": "octocat",
+        "id": 583231
+      },
+      "head_repository": {
+        "name": "repo-one",
+        "full_name": "octo-org/repo-one"
+      },
+      "repository": {
+        "name": "repo-one",
+        "full_name": "octo-org/repo-one"
+      }
+    },
+    {
+      "id": 797,
+      "name": "LINT",
+      "head_branch": "main",
+      "head_sha": "4f2e8c1d9a7b6e5f3c2d1a0b9e8f7d6c5b4a3e2d",
+      "path": ".github/workflows/lint.yml",
+      "run_number": 297,
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 161336,
+      "run_attempt": 1,
+      "url": "https://api.github.invalid/repos/octo-org/repo-one/actions/runs/797",
+      "html_url": "https://github.invalid/octo-org/repo-one/actions/runs/797",
+      "pull_requests": [],
+      "created_at": "2026-11-17T10:00:00Z",
+      "updated_at": "2026-11-17T10:04:00Z",
+      "run_started_at": "2026-11-17T10:00:10Z",
+      "actor": {
+        "login": "octocat",
+        "id": 583231
+      },
+      "triggering_actor": {
+        "login": "octocat",
+        "id": 583231
+      },
+      "head_repository": {
+        "name": "repo-one",
+        "full_name": "octo-org/repo-one"
+      },
+      "repository": {
+        "name": "repo-one",
+        "full_name": "octo-org/repo-one"
+      }
+    },
+    {
+      "id": 796,
+      "name": "CI",
+      "head_branch": "main",
+      "head_sha": "4f2e8c1d9a7b6e5f3c2d1a0b9e8f7d6c5b4a3e2d",
+      "path": ".github/workflows/ci.yml",
+      "run_number": 296,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 161335,
+      "run_attempt": 1,
+      "url": "https://api.github.invalid/repos/octo-org/repo-one/actions/runs/796",
+      "html_url": "https://github.invalid/octo-org/repo-one/actions/runs/796",
+      "pull_requests": [],
+      "created_at": "2026-11-17T10:00:00Z",
+      "updated_at": "2026-11-17T10:04:00Z",
+      "run_started_at": "2026-11-17T10:00:10Z",
+      "actor": {
+        "login": "octocat",
+        "id": 583231
+      },
+      "triggering_actor": {
+        "login": "octocat",
+        "id": 583231
+      },
+      "head_repository": {
+        "name": "repo-one",
+        "full_name": "someone/repo-one"
+      },
+      "repository": {
+        "name": "repo-one",
+        "full_name": "octo-org/repo-one"
+      }
+    },
+    {
+      "id": 795,
+      "name": "CI",
+      "head_branch": "dev",
+      "head_sha": "4f2e8c1d9a7b6e5f3c2d1a0b9e8f7d6c5b4a3e2d",
+      "path": ".github/workflows/ci.yml",
+      "run_number": 295,
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 161335,
+      "run_attempt": 1,
+      "url": "https://api.github.invalid/repos/octo-org/repo-one/actions/runs/795",
+      "html_url": "https://github.invalid/octo-org/repo-one/actions/runs/795",
+      "pull_requests": [],
+      "created_at": "2026-11-17T10:00:00Z",
+      "updated_at": "2026-11-17T10:04:00Z",
+      "run_started_at": "2026-11-17T10:00:10Z",
+      "actor": {
+        "login": "octocat",
+        "id": 583231
+      },
+      "triggering_actor": {
+        "login": "octocat",
+        "id": 583231
+      },
+      "head_repository": {
+        "name": "repo-one",
+        "full_name": "octo-org/repo-one"
+      },
+      "repository": {
+        "name": "repo-one",
+        "full_name": "octo-org/repo-one"
+      }
+    }
+  ]
+}

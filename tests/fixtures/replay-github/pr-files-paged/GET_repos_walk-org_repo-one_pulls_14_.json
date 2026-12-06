@@ -1,0 +1,47 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/repos/walk-org/repo-one/pulls/14",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "url": "https://api.github.com/repos/walk-org/repo-one/pulls/14",
+    "html_url": "https://github.com/walk-org/repo-one/pull/14",
+    "number": 14,
+    "state": "open",
+    "title": "Synthetic birch sweep across the importer",
+    "body": "Synthetic birch body line one.",
+    "user": {
+      "login": "walk-user",
+      "id": 1001,
+      "type": "User",
+      "url": "https://api.github.com/users/walk-user",
+      "html_url": "https://github.com/walk-user",
+      "name": "Walk User"
+    },
+    "draft": false,
+    "merged_at": null,
+    "requested_reviewers": [],
+    "head": {
+      "ref": "walk/birch-sweep",
+      "sha": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5",
+      "label": "walk-org:walk/birch-sweep"
+    },
+    "base": {
+      "ref": "main",
+      "sha": "0000000000000000000000000000000000000001",
+      "label": "walk-org:main"
+    },
+    "created_at": "2026-11-21T10:00:00Z",
+    "updated_at": "2026-11-25T12:00:00Z",
+    "mergeable": true,
+    "merged": false,
+    "mergeable_state": "clean",
+    "changed_files": 130
+  }
+}

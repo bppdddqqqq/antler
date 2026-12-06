@@ -1,0 +1,32 @@
+{
+  "provenance": "synthetic: the field list was served from antler's own cache during the measurement, so it was not recorded; reduced to the one field a board reads",
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/2/field",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8"
+  },
+  "body": [
+    {
+      "id": "customfield_10002",
+      "name": "Story Points",
+      "custom": true,
+      "orderable": true,
+      "navigable": true,
+      "searchable": true,
+      "clauseNames": [
+        "cf[10002]",
+        "Story Points"
+      ],
+      "schema": {
+        "type": "number",
+        "custom": "com.atlassian.jira.plugin.system.customfieldtypes:float",
+        "customId": 10002
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 2, "name": "noproject-example",
+  "description": "Placeholder profile whose organisation declares no default Jira project, the shape an organisation compounding several internal projects has.",
+  "sources": {
+    "example-issues": {
+      "kind": "jira",
+      "host": "jira.example",
+      "credentialKey": "example-jira-pat"
+    }
+  },
+  "organisations": {
+    "example": {
+      "roles": { "issues": "example-issues" },
+      "defaults": { "jira": { "fields": {} } }
+    }
+  },
+  "projects": {
+    "noproject-example": { "organisation": "example", "roots": ["/nowhere/noproject-example"] }
+  }
+}

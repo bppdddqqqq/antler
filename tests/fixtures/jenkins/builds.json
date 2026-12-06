@@ -1,0 +1,4 @@
+{"_class":"org.jenkinsci.plugins.workflow.job.WorkflowJob","builds":[
+ {"_class":"org.jenkinsci.plugins.workflow.job.WorkflowRun","number":4,"result":null,"building":true,"timestamp":1760000100000,"duration":0,"url":"https://ci.example.invalid/job/team-folder/job/repo-one.pullrequests/job/PR-854/4/","actions":[{"_class":"hudson.model.CauseAction","causes":[{"shortDescription":"Branch indexing"}]}]},
+ {"_class":"org.jenkinsci.plugins.workflow.job.WorkflowRun","number":3,"result":"FAILURE","building":false,"timestamp":1760000000000,"duration":61000,"url":"https://ci.example.invalid/job/team-folder/job/repo-one.pullrequests/job/PR-854/3/","actions":[]}
+]}

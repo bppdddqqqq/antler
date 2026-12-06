@@ -1,0 +1,36 @@
+WRITE: create an issue
+
+Usage:
+  antler issue create [flags]
+
+Flags:
+      --yes                      skip the confirmation prompt (required
+                                 non-interactively)
+      --dry-run                  print the request that would be sent, and
+                                 send nothing
+  -t, --type string              issue type name, e.g. Defect (required on
+                                 Jira)
+  -s, --summary string           (required)
+  -d, --description string       '-' reads stdin
+      --project string           a Jira project key, a GitLab project path
+                                 or a GitHub owner/repo (default: from config)
+      --parent string            parent issue: a Jira sub-task's (required
+                                 for sub-task types) or epic's, a GitHub
+                                 sub-issue's, or a GitLab child task's
+      --assignee string          username, e.g. pat.sample
+      --labels string            comma-separated
+      --related-to stringArray   link the new issue to an existing one;
+                                 repeatable
+      --link-type string         link type used by --related-to (default
+                                 "Relates")
+      --field stringArray        <fieldId>=<value> for anything else,
+                                 incl. custom fields; repeatable
+  -h, --help                     help for create
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

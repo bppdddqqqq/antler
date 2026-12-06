@@ -1,0 +1,24 @@
+  Overview  [Site PRs (2)]                                                                          
+┏━ Site PRs 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ #823 ─────────────────────────────────────────╮
+┃▌ #823   open     review Fix the thing          ┃│#823  Fix the thing                             │
+┃  #812   draft    draft  Tidy the other thing   ┃│                                                │
+┃                                                ┃│Branch   feature/x → master                     │
+┃                                                ┃│Author   Pat Sample                             │
+┃                                                ┃│State    open                                   │
+┃                                                ┃│Reviews  0/1 approved                           │
+┃                                                ┃│                                                │
+┃                                                ┃│Reviewers (1)                                   │
+┃                                                ┃│  unapproved  Pat Sample                        │
+┃                                                ┃│                                                │
+┃                                                ┃│Description                                     │
+┃                                                ┃│(none)                                          │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰────────────────────────────────────────────────╯
+  Site PRs   2 rows, just now   q quit  h/l tab  Enter open  0 menu  r refresh  ? help              

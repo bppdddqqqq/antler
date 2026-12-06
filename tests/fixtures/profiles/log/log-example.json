@@ -1,0 +1,20 @@
+{
+  "schema": 2, "name": "log-example",
+  "description": "Placeholder profile for the log characterisation goldens.",
+  "sources": {
+    "example-issues": { "kind": "jira", "host": "jira.example", "credentialKey": "example-jira-pat" },
+    "example-code": { "kind": "bitbucket", "host": "code.example", "credentialKey": "example-bitbucket-pat" }
+  },
+  "organisations": {
+    "example": {
+      "roles": { "issues": "example-issues", "code": "example-code" },
+      "defaults": {
+        "jira": { "project": "OTHER", "fields": {} },
+        "bitbucket": { "project": "OTHER", "repos": ["repo-one", "repo-two"] }
+      }
+    }
+  },
+  "projects": {
+    "log-example": { "organisation": "example", "roots": ["/nowhere/log-example"] }
+  }
+}

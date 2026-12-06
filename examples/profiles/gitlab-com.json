@@ -1,0 +1,29 @@
+{
+  "schema": "3.7",
+  "name": "gitlab",
+  "confidential": false,
+  "description": "gitlab.com for code, issues and the wiki: an example to start from. After antler profile import, edit the installed copy (antler profile list says where): replace \"your-group/your-project\" under defaults.gitlab.repos with the full path of the project you work in, subgroups included, and add one entry per project; all three roles read that one list. Then store a token under \"gitlab-token\" with antler auth setup. Select it with --for gitlab, or set \"defaultOrganisation\": \"gitlab\" in ~/.config/antler/config.json once a second organisation is installed.",
+  "sources": {
+    "gitlab-com": {
+      "kind": "gitlab",
+      "host": "gitlab.com",
+      "credentialKey": "gitlab-token",
+      "contract": "gitlab-saas-v4",
+      "public": true
+    }
+  },
+  "organisations": {
+    "gitlab": {
+      "roles": {
+        "issues": "gitlab-com",
+        "code": "gitlab-com",
+        "wiki": "gitlab-com"
+      },
+      "defaults": {
+        "gitlab": {
+          "repos": ["your-group/your-project"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+[
+ {
+  "method": "GET",
+  "path": "/rest/api/2/myself",
+  "query": null,
+  "body": null,
+  "want": "GET_rest_api_2_myself_.json"
+ },
+ {
+  "method": "POST",
+  "path": "/rest/api/2/search",
+  "query": null,
+  "body": {
+   "jql": "project = PROJ ORDER BY updated DESC",
+   "maxResults": 5,
+   "fields": [
+    "summary",
+    "status"
+   ]
+  },
+  "want": "POST_rest_api_2_search_b65098572207398ef.json"
+ },
+ {
+  "method": "POST",
+  "path": "/rest/api/2/search",
+  "query": null,
+  "body": {
+   "jql": "assignee = currentUser()",
+   "maxResults": 5,
+   "fields": [
+    "summary",
+    "status"
+   ]
+  },
+  "want": "POST_rest_api_2_search_b0fcf8d09d1f1b92f.json"
+ },
+ {
+  "method": "GET",
+  "path": "/rest/api/user/current",
+  "query": null,
+  "body": null,
+  "want": "GET_rest_api_user_current_.json"
+ },
+ {
+  "method": "GET",
+  "path": "/rest/api/1.0/projects",
+  "query": {
+   "limit": 1
+  },
+  "body": null,
+  "want": "GET_rest_api_1.0_projects_limit=1.json"
+ },
+ {
+  "method": "GET",
+  "path": "/a/b",
+  "query": {
+   "b": 2,
+   "a": 1
+  },
+  "body": null,
+  "want": "GET_a_b_a=1&b=2.json"
+ },
+ {
+  "method": "GET",
+  "path": "/rest/api/2/issue/PROJ-1",
+  "query": {
+   "fields": "summary,status,issuetype,priority,assignee,reporter,labels,components,fixVersions,description,issuelinks,subtasks,attachment,created,updated,parent,watches,votes,customfield_10007"
+  },
+  "body": null,
+  "want": "GET_rest_api_2_issue_PROJ-1_ee9926f5a349fe75.json"
+ }
+]

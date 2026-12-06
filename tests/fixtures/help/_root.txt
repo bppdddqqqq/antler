@@ -1,0 +1,74 @@
+Your tickets, pull requests and wiki pages, from the terminal.
+
+Acting for: example -- see antler context
+
+Usage:
+  antler [flags]
+  antler [command]
+
+Everyday:
+  status            where things stand, across every role this organisation
+                    fills
+  log               what changed since you last looked (my issues, my PRs,
+                    watched)
+  mine (assigned)   issues assigned to me
+  show              show one entity of any kind, by ref
+  tui               browse issues, pull requests and wiki pages in a terminal UI
+
+Issues:
+  issue             fetch an issue
+  issues            issues in a project, by sprint or assignee
+  board             read Jira boards: their columns, sprint and cards
+
+Pull requests:
+  pr                fetch a pull request
+  comment           resolve and reopen review comment threads
+  branches          list branches across the remembered repos
+  repos             list the repositories in the code host's project, group or
+                    owner
+  reviewers         list reviewer candidates for a repo, with their config tags
+                    and login state
+  users             search the Bitbucket directory for a login
+
+Wiki:
+  page              fetch a wiki page by id or title
+  spaces            list the wiki's spaces
+  cql               search Confluence by CQL or words (Confluence only)
+
+CI:
+  ci                read jobs, builds, logs and job parameters from the
+                    continuous-integration server, and start, rebuild or stop a
+                    build
+
+Setup and configuration:
+  setup             connect antler to your Jira, Confluence, GitHub, GitLab or
+                    Bitbucket, a question at a time
+  auth              manage the credentials antler authenticates with
+  profile           install, inspect and remove organisation profiles
+  pack              install, update and remove packs of organisation profiles
+                    and skills
+  config            show or create the user config file
+  context           show which project, organisation and sources are active, and
+                    why
+  whoami            check every credential and show the active configuration
+
+Agents:
+  mcp               serve antler's read commands as MCP tools over stdio
+  skill             generate the organisation-tier skill from a profile
+
+Other:
+  completion        print the shell completion script for bash, zsh or fish
+  fields            move a deployment's custom-field name-to-id map between
+                    machines
+
+Flags:
+      --version         print the version
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)
+      --for string      act on this project or organisation (see: antler
+                        context)
+  -h, --help            help for antler
+
+Use "antler [command] --help" for more information about a command.

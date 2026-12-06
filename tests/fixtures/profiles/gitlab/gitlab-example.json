@@ -1,0 +1,31 @@
+{
+  "schema": 2, "name": "gitlab-example",
+  "description": "Placeholder profile for the GitLab three-role tests.",
+  "sources": {
+    "example-gitlab": {
+      "kind": "gitlab",
+      "host": "gitlab.example",
+      "credentialKey": "example-gitlab-pat"
+    }
+  },
+  "organisations": {
+    "example": {
+      "roles": {
+        "issues": "example-gitlab",
+        "code": "example-gitlab",
+        "wiki": "example-gitlab"
+      },
+      "defaults": {
+        "gitlab": {
+          "repos": [
+            "acme/widgets",
+            "acme/group/sub/gadgets"
+          ]
+        }
+      }
+    }
+  },
+  "projects": {
+    "gitlab-example": { "organisation": "example", "roots": ["/nowhere/gitlab-example"] }
+  }
+}

@@ -1,0 +1,40 @@
+WRITE: comment on a pull request
+
+Usage:
+  antler pr comment <id> [flags]
+
+Arguments:
+  id   a pull request id; or a <source>:<repo>#<id> ref
+
+Flags:
+      --project string        the project: a Bitbucket project key, a
+                              GitHub owner or a GitLab group (default:
+                              from config)
+      --repo stringArray      repo slug; repeatable. Default: remembered
+                              repos from config
+      --yes                   skip the confirmation prompt (required
+                              non-interactively)
+      --dry-run               print the request that would be sent, and
+                              send nothing
+  -m, --message string        comment text; '-' reads stdin (required)
+  -f, --file string           anchor to this file (needs --line)
+  -l, --line int              line number, as shown by antler pr diff <id>
+                              --file
+      --line-type string      which side of the diff the line is on (one
+                              of: ADDED, REMOVED, CONTEXT) (default "ADDED")
+      --line-to int           last line of a ranged comment; --line is the
+                              first
+      --line-to-type string   type of --line-to, when it differs from
+                              --line-type (one of: ADDED, REMOVED, CONTEXT)
+      --reply string          reply to this comment id instead of starting
+                              a thread
+      --blocker               mark the comment as a blocker
+  -h, --help                  help for comment
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

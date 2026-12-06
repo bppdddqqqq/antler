@@ -1,0 +1,101 @@
+{
+  "changed": [
+    {
+      "key": "example-issues:OTHER-1783",
+      "kind": "jira",
+      "label": "OTHER-1783",
+      "title": "Synthetic oak body line one.\r\nSecond line, 61 chars in the original.\r\nThird line.",
+      "detail": "In Progress",
+      "updated": "2026-09-09T10:35:05.000Z",
+      "url": "https://jira.example/browse/OTHER-1783",
+      "change": "NEW"
+    },
+    {
+      "key": "example-code:OTHER/repo-one#932",
+      "kind": "pr",
+      "label": "PR #932",
+      "title": "Synthetic elm body line one.\r\nSecond line, 71 chars in the original.\r\nThird line.",
+      "detail": "repo-one · 0/8 approved",
+      "updated": "2026-09-09T09:23:01.102Z",
+      "url": "https://code.example/projects/OTHER/repos/repo-one/pull-requests/932",
+      "ball": "them",
+      "who": "reviewers",
+      "ref": "repo-one/932",
+      "change": "NEW"
+    },
+    {
+      "key": "example-code:OTHER/repo-two#112",
+      "kind": "pr",
+      "label": "PR #112",
+      "title": "Synthetic juniper body line one.\r\nSecond line, 96 chars in the original.\r\nThird line.",
+      "detail": "repo-two · 0/4 approved",
+      "updated": "2026-09-08T14:06:01.110Z",
+      "url": "https://code.example/projects/OTHER/repos/repo-two/pull-requests/112",
+      "ball": "me",
+      "who": "fir.fixture",
+      "ref": "repo-two/112",
+      "change": "NEW"
+    },
+    {
+      "key": "example-issues:PROJ-432",
+      "kind": "jira",
+      "label": "PROJ-432",
+      "title": "Synthetic maple body line one.\r\nSecond line, 119 chars in the original.\r\nThird line.",
+      "detail": "In External Fixing",
+      "updated": "2026-09-08T08:33:52.000Z",
+      "url": "https://jira.example/browse/PROJ-432",
+      "change": "NEW"
+    },
+    {
+      "key": "example-issues:PROJ-455",
+      "kind": "jira",
+      "label": "PROJ-455",
+      "title": "synthetic kauri 370",
+      "detail": "In External Fixing",
+      "updated": "2026-09-07T15:26:19.000Z",
+      "url": "https://jira.example/browse/PROJ-455",
+      "change": "NEW"
+    },
+    {
+      "key": "example-code:OTHER/repo-one#936",
+      "kind": "pr",
+      "label": "PR #936",
+      "title": "Synthetic fir body line one.\r\nSecond line, 82 chars in the original.\r\nThird line.",
+      "detail": "repo-one · 0/10 approved",
+      "updated": "2026-09-07T13:25:14.853Z",
+      "url": "https://code.example/projects/OTHER/repos/repo-one/pull-requests/936",
+      "ball": "me",
+      "who": "cedar.fixture",
+      "ref": "repo-one/936",
+      "change": "NEW"
+    },
+    {
+      "key": "example-issues:OTHER-1788",
+      "kind": "jira",
+      "label": "OTHER-1788",
+      "title": "Synthetic birch body line one.\r\nSecond line, 73 chars in the original.\r\nThird line.",
+      "detail": "To Do",
+      "updated": "2026-09-07T09:22:25.000Z",
+      "url": "https://jira.example/browse/OTHER-1788",
+      "change": "NEW"
+    },
+    {
+      "key": "example-issues:PROJ-448",
+      "kind": "jira",
+      "label": "PROJ-448",
+      "title": "Synthetic elm body line one.\r\nSecond line, 80 chars in the original.\r\nThird line.",
+      "detail": "In External Fixing",
+      "updated": "2026-09-04T16:59:50.000Z",
+      "url": "https://jira.example/browse/PROJ-448",
+      "change": "NEW"
+    }
+  ],
+  "waiting": [],
+  "in_scope": 8,
+  "watching": [],
+  "state": "<STATE>",
+  "stale_hours": {
+    "them": 48.0,
+    "me": 24.0
+  }
+}

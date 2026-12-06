@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "antler": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/.claude-plugin/antler-mcp"
+    }
+  }
+}

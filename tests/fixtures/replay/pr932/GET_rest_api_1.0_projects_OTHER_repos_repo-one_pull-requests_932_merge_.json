@@ -1,0 +1,24 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/1.0/projects/OTHER/repos/repo-one/pull-requests/932/merge",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8",
+    "X-AUSERNAME": "gum.fixture"
+  },
+  "body": {
+    "canMerge": false,
+    "conflicted": false,
+    "outcome": "synthetic juniper 619",
+    "vetoes": [
+      {
+        "summaryMessage": "synthetic birch 341",
+        "detailedMessage": "Synthetic oak body line one.\r\nSecond line, 70 chars in the original.\r\nThird line."
+      }
+    ]
+  }
+}

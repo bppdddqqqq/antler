@@ -1,0 +1,13 @@
+{
+  "name": "antler",
+  "owner": {
+    "name": "bppdddqqqq"
+  },
+  "description": "Antler: the antler command, its skills, and its write guard.",
+  "plugins": [
+    {
+      "name": "antler",
+      "source": "./"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+remove an installed pack, its profiles and its plugins, after asking
+
+Usage:
+  antler pack remove <name> [flags]
+
+Arguments:
+  name   the installed pack's name, as antler pack list prints it
+
+Flags:
+      --yes       remove without asking (required when stdin is not a terminal)
+      --dry-run   show what would be removed, and remove nothing
+  -h, --help      help for remove
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

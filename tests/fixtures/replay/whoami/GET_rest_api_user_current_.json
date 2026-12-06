@@ -1,0 +1,34 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/user/current",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "x-ausername": "nutmeg.fixture",
+    "content-type": "application/json"
+  },
+  "body": {
+    "email": "nutmeg.53@example.invalid",
+    "type": "known",
+    "username": "hazel.fixture",
+    "userKey": "synthetic fir 905",
+    "profilePicture": {
+      "path": "synthetic maple 817",
+      "width": 48,
+      "height": 48,
+      "isDefault": true
+    },
+    "displayName": "Cedar Fixture",
+    "_links": {
+      "base": "synthetic dogwood 583",
+      "context": "synthetic dogwood 313",
+      "self": "https://jira.example.invalid/rest/api/2/birch/206"
+    },
+    "_expandable": {
+      "status": ""
+    }
+  }
+}

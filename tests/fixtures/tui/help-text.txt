@@ -1,0 +1,62 @@
+? or Esc closes this help, and q quits. h and l switch sections (the tabs); ← and → go back and in, as Esc and Enter do; j and k, or ↓ and ↑, move.
+On the tab row (2) is a count, (2!) one kept from before a refresh that failed, … not fetched yet and (!) a failure; ‹ and › say there are more tabs that way.
+
+Moving around:
+  j down       move down
+  k up         move up
+  enter right  drill in
+  d            the diff of a PR
+  esc left     back one screen
+  h            previous section
+  l            next section
+  g            top of the list
+  G            bottom of the list
+  ctrl+d       half page down
+  ctrl+u       half page up
+  tab          switch pane or widget
+  shift+tab    previous pane or widget
+  0            the system menu
+  1            Issues
+  2            the code host
+  3            the wiki
+
+Finding things:
+  /            search list or pane
+  n            next match
+  N            previous match
+  f            pick an assignee
+  F            a board's quick filter
+
+This screen:
+  r            refresh this screen
+  R            refresh everything
+  s            next PR state or sort
+  o            open in a browser
+  y            copy the row's antler command
+  Y            copy the row's URL
+  i            copy the row's PR number or key
+  V            range-select diff lines
+  p            hide or show the detail
+  b            board: columns or list
+  ?            this help
+  !            the last error, in full
+  q            quit
+  t            the command listing an issue's moves
+
+Writing (pull requests):
+  v            approve
+  X            needs work
+  u            withdraw your review
+  c            comment or reply
+  e            edit title and body
+  m            merge
+  W            mark a draft ready
+  x            decline
+  C            create from a branch
+
+Writing (issues):
+  I            create an issue
+  a            assign to yourself
+
+Every write says what it will do before it sends anything, and r there shows the exact request antler would send: y to confirm, or type yes for a merge, decline or create. Esc or Ctrl+C cancels.
+antler tui --read-only turns all of it off.

@@ -1,0 +1,1516 @@
+{
+ "detail": {
+  "/rest/api/accessmode": {
+   "GET": []
+  },
+  "/rest/api/admin/group": {
+   "POST": []
+  },
+  "/rest/api/admin/group/{groupName}": {
+   "DELETE": [
+    "groupName"
+   ]
+  },
+  "/rest/api/admin/space/personal/{username}": {
+   "POST": [
+    "username"
+   ]
+  },
+  "/rest/api/admin/user": {
+   "POST": []
+  },
+  "/rest/api/admin/user/{username}": {
+   "DELETE": [
+    "username"
+   ],
+   "PUT": [
+    "username"
+   ]
+  },
+  "/rest/api/admin/user/{username}/disable": {
+   "PUT": [
+    "username"
+   ]
+  },
+  "/rest/api/admin/user/{username}/enable": {
+   "PUT": [
+    "username"
+   ]
+  },
+  "/rest/api/admin/user/{username}/password": {
+   "POST": [
+    "username"
+   ]
+  },
+  "/rest/api/admin/users/list/active": {
+   "GET": [
+    "expand",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/audit": {
+   "GET": []
+  },
+  "/rest/api/backup-restore/backup/site": {
+   "POST": []
+  },
+  "/rest/api/backup-restore/backup/space": {
+   "POST": []
+  },
+  "/rest/api/backup-restore/jobs": {
+   "GET": [
+    "fromDate",
+    "jobOperation",
+    "jobScope",
+    "jobStates",
+    "limit",
+    "owner",
+    "spaceKey",
+    "toDate"
+   ]
+  },
+  "/rest/api/backup-restore/jobs/clear-queue": {
+   "PUT": []
+  },
+  "/rest/api/backup-restore/jobs/{jobId}": {
+   "GET": [
+    "jobId"
+   ]
+  },
+  "/rest/api/backup-restore/jobs/{jobId}/cancel": {
+   "PUT": [
+    "jobId"
+   ]
+  },
+  "/rest/api/backup-restore/jobs/{jobId}/download": {
+   "GET": [
+    "jobId"
+   ]
+  },
+  "/rest/api/backup-restore/restore/files": {
+   "GET": [
+    "jobScope"
+   ]
+  },
+  "/rest/api/backup-restore/restore/site": {
+   "POST": []
+  },
+  "/rest/api/backup-restore/restore/site/upload": {
+   "POST": []
+  },
+  "/rest/api/backup-restore/restore/space": {
+   "POST": []
+  },
+  "/rest/api/backup-restore/restore/space/upload": {
+   "POST": []
+  },
+  "/rest/api/cluster/nodes": {
+   "GET": [
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/color-scheme": {
+   "GET": [],
+   "PUT": []
+  },
+  "/rest/api/color-scheme/default": {
+   "GET": []
+  },
+  "/rest/api/color-scheme/reset": {
+   "PUT": []
+  },
+  "/rest/api/content": {
+   "GET": [
+    "expand",
+    "ids",
+    "limit",
+    "postingDay",
+    "spaceKey",
+    "start",
+    "status",
+    "title",
+    "type",
+    "xoauth_requestor_id"
+   ],
+   "POST": [
+    "expand",
+    "status"
+   ]
+  },
+  "/rest/api/content/blueprint/instance/{draftId}": {
+   "POST": [
+    "draftId",
+    "expand",
+    "status"
+   ],
+   "PUT": [
+    "draftId",
+    "expand",
+    "status"
+   ]
+  },
+  "/rest/api/content/bulk/page/delete": {
+   "POST": []
+  },
+  "/rest/api/content/bulk/page/delete/deletableDescendantCounts": {
+   "POST": []
+  },
+  "/rest/api/content/bulk/page/delete/limits": {
+   "GET": []
+  },
+  "/rest/api/content/bulk/page/delete/preview": {
+   "POST": []
+  },
+  "/rest/api/content/bulk/page/space/{spaceKey}/root": {
+   "GET": [
+    "cursor",
+    "limit",
+    "spaceKey"
+   ]
+  },
+  "/rest/api/content/bulk/page/{pageId}/children": {
+   "GET": [
+    "cursor",
+    "limit",
+    "pageId"
+   ]
+  },
+  "/rest/api/content/scan": {
+   "GET": [
+    "cursor",
+    "expand",
+    "limit",
+    "spaceKey",
+    "status",
+    "type"
+   ]
+  },
+  "/rest/api/content/search": {
+   "GET": [
+    "cql",
+    "cqlcontext",
+    "expand",
+    "limit",
+    "start",
+    "xoauth_requestor_id"
+   ]
+  },
+  "/rest/api/content/{contentId}": {
+   "PUT": [
+    "asyncReconciliation",
+    "conflictPolicy",
+    "contentId",
+    "status"
+   ]
+  },
+  "/rest/api/content/{contentId}/watchers": {
+   "GET": [
+    "contentId",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/content/{id}": {
+   "DELETE": [
+    "id",
+    "status"
+   ],
+   "GET": [
+    "expand",
+    "id",
+    "status",
+    "version",
+    "xoauth_requestor_id"
+   ]
+  },
+  "/rest/api/content/{id}/child": {
+   "GET": [
+    "expand",
+    "id",
+    "limit",
+    "parentVersion",
+    "start"
+   ]
+  },
+  "/rest/api/content/{id}/child/attachment": {
+   "GET": [
+    "expand",
+    "filename",
+    "id",
+    "limit",
+    "mediaType",
+    "start"
+   ],
+   "POST": [
+    "allowDuplicated",
+    "expand",
+    "id",
+    "status"
+   ]
+  },
+  "/rest/api/content/{id}/child/attachment/{attachmentId}": {
+   "DELETE": [
+    "attachmentId",
+    "id"
+   ],
+   "PUT": [
+    "attachmentId",
+    "id"
+   ]
+  },
+  "/rest/api/content/{id}/child/attachment/{attachmentId}/data": {
+   "POST": [
+    "attachmentId",
+    "id"
+   ]
+  },
+  "/rest/api/content/{id}/child/attachment/{attachmentId}/extractedtext": {
+   "GET": [
+    "attachmentId",
+    "id",
+    "limit"
+   ]
+  },
+  "/rest/api/content/{id}/child/attachment/{attachmentId}/move": {
+   "POST": [
+    "attachmentId",
+    "id",
+    "newContentId",
+    "newName"
+   ]
+  },
+  "/rest/api/content/{id}/child/attachment/{attachmentId}/version/{version}": {
+   "DELETE": [
+    "attachmentId",
+    "id",
+    "version"
+   ]
+  },
+  "/rest/api/content/{id}/child/comment": {
+   "GET": [
+    "depth",
+    "expand",
+    "id",
+    "limit",
+    "location",
+    "parentVersion",
+    "start"
+   ]
+  },
+  "/rest/api/content/{id}/child/{type}": {
+   "GET": [
+    "expand",
+    "id",
+    "limit",
+    "parentVersion",
+    "start",
+    "type"
+   ]
+  },
+  "/rest/api/content/{id}/descendant": {
+   "GET": [
+    "expand",
+    "id"
+   ]
+  },
+  "/rest/api/content/{id}/descendant/page/count": {
+   "GET": [
+    "id"
+   ]
+  },
+  "/rest/api/content/{id}/descendant/{type}": {
+   "GET": [
+    "expand",
+    "id",
+    "limit",
+    "start",
+    "type"
+   ]
+  },
+  "/rest/api/content/{id}/history": {
+   "GET": [
+    "expand",
+    "id"
+   ]
+  },
+  "/rest/api/content/{id}/history/{version}/macro/hash/{hash}": {
+   "GET": [
+    "hash",
+    "id",
+    "version"
+   ]
+  },
+  "/rest/api/content/{id}/history/{version}/macro/id/{macroId}": {
+   "GET": [
+    "id",
+    "macroId",
+    "version"
+   ]
+  },
+  "/rest/api/content/{id}/label": {
+   "DELETE": [
+    "id",
+    "name"
+   ],
+   "GET": [
+    "id",
+    "limit",
+    "prefix",
+    "start"
+   ],
+   "POST": [
+    "id"
+   ]
+  },
+  "/rest/api/content/{id}/label/{label}": {
+   "DELETE": [
+    "id",
+    "label"
+   ]
+  },
+  "/rest/api/content/{id}/property": {
+   "GET": [
+    "expand",
+    "id",
+    "limit",
+    "start"
+   ],
+   "POST": [
+    "id"
+   ]
+  },
+  "/rest/api/content/{id}/property/{key}": {
+   "DELETE": [
+    "id",
+    "key"
+   ],
+   "GET": [
+    "expand",
+    "id",
+    "key",
+    "limit"
+   ],
+   "POST": [
+    "id",
+    "key"
+   ],
+   "PUT": [
+    "expand",
+    "id",
+    "key"
+   ]
+  },
+  "/rest/api/content/{id}/restriction": {
+   "PUT": [
+    "expand",
+    "id",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/content/{id}/restriction/byOperation": {
+   "GET": [
+    "expand",
+    "id"
+   ]
+  },
+  "/rest/api/content/{id}/restriction/byOperation/{operationKey}": {
+   "GET": [
+    "expand",
+    "id",
+    "limit",
+    "operationKey",
+    "start"
+   ]
+  },
+  "/rest/api/content/{id}/restriction/relevantViewRestrictions": {
+   "GET": [
+    "expand",
+    "id",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/content/{id}/version/{versionNumber}": {
+   "DELETE": [
+    "id",
+    "versionNumber"
+   ]
+  },
+  "/rest/api/contentbody/convert/{to}": {
+   "POST": [
+    "expand",
+    "to"
+   ]
+  },
+  "/rest/api/group": {
+   "GET": [
+    "expand",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/group/groupancestor": {
+   "GET": [
+    "groupName",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/group/groupmember": {
+   "GET": [
+    "expand",
+    "groupName",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/group/groupparent": {
+   "GET": [
+    "expand",
+    "groupName",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/group/info": {
+   "GET": [
+    "expand",
+    "groupName"
+   ]
+  },
+  "/rest/api/group/member": {
+   "GET": [
+    "expand",
+    "groupName",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/group/{groupName}": {
+   "GET": [
+    "expand",
+    "groupName"
+   ]
+  },
+  "/rest/api/group/{groupName}/groupancestor": {
+   "GET": [
+    "groupName",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/group/{groupName}/groupmember": {
+   "GET": [
+    "expand",
+    "groupName",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/group/{groupName}/groupparent": {
+   "GET": [
+    "expand",
+    "groupName",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/group/{groupName}/member": {
+   "GET": [
+    "expand",
+    "groupName",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/index/reindex": {
+   "GET": [],
+   "POST": [
+    "option",
+    "spaceKey"
+   ]
+  },
+  "/rest/api/index/resetjob": {
+   "PUT": []
+  },
+  "/rest/api/index/unindex": {
+   "POST": []
+  },
+  "/rest/api/instance-metrics": {
+   "GET": []
+  },
+  "/rest/api/label/labels": {
+   "GET": [
+    "labelName",
+    "limit",
+    "namespace",
+    "owner",
+    "spaceKey",
+    "start"
+   ]
+  },
+  "/rest/api/label/popular": {
+   "GET": [
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/label/recent": {
+   "GET": [
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/label/{labelName}/related": {
+   "GET": [
+    "labelName",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/longtask": {
+   "GET": [
+    "expand",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/longtask/{id}": {
+   "GET": [
+    "expand",
+    "id"
+   ]
+  },
+  "/rest/api/permissions": {
+   "GET": [],
+   "PUT": []
+  },
+  "/rest/api/permissions/anonymous": {
+   "GET": []
+  },
+  "/rest/api/permissions/anonymous/grant": {
+   "PUT": []
+  },
+  "/rest/api/permissions/anonymous/revoke": {
+   "PUT": []
+  },
+  "/rest/api/permissions/group/{groupName}": {
+   "GET": [
+    "groupName"
+   ]
+  },
+  "/rest/api/permissions/group/{groupName}/grant": {
+   "PUT": [
+    "groupName"
+   ]
+  },
+  "/rest/api/permissions/group/{groupName}/revoke": {
+   "PUT": [
+    "groupName"
+   ]
+  },
+  "/rest/api/permissions/unlicensed": {
+   "GET": []
+  },
+  "/rest/api/permissions/unlicensed/grant": {
+   "PUT": []
+  },
+  "/rest/api/permissions/unlicensed/revoke": {
+   "PUT": []
+  },
+  "/rest/api/permissions/user/{user}": {
+   "GET": [
+    "user"
+   ]
+  },
+  "/rest/api/permissions/user/{user}/grant": {
+   "PUT": [
+    "user"
+   ]
+  },
+  "/rest/api/permissions/user/{user}/revoke": {
+   "PUT": [
+    "user"
+   ]
+  },
+  "/rest/api/search": {
+   "GET": [
+    "cql",
+    "cqlcontext",
+    "excerpt",
+    "expand",
+    "includeArchivedSpaces",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/server-information": {
+   "GET": []
+  },
+  "/rest/api/space": {
+   "GET": [
+    "contentLabel",
+    "expand",
+    "favourite",
+    "hasRetentionPolicy",
+    "label",
+    "limit",
+    "spaceId",
+    "spaceIds",
+    "spaceKey",
+    "spaceKeySingle",
+    "spaceKeys",
+    "start",
+    "status",
+    "type",
+    "xoauth_requestor_id"
+   ],
+   "POST": []
+  },
+  "/rest/api/space/_private": {
+   "POST": []
+  },
+  "/rest/api/space/personal": {
+   "POST": []
+  },
+  "/rest/api/space/{spaceKey}": {
+   "DELETE": [
+    "spaceKey"
+   ],
+   "GET": [
+    "expand",
+    "spaceKey",
+    "xoauth_requestor_id"
+   ],
+   "PUT": [
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/archive": {
+   "PUT": [
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/category/{categoryName}": {
+   "DELETE": [
+    "categoryName",
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/category/{labelName}": {
+   "POST": [
+    "labelName",
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/color-scheme": {
+   "GET": [
+    "spaceKey"
+   ],
+   "PUT": [
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/color-scheme/reset": {
+   "PUT": [
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/color-scheme/type": {
+   "GET": [
+    "spaceKey"
+   ],
+   "PUT": [
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/content": {
+   "GET": [
+    "depth",
+    "expand",
+    "limit",
+    "spaceKey",
+    "start"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/content/{type}": {
+   "GET": [
+    "depth",
+    "expand",
+    "limit",
+    "spaceKey",
+    "start",
+    "type"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/labels": {
+   "GET": [
+    "limit",
+    "spaceKey",
+    "start"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/labels/popular": {
+   "GET": [
+    "limit",
+    "spaceKey",
+    "start"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/labels/recent": {
+   "GET": [
+    "limit",
+    "spaceKey",
+    "start"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/labels/{labelName}/related": {
+   "GET": [
+    "labelName",
+    "limit",
+    "spaceKey",
+    "start"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/permissions": {
+   "GET": [
+    "spaceKey"
+   ],
+   "POST": [
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/permissions/anonymous": {
+   "GET": [
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/permissions/anonymous/grant": {
+   "PUT": [
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/permissions/anonymous/revoke": {
+   "PUT": [
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/permissions/group/{groupName}": {
+   "GET": [
+    "groupName",
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/permissions/group/{groupName}/grant": {
+   "PUT": [
+    "groupName",
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/permissions/group/{groupName}/revoke": {
+   "PUT": [
+    "groupName",
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/permissions/user/{userKey}": {
+   "GET": [
+    "spaceKey",
+    "userKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/permissions/user/{userKey}/grant": {
+   "PUT": [
+    "spaceKey",
+    "userKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/permissions/user/{userKey}/revoke": {
+   "PUT": [
+    "spaceKey",
+    "userKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/property": {
+   "GET": [
+    "expand",
+    "limit",
+    "spaceKey",
+    "start"
+   ],
+   "POST": [
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/property/{key}": {
+   "DELETE": [
+    "key",
+    "spaceKey"
+   ],
+   "GET": [
+    "expand",
+    "key",
+    "limit",
+    "spaceKey",
+    "start"
+   ],
+   "POST": [
+    "key",
+    "spaceKey"
+   ],
+   "PUT": [
+    "key",
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/restore": {
+   "PUT": [
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/trash": {
+   "DELETE": [
+    "spaceKey"
+   ],
+   "GET": [
+    "cursor",
+    "expand",
+    "limit",
+    "spaceKey"
+   ]
+  },
+  "/rest/api/space/{spaceKey}/watchers": {
+   "GET": [
+    "limit",
+    "spaceKey",
+    "start"
+   ]
+  },
+  "/rest/api/user": {
+   "GET": [
+    "expand",
+    "key",
+    "username"
+   ]
+  },
+  "/rest/api/user/anonymous": {
+   "GET": [
+    "expand"
+   ]
+  },
+  "/rest/api/user/current": {
+   "GET": [
+    "expand"
+   ],
+   "PUT": []
+  },
+  "/rest/api/user/current/password": {
+   "POST": []
+  },
+  "/rest/api/user/list": {
+   "GET": [
+    "expand",
+    "limit",
+    "start"
+   ]
+  },
+  "/rest/api/user/memberof": {
+   "GET": [
+    "expand",
+    "key",
+    "limit",
+    "start",
+    "username"
+   ]
+  },
+  "/rest/api/user/settings": {
+   "PUT": []
+  },
+  "/rest/api/user/watch/content/{contentId}": {
+   "DELETE": [
+    "contentId",
+    "key",
+    "username"
+   ],
+   "GET": [
+    "contentId",
+    "key",
+    "username"
+   ],
+   "POST": [
+    "contentId",
+    "key",
+    "username"
+   ]
+  },
+  "/rest/api/user/watch/space/{spaceKey}": {
+   "DELETE": [
+    "contentType",
+    "key",
+    "spaceKey",
+    "username"
+   ],
+   "GET": [
+    "contentType",
+    "key",
+    "spaceKey",
+    "username"
+   ],
+   "POST": [
+    "contentType",
+    "key",
+    "spaceKey",
+    "username"
+   ]
+  },
+  "/rest/api/user/{username}/group/{groupName}": {
+   "DELETE": [
+    "groupName",
+    "username"
+   ],
+   "PUT": [
+    "groupName",
+    "username"
+   ]
+  },
+  "/rest/api/webhooks": {
+   "GET": [
+    "event",
+    "limit",
+    "start",
+    "statistics"
+   ],
+   "POST": []
+  },
+  "/rest/api/webhooks/test": {
+   "POST": [
+    "url"
+   ]
+  },
+  "/rest/api/webhooks/{webhookId}": {
+   "DELETE": [
+    "webhookId"
+   ],
+   "GET": [
+    "statistics",
+    "webhookId"
+   ],
+   "PUT": [
+    "webhookId"
+   ]
+  },
+  "/rest/api/webhooks/{webhookId}/latest": {
+   "GET": [
+    "event",
+    "outcome",
+    "outcomes",
+    "webhookId"
+   ]
+  },
+  "/rest/api/webhooks/{webhookId}/statistics": {
+   "GET": [
+    "event",
+    "webhookId"
+   ]
+  },
+  "/rest/api/webhooks/{webhookId}/statistics/summary": {
+   "GET": [
+    "webhookId"
+   ]
+  }
+ },
+ "paths": {
+  "/rest/api/accessmode": [
+   "GET"
+  ],
+  "/rest/api/admin/group": [
+   "POST"
+  ],
+  "/rest/api/admin/group/{groupName}": [
+   "DELETE"
+  ],
+  "/rest/api/admin/space/personal/{username}": [
+   "POST"
+  ],
+  "/rest/api/admin/user": [
+   "POST"
+  ],
+  "/rest/api/admin/user/{username}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/admin/user/{username}/disable": [
+   "PUT"
+  ],
+  "/rest/api/admin/user/{username}/enable": [
+   "PUT"
+  ],
+  "/rest/api/admin/user/{username}/password": [
+   "POST"
+  ],
+  "/rest/api/admin/users/list/active": [
+   "GET"
+  ],
+  "/rest/api/audit": [
+   "GET"
+  ],
+  "/rest/api/backup-restore/backup/site": [
+   "POST"
+  ],
+  "/rest/api/backup-restore/backup/space": [
+   "POST"
+  ],
+  "/rest/api/backup-restore/jobs": [
+   "GET"
+  ],
+  "/rest/api/backup-restore/jobs/clear-queue": [
+   "PUT"
+  ],
+  "/rest/api/backup-restore/jobs/{jobId}": [
+   "GET"
+  ],
+  "/rest/api/backup-restore/jobs/{jobId}/cancel": [
+   "PUT"
+  ],
+  "/rest/api/backup-restore/jobs/{jobId}/download": [
+   "GET"
+  ],
+  "/rest/api/backup-restore/restore/files": [
+   "GET"
+  ],
+  "/rest/api/backup-restore/restore/site": [
+   "POST"
+  ],
+  "/rest/api/backup-restore/restore/site/upload": [
+   "POST"
+  ],
+  "/rest/api/backup-restore/restore/space": [
+   "POST"
+  ],
+  "/rest/api/backup-restore/restore/space/upload": [
+   "POST"
+  ],
+  "/rest/api/cluster/nodes": [
+   "GET"
+  ],
+  "/rest/api/color-scheme": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/color-scheme/default": [
+   "GET"
+  ],
+  "/rest/api/color-scheme/reset": [
+   "PUT"
+  ],
+  "/rest/api/content": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/content/blueprint/instance/{draftId}": [
+   "POST",
+   "PUT"
+  ],
+  "/rest/api/content/bulk/page/delete": [
+   "POST"
+  ],
+  "/rest/api/content/bulk/page/delete/deletableDescendantCounts": [
+   "POST"
+  ],
+  "/rest/api/content/bulk/page/delete/limits": [
+   "GET"
+  ],
+  "/rest/api/content/bulk/page/delete/preview": [
+   "POST"
+  ],
+  "/rest/api/content/bulk/page/space/{spaceKey}/root": [
+   "GET"
+  ],
+  "/rest/api/content/bulk/page/{pageId}/children": [
+   "GET"
+  ],
+  "/rest/api/content/scan": [
+   "GET"
+  ],
+  "/rest/api/content/search": [
+   "GET"
+  ],
+  "/rest/api/content/{contentId}": [
+   "PUT"
+  ],
+  "/rest/api/content/{contentId}/watchers": [
+   "GET"
+  ],
+  "/rest/api/content/{id}": [
+   "DELETE",
+   "GET"
+  ],
+  "/rest/api/content/{id}/child": [
+   "GET"
+  ],
+  "/rest/api/content/{id}/child/attachment": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/content/{id}/child/attachment/{attachmentId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/content/{id}/child/attachment/{attachmentId}/data": [
+   "POST"
+  ],
+  "/rest/api/content/{id}/child/attachment/{attachmentId}/extractedtext": [
+   "GET"
+  ],
+  "/rest/api/content/{id}/child/attachment/{attachmentId}/move": [
+   "POST"
+  ],
+  "/rest/api/content/{id}/child/attachment/{attachmentId}/version/{version}": [
+   "DELETE"
+  ],
+  "/rest/api/content/{id}/child/comment": [
+   "GET"
+  ],
+  "/rest/api/content/{id}/child/{type}": [
+   "GET"
+  ],
+  "/rest/api/content/{id}/descendant": [
+   "GET"
+  ],
+  "/rest/api/content/{id}/descendant/page/count": [
+   "GET"
+  ],
+  "/rest/api/content/{id}/descendant/{type}": [
+   "GET"
+  ],
+  "/rest/api/content/{id}/history": [
+   "GET"
+  ],
+  "/rest/api/content/{id}/history/{version}/macro/hash/{hash}": [
+   "GET"
+  ],
+  "/rest/api/content/{id}/history/{version}/macro/id/{macroId}": [
+   "GET"
+  ],
+  "/rest/api/content/{id}/label": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/rest/api/content/{id}/label/{label}": [
+   "DELETE"
+  ],
+  "/rest/api/content/{id}/property": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/content/{id}/property/{key}": [
+   "DELETE",
+   "GET",
+   "POST",
+   "PUT"
+  ],
+  "/rest/api/content/{id}/restriction": [
+   "PUT"
+  ],
+  "/rest/api/content/{id}/restriction/byOperation": [
+   "GET"
+  ],
+  "/rest/api/content/{id}/restriction/byOperation/{operationKey}": [
+   "GET"
+  ],
+  "/rest/api/content/{id}/restriction/relevantViewRestrictions": [
+   "GET"
+  ],
+  "/rest/api/content/{id}/version/{versionNumber}": [
+   "DELETE"
+  ],
+  "/rest/api/contentbody/convert/{to}": [
+   "POST"
+  ],
+  "/rest/api/group": [
+   "GET"
+  ],
+  "/rest/api/group/groupancestor": [
+   "GET"
+  ],
+  "/rest/api/group/groupmember": [
+   "GET"
+  ],
+  "/rest/api/group/groupparent": [
+   "GET"
+  ],
+  "/rest/api/group/info": [
+   "GET"
+  ],
+  "/rest/api/group/member": [
+   "GET"
+  ],
+  "/rest/api/group/{groupName}": [
+   "GET"
+  ],
+  "/rest/api/group/{groupName}/groupancestor": [
+   "GET"
+  ],
+  "/rest/api/group/{groupName}/groupmember": [
+   "GET"
+  ],
+  "/rest/api/group/{groupName}/groupparent": [
+   "GET"
+  ],
+  "/rest/api/group/{groupName}/member": [
+   "GET"
+  ],
+  "/rest/api/index/reindex": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/index/resetjob": [
+   "PUT"
+  ],
+  "/rest/api/index/unindex": [
+   "POST"
+  ],
+  "/rest/api/instance-metrics": [
+   "GET"
+  ],
+  "/rest/api/label/labels": [
+   "GET"
+  ],
+  "/rest/api/label/popular": [
+   "GET"
+  ],
+  "/rest/api/label/recent": [
+   "GET"
+  ],
+  "/rest/api/label/{labelName}/related": [
+   "GET"
+  ],
+  "/rest/api/longtask": [
+   "GET"
+  ],
+  "/rest/api/longtask/{id}": [
+   "GET"
+  ],
+  "/rest/api/permissions": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/permissions/anonymous": [
+   "GET"
+  ],
+  "/rest/api/permissions/anonymous/grant": [
+   "PUT"
+  ],
+  "/rest/api/permissions/anonymous/revoke": [
+   "PUT"
+  ],
+  "/rest/api/permissions/group/{groupName}": [
+   "GET"
+  ],
+  "/rest/api/permissions/group/{groupName}/grant": [
+   "PUT"
+  ],
+  "/rest/api/permissions/group/{groupName}/revoke": [
+   "PUT"
+  ],
+  "/rest/api/permissions/unlicensed": [
+   "GET"
+  ],
+  "/rest/api/permissions/unlicensed/grant": [
+   "PUT"
+  ],
+  "/rest/api/permissions/unlicensed/revoke": [
+   "PUT"
+  ],
+  "/rest/api/permissions/user/{user}": [
+   "GET"
+  ],
+  "/rest/api/permissions/user/{user}/grant": [
+   "PUT"
+  ],
+  "/rest/api/permissions/user/{user}/revoke": [
+   "PUT"
+  ],
+  "/rest/api/search": [
+   "GET"
+  ],
+  "/rest/api/server-information": [
+   "GET"
+  ],
+  "/rest/api/space": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/space/_private": [
+   "POST"
+  ],
+  "/rest/api/space/personal": [
+   "POST"
+  ],
+  "/rest/api/space/{spaceKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/space/{spaceKey}/archive": [
+   "PUT"
+  ],
+  "/rest/api/space/{spaceKey}/category/{categoryName}": [
+   "DELETE"
+  ],
+  "/rest/api/space/{spaceKey}/category/{labelName}": [
+   "POST"
+  ],
+  "/rest/api/space/{spaceKey}/color-scheme": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/space/{spaceKey}/color-scheme/reset": [
+   "PUT"
+  ],
+  "/rest/api/space/{spaceKey}/color-scheme/type": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/space/{spaceKey}/content": [
+   "GET"
+  ],
+  "/rest/api/space/{spaceKey}/content/{type}": [
+   "GET"
+  ],
+  "/rest/api/space/{spaceKey}/labels": [
+   "GET"
+  ],
+  "/rest/api/space/{spaceKey}/labels/popular": [
+   "GET"
+  ],
+  "/rest/api/space/{spaceKey}/labels/recent": [
+   "GET"
+  ],
+  "/rest/api/space/{spaceKey}/labels/{labelName}/related": [
+   "GET"
+  ],
+  "/rest/api/space/{spaceKey}/permissions": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/space/{spaceKey}/permissions/anonymous": [
+   "GET"
+  ],
+  "/rest/api/space/{spaceKey}/permissions/anonymous/grant": [
+   "PUT"
+  ],
+  "/rest/api/space/{spaceKey}/permissions/anonymous/revoke": [
+   "PUT"
+  ],
+  "/rest/api/space/{spaceKey}/permissions/group/{groupName}": [
+   "GET"
+  ],
+  "/rest/api/space/{spaceKey}/permissions/group/{groupName}/grant": [
+   "PUT"
+  ],
+  "/rest/api/space/{spaceKey}/permissions/group/{groupName}/revoke": [
+   "PUT"
+  ],
+  "/rest/api/space/{spaceKey}/permissions/user/{userKey}": [
+   "GET"
+  ],
+  "/rest/api/space/{spaceKey}/permissions/user/{userKey}/grant": [
+   "PUT"
+  ],
+  "/rest/api/space/{spaceKey}/permissions/user/{userKey}/revoke": [
+   "PUT"
+  ],
+  "/rest/api/space/{spaceKey}/property": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/space/{spaceKey}/property/{key}": [
+   "DELETE",
+   "GET",
+   "POST",
+   "PUT"
+  ],
+  "/rest/api/space/{spaceKey}/restore": [
+   "PUT"
+  ],
+  "/rest/api/space/{spaceKey}/trash": [
+   "DELETE",
+   "GET"
+  ],
+  "/rest/api/space/{spaceKey}/watchers": [
+   "GET"
+  ],
+  "/rest/api/user": [
+   "GET"
+  ],
+  "/rest/api/user/anonymous": [
+   "GET"
+  ],
+  "/rest/api/user/current": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/user/current/password": [
+   "POST"
+  ],
+  "/rest/api/user/list": [
+   "GET"
+  ],
+  "/rest/api/user/memberof": [
+   "GET"
+  ],
+  "/rest/api/user/settings": [
+   "PUT"
+  ],
+  "/rest/api/user/watch/content/{contentId}": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/rest/api/user/watch/space/{spaceKey}": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/rest/api/user/{username}/group/{groupName}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/webhooks": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/webhooks/test": [
+   "POST"
+  ],
+  "/rest/api/webhooks/{webhookId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/webhooks/{webhookId}/latest": [
+   "GET"
+  ],
+  "/rest/api/webhooks/{webhookId}/statistics": [
+   "GET"
+  ],
+  "/rest/api/webhooks/{webhookId}/statistics/summary": [
+   "GET"
+  ]
+ },
+ "provenance": {
+  "fetched": "2026-09-21",
+  "note": "Pruned by dev/fetch-spec.py. Tier 1 (paths+methods) is complete; tier 2 (detail) covers the prefixes the adapters call. Presence here is weak evidence and absence is none: see D9.",
+  "servers": [
+   "http://{baseurl}/confluence"
+  ],
+  "source": "https://dac-static.atlassian.com/server/confluence/10.2.18.swagger.v3.json",
+  "title": "Confluence Data Center",
+  "version": "10.2.18"
+ }
+}

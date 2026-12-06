@@ -1,0 +1,20 @@
+{
+  "schema": 2, "name": "wiki-example",
+  "description": "Placeholder profile for the wiki characterisation goldens.",
+  "sources": {
+    "example-wiki": {
+      "kind": "confluence",
+      "host": "wiki.example",
+      "credentialKey": "example-confluence-pat"
+    }
+  },
+  "organisations": {
+    "example": {
+      "roles": { "wiki": "example-wiki" },
+      "defaults": { "confluence": { "space": "" } }
+    }
+  },
+  "projects": {
+    "wiki-example": { "organisation": "example", "roots": ["/nowhere/wiki-example"] }
+  }
+}

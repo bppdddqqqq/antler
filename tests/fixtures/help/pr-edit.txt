@@ -1,0 +1,41 @@
+WRITE: retitle an open pull request, set its description, publish a draft
+
+Usage:
+  antler pr edit <id> [flags]
+
+Arguments:
+  id   a pull request id; or a <source>:<repo>#<id> ref
+
+Flags:
+      --project string                the project: a Bitbucket project
+                                      key, a GitHub owner or a GitLab
+                                      group (default: from config)
+      --repo stringArray              repo slug; repeatable. Default:
+                                      remembered repos from config
+      --yes                           skip the confirmation prompt
+                                      (required non-interactively)
+      --dry-run                       print the request that would be
+                                      sent, and send nothing
+  -t, --title string                  leave off to keep the current title
+  -d, --description string            '-' reads stdin; leave off to keep
+                                      the current one
+      --reviewer stringArray          username to ADD; repeatable
+      --remove-reviewer stringArray   username to REMOVE; repeatable.
+                                      Refused when they are not on the PR
+      --reviewer-tag stringArray      ADD everyone tagged with any of
+                                      these config tags, comma-separated,
+                                      or 'all'; see antler reviewers
+      --reviewer-group stringArray    add every member of this reviewer
+                                      group; repeatable (Bitbucket only)
+      --ready                         publish a draft PR: mark it ready
+                                      for review
+      --draft                         turn a published PR back into a draft
+  -h, --help                          help for edit
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

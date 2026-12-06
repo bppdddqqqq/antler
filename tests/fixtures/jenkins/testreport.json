@@ -1,0 +1,5 @@
+{"failCount":3,"suites":[{"cases":[
+{"className":"repo.AlphaTest","name":"passes","status":"PASSED","errorDetails":null},
+{"className":"repo.AlphaTest","name":"breaks","status":"FAILED","errorDetails":"expected 1 but was 2"},
+{"className":"repo.BetaTest","name":"regressed","status":"REGRESSION","errorDetails":"boom"},
+{"className":"repo.BetaTest","name":"also","status":"FAILED","errorDetails":null}]}]}

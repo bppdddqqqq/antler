@@ -1,0 +1,17 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/me/api/json",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "content-type": "application/json;charset=utf-8"
+  },
+  "body": {
+    "_class": "hudson.model.User",
+    "id": "user-0000",
+    "fullName": "Cedar Fixture"
+  }
+}

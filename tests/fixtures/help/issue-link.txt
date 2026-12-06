@@ -1,0 +1,27 @@
+WRITE: link two issues (Jira only; --types lists types)
+
+Usage:
+  antler issue link [key] [OTHER-KEY] [flags]
+
+Arguments:
+  key         an issue key; or a <source>:<key> ref
+  OTHER-KEY   an issue key; or a <source>:<key> ref
+
+Flags:
+      --yes             skip the confirmation prompt (required
+                        non-interactively)
+      --dry-run         print the request that would be sent, and send nothing
+      --type string     link type name (default: Relates). <key> takes the
+                        outward side, so 'A B --type Blocks' records "A
+                        blocks B"
+      --remove string   remove the link to this issue instead of adding one
+      --types           list the configured link types, with their directions
+  -h, --help            help for link
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

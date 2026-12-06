@@ -1,0 +1,24 @@
+print a build's log: the failing step's when it failed, else the console
+
+Usage:
+  antler ci log <build> [flags]
+
+Arguments:
+  build   <job path>#<n>, or the job path alone for its last build
+
+Flags:
+      --step string    the log of one step, by its flow-node id (as ci
+                       build prints it)
+      --stage string   the log of one stage, by name
+      --full           the whole console, not a tail (still capped by
+                       --max-chars; ignores --tail)
+      --tail int       last N lines (default 200)
+  -h, --help           help for log
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

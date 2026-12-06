@@ -1,0 +1,13 @@
+{
+  "schema": "3.0",
+  "name": "house-cloud",
+  "description": "GitLab and Atlassian Cloud fixture profile for the test suite.",
+  "sources": {
+    "house-gitlab":     { "kind": "gitlab",     "host": "gitlab.com", "public": true, "credentialKey": "house-gitlab-pat" },
+    "house-cloud-jira": { "kind": "jira",       "host": "house.atlassian.example", "credentialKey": "house-cloud-token", "contract": "jira-cloud" },
+    "house-cloud-wiki": { "kind": "confluence", "host": "house.atlassian.example", "credentialKey": "house-cloud-token" }
+  },
+  "organisations": {
+    "house-cloud": { "roles": { "issues": "house-cloud-jira", "code": "house-gitlab", "wiki": "house-cloud-wiki" } }
+  }
+}

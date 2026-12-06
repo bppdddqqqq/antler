@@ -1,0 +1,122 @@
+[
+ {
+  "in": "",
+  "want": ""
+ },
+ {
+  "in": "plain text",
+  "want": "plain text"
+ },
+ {
+  "in": "<p>one</p><p>two</p>",
+  "want": "one\ntwo"
+ },
+ {
+  "in": "<ul><li>a</li><li>b</li></ul>",
+  "want": "- a\n- b"
+ },
+ {
+  "in": "<div>x</div><br/>y",
+  "want": "x\ny"
+ },
+ {
+  "in": "<h1>Title</h1><p>body</p>",
+  "want": "Title\nbody"
+ },
+ {
+  "in": "<script>var x = 1 < 2;</script>after",
+  "want": "after"
+ },
+ {
+  "in": "<style>a{color:red}</style>after",
+  "want": "after"
+ },
+ {
+  "in": "a &amp; b &lt;tag&gt; &quot;q&quot; &#39;s&#39;",
+  "want": "a & b <tag> \"q\" 's'"
+ },
+ {
+  "in": "<p>trailing spaces   </p>",
+  "want": "trailing spaces"
+ },
+ {
+  "in": "<p></p><p></p><p></p><p>after many breaks</p>",
+  "want": "after many breaks"
+ },
+ {
+  "in": "<!-- a comment -->visible",
+  "want": "visible"
+ },
+ {
+  "in": "<a href=\"x>y\">link</a>",
+  "want": "link"
+ },
+ {
+  "in": "<table><tr><td>a</td><td>b</td></tr><tr><td>c</td></tr></table>",
+  "want": "ab\nc"
+ },
+ {
+  "in": "unclosed <b>bold",
+  "want": "unclosed bold"
+ },
+ {
+  "in": "<p>café — dash</p>",
+  "want": "café — dash"
+ },
+ {
+  "in": "text with < stray",
+  "want": "text with < stray"
+ },
+ {
+  "in": "<P>UPPERCASE TAG</P>",
+  "want": "UPPERCASE TAG"
+ },
+ {
+  "in": "<span>inline</span> stays",
+  "want": "inline stays"
+ },
+ {
+  "in": "<p>nbsp trailing </p>",
+  "want": "nbsp trailing"
+ },
+ {
+  "in": "<p>a  </p><p>b</p>",
+  "want": "a\nb"
+ },
+ {
+  "in": "<p>tab\t</p>",
+  "want": "tab"
+ },
+ {
+  "in": "line one\r\nline two",
+  "want": "line one\nline two"
+ },
+ {
+  "in": "<p>mixed  \t </p>",
+  "want": "mixed"
+ },
+ {
+  "in": "<p>a</p><![CDATA[C:\\dir\\vcm>vcm.bat]]><p>b</p>",
+  "want": "a\nb"
+ },
+ {
+  "in": "<![CDATA[plain]]>after",
+  "want": "after"
+ },
+ {
+  "in": "<!-- a > inside a comment -->visible",
+  "want": "visible"
+ },
+ {
+  "in": "<!-- unterminated comment",
+  "want": ""
+ },
+ {
+  "in": "<![CDATA[unterminated",
+  "want": ""
+ },
+ {
+  "in": "<p>before</p><![CDATA[x > y]]>",
+  "want": "before"
+ }
+]

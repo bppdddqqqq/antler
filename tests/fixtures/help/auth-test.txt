@@ -1,0 +1,16 @@
+check each credential against its server and report who it authenticates as
+
+Usage:
+  antler auth test [source] [flags]
+
+Arguments:
+  source   test one source instead of all of them
+
+Flags:
+      --all    test every profile's credentials, not only the resolved
+               organisation's
+  -h, --help   help for test
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

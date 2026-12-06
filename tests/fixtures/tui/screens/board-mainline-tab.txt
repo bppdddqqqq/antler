@@ -1,0 +1,24 @@
+  Overview  [public/antler @public (1)]  Mainline …   Public reports @public …                      
+┏━ public/antler 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ #7 ───────────────────────────────────────────╮
+┃▌ #7            open public: their issue        ┃│#7  public: their issue                         │
+┃                                                ┃│                                                │
+┃                                                ┃│Type      Task                                  │
+┃                                                ┃│Status    open                                  │
+┃                                                ┃│Assignee  unassigned                            │
+┃                                                ┃│                                                │
+┃                                                ┃│Description                                     │
+┃                                                ┃│(none)                                          │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰────────────────────────────────────────────────╯
+  public/antler @public   1 row, just now   q quit  h/l tab  Enter open  a assign me  ? help        

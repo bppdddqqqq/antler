@@ -1,0 +1,72 @@
+{
+  "name": "antler",
+  "version": "2.37.0",
+  "description": "Antler, the antler command and the agent skills that go with it: read and write tickets, pull requests, diffs and wiki pages from the command line, with a PreToolUse guard that asks before any write to shared state, and a read-only MCP server over the same commands.",
+  "author": {
+    "name": "bppdddqqqq"
+  },
+  "repository": "https://github.com/bppdddqqqq/antler",
+  "keywords": [
+    "jira",
+    "bitbucket",
+    "confluence",
+    "gitlab",
+    "cli",
+    "mcp"
+  ],
+  "hooks": "./.claude-plugin/hooks.json",
+  "types": "./mod/types.d.ts",
+  "mcpServers": "./.claude-plugin/mcp.json",
+  "userConfig": {
+    "reviewEveryMinutes": {
+      "type": "number",
+      "title": "PR review: interval (minutes)",
+      "description": "How often the orchestrator session (/antler-orchestrator on) looks for pull requests waiting on you.",
+      "default": 15
+    },
+    "reviewQuietMinutes": {
+      "type": "number",
+      "title": "PR review: quiet threshold (minutes)",
+      "description": "A pull request is reviewed once nothing has happened on it for this long.",
+      "default": 15
+    },
+    "reviewerModel": {
+      "type": "string",
+      "title": "PR review: reviewer model",
+      "description": "The model the reviewer subagent runs on: inherit for this session's own model, an alias (haiku, sonnet, opus) or a full model id. Every pull request reviewed runs it once, and a rework again.",
+      "default": "inherit"
+    },
+    "reviewerEffort": {
+      "type": "string",
+      "title": "PR review: reviewer effort",
+      "description": "The effort the reviewer subagent runs at; default names none, and it runs at what Claude Code gives a subagent that names none.",
+      "default": "default",
+      "options": ["default", "low", "medium", "high", "xhigh", "max"]
+    },
+    "verifierModel": {
+      "type": "string",
+      "title": "PR review: verifier model",
+      "description": "The model the verifier subagent, which checks the reviewer's draft, runs on: inherit for this session's own model, an alias (haiku, sonnet, opus) or a full model id.",
+      "default": "inherit"
+    },
+    "verifierEffort": {
+      "type": "string",
+      "title": "PR review: verifier effort",
+      "description": "The effort the verifier subagent runs at; default names none, and it runs at what Claude Code gives a subagent that names none.",
+      "default": "default",
+      "options": ["default", "low", "medium", "high", "xhigh", "max"]
+    },
+    "reviewClones": {
+      "type": "string",
+      "title": "PR review: clones",
+      "description": "Your local clone of each repository, as repo=path pairs separated by commas (~ allowed). The clone /antler-orchestrator on runs in is taken without this; a clone named here wins over it. A repository with no clone is skipped.",
+      "default": ""
+    },
+    "reviewSkills": {
+      "type": "string",
+      "title": "PR review: skills",
+      "description": "Skills preloaded into the reviewer and the verifier, separated by commas: plugin:skill for a plugin's (an organisation's is org-<name>:org-<name>), a bare name for one of your own.",
+      "default": "antler:reviewing-a-pull-request"
+    }
+  }
+}

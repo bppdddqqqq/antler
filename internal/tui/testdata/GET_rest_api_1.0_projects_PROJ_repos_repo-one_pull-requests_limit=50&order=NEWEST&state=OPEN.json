@@ -1,0 +1,32 @@
+{
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json"
+  },
+  "body": {
+    "values": [
+      {
+        "id": 823,
+        "title": "Fix the thing",
+        "state": "OPEN",
+        "author": {
+          "user": {
+            "name": "adam",
+            "displayName": "Pat Sample"
+          }
+        }
+      },
+      {
+        "id": 824,
+        "title": "Stop a description PUT from clearing reviewers",
+        "state": "OPEN",
+        "author": {
+          "user": {
+            "name": "dana",
+            "displayName": "Dana Vega"
+          }
+        }
+      }
+    ]
+  }
+}

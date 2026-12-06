@@ -1,0 +1,18 @@
+list the parameters a job defines: name, type, default, choices and description
+
+Usage:
+  antler ci params <job> [flags]
+
+Arguments:
+  job   a job path, without #<n>
+
+Flags:
+  -h, --help   help for params
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

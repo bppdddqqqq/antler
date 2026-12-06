@@ -1,0 +1,30 @@
+┏━ PROJ/repo-one #823 ━━━━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ #823 ─────────────────────────────────────────╮
+┃▌   Overview                                    ┃│#823  Fix the thing                             │
+┃    Diff                                        ┃│                                                │
+┃    Comments                                    ┃│Branch   feature/x → master                     │
+┃                                                ┃│Author   Pat Sample                             │
+┃                                                ┃│State    open                                   │
+┃                                                ┃│Reviews  0/1 approved                           │
+┃                                                ┃│Checks   1 passed, 1 failed                     │
+┃                                                ┃│Merge    conflicted                             │
+┃                                                ┃│                                                │
+┃                                                ┃│Reviewers (1)                                   │
+┃                                                ┃│  unapproved  Pat Sample                        │
+┃                                                ┃│                                                │
+┃                                                ┃│Checks (2)                                      │
+┃                                                ┃│  success  build                                │
+┃                                                ┃│  failure  lint  2 problems                     │
+┃                                                ┃│                                                │
+┃                                                ┃│Description                                     │
+┃                                                ┃│Why                                             │
+┃                                                ┃│- the thing broke                               │
+┃                                                ┃│- twice                                         │
+┃                                                ┃│                                                │
+┃                                                ┃│See the ticket.                                 │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┃                                                ┃│                                                │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰────────────────────────────────────────────────╯
+  … › PROJ/repo-one #823   3 rows   q quit  Enter open  Esc back  Tab pane  v approve  ? help       

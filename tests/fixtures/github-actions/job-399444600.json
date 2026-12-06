@@ -1,0 +1,46 @@
+{
+  "id": 399444600,
+  "run_id": 30433660,
+  "run_attempt": 1,
+  "node_id": "MDEyOldvcmtmbG93IEpvYjM5OTQ0NDQ5Nw==",
+  "head_sha": "c5b97d5ae6c19d5c5df71a34c7fbeeda2479ccbc",
+  "url": "https://api.github.invalid/repos/octo-org/repo-one/actions/jobs/399444497",
+  "html_url": "https://github.invalid/octo-org/repo-one/actions/runs/30433650/job/399444497",
+  "status": "completed",
+  "conclusion": "failure",
+  "started_at": "2026-11-17T11:02:20Z",
+  "completed_at": "2026-11-17T11:06:30Z",
+  "name": "lint",
+  "workflow_name": "CI",
+  "head_branch": "main",
+  "steps": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1,
+      "started_at": "2026-11-17T11:02:20Z",
+      "completed_at": "2026-11-17T11:02:25Z"
+    },
+    {
+      "name": "Run tests",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 2,
+      "started_at": "2026-11-17T11:02:25Z",
+      "completed_at": "2026-11-17T11:06:25Z"
+    },
+    {
+      "name": "Upload coverage",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 3,
+      "started_at": "2026-11-17T11:06:25Z",
+      "completed_at": "2026-11-17T11:06:25Z"
+    }
+  ],
+  "runner_name": "GitHub Actions 3",
+  "labels": [
+    "ubuntu-latest"
+  ]
+}

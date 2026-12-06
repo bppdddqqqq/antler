@@ -1,0 +1,28 @@
+{
+  "schema": "3.0",
+  "name": "house",
+  "description": "House Atlassian DC fixture profile for the test suite.",
+  "sources": {
+    "house-jira":       { "kind": "jira",       "host": "jira.house.example",      "credentialKey": "house-jira-pat",       "requestsPerSecond": 3 },
+    "house-bitbucket":  { "kind": "bitbucket",  "host": "bitbucket.house.example", "credentialKey": "house-bitbucket-pat",  "requestsPerSecond": 3 },
+    "house-confluence": { "kind": "confluence", "host": "wiki.house.example",      "credentialKey": "house-confluence-pat", "requestsPerSecond": 3 }
+  },
+  "organisations": {
+    "house": {
+      "roles": { "issues": "house-jira", "code": "house-bitbucket", "wiki": "house-confluence" },
+      "alwaysShowFields": ["House Field"],
+      "defaults": {
+        "jira": { "project": "HOUSE", "issueKeyPrefixes": ["HSE", "HOUSE"], "fields": {} },
+        "bitbucket": { "project": "HSE", "repos": ["house-app", "house-mock-server"] },
+        "confluence": { "space": null },
+        "reviewers": {},
+        "notif": { "staleHours": { "them": 48, "me": 24 } },
+        "output": { "pretty": "auto" }
+      }
+    }
+  },
+  "projects": {
+    "house-app": { "organisation": "house", "roots": ["/nowhere/house-app"],
+                   "settings": { "bitbucket": { "repos": ["house-app", "house-mock-server"] } } }
+  }
+}

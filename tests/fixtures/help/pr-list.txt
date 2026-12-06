@@ -1,0 +1,29 @@
+list pull requests across the remembered repos
+
+Usage:
+  antler pr list [flags]
+
+Flags:
+      --project string     the project: a Bitbucket project key, a GitHub
+                           owner or a GitLab group (default: from config)
+      --repo stringArray   repo slug; repeatable. Default: remembered
+                           repos from config
+  -n, --limit int          at most N pull requests per repository (default 15)
+      --state string       open | draft | draft+open | merged | declined |
+                           closed | all; open excludes drafts (default "open")
+      --mine               only PRs I authored
+      --reviewer string    only PRs this login is a reviewer on; Bitbucket
+                           and GitLab, refused by name elsewhere
+      --reviewing          only PRs I am a reviewer on; Bitbucket and
+                           GitLab, refused by name elsewhere
+      --all-orgs           read every organisation this project binds,
+                           primary first; rows carry their refs
+  -h, --help               help for list
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

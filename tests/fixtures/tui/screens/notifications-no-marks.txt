@@ -1,0 +1,24 @@
+ [Inbox (4)]  Mine …                                                            
+┏━ Inbox 4 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ note ───────────────────────────────╮
+┃▌   no seen marks yet: all NEW        ┃│Nothing has been marked seen yet -- or│
+┃  NEW  PROJ-100 The first ticket      ┃│the state file could not be read,     │
+┃  NEW  PR #823  Fix the thing         ┃│which reads as empty -- so everything │
+┃  NEW  PR #812  Tidy the other thing  ┃│in scope is NEW. `antler log --seen`  │
+┃  NEW  PROJ-101 The second ticket     ┃│marks it all; opening one with `antler│
+┃    note: skipping watched example-iss┃│issue` or `antler pr` in a terminal   │
+┃                                      ┃│marks that one. Nothing in antler tui │
+┃                                      ┃│marks anything.                       │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+  Inbox   6 rows, just now   q quit  h/l tab  Enter open  r refresh  ? help     

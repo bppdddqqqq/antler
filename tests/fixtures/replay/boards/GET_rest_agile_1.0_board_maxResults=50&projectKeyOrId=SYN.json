@@ -1,0 +1,42 @@
+{
+  "provenance": "measured 2026-11-12 on Jira Data Center, anonymised; three of the project's boards kept, total set to the kept count",
+  "request": {
+    "method": "GET",
+    "path": "/rest/agile/1.0/board",
+    "params": {
+      "maxResults": "50",
+      "projectKeyOrId": "SYN"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "maxResults": 50,
+    "startAt": 0,
+    "total": 3,
+    "isLast": true,
+    "values": [
+      {
+        "id": 1,
+        "self": "https://jira.invalid/rest/agile/1.0/board/1",
+        "name": "Board One",
+        "type": "scrum"
+      },
+      {
+        "id": 2,
+        "self": "https://jira.invalid/rest/agile/1.0/board/2",
+        "name": "Board Two",
+        "type": "kanban"
+      },
+      {
+        "id": 3,
+        "self": "https://jira.invalid/rest/agile/1.0/board/3",
+        "name": "Board Three",
+        "type": "scrum"
+      }
+    ]
+  }
+}

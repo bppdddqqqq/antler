@@ -1,0 +1,14 @@
+print one profile's file as written
+
+Usage:
+  antler profile show <name> [flags]
+
+Arguments:
+  name   the profile's own name, as antler profile list prints it
+
+Flags:
+  -h, --help   help for show
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

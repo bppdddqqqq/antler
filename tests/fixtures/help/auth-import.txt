@@ -1,0 +1,14 @@
+merge a passphrase-wrapped export into this machine's vault
+
+Usage:
+  antler auth import <path> [flags]
+
+Arguments:
+  path   the file written by antler auth export
+
+Flags:
+  -h, --help   help for import
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

@@ -1,0 +1,25 @@
+comment threads on a pull request
+
+Usage:
+  antler pr comments <id> [flags]
+
+Arguments:
+  id   a pull request id; or a <source>:<repo>#<id> ref
+
+Flags:
+      --project string     the project: a Bitbucket project key, a GitHub
+                           owner or a GitLab group (default: from config)
+      --repo stringArray   repo slug; repeatable. Default: remembered
+                           repos from config
+  -n, --limit int          at most N activities to scan (default 100)
+  -f, --file string        only threads anchored to this file
+      --unresolved         hide resolved threads
+  -h, --help               help for comments
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

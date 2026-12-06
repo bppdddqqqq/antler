@@ -1,0 +1,46 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/wiki/rest/api/space",
+    "params": {
+      "limit": "100",
+      "type": "global"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "results": [
+      {
+        "id": 98001,
+        "key": "CLD",
+        "name": "Synthetic cloud space",
+        "type": "global",
+        "status": "current",
+        "_links": {
+          "webui": "/spaces/CLD"
+        }
+      },
+      {
+        "id": 98002,
+        "key": "OPS",
+        "name": "Synthetic operations space",
+        "type": "global",
+        "status": "current",
+        "_links": {
+          "webui": "/spaces/OPS"
+        }
+      }
+    ],
+    "start": 0,
+    "limit": 100,
+    "size": 2,
+    "_links": {
+      "base": "https://walk-site.invalid/wiki",
+      "context": "/wiki"
+    }
+  }
+}

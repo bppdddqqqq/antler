@@ -1,0 +1,22 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/1.0/projects/OTHER/repos/repo-one/pull-requests/932/diff/src/domain/synthetic-cedar.ts",
+    "params": {
+      "contextLines": "3"
+    },
+    "body": null
+  },
+  "status": 404,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8",
+    "X-AUSERNAME": "gum.fixture"
+  },
+  "body": {
+    "errors": [
+      {
+        "message": "synthetic not found"
+      }
+    ]
+  }
+}

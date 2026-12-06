@@ -1,0 +1,16 @@
+search Confluence by CQL or words (Confluence only)
+
+Usage:
+  antler cql <query> [flags]
+
+Flags:
+  -n, --limit int   at most N pages (default 20)
+  -h, --help        help for cql
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

@@ -1,0 +1,23 @@
+forget that you chased an entity out of band (local state only)
+
+Usage:
+  antler log unping <ref>... [flags]
+
+Arguments:
+  ref   ticket key, or <repo>/<pr-id>, or a bare PR id; or a <source>:<local>
+        ref
+
+Flags:
+      --project string     the project: a Bitbucket project key, a GitHub
+                           owner or a GitLab group (default: from config)
+      --repo stringArray   repo slug; repeatable. Default: remembered
+                           repos from config
+  -h, --help               help for unping
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

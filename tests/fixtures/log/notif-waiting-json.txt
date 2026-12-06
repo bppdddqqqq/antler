@@ -1,0 +1,60 @@
+{
+  "changed": [],
+  "waiting": [
+    {
+      "key": "example-code:OTHER/repo-two#112",
+      "kind": "pr",
+      "label": "PR #112",
+      "title": "Synthetic juniper body line one.\r\nSecond line, 96 chars in the original.\r\nThird line.",
+      "detail": "repo-two · 0/4 approved",
+      "updated": "2026-09-08T14:06:01.110Z",
+      "url": "https://code.example/projects/OTHER/repos/repo-two/pull-requests/112",
+      "ball": "me",
+      "who": "fir.fixture",
+      "ref": "repo-two/112",
+      "activity": "2026-09-08T14:06:01.382Z",
+      "quiet_ms": <ELAPSED>,
+      "pinged": null,
+      "notes": []
+    },
+    {
+      "key": "example-code:OTHER/repo-one#932",
+      "kind": "pr",
+      "label": "PR #932",
+      "title": "Synthetic elm body line one.\r\nSecond line, 71 chars in the original.\r\nThird line.",
+      "detail": "repo-one · 0/8 approved",
+      "updated": "2026-09-09T09:23:01.102Z",
+      "url": "https://code.example/projects/OTHER/repos/repo-one/pull-requests/932",
+      "ball": "them",
+      "who": "reviewers",
+      "ref": "repo-one/932",
+      "activity": "2026-09-09T09:23:01.102Z",
+      "quiet_ms": <ELAPSED>,
+      "pinged": null,
+      "notes": []
+    },
+    {
+      "key": "example-code:OTHER/repo-one#936",
+      "kind": "pr",
+      "label": "PR #936",
+      "title": "Synthetic fir body line one.\r\nSecond line, 82 chars in the original.\r\nThird line.",
+      "detail": "repo-one · 0/10 approved",
+      "updated": "2026-09-07T13:25:14.853Z",
+      "url": "https://code.example/projects/OTHER/repos/repo-one/pull-requests/936",
+      "ball": "me",
+      "who": "cedar.fixture",
+      "ref": "repo-one/936",
+      "activity": "2026-09-09T10:14:32.752Z",
+      "quiet_ms": <ELAPSED>,
+      "pinged": null,
+      "notes": []
+    }
+  ],
+  "in_scope": 8,
+  "watching": [],
+  "state": "<STATE>",
+  "stale_hours": {
+    "them": 48.0,
+    "me": 24.0
+  }
+}

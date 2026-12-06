@@ -1,0 +1,145 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/repos/walk-org/repo-one/pulls",
+    "params": {
+      "page": "1",
+      "per_page": "30",
+      "state": "open"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "url": "https://api.github.com/repos/walk-org/repo-one/pulls/12",
+      "html_url": "https://github.com/walk-org/repo-one/pull/12",
+      "number": 12,
+      "state": "open",
+      "title": "Synthetic oak change to the parser",
+      "body": "Synthetic oak body line one.\n\n## What changed\n\n- Second line.\n- Third line.",
+      "user": {
+        "login": "walk-user",
+        "id": 1001,
+        "type": "User",
+        "url": "https://api.github.com/users/walk-user",
+        "html_url": "https://github.com/walk-user",
+        "name": "Walk User"
+      },
+      "draft": false,
+      "merged_at": null,
+      "requested_reviewers": [
+        {
+          "login": "rowan-fixture",
+          "id": 1002,
+          "type": "User",
+          "url": "https://api.github.com/users/rowan-fixture",
+          "html_url": "https://github.com/rowan-fixture"
+        }
+      ],
+      "head": {
+        "ref": "walk/oak-parser",
+        "sha": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "label": "walk-org:walk/oak-parser"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "0000000000000000000000000000000000000001",
+        "label": "walk-org:main"
+      },
+      "created_at": "2026-11-20T10:00:00Z",
+      "updated_at": "2026-11-29T15:30:00Z",
+      "mergeable": null
+    },
+    {
+      "url": "https://api.github.com/repos/walk-org/repo-one/pulls/11",
+      "html_url": "https://github.com/walk-org/repo-one/pull/11",
+      "number": 11,
+      "state": "open",
+      "title": "Synthetic elm draft for the cache",
+      "body": "Synthetic elm body line one.\nSecond line.",
+      "user": {
+        "login": "rowan-fixture",
+        "id": 1002,
+        "type": "User",
+        "url": "https://api.github.com/users/rowan-fixture",
+        "html_url": "https://github.com/rowan-fixture"
+      },
+      "draft": true,
+      "merged_at": null,
+      "requested_reviewers": [
+        {
+          "login": "walk-user",
+          "id": 1001,
+          "type": "User",
+          "url": "https://api.github.com/users/walk-user",
+          "html_url": "https://github.com/walk-user",
+          "name": "Walk User"
+        }
+      ],
+      "head": {
+        "ref": "walk/elm-cache",
+        "sha": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "label": "walk-org:walk/elm-cache"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "0000000000000000000000000000000000000001",
+        "label": "walk-org:main"
+      },
+      "created_at": "2026-11-20T10:00:00Z",
+      "updated_at": "2026-11-27T08:10:00Z",
+      "mergeable": null
+    },
+    {
+      "url": "https://api.github.com/repos/walk-org/repo-one/pulls/9",
+      "html_url": "https://github.com/walk-org/repo-one/pull/9",
+      "number": 9,
+      "state": "open",
+      "title": "Synthetic ash fix for the importer",
+      "body": "Synthetic ash body line one.",
+      "user": {
+        "login": "hazel-fixture",
+        "id": 1003,
+        "type": "User",
+        "url": "https://api.github.com/users/hazel-fixture",
+        "html_url": "https://github.com/hazel-fixture"
+      },
+      "draft": false,
+      "merged_at": null,
+      "requested_reviewers": [
+        {
+          "login": "walk-user",
+          "id": 1001,
+          "type": "User",
+          "url": "https://api.github.com/users/walk-user",
+          "html_url": "https://github.com/walk-user",
+          "name": "Walk User"
+        },
+        {
+          "login": "rowan-fixture",
+          "id": 1002,
+          "type": "User",
+          "url": "https://api.github.com/users/rowan-fixture",
+          "html_url": "https://github.com/rowan-fixture"
+        }
+      ],
+      "head": {
+        "ref": "walk/ash-import",
+        "sha": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "label": "walk-org:walk/ash-import"
+      },
+      "base": {
+        "ref": "main",
+        "sha": "0000000000000000000000000000000000000001",
+        "label": "walk-org:main"
+      },
+      "created_at": "2026-11-20T10:00:00Z",
+      "updated_at": "2026-11-24T12:00:00Z",
+      "mergeable": null
+    }
+  ]
+}

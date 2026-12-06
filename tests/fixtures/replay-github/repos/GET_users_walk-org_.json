@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/users/walk-org",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "login": "walk-org",
+    "id": 2001,
+    "type": "Organization",
+    "url": "https://api.github.com/users/walk-org",
+    "html_url": "https://github.com/walk-org"
+  }
+}

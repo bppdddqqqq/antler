@@ -1,0 +1,342 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/1.0/projects/OTHER/repos/repo-one/settings/reviewer-groups",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8",
+    "X-AUSERNAME": "gum.fixture"
+  },
+  "body": {
+    "size": 3,
+    "limit": 25,
+    "isLastPage": true,
+    "values": [
+      {
+        "id": 308,
+        "name": "elm.fixture",
+        "scope": {
+          "type": "REPOSITORY",
+          "resourceId": 32388
+        },
+        "type": "REVIEWER_GROUP",
+        "users": [
+          {
+            "name": "kauri.fixture",
+            "emailAddress": "maple.77@example.invalid",
+            "active": true,
+            "displayName": "Gum Fixture",
+            "id": 348781,
+            "slug": "dogwood.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/ilex/118"
+                }
+              ]
+            }
+          },
+          {
+            "name": "birch.fixture",
+            "emailAddress": "birch.11@example.invalid",
+            "active": true,
+            "displayName": "Alder Fixture",
+            "id": 2770,
+            "slug": "elm.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/kauri/155"
+                }
+              ]
+            }
+          },
+          {
+            "name": "fir.fixture",
+            "emailAddress": "larch.21@example.invalid",
+            "active": true,
+            "displayName": "Birch Fixture",
+            "id": 348552,
+            "slug": "elm.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/juniper/284"
+                }
+              ]
+            }
+          },
+          {
+            "name": "larch.fixture",
+            "emailAddress": "fir.35@example.invalid",
+            "active": true,
+            "displayName": "Maple Fixture",
+            "id": 269286,
+            "slug": "elm.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/oak/59"
+                }
+              ]
+            }
+          },
+          {
+            "name": "elm.fixture",
+            "emailAddress": "alder.25@example.invalid",
+            "active": true,
+            "displayName": "Cedar Fixture",
+            "id": 75001,
+            "slug": "elm.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/birch/571"
+                }
+              ]
+            }
+          },
+          {
+            "name": "ilex.fixture",
+            "emailAddress": "ilex.58@example.invalid",
+            "active": true,
+            "displayName": "Alder Fixture",
+            "id": 340283,
+            "slug": "birch.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/cedar/487"
+                }
+              ]
+            }
+          },
+          {
+            "name": "juniper.fixture",
+            "emailAddress": "birch.26@example.invalid",
+            "active": true,
+            "displayName": "Birch Fixture",
+            "id": 340280,
+            "slug": "birch.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/cedar/462"
+                }
+              ]
+            }
+          },
+          {
+            "name": "cedar.fixture",
+            "emailAddress": "elm.94@example.invalid",
+            "active": true,
+            "displayName": "Elm Fixture",
+            "id": 349667,
+            "slug": "larch.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/birch/476"
+                }
+              ]
+            }
+          },
+          {
+            "name": "gum.fixture",
+            "emailAddress": "hazel.32@example.invalid",
+            "active": true,
+            "displayName": "Hazel Fixture",
+            "id": 349048,
+            "slug": "juniper.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/maple/517"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": 304,
+        "name": "dogwood.fixture",
+        "scope": {
+          "type": "REPOSITORY",
+          "resourceId": 32388
+        },
+        "type": "REVIEWER_GROUP",
+        "users": [
+          {
+            "name": "larch.fixture",
+            "emailAddress": "oak.9@example.invalid",
+            "active": true,
+            "displayName": "Kauri Fixture",
+            "id": 348781,
+            "slug": "oak.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/larch/586"
+                }
+              ]
+            }
+          },
+          {
+            "name": "alder.fixture",
+            "emailAddress": "ilex.18@example.invalid",
+            "active": true,
+            "displayName": "Alder Fixture",
+            "id": 2770,
+            "slug": "ilex.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/gum/536"
+                }
+              ]
+            }
+          },
+          {
+            "name": "oak.fixture",
+            "emailAddress": "gum.56@example.invalid",
+            "active": true,
+            "displayName": "Ilex Fixture",
+            "id": 349048,
+            "slug": "hazel.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/cedar/272"
+                }
+              ]
+            }
+          },
+          {
+            "name": "kauri.fixture",
+            "emailAddress": "fir.40@example.invalid",
+            "active": true,
+            "displayName": "Fir Fixture",
+            "id": 269286,
+            "slug": "oak.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/juniper/814"
+                }
+              ]
+            }
+          },
+          {
+            "name": "fir.fixture",
+            "emailAddress": "hazel.62@example.invalid",
+            "active": true,
+            "displayName": "Gum Fixture",
+            "id": 75001,
+            "slug": "hazel.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/hazel/67"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": 307,
+        "name": "fir.fixture",
+        "scope": {
+          "type": "REPOSITORY",
+          "resourceId": 32388
+        },
+        "type": "REVIEWER_GROUP",
+        "users": [
+          {
+            "name": "kauri.fixture",
+            "emailAddress": "elm.49@example.invalid",
+            "active": true,
+            "displayName": "Oak Fixture",
+            "id": 340283,
+            "slug": "cedar.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/fir/810"
+                }
+              ]
+            }
+          },
+          {
+            "name": "elm.fixture",
+            "emailAddress": "birch.36@example.invalid",
+            "active": true,
+            "displayName": "Kauri Fixture",
+            "id": 340280,
+            "slug": "alder.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/kauri/135"
+                }
+              ]
+            }
+          },
+          {
+            "name": "juniper.fixture",
+            "emailAddress": "elm.4@example.invalid",
+            "active": true,
+            "displayName": "Alder Fixture",
+            "id": 349667,
+            "slug": "elm.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/hazel/962"
+                }
+              ]
+            }
+          },
+          {
+            "name": "fir.fixture",
+            "emailAddress": "fir.65@example.invalid",
+            "active": true,
+            "displayName": "Dogwood Fixture",
+            "id": 348552,
+            "slug": "cedar.fixture",
+            "type": "NORMAL",
+            "links": {
+              "self": [
+                {
+                  "href": "https://jira.example.invalid/rest/api/2/birch/366"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "start": 0
+  }
+}

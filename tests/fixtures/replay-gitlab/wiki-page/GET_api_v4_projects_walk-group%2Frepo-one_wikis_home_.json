@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v4/projects/walk-group%2Frepo-one/wikis/home",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "slug": "home",
+    "title": "home",
+    "format": "markdown",
+    "content": "# Synthetic oak wiki\n\nSynthetic oak body line one.\n\n- Second line."
+  }
+}

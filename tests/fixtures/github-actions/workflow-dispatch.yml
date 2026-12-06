@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where the build is deployed
+        type: string
+        default: staging
+      dry_run:
+        description: Skip the publish step
+        type: boolean
+        default: true
+      level:
+        description: Log level
+        type: choice
+        options:
+          - info
+          - debug
+          - trace
+        default: debug
+      ticket:
+        description: The ticket this run is for
+        type: string
+        required: true
+      retries:
+        type: number
+        default: 3
+      deploy_to:
+        type: environment
+        default: production
+      version:
+        description: A version written as a float would read
+        default: 1.10
+      ref:
+        description: An expression is not a value antler can show
+        default: ${{ github.ref }}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ inputs.target }}"

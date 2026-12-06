@@ -1,0 +1,282 @@
+name: go
+
+# Every push, and a pull request only when it comes from a fork. With
+# pull_request for every PR, each push to a branch with an open PR ran the
+# whole workflow twice, so a PR from this repository's own branches is still
+# covered by its push run alone (the jobs' `if` below). A fork's branch is
+# pushed to the fork, where this repository's workflow never runs, so before
+# this its pull request had no CI at all.
+on:
+  push:
+  pull_request:
+
+# Least privilege: every job reads the repository and nothing else. The one
+# that writes (prune-artifacts) asks for what it needs on its own. A fork's
+# pull request gets a read-only token whatever this says.
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # The same condition on every job: a push, or a fork's pull request.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+
+      - name: vet
+        run: go vet ./...
+
+      - name: go test
+        run: go test ./...
+
+      - name: pkg/ builds for iOS
+        run: ./dev/check-ios-build.sh
+
+      - name: build the binary the front's tests need
+        run: ./dev/build-go.sh
+
+      # The Python suite: install.sh and doctor.sh in a sandbox, the
+      # approval-log hook, checks read off the mod's sources, and the write
+      # guard's POSIX front, run as Claude Code runs it. The guard itself is Go
+      # now (internal/guard, in go test above); the front's tests ask
+      # bin/antler's `__guard` and skip when it is absent, which is why the
+      # build step precedes this one.
+      - name: python tests
+        run: python3 -m unittest discover -s tests -t tests
+
+  # Phase 2's exit, kept true: the suite passes with every organisation
+  # removed, which is what the repository split will leave behind.
+  public-tree:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: the suite with no organisation in the tree
+        run: ./dev/check-public-tree.sh
+
+  # Guards 2 and 3 of the split design, which only the public repository runs:
+  # a fork carries its overlay on purpose, and checks it with its own CI
+  # (.github/workflows/overlay-*.yml, an overlay path itself). Guard 2 refuses
+  # any path dev/path-classes.txt does not call public, which catches a push
+  # from the wrong remote. Guard 3 scans the tree and every commit the
+  # repository holds -- its metadata and every line it adds, so a term one
+  # commit adds and the next removes is still found -- with every tag and
+  # note, for the terms a secret lists, none of which is written anywhere
+  # public; a hit names a location, never the term. A fork's pull request is
+  # given no secret, so guard 3 runs on the push its merge makes.
+  antler-guards:
+    if: github.repository == 'bppdddqqqq/antler' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      # The whole history and every tag: by default a checkout is the tip
+      # commit alone, which the scan refuses as a shallow clone rather than
+      # passing the commits it never read. The repository is public, so
+      # nothing after this needs the token.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: no overlay or archive path
+        run: python3 dev/path-classes.py refuse
+
+      - name: no organisation term or login, from the secret lists
+        if: github.event_name == 'push'
+        env:
+          TERMS: ${{ secrets.ANTLER_PUBLIC_TERMS }}
+          ROSTER: ${{ secrets.ANTLER_PEOPLE_ROSTER }}
+        run: |
+          set -euo pipefail
+          # An empty list would pass every tree, so its absence fails here.
+          if [ -z "$TERMS" ]; then
+            echo "::error::the ANTLER_PUBLIC_TERMS secret is empty, so there is nothing to scan for"
+            exit 1
+          fi
+          # Without the roster no colleague's login is looked for, and nothing
+          # is published on such a scan's word: an empty one fails the same way.
+          if [ -z "$ROSTER" ]; then
+            echo "::error::the ANTLER_PEOPLE_ROSTER secret is empty, so no login is looked for"
+            exit 1
+          fi
+          umask 077
+          printf '%s\n' "$TERMS" > "$RUNNER_TEMP/terms"
+          export ANTLER_PEOPLE="$RUNNER_TEMP/people"
+          printf '%s\n' "$ROSTER" > "$ANTLER_PEOPLE"
+          # actions/checkout fetches branches and tags, never notes. A note is
+          # published with its ref, and the scan reads every ref it finds.
+          git fetch --quiet --no-tags origin '+refs/notes/*:refs/notes/*'
+          ./dev/term-scan.sh --no-installed --terms "$RUNNER_TEMP/terms" --commits . .
+
+  # A backend that only builds on the machine it was written on is the failure
+  # the Go port existed to prevent, and it is invisible until someone tries to
+  # ship -- so every target builds on every change, and what it builds is kept
+  # as a downloadable artifact rather than thrown at /dev/null. The targets are
+  # release.yml's too (tests/test_release_workflow.py holds the lists equal).
+  dist:
+    needs: build
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - darwin/arm64
+          - darwin/amd64
+          - linux/amd64
+          - linux/arm64
+          - windows/amd64
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: cross-compile
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          # dev/dist.sh is the one definition of a shipped build, the one
+          # release.yml runs for a tag: CGO_ENABLED=0 and -trimpath, packed as
+          # antler_<version>_<os>_<arch> with the docs and the examples, in a
+          # tarball that keeps the executable bit (upload-artifact's zip of a
+          # bare file drops it).
+          archive=$(./dev/dist.sh "$MATRIX_TARGET" dist)
+          (cd dist && sha256sum "$archive" > "$archive.sha256")
+          name=${archive%.tar.gz}
+          echo "name=${name%.zip}" >> "$GITHUB_OUTPUT"
+          echo "archive=$archive" >> "$GITHUB_OUTPUT"
+        env:
+          MATRIX_TARGET: ${{ matrix.target }}
+
+      # Only master's builds are kept. A branch still cross-compiles every
+      # target, which is what catches a broken build; storing its archives too
+      # filled the account's artifact quota and failed this job everywhere.
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/master'
+        with:
+          name: ${{ steps.build.outputs.name }}
+          path: |
+            dist/${{ steps.build.outputs.archive }}
+            dist/${{ steps.build.outputs.archive }}.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+  # The mod's TypeScript suite (`mod/*.test.ts[x]`: the write queue and the
+  # orchestrator), which no other job runs. `claude plugin test` runs each test
+  # file in a child of the Claude Code binary, against the engine itself, and
+  # needs no account, no credential and no network: measured with an empty
+  # HOME, a cleared environment and outbound connections refused. The version
+  # is pinned because the mod API moves between releases; moving it is a
+  # deliberate change, made with the suite passing on the new one.
+  mod:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    env:
+      CLAUDE_CODE_VERSION: 2.1.335
+      # Nothing here needs the network: no update check, no telemetry.
+      DISABLE_AUTOUPDATER: 1
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: install Claude Code
+        run: npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+
+      - name: the marketplace and plugin manifests, and the hooks module as the engine reads it
+        run: |
+          claude plugin validate .
+          claude plugin validate .claude-plugin/plugin.json
+
+      - name: the mod's suite
+        run: claude plugin test .
+
+  # The pseudo-terminal walk (dev/tui-walk.py) on the four corpora: what the
+  # frame harness cannot see -- escape sequences, the alt screen, a resize, the
+  # editor handing the terminal over and back, a write's modal drawn for real
+  # under replay. Linux has the pty it needs. Its own checks are proved first
+  # (--self-test, no binary), then each corpus, one after another: each walk
+  # starts dozens of TUIs, and their timing is what the walk reads.
+  walk:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: build the binary the walk drives
+        run: ./dev/build-go.sh
+
+      - name: the walk's own checks bite
+        run: python3 dev/tui-walk.py --self-test
+
+      - name: walk, Jira, Bitbucket and Confluence Data Center
+        run: python3 dev/tui-walk.py --bin "$PWD/bin/antler"
+
+      - name: walk, GitHub
+        run: python3 dev/tui-walk.py --bin "$PWD/bin/antler" --corpus tests/fixtures/replay-github --profile tests/fixtures/replay-github/profile.json
+
+      - name: walk, GitLab
+        run: python3 dev/tui-walk.py --bin "$PWD/bin/antler" --corpus tests/fixtures/replay-gitlab --profile tests/fixtures/replay-gitlab/profile.json
+
+      - name: walk, Jira Cloud and Confluence Cloud
+        run: python3 dev/tui-walk.py --bin "$PWD/bin/antler" --corpus tests/fixtures/replay-jira-cloud --profile tests/fixtures/replay-jira-cloud/profile.json
+
+  # Retention by count, not only by age: five archives per master push at 30
+  # days each filled the artifact quota inside two weeks. Only the newest KEEP
+  # builds' artifacts stay; retention-days above remains as a backstop. Runs
+  # even when a dist target failed -- a full quota is exactly what fails it --
+  # and a 404 is another master push having pruned the same artifact first.
+  prune-artifacts:
+    needs: dist
+    if: ${{ !cancelled() && github.ref == 'refs/heads/master' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: delete artifacts older than the newest builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEEP: 20
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" \
+            --jq '.artifacts[] | select(.expired | not) | "\(.workflow_run.id) \(.id)"' > artifacts
+          # Run ids only grow, so sorting them orders the builds oldest first.
+          cut -d' ' -f1 artifacts | sort -un |
+            awk -v keep="$KEEP" '{run[NR] = $0} END {for (i = 1; i <= NR - keep; i++) print run[i]}' > old-runs
+          awk 'NR==FNR {old[$1]; next} $1 in old {print $2}' old-runs artifacts |
+            while read -r id; do
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" \
+                || echo "artifact $id: already gone"
+            done
+          echo "kept the newest $KEEP builds; pruned $(wc -l < old-runs) older ones"

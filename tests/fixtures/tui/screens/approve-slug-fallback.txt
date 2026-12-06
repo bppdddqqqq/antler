@@ -1,0 +1,24 @@
+┏━ PROJ/repo-one  (all-open) ━━━━━━━━━━┓╭──────────────────────────────────────╮
+┃▌   loading...                        ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+-- approve #823 ----------------------------------------------------------------
+  approve done                                                                  
+  warning: no user slug for "psample" on the pull request, and the user         
+  directory lists nobody by that login; addressing the review by the login,     
+  which the server accepts wherever the two are the same                        
+  any key to close                                                              
+  … › Bitbucket › PROJ/repo-one  (all-open)   2 rows, just now   any key close  

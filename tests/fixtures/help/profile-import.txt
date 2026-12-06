@@ -1,0 +1,16 @@
+validate a profile and install it under the name it declares
+
+Usage:
+  antler profile import <file>... [flags]
+
+Arguments:
+  file   a profile file; installed under the name it declares
+
+Flags:
+      --force       replace an installed profile of the same name
+      --if-absent   skip a profile already installed, rather than refusing it
+  -h, --help        help for import
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

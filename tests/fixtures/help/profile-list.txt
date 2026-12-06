@@ -1,0 +1,11 @@
+every installed profile, the file it is in, and what it declares
+
+Usage:
+  antler profile list [flags]
+
+Flags:
+  -h, --help   help for list
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

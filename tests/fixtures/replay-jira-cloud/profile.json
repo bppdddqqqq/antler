@@ -1,0 +1,35 @@
+{
+  "schema": "3.7",
+  "name": "walk-cloud",
+  "confidential": false,
+  "description": "Synthetic profile for dev/tui-walk.py's Atlassian Cloud corpus, tests/fixtures/replay-jira-cloud. Shaped like examples/profiles/atlassian-cloud.json: Jira Cloud and Confluence Cloud on one site, at an address under .invalid rather than a real tenant's (example.com is the placeholder antler refuses to send a credential to), with no code host.",
+  "sources": {
+    "walk-cloud-jira": {
+      "kind": "jira",
+      "host": "walk-site.invalid",
+      "credentialKey": "walk-cloud-token",
+      "contract": "jira-cloud"
+    },
+    "walk-cloud-confluence": {
+      "kind": "confluence",
+      "host": "walk-site.invalid",
+      "credentialKey": "walk-cloud-token",
+      "contract": "confluence-cloud"
+    }
+  },
+  "organisations": {
+    "walk-cloud": {
+      "roles": {
+        "issues": "walk-cloud-jira",
+        "wiki": "walk-cloud-confluence"
+      },
+      "defaults": {
+        "jira": {
+          "project": "CLD"
+        },
+        "confluence": {"space": null},
+        "output": {"pretty": "auto"}
+      }
+    }
+  }
+}

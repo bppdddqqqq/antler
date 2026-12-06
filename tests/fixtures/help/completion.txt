@@ -1,0 +1,14 @@
+print the shell completion script for bash, zsh or fish
+
+Usage:
+  antler completion <SHELL> [flags]
+
+Arguments:
+  SHELL   bash, zsh or fish
+
+Flags:
+  -h, --help   help for completion
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

@@ -1,0 +1,7 @@
+{"_class":"org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject","jobs":[
+ {"_class":"org.jenkinsci.plugins.workflow.job.WorkflowJob","name":"PR-854","url":"https://ci.example.invalid/job/team-folder/job/repo-one.pullrequests/job/PR-854/","buildable":true,"color":"blue",
+  "property":[{"_class":"org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty","branch":{}}],
+  "lastBuild":{"number":3,"result":"SUCCESS","building":false,"timestamp":1760000000000,"duration":61000}},
+ {"_class":"org.jenkinsci.plugins.workflow.job.WorkflowJob","name":"PR-700","url":"https://ci.example.invalid/job/team-folder/job/repo-one.pullrequests/job/PR-700/","buildable":false,"color":"disabled","disabled":true,
+  "property":[{"_class":"org.jenkinsci.plugins.workflow.multibranch.BranchJobProperty","branch":{"_class":"jenkins.branch.Branch$Dead"}}]}
+]}

@@ -1,0 +1,24 @@
+╭─ Help ───────────────────────────────╮┏━ Help ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+│▏   ? or Esc closes the help          │┃? or Esc closes this help, and q      ┃
+│                                      │┃quits. h and l switch sections (the   ┃
+│                                      │┃tabs); ← and → go back and in, as Esc ┃
+│                                      │┃and Enter do; j and k, or ↓ and ↑,    ┃
+│                                      │┃move.                                 ┃
+│                                      │┃On the tab row (2) is a count, (2!)   ┃
+│                                      │┃one kept from before a refresh that   ┃
+│                                      │┃failed, … not fetched yet and (!) a   ┃
+│                                      │┃failure; ‹ and › say there are more   ┃
+│                                      │┃tabs that way.                        ┃
+│                                      │┃                                      ┃
+│                                      │┃Moving around:                        ┃
+│                                      │┃  j down       move down              ┃
+│                                      │┃  k up         move up                ┃
+│                                      │┃  enter right  drill in               ┃
+│                                      │┃  d            the diff of a PR       ┃
+│                                      │┃  esc left     back one screen        ┃
+│                                      │┃  h            previous section       ┃
+│                                      │┃  l            next section           ┃
+│                                      │┃  g            top of the list        ┃
+│                                      │┃  G            bottom of the list     ┃
+╰──────────────────────────────────────╯┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+  … › Help   1 row   q quit  j/k move  Esc back  Tab pane  r refresh  ? close   

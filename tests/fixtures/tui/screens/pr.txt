@@ -1,0 +1,24 @@
+┏━ PROJ/repo-one #823 ━━━━━━━━━━━━━━━━━┓╭─ #823 ───────────────────────────────╮
+┃▌   Overview                          ┃│#823  Fix the thing                   │
+┃    Diff                              ┃│                                      │
+┃    Comments                          ┃│Branch   feature/x → master           │
+┃                                      ┃│Author   Pat Sample                   │
+┃                                      ┃│State    open                         │
+┃                                      ┃│Reviews  0/1 approved                 │
+┃                                      ┃│                                      │
+┃                                      ┃│Reviewers (1)                         │
+┃                                      ┃│  unapproved  Pat Sample              │
+┃                                      ┃│                                      │
+┃                                      ┃│Description                           │
+┃                                      ┃│(none)                                │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+  … › PROJ/repo-one #823   3 rows   Enter open  Esc back  v approve  ? help     

@@ -1,0 +1,7 @@
+{"_class":"org.jenkinsci.plugins.workflow.job.WorkflowRun","number":3,"result":"SUCCESS","building":false,"timestamp":1760000000000,"duration":61000,"url":"https://ci.example.invalid/job/team-folder/job/repo-one.pullrequests/job/PR-854/3/",
+ "actions":[
+  {"_class":"hudson.model.CauseAction","causes":[{"shortDescription":"Branch indexing"}]},
+  {"_class":"hudson.plugins.git.util.BuildData","lastBuiltRevision":{"SHA1":"0123456789abcdef0123456789abcdef01234567","branch":[{"SHA1":"0123456789abcdef0123456789abcdef01234567","name":"PR-854"}]}},
+  {"_class":"jenkins.scm.api.SCMRevisionAction","revision":{"_class":"com.cloudbees.jenkins.plugins.bitbucket.PullRequestSCMRevision","head":{"_class":"com.cloudbees.jenkins.plugins.bitbucket.PullRequestSCMHead","name":"PR-854"}}},
+  {"_class":"hudson.model.ParametersAction"}
+ ]}

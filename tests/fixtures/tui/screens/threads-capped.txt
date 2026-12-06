@@ -1,0 +1,24 @@
+┏━ Comments #823 1+ ━━━━━━━━━━━━━━━━━━━┓╭─ not loaded ─────────────────────────╮
+┃    app.go:21 (1) Reviewer One  Is thi┃│(first 100 read; more exist, so the   │
+┃▌   (first 100 read; more exist, so th┃│oldest threads are not here)          │
+┃                                      ┃│                                      │
+┃                                      ┃│antler tui reads up to 100 of the     │
+┃                                      ┃│host's entries for a pull request's   │
+┃                                      ┃│threads; `antler pr comments 823 -n   │
+┃                                      ┃│<more>` reads further.                │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+  … › Comments #823   1+ rows, just now   q quit  Esc back  c reply  ? help     

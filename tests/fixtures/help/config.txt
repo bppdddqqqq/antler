@@ -1,0 +1,23 @@
+show or create the user config file
+
+Usage:
+  antler config [flags]
+  antler config [command]
+
+Available Commands:
+  set           set one key in your config.json, refused unless antler would
+                load the result
+  get           print one key as your config.json has it (antler config shows
+                the effective view)
+  unset         remove one key from your config.json
+
+Flags:
+      --init    write a starter config file
+      --force   overwrite an existing config
+  -h, --help    help for config
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text
+
+Use "antler config [command] --help" for more information about a command.

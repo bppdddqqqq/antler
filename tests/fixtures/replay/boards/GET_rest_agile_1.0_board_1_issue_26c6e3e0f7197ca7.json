@@ -1,0 +1,84 @@
+{
+  "provenance": "measured 2026-11-12 on Jira Data Center, anonymised; recorded with `updated` asked twice, the request here is the deduplicated one (the response is the same), total set to 2",
+  "request": {
+    "method": "GET",
+    "path": "/rest/agile/1.0/board/1/issue",
+    "params": {
+      "fields": "summary,status,issuetype,assignee,priority,updated",
+      "jql": "assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC",
+      "maxResults": "1"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "expand": "names,schema",
+    "startAt": 0,
+    "maxResults": 1,
+    "total": 2,
+    "maxResultWindow": null,
+    "warningMessages": null,
+    "names": null,
+    "schema": null,
+    "issues": [
+      {
+        "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+        "id": "10001",
+        "self": "https://jira.invalid/rest/agile/1.0/issue/10001",
+        "key": "SYN-1",
+        "fields": {
+          "summary": "synthetic summary 1",
+          "issuetype": {
+            "self": "https://jira.invalid/rest/api/2/issuetype/1",
+            "id": "1",
+            "description": "",
+            "iconUrl": "https://jira.invalid/secure/viewavatar?size=xsmall&avatarId=10300&avatarType=issuetype",
+            "name": "Task",
+            "subtask": false,
+            "avatarId": 10300
+          },
+          "assignee": {
+            "self": "https://jira.invalid/rest/api/2/user?username=psample",
+            "name": "psample",
+            "key": "JIRAUSER10001",
+            "emailAddress": "psample@example.invalid",
+            "avatarUrls": {
+              "48x48": "https://jira.invalid/secure/useravatar?size=48x48&avatarId=10122",
+              "24x24": "https://jira.invalid/secure/useravatar?size=24x24&avatarId=10122",
+              "16x16": "https://jira.invalid/secure/useravatar?size=16x16&avatarId=10122",
+              "32x32": "https://jira.invalid/secure/useravatar?size=32x32&avatarId=10122"
+            },
+            "displayName": "Pat Sample",
+            "active": true,
+            "timeZone": "UTC"
+          },
+          "priority": {
+            "self": "https://jira.invalid/rest/api/2/priority/1",
+            "iconUrl": "https://jira.invalid/images/icons/priorities/medium.svg",
+            "name": "Medium",
+            "id": "1"
+          },
+          "updated": "2026-11-12T08:02:23.000+0100",
+          "status": {
+            "self": "https://jira.invalid/rest/api/2/status/1",
+            "description": "",
+            "iconUrl": "https://jira.invalid/images/icons/statuses/generic.png",
+            "name": "In Progress",
+            "id": "1",
+            "statusCategory": {
+              "self": "https://jira.invalid/rest/api/2/statuscategory/4",
+              "id": 4,
+              "key": "indeterminate",
+              "colorName": "inprogress",
+              "name": "In Progress"
+            }
+          }
+        },
+        "renderedFields": null
+      }
+    ]
+  }
+}

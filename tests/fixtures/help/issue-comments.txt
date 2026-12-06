@@ -1,0 +1,19 @@
+fetch an issue's comments
+
+Usage:
+  antler issue comments <key> [flags]
+
+Arguments:
+  key   an issue key; or a <source>:<key> ref
+
+Flags:
+  -n, --limit int   at most N comments (default 20)
+  -h, --help        help for comments
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

@@ -1,0 +1,82 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/2/issue/CLD-42",
+    "params": {
+      "fields": "summary,status,issuetype,priority,assignee,reporter,labels,components,fixVersions,versions,description,issuelinks,subtasks,attachment,created,updated,parent,watches,votes,creator"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": "20042",
+    "key": "CLD-42",
+    "self": "https://walk-site.invalid/rest/api/2/issue/20042",
+    "fields": {
+      "summary": "Synthetic oak story about the parser",
+      "status": {
+        "id": "3",
+        "name": "In Progress",
+        "statusCategory": {
+          "id": 4,
+          "key": "indeterminate",
+          "name": "In Progress"
+        }
+      },
+      "issuetype": {
+        "name": "Story"
+      },
+      "priority": {
+        "name": "High"
+      },
+      "assignee": {
+        "self": "https://walk-site.invalid/rest/api/2/user?accountId=5f0000000000000000000001",
+        "accountId": "5f0000000000000000000001",
+        "displayName": "Walk User",
+        "active": true,
+        "accountType": "atlassian",
+        "timeZone": "Etc/UTC"
+      },
+      "reporter": {
+        "self": "https://walk-site.invalid/rest/api/2/user?accountId=5f0000000000000000000002",
+        "accountId": "5f0000000000000000000002",
+        "displayName": "Rowan Fixture",
+        "active": true,
+        "accountType": "atlassian",
+        "timeZone": "Etc/UTC"
+      },
+      "creator": {
+        "self": "https://walk-site.invalid/rest/api/2/user?accountId=5f0000000000000000000002",
+        "accountId": "5f0000000000000000000002",
+        "displayName": "Rowan Fixture",
+        "active": true,
+        "accountType": "atlassian",
+        "timeZone": "Etc/UTC"
+      },
+      "labels": [
+        "parser"
+      ],
+      "components": [],
+      "fixVersions": [],
+      "versions": [],
+      "description": "Synthetic oak body line one.\n\nh2. Second heading\n\n* Synthetic list item.",
+      "issuelinks": [],
+      "subtasks": [],
+      "attachment": [],
+      "created": "2026-11-18T09:00:00.000+0000",
+      "updated": "2026-11-29T11:00:00.000+0000",
+      "parent": null,
+      "watches": {
+        "watchCount": 1,
+        "isWatching": false
+      },
+      "votes": {
+        "votes": 0,
+        "hasVoted": false
+      }
+    }
+  }
+}

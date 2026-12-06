@@ -1,0 +1,23 @@
+download a Jira issue's attachments
+
+Usage:
+  antler issue attachment-get <key> [flags]
+
+Arguments:
+  key   an issue key; or a <source>:<key> ref
+
+Flags:
+      --name string     filename to fetch (case-insensitive)
+      --id string       attachment id to fetch, as antler issue
+                        attachments lists it
+      --all             fetch every attachment
+      --max-bytes int   skip anything larger; 0 for no cap (default 104857600)
+  -h, --help            help for attachment-get
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

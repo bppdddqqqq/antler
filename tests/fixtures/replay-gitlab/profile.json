@@ -1,0 +1,31 @@
+{
+  "schema": "3.7",
+  "name": "walk-gitlab",
+  "confidential": false,
+  "description": "Synthetic profile for dev/tui-walk.py's GitLab corpus, tests/fixtures/replay-gitlab. Shaped like examples/profiles/gitlab-com.json with its projects filled in, one of them in a subgroup; names no real account.",
+  "sources": {
+    "walk-gitlab": {
+      "kind": "gitlab",
+      "host": "gitlab.com",
+      "credentialKey": "walk-gitlab-token",
+      "contract": "gitlab-saas-v4",
+      "public": true
+    }
+  },
+  "organisations": {
+    "walk-gitlab": {
+      "roles": {
+        "issues": "walk-gitlab",
+        "code": "walk-gitlab",
+        "wiki": "walk-gitlab"
+      },
+      "defaults": {
+        "gitlab": {
+          "project": "walk-group",
+          "repos": ["walk-group/repo-one", "walk-group/sub/repo-two"]
+        },
+        "output": {"pretty": "auto"}
+      }
+    }
+  }
+}

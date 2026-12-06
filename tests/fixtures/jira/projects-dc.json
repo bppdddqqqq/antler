@@ -1,0 +1,29 @@
+[
+  {
+    "expand": "description,lead,url,projectKeys",
+    "self": "https://jira.example.com/rest/api/2/project/10000",
+    "id": "10000",
+    "key": "ALPHA",
+    "name": "Alpha",
+    "projectTypeKey": "software",
+    "archived": false
+  },
+  {
+    "expand": "description,lead,url,projectKeys",
+    "self": "https://jira.example.com/rest/api/2/project/10001",
+    "id": "10001",
+    "key": "BETA",
+    "name": "Beta Service Desk",
+    "projectTypeKey": "service_desk",
+    "archived": false
+  },
+  {
+    "expand": "description,lead,url,projectKeys",
+    "self": "https://jira.example.com/rest/api/2/project/10002",
+    "id": "10002",
+    "key": "GAMMA",
+    "name": "Gamma",
+    "projectTypeKey": "business",
+    "archived": false
+  }
+]

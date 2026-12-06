@@ -1,0 +1,33 @@
+{
+  "total_count": 5,
+  "jobs": [
+    {
+      "id": 399444499,
+      "run_id": 30433650,
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "cancelled",
+      "started_at": "2026-11-17T11:06:40Z",
+      "completed_at": "2026-11-17T11:07:10Z",
+      "name": "integration",
+      "workflow_name": "CI",
+      "head_branch": "main",
+      "steps": [
+        {"name": "Set up job", "status": "completed", "conclusion": "success", "number": 1}
+      ]
+    },
+    {
+      "id": 399444500,
+      "run_id": 30433650,
+      "run_attempt": 1,
+      "status": "in_progress",
+      "conclusion": null,
+      "started_at": "2026-11-17T11:07:15Z",
+      "completed_at": null,
+      "name": "publish",
+      "workflow_name": "CI",
+      "head_branch": "main",
+      "steps": []
+    }
+  ]
+}

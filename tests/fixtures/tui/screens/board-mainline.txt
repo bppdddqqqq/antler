@@ -1,0 +1,24 @@
+ [Overview]  public/antler @public …   Mainline …   Public reports @public …                        
+ 12:00                                                                                              
+  nothing to show: this organisation fills no role the overview reads                               
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+                                                                                                    
+  Overview   q quit  Tab widget  j/k move  Enter open  h/l tab  r refresh  ? help                   

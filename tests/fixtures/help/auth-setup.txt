@@ -1,0 +1,14 @@
+prompt for whichever credentials are missing
+
+Usage:
+  antler auth setup [flags]
+
+Flags:
+      --force   re-prompt for every credential, replacing what is stored
+      --all     prompt for every profile's credentials, not only the
+                resolved organisation's
+  -h, --help    help for setup
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

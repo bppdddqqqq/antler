@@ -1,0 +1,43 @@
+#!/bin/sh
+# The antler plugin's MCP server, as .claude-plugin/mcp.json starts it: `antler
+# mcp`, run with the antler the plugin's other parts resolve -- the write
+# guard's front (hooks/antler-write-guard) and the write queue
+# (mod/queue/cli.ts) -- in their order: $ANTLER_WRITE_GUARD_BIN, then PATH,
+# then the plugin's own bin/antler.
+#
+# A launcher because mcp.json's `command` names one program and cannot fall
+# back: a bare `antler` there is PATH and nothing else, so a plugin whose
+# binary sat only in its own bin/ (a local checkout's marketplace copies bin/
+# as it is on disk) started no MCP server, and one installed from a git URL,
+# whose bin/ is empty -- bin/antler is gitignored -- started none and said
+# nothing of why.
+#
+# The first candidate that is an executable file is exec'd. Unlike the guard's
+# front, nothing is asked first: a server is a process that stays, so there is
+# no answer to wait for and fall through on. With none, the reason goes to
+# stderr, which Claude Code keeps in the server's log, and the exit is 127, a
+# command not found. Nothing is downloaded or built here: what to install is
+# said, and installing it is the person's.
+#
+# The plugin's root is the directory above this file's, never
+# $CLAUDE_PLUGIN_ROOT: this file is always in the plugin it serves, and an MCP
+# server's environment is not a hook's.
+
+here=$(dirname -- "$0") || exit 127
+root=$(cd -- "$here/.." && pwd) || exit 127
+
+if [ -n "${ANTLER_WRITE_GUARD_BIN-}" ]; then
+	override=$(command -v -- "$ANTLER_WRITE_GUARD_BIN" 2>/dev/null) || override=
+else
+	override=
+fi
+on_path=$(command -v antler 2>/dev/null) || on_path=
+
+for bin in "$override" "$on_path" "$root/bin/antler"; do
+	if [ -n "$bin" ] && [ -f "$bin" ] && [ -x "$bin" ]; then
+		exec "$bin" mcp "$@"
+	fi
+done
+
+printf '%s\n' "antler-mcp: no antler to run -- none in ANTLER_WRITE_GUARD_BIN, on PATH, or at $root/bin/antler -- so the antler MCP server cannot start. Install the antler that matches this plugin (README, \"Install\"): brew install bppdddqqqq/antler/antler; or a release archive from https://github.com/bppdddqqqq/antler/releases, its antler linked onto PATH; or, in a checkout of antler, ./dev/build-go.sh then ./install.sh. Then restart Claude Code." >&2
+exit 127

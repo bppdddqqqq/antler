@@ -1,0 +1,118 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v4/projects/walk-group%2Frepo-one/issues",
+    "params": {
+      "assignee_username": "walk-user",
+      "order_by": "updated_at",
+      "per_page": "20",
+      "sort": "desc",
+      "state": "opened"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 80014,
+      "iid": 14,
+      "project_id": 601,
+      "title": "Synthetic oak issue about the parser",
+      "description": "Synthetic oak body line one.\n\nSecond line of the synthetic body.",
+      "state": "opened",
+      "issue_type": "issue",
+      "type": "ISSUE",
+      "labels": [
+        "bug"
+      ],
+      "milestone": null,
+      "author": {
+        "id": 502,
+        "username": "rowan-fixture",
+        "name": "Rowan Fixture",
+        "state": "active",
+        "avatar_url": null,
+        "web_url": "https://gitlab.com/rowan-fixture"
+      },
+      "assignees": [
+        {
+          "id": 501,
+          "username": "walk-user",
+          "name": "Walk User",
+          "state": "active",
+          "avatar_url": null,
+          "web_url": "https://gitlab.com/walk-user"
+        }
+      ],
+      "assignee": {
+        "id": 501,
+        "username": "walk-user",
+        "name": "Walk User",
+        "state": "active",
+        "avatar_url": null,
+        "web_url": "https://gitlab.com/walk-user"
+      },
+      "created_at": "2026-11-18T09:00:00.000Z",
+      "updated_at": "2026-11-29T11:00:00.000Z",
+      "upvotes": 0,
+      "subscribed": false,
+      "user_notes_count": 2,
+      "web_url": "https://gitlab.com/walk-group/repo-one/-/issues/14",
+      "references": {
+        "short": "#14",
+        "full": "walk-group/repo-one#14"
+      }
+    },
+    {
+      "id": 80012,
+      "iid": 12,
+      "project_id": 601,
+      "title": "Synthetic elm issue about the cache",
+      "description": "Synthetic elm body line one.",
+      "state": "opened",
+      "issue_type": "issue",
+      "type": "ISSUE",
+      "labels": [],
+      "milestone": null,
+      "author": {
+        "id": 501,
+        "username": "walk-user",
+        "name": "Walk User",
+        "state": "active",
+        "avatar_url": null,
+        "web_url": "https://gitlab.com/walk-user"
+      },
+      "assignees": [
+        {
+          "id": 501,
+          "username": "walk-user",
+          "name": "Walk User",
+          "state": "active",
+          "avatar_url": null,
+          "web_url": "https://gitlab.com/walk-user"
+        }
+      ],
+      "assignee": {
+        "id": 501,
+        "username": "walk-user",
+        "name": "Walk User",
+        "state": "active",
+        "avatar_url": null,
+        "web_url": "https://gitlab.com/walk-user"
+      },
+      "created_at": "2026-11-18T09:00:00.000Z",
+      "updated_at": "2026-11-25T16:20:00.000Z",
+      "upvotes": 0,
+      "subscribed": false,
+      "user_notes_count": 2,
+      "web_url": "https://gitlab.com/walk-group/repo-one/-/issues/12",
+      "references": {
+        "short": "#12",
+        "full": "walk-group/repo-one#12"
+      }
+    }
+  ]
+}

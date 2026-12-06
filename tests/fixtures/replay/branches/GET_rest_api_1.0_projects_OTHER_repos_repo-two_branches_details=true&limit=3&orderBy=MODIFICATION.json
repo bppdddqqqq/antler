@@ -1,0 +1,474 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/1.0/projects/OTHER/repos/repo-two/branches",
+    "params": {
+      "limit": "3",
+      "orderBy": "MODIFICATION",
+      "details": "true"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8",
+    "X-AUSERNAME": "gum.fixture"
+  },
+  "body": {
+    "size": 3,
+    "limit": 3,
+    "isLastPage": false,
+    "values": [
+      {
+        "id": "synthetic alder 730",
+        "displayId": "synthetic maple 682",
+        "type": "BRANCH",
+        "latestCommit": "synthetic hazel 22",
+        "latestChangeset": "synthetic kauri 725",
+        "isDefault": true,
+        "metadata": {
+          "com.atlassian.bitbucket.server.bitbucket-jira:branch-list-jira-issues": [],
+          "ch.mibex.stash.sonar4stash:sonar4stash-branch-qg-status-provider": "synthetic nutmeg 908",
+          "com.atlassian.bitbucket.server.bitbucket-branch:latest-commit-metadata": {
+            "id": "synthetic cedar 602",
+            "displayId": "synthetic maple 167",
+            "author": {
+              "name": "gum.fixture",
+              "emailAddress": "dogwood.33@example.invalid",
+              "active": true,
+              "displayName": "Juniper Fixture",
+              "id": 340283,
+              "slug": "elm.fixture",
+              "type": "NORMAL",
+              "links": {
+                "self": [
+                  {
+                    "href": "https://jira.example.invalid/rest/api/2/dogwood/448"
+                  }
+                ]
+              },
+              "avatarUrl": "https://jira.example.invalid/rest/api/2/larch/621"
+            },
+            "authorTimestamp": 1788945881000,
+            "committer": {
+              "name": "larch.fixture",
+              "emailAddress": "kauri.85@example.invalid",
+              "active": true,
+              "displayName": "Larch Fixture",
+              "id": 340283,
+              "slug": "ilex.fixture",
+              "type": "NORMAL",
+              "links": {
+                "self": [
+                  {
+                    "href": "https://jira.example.invalid/rest/api/2/elm/274"
+                  }
+                ]
+              },
+              "avatarUrl": "https://jira.example.invalid/rest/api/2/fir/935"
+            },
+            "committerTimestamp": 1788945881000,
+            "message": "Synthetic nutmeg body line one.\r\nSecond line, 435 chars in the original.\r\nThird line.",
+            "parents": [
+              {
+                "id": "synthetic cedar 427",
+                "displayId": "synthetic elm 859"
+              },
+              {
+                "id": "synthetic fir 695",
+                "displayId": "synthetic gum 726"
+              }
+            ],
+            "properties": {
+              "jira-key": [
+                "OTHER-1782"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "synthetic alder 560",
+        "displayId": "synthetic oak 319",
+        "type": "BRANCH",
+        "latestCommit": "synthetic fir 600",
+        "latestChangeset": "synthetic fir 670",
+        "isDefault": false,
+        "metadata": {
+          "com.atlassian.bitbucket.server.bitbucket-jira:branch-list-jira-issues": [
+            {
+              "key": "OTHER-1782",
+              "url": "https://jira.example.invalid/rest/api/2/cedar/392"
+            }
+          ],
+          "ch.mibex.stash.sonar4stash:sonar4stash-branch-qg-status-provider": "synthetic kauri 250",
+          "com.atlassian.bitbucket.server.bitbucket-branch:ahead-behind-metadata-provider": {
+            "ahead": 0,
+            "behind": 11
+          },
+          "com.atlassian.bitbucket.server.bitbucket-branch:latest-commit-metadata": {
+            "id": "synthetic maple 107",
+            "displayId": "synthetic kauri 890",
+            "author": {
+              "name": "kauri.fixture",
+              "emailAddress": "oak.59@example.invalid",
+              "active": true,
+              "displayName": "Kauri Fixture",
+              "id": 340283,
+              "slug": "fir.fixture",
+              "type": "NORMAL",
+              "links": {
+                "self": [
+                  {
+                    "href": "https://jira.example.invalid/rest/api/2/oak/449"
+                  }
+                ]
+              },
+              "avatarUrl": "https://jira.example.invalid/rest/api/2/fir/990"
+            },
+            "authorTimestamp": 1788944938000,
+            "committer": {
+              "name": "juniper.fixture",
+              "emailAddress": "hazel.62@example.invalid",
+              "active": true,
+              "displayName": "Birch Fixture",
+              "id": 340283,
+              "slug": "juniper.fixture",
+              "type": "NORMAL",
+              "links": {
+                "self": [
+                  {
+                    "href": "https://jira.example.invalid/rest/api/2/hazel/887"
+                  }
+                ]
+              },
+              "avatarUrl": "https://jira.example.invalid/rest/api/2/elm/449"
+            },
+            "committerTimestamp": 1788944938000,
+            "message": "Synthetic oak body line one.\r\nSecond line, 522 chars in the original.\r\nThird line.",
+            "parents": [
+              {
+                "id": "synthetic maple 857",
+                "displayId": "synthetic alder 415"
+              }
+            ],
+            "properties": {
+              "jira-key": [
+                "OTHER-1782"
+              ]
+            }
+          },
+          "com.atlassian.bitbucket.server.bitbucket-ref-metadata:outgoing-pull-request-metadata": {
+            "pullRequest": {
+              "id": 110,
+              "version": 8,
+              "title": "synthetic oak 414",
+              "state": "MERGED",
+              "open": false,
+              "closed": true,
+              "draft": false,
+              "createdDate": 1788869144016,
+              "updatedDate": 1788945881593,
+              "closedDate": 1788945881593,
+              "fromRef": {
+                "id": "synthetic hazel 122",
+                "displayId": "synthetic gum 551",
+                "latestCommit": "synthetic elm 569",
+                "type": "BRANCH",
+                "repository": {
+                  "slug": "gum.fixture",
+                  "id": 34210,
+                  "name": "alder.fixture",
+                  "hierarchyId": "synthetic hazel 957",
+                  "scmId": "synthetic fir 205",
+                  "state": "AVAILABLE",
+                  "statusMessage": "synthetic kauri 850",
+                  "forkable": true,
+                  "project": {
+                    "key": "synthetic hazel 87",
+                    "id": 5833,
+                    "name": "maple.fixture",
+                    "public": false,
+                    "type": "NORMAL"
+                  },
+                  "public": false,
+                  "archived": false
+                }
+              },
+              "toRef": {
+                "id": "synthetic cedar 722",
+                "displayId": "synthetic ilex 668",
+                "latestCommit": "synthetic hazel 82",
+                "type": "BRANCH",
+                "repository": {
+                  "slug": "elm.fixture",
+                  "id": 34210,
+                  "name": "kauri.fixture",
+                  "hierarchyId": "synthetic juniper 839",
+                  "scmId": "synthetic maple 172",
+                  "state": "AVAILABLE",
+                  "statusMessage": "synthetic maple 332",
+                  "forkable": true,
+                  "project": {
+                    "key": "synthetic ilex 838",
+                    "id": 5833,
+                    "name": "fir.fixture",
+                    "public": false,
+                    "type": "NORMAL"
+                  },
+                  "public": false,
+                  "archived": false
+                }
+              },
+              "locked": false,
+              "author": {
+                "user": {
+                  "name": "cedar.fixture",
+                  "emailAddress": "oak.24@example.invalid",
+                  "active": true,
+                  "displayName": "Nutmeg Fixture",
+                  "id": 340283,
+                  "slug": "juniper.fixture",
+                  "type": "NORMAL"
+                },
+                "role": "AUTHOR",
+                "approved": false,
+                "status": "UNAPPROVED"
+              },
+              "reviewers": [
+                {
+                  "user": {
+                    "name": "hazel.fixture",
+                    "emailAddress": "kauri.15@example.invalid",
+                    "active": true,
+                    "displayName": "Birch Fixture",
+                    "id": 349667,
+                    "slug": "larch.fixture",
+                    "type": "NORMAL"
+                  },
+                  "lastReviewedCommit": "synthetic nutmeg 808",
+                  "role": "REVIEWER",
+                  "approved": true,
+                  "status": "APPROVED"
+                }
+              ],
+              "participants": []
+            }
+          }
+        }
+      },
+      {
+        "id": "synthetic hazel 522",
+        "displayId": "synthetic dogwood 698",
+        "type": "BRANCH",
+        "latestCommit": "synthetic kauri 930",
+        "latestChangeset": "synthetic gum 576",
+        "isDefault": false,
+        "metadata": {
+          "com.atlassian.bitbucket.server.bitbucket-jira:branch-list-jira-issues": [
+            {
+              "key": "OTHER-1752",
+              "url": "https://jira.example.invalid/rest/api/2/gum/866"
+            }
+          ],
+          "ch.mibex.stash.sonar4stash:sonar4stash-branch-qg-status-provider": "synthetic gum 66",
+          "com.atlassian.bitbucket.server.bitbucket-branch:ahead-behind-metadata-provider": {
+            "ahead": 4,
+            "behind": 7
+          },
+          "com.atlassian.bitbucket.server.bitbucket-branch:latest-commit-metadata": {
+            "id": "synthetic maple 382",
+            "displayId": "synthetic cedar 637",
+            "author": {
+              "name": "dogwood.fixture",
+              "emailAddress": "nutmeg.23@example.invalid",
+              "active": true,
+              "displayName": "Elm Fixture",
+              "id": 348552,
+              "slug": "kauri.fixture",
+              "type": "NORMAL",
+              "links": {
+                "self": [
+                  {
+                    "href": "https://jira.example.invalid/rest/api/2/dogwood/773"
+                  }
+                ]
+              },
+              "avatarUrl": "https://jira.example.invalid/rest/api/2/maple/807"
+            },
+            "authorTimestamp": 1788874906000,
+            "committer": {
+              "name": "hazel.fixture",
+              "emailAddress": "cedar.17@example.invalid",
+              "active": true,
+              "displayName": "Oak Fixture",
+              "id": 348552,
+              "slug": "alder.fixture",
+              "type": "NORMAL",
+              "links": {
+                "self": [
+                  {
+                    "href": "https://jira.example.invalid/rest/api/2/dogwood/93"
+                  }
+                ]
+              },
+              "avatarUrl": "https://jira.example.invalid/rest/api/2/ilex/878"
+            },
+            "committerTimestamp": 1788874906000,
+            "message": "Synthetic birch body line one.\r\nSecond line, 1503 chars in the original.\r\nThird line.",
+            "parents": [
+              {
+                "id": "synthetic nutmeg 738",
+                "displayId": "synthetic nutmeg 313"
+              }
+            ],
+            "properties": {
+              "jira-key": [
+                "OTHER-1752"
+              ]
+            }
+          },
+          "com.atlassian.bitbucket.server.bitbucket-ref-metadata:outgoing-pull-request-metadata": {
+            "pullRequest": {
+              "id": 112,
+              "version": 2,
+              "title": "Synthetic birch body line one.\r\nSecond line, 96 chars in the original.\r\nThird line.",
+              "state": "OPEN",
+              "open": true,
+              "closed": false,
+              "draft": false,
+              "createdDate": 1788876361110,
+              "updatedDate": 1788876361110,
+              "fromRef": {
+                "id": "synthetic ilex 668",
+                "displayId": "synthetic fir 40",
+                "latestCommit": "synthetic cedar 202",
+                "type": "BRANCH",
+                "repository": {
+                  "slug": "juniper.fixture",
+                  "id": 34210,
+                  "name": "kauri.fixture",
+                  "hierarchyId": "synthetic maple 607",
+                  "scmId": "synthetic maple 432",
+                  "state": "AVAILABLE",
+                  "statusMessage": "synthetic gum 456",
+                  "forkable": true,
+                  "project": {
+                    "key": "synthetic kauri 310",
+                    "id": 5833,
+                    "name": "dogwood.fixture",
+                    "public": false,
+                    "type": "NORMAL"
+                  },
+                  "public": false,
+                  "archived": false
+                }
+              },
+              "toRef": {
+                "id": "synthetic dogwood 303",
+                "displayId": "synthetic maple 332",
+                "latestCommit": "synthetic oak 404",
+                "type": "BRANCH",
+                "repository": {
+                  "slug": "hazel.fixture",
+                  "id": 34210,
+                  "name": "elm.fixture",
+                  "hierarchyId": "synthetic elm 599",
+                  "scmId": "synthetic birch 111",
+                  "state": "AVAILABLE",
+                  "statusMessage": "synthetic juniper 719",
+                  "forkable": true,
+                  "project": {
+                    "key": "synthetic fir 130",
+                    "id": 5833,
+                    "name": "juniper.fixture",
+                    "public": false,
+                    "type": "NORMAL"
+                  },
+                  "public": false,
+                  "archived": false
+                }
+              },
+              "locked": false,
+              "author": {
+                "user": {
+                  "name": "juniper.fixture",
+                  "emailAddress": "alder.80@example.invalid",
+                  "active": true,
+                  "displayName": "Maple Fixture",
+                  "id": 348552,
+                  "slug": "fir.fixture",
+                  "type": "NORMAL"
+                },
+                "role": "AUTHOR",
+                "approved": false,
+                "status": "UNAPPROVED"
+              },
+              "reviewers": [
+                {
+                  "user": {
+                    "name": "nutmeg.fixture",
+                    "emailAddress": "alder.70@example.invalid",
+                    "active": true,
+                    "displayName": "Kauri Fixture",
+                    "id": 340280,
+                    "slug": "birch.fixture",
+                    "type": "NORMAL"
+                  },
+                  "role": "REVIEWER",
+                  "approved": false,
+                  "status": "UNAPPROVED"
+                },
+                {
+                  "user": {
+                    "name": "oak.fixture",
+                    "emailAddress": "cedar.72@example.invalid",
+                    "active": true,
+                    "displayName": "Ilex Fixture",
+                    "id": 75378,
+                    "slug": "cedar.fixture",
+                    "type": "NORMAL"
+                  },
+                  "role": "REVIEWER",
+                  "approved": false,
+                  "status": "UNAPPROVED"
+                },
+                {
+                  "user": {
+                    "name": "juniper.fixture",
+                    "emailAddress": "juniper.79@example.invalid",
+                    "active": true,
+                    "displayName": "Birch Fixture",
+                    "id": 349667,
+                    "slug": "fir.fixture",
+                    "type": "NORMAL"
+                  },
+                  "role": "REVIEWER",
+                  "approved": false,
+                  "status": "UNAPPROVED"
+                },
+                {
+                  "user": {
+                    "name": "hazel.fixture",
+                    "emailAddress": "juniper.99@example.invalid",
+                    "active": true,
+                    "displayName": "Nutmeg Fixture",
+                    "id": 340283,
+                    "slug": "birch.fixture",
+                    "type": "NORMAL"
+                  },
+                  "role": "REVIEWER",
+                  "approved": false,
+                  "status": "UNAPPROVED"
+                }
+              ],
+              "participants": []
+            }
+          }
+        }
+      }
+    ],
+    "start": 0,
+    "nextPageStart": 3
+  }
+}

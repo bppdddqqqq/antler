@@ -1,0 +1,34 @@
+{
+  "_class": "org.jenkinsci.plugins.workflow.job.WorkflowJob",
+  "name": "deploy-one",
+  "url": "https://ci.example.invalid/job/team-folder/job/deploy-one/",
+  "buildable": true,
+  "disabled": false,
+  "property": [
+    {"_class": "jenkins.model.BuildDiscarderProperty"},
+    {
+      "_class": "hudson.model.ParametersDefinitionProperty",
+      "parameterDefinitions": [
+        {
+          "_class": "hudson.model.StringParameterDefinition",
+          "name": "VERSION",
+          "description": "The image version to deploy",
+          "defaultParameterValue": {"_class": "hudson.model.StringParameterValue", "value": "1.0.0"}
+        },
+        {
+          "_class": "hudson.model.BooleanParameterDefinition",
+          "name": "WIPE_DB",
+          "description": "Drop and recreate the database\nbefore deploying",
+          "defaultParameterValue": {"_class": "hudson.model.BooleanParameterValue", "value": false}
+        },
+        {
+          "_class": "hudson.model.ChoiceParameterDefinition",
+          "name": "TARGET",
+          "description": "",
+          "choices": ["dev", "staging", "prod"],
+          "defaultParameterValue": {"_class": "hudson.model.StringParameterValue", "value": "dev"}
+        }
+      ]
+    }
+  ]
+}

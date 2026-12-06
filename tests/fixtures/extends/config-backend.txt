@@ -1,0 +1,28 @@
+
+  path: <CONFIG>  (not present)
+
+--- effective config ---
+{
+  "jira": {
+    "project": "BE",
+    "issueKeyPrefixes": [
+      "CO"
+    ]
+  },
+  "bitbucket": {
+    "project": "CO",
+    "repos": [
+      "co-app"
+    ]
+  },
+  "output": {
+    "pretty": "auto"
+  },
+  "gitlab": {
+    "repos": [
+      "company/backend"
+    ]
+  }
+}
+
+  create it with:  antler config --init

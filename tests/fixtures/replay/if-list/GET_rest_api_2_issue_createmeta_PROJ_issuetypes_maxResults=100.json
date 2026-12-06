@@ -1,0 +1,159 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/2/issue/createmeta/PROJ/issuetypes",
+    "params": {
+      "maxResults": "100"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "x-ausername": "nutmeg.fixture",
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "maxResults": 100,
+    "startAt": 0,
+    "total": 17,
+    "isLast": true,
+    "values": [
+      {
+        "self": "https://jira.example.invalid/rest/api/2/larch/756",
+        "id": "synthetic larch 261",
+        "description": "Synthetic nutmeg body line one.\r\nSecond line, 78 chars in the original.\r\nThird line.",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/ilex/603",
+        "name": "ilex.fixture",
+        "subtask": false
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/hazel/52",
+        "id": "synthetic alder 875",
+        "description": "Synthetic ilex body line one.\r\nSecond line, 111 chars in the original.\r\nThird line.",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/hazel/632",
+        "name": "elm.fixture",
+        "subtask": false
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/elm/769",
+        "id": "synthetic maple 367",
+        "description": "synthetic dogwood 228",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/hazel/727",
+        "name": "hazel.fixture",
+        "subtask": false
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/larch/916",
+        "id": "synthetic fir 565",
+        "description": "synthetic ilex 138",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/gum/951",
+        "name": "elm.fixture",
+        "subtask": true
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/nutmeg/478",
+        "id": "synthetic birch 156",
+        "description": "Synthetic nutmeg body line one.\r\nSecond line, 128 chars in the original.\r\nThird line.",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/elm/474",
+        "name": "oak.fixture",
+        "subtask": false
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/ilex/273",
+        "id": "synthetic ilex 188",
+        "description": "Synthetic cedar body line one.\r\nSecond line, 115 chars in the original.\r\nThird line.",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/birch/566",
+        "name": "birch.fixture",
+        "subtask": false
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/oak/299",
+        "id": "synthetic nutmeg 683",
+        "description": "synthetic kauri 650",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/ilex/78",
+        "name": "ilex.fixture",
+        "subtask": false
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/larch/701",
+        "id": "synthetic juniper 919",
+        "description": "synthetic maple 747",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/oak/409",
+        "name": "fir.fixture",
+        "subtask": false
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/hazel/772",
+        "id": "synthetic hazel 767",
+        "description": "synthetic hazel 577",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/hazel/627",
+        "name": "oak.fixture",
+        "subtask": false
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/maple/527",
+        "id": "synthetic fir 5",
+        "description": "synthetic gum 626",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/ilex/23",
+        "name": "hazel.fixture",
+        "subtask": false
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/gum/446",
+        "id": "synthetic elm 124",
+        "description": "synthetic dogwood 553",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/kauri/965",
+        "name": "dogwood.fixture",
+        "subtask": false
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/maple/907",
+        "id": "synthetic alder 275",
+        "description": "synthetic hazel 612",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/kauri/415",
+        "name": "juniper.fixture",
+        "subtask": true
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/ilex/913",
+        "id": "synthetic fir 115",
+        "description": "Synthetic nutmeg body line one.\r\nSecond line, 200 chars in the original.\r\nThird line.",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/fir/730",
+        "name": "hazel.fixture",
+        "subtask": false
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/dogwood/818",
+        "id": "synthetic nutmeg 463",
+        "description": "Synthetic gum body line one.\r\nSecond line, 238 chars in the original.\r\nThird line.",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/hazel/972",
+        "name": "dogwood.fixture",
+        "subtask": false
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/birch/131",
+        "id": "synthetic birch 806",
+        "description": "Synthetic ilex body line one.\r\nSecond line, 292 chars in the original.\r\nThird line.",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/cedar/462",
+        "name": "maple.fixture",
+        "subtask": true
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/birch/536",
+        "id": "synthetic nutmeg 683",
+        "description": "Synthetic nutmeg body line one.\r\nSecond line, 487 chars in the original.\r\nThird line.",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/fir/165",
+        "name": "gum.fixture",
+        "subtask": false
+      },
+      {
+        "self": "https://jira.example.invalid/rest/api/2/larch/16",
+        "id": "synthetic fir 420",
+        "description": "synthetic kauri 210",
+        "iconUrl": "https://jira.example.invalid/rest/api/2/oak/859",
+        "name": "kauri.fixture",
+        "subtask": false
+      }
+    ]
+  }
+}

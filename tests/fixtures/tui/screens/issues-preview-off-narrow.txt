@@ -1,0 +1,16 @@
+━ My issues 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+▌ PROJ-100      In Progress The first ticket       
+  PROJ-101      Open        The second ticket      
+                                                   
+                                                   
+                                                   
+                                                   
+                                                   
+                                                   
+                                                   
+                                                   
+                                                   
+                                                   
+                                                   
+                                                   
+  detail pane hidden -- p shows it   ? help        

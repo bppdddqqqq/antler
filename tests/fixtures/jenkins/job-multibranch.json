@@ -1,0 +1,1 @@
+{"_class":"org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject","name":"repo-one.pullrequests","url":"https://ci.example.invalid/job/team-folder/job/repo-one.pullrequests/","buildable":true}

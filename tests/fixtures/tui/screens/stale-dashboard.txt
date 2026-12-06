@@ -1,0 +1,24 @@
+ [Mine (2!)]  Assigned to me …                                                  
+┏━ Mine 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ #823 · fetched 7m ago ──────────────╮
+┃▌ #823   open     review Fix the thing┃│#823  Fix the thing                   │
+┃  #812   draft    draft  Tidy the oth…┃│                                      │
+┃                                      ┃│Branch   feature/x → master           │
+┃                                      ┃│Author   Pat Sample                   │
+┃                                      ┃│State    open                         │
+┃                                      ┃│Reviews  0/1 approved                 │
+┃                                      ┃│                                      │
+┃                                      ┃│Reviewers (1)                         │
+┃                                      ┃│  unapproved  Pat Sample              │
+┃                                      ┃│                                      │
+┃                                      ┃│Description                           │
+┃                                      ┃│(none)                                │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+  Mine   2 rows, 7m ago; refresh failed 2m ago — ! for why   Enter open  ? help 

@@ -1,0 +1,42 @@
+{
+  "sections": [
+    {
+      "title": "Overview",
+      "role": "overview",
+      "limit": 0,
+      "from": "",
+      "issues": {
+        "project": "",
+        "mine": false,
+        "assignee": "",
+        "sprint": false,
+        "jql": ""
+      },
+      "code": {
+        "repos": null,
+        "state": "",
+        "mine": false,
+        "reviewer": "",
+        "reviewerMine": false
+      },
+      "wiki": {
+        "space": "",
+        "cql": ""
+      }
+    }
+  ],
+  "fills": {
+    "code": true,
+    "issues": true,
+    "wiki": false
+  },
+  "repos": [],
+  "noRepos": "antler config set github.repos '[\"owner/repo\"]'",
+  "noProject": "antler config set github.project owner",
+  "overviewNeeds": false,
+  "overviewWork": true,
+  "dropped": null,
+  "boardNotes": [
+    "note: antler derives no issue-list tab: the issues role names no project here, so there is no project's issue list to show."
+  ]
+}

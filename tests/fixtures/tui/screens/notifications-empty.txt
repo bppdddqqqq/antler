@@ -1,0 +1,24 @@
+ [Inbox (0)]  Mine …                                                            
+┏━ Inbox 0 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ note ───────────────────────────────╮
+┃▌   nothing new, nothing waiting      ┃│Nothing in scope of `antler log` has  │
+┃                                      ┃│changed since you last looked, and    │
+┃                                      ┃│nothing has sat quiet past its        │
+┃                                      ┃│threshold.                            │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+  Inbox   1 row, just now   q quit  h/l tab  Enter open  r refresh  ? help      

@@ -1,0 +1,21 @@
+list a project's boards; --mine ranks those holding an open issue of yours,
+newest activity first
+
+Usage:
+  antler board list [flags]
+
+Flags:
+      --project string   project key (default: the configured Jira project)
+      --mine             only boards holding an open issue assigned to
+                         you, most recently active first (checks the first
+                         10 boards)
+      --limit int        at most N boards (default 50)
+  -h, --help             help for list
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

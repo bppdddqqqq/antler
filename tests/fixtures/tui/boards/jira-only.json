@@ -1,0 +1,64 @@
+{
+  "sections": [
+    {
+      "title": "Overview",
+      "role": "overview",
+      "limit": 0,
+      "from": "",
+      "issues": {
+        "project": "",
+        "mine": false,
+        "assignee": "",
+        "sprint": false,
+        "jql": ""
+      },
+      "code": {
+        "repos": null,
+        "state": "",
+        "mine": false,
+        "reviewer": "",
+        "reviewerMine": false
+      },
+      "wiki": {
+        "space": "",
+        "cql": ""
+      }
+    },
+    {
+      "title": "PROJ",
+      "role": "issues",
+      "limit": 0,
+      "from": "",
+      "issues": {
+        "project": "PROJ",
+        "mine": false,
+        "assignee": "",
+        "sprint": false,
+        "jql": ""
+      },
+      "code": {
+        "repos": null,
+        "state": "",
+        "mine": false,
+        "reviewer": "",
+        "reviewerMine": false
+      },
+      "wiki": {
+        "space": "",
+        "cql": ""
+      }
+    }
+  ],
+  "fills": {
+    "code": false,
+    "issues": true,
+    "wiki": false
+  },
+  "repos": [],
+  "noRepos": "",
+  "noProject": "",
+  "overviewNeeds": false,
+  "overviewWork": true,
+  "dropped": null,
+  "boardNotes": null
+}

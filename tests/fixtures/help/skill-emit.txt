@@ -1,0 +1,13 @@
+write an organisation's SKILL.md from its profile
+
+Usage:
+  antler skill emit [flags]
+
+Flags:
+      --org string      organisation to describe (default: the resolved one)
+  -o, --output string   write to a file instead of stdout
+  -h, --help            help for emit
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

@@ -1,0 +1,22 @@
+delete a workspace's profile, shown first; its tokens stay in the vault until
+antler auth remove
+
+Usage:
+  antler setup remove <name> [flags]
+
+Arguments:
+  name   the workspace's name, as antler profile list prints it
+
+Flags:
+      --default string   the workspace that becomes the default, when this
+                         one is
+      --no-default       leave no default workspace, when this one is the
+                         default
+      --yes              go ahead without asking (required when stdin is
+                         not a terminal)
+      --dry-run          show what would change, and change nothing
+  -h, --help             help for remove
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

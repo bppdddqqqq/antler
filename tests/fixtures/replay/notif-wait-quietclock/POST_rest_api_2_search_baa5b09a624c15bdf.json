@@ -1,0 +1,311 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/rest/api/2/search",
+    "params": {},
+    "body": {
+      "jql": "assignee = currentUser() AND statusCategory != Done ORDER BY updated DESC",
+      "maxResults": 5,
+      "fields": [
+        "summary",
+        "status",
+        "issuetype",
+        "assignee",
+        "priority",
+        "updated"
+      ]
+    }
+  },
+  "status": 200,
+  "headers": {
+    "x-ausername": "nutmeg.fixture",
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "expand": "synthetic ilex 138",
+    "startAt": 0,
+    "maxResults": 5,
+    "total": 25,
+    "maxResultWindow": 2147483647,
+    "issues": [
+      {
+        "expand": "Synthetic nutmeg body line one.\r\nSecond line, 69 chars in the original.\r\nThird line.",
+        "id": "synthetic hazel 402",
+        "self": "https://jira.example.invalid/rest/api/2/nutmeg/283",
+        "key": "OTHER-1783",
+        "fields": {
+          "summary": "Synthetic oak body line one.\r\nSecond line, 61 chars in the original.\r\nThird line.",
+          "issuetype": {
+            "self": "https://jira.example.invalid/rest/api/2/larch/936",
+            "id": "10003",
+            "description": "synthetic kauri 315",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/cedar/192",
+            "name": "Sub-task",
+            "subtask": true,
+            "avatarId": 10316
+          },
+          "assignee": {
+            "self": "https://jira.example.invalid/rest/api/2/birch/681",
+            "name": "alder.fixture",
+            "key": "synthetic oak 899",
+            "emailAddress": "hazel.67@example.invalid",
+            "avatarUrls": {
+              "48x48": "Synthetic fir body line one.\r\nSecond line, 65 chars in the original.\r\nThird line.",
+              "24x24": "Synthetic nutmeg body line one.\r\nSecond line, 76 chars in the original.\r\nThird line.",
+              "16x16": "Synthetic gum body line one.\r\nSecond line, 77 chars in the original.\r\nThird line.",
+              "32x32": "Synthetic juniper body line one.\r\nSecond line, 77 chars in the original.\r\nThird line."
+            },
+            "displayName": "Hazel Fixture",
+            "active": true,
+            "timeZone": "synthetic oak 614"
+          },
+          "priority": {
+            "self": "https://jira.example.invalid/rest/api/2/alder/550",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/nutmeg/553",
+            "name": "Medium",
+            "id": "3"
+          },
+          "updated": "2026-09-09T12:35:05.000+0200",
+          "status": {
+            "self": "https://jira.example.invalid/rest/api/2/kauri/35",
+            "description": "Synthetic kauri body line one.\r\nSecond line, 69 chars in the original.\r\nThird line.",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/elm/784",
+            "name": "In Progress",
+            "id": "3",
+            "statusCategory": {
+              "self": "https://jira.example.invalid/rest/api/2/maple/777",
+              "id": 4,
+              "key": "synthetic kauri 0",
+              "colorName": "synthetic larch 181",
+              "name": "cedar.fixture"
+            }
+          }
+        },
+        "renderedFields": null
+      },
+      {
+        "expand": "Synthetic ilex body line one.\r\nSecond line, 69 chars in the original.\r\nThird line.",
+        "id": "synthetic gum 421",
+        "self": "https://jira.example.invalid/rest/api/2/fir/525",
+        "key": "PROJ-432",
+        "fields": {
+          "summary": "Synthetic maple body line one.\r\nSecond line, 119 chars in the original.\r\nThird line.",
+          "issuetype": {
+            "self": "https://jira.example.invalid/rest/api/2/oak/524",
+            "id": "10006",
+            "description": "Synthetic oak body line one.\r\nSecond line, 128 chars in the original.\r\nThird line.",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/birch/776",
+            "name": "Defect",
+            "subtask": false,
+            "avatarId": 10303
+          },
+          "assignee": {
+            "self": "https://jira.example.invalid/rest/api/2/gum/916",
+            "name": "oak.fixture",
+            "key": "synthetic cedar 962",
+            "emailAddress": "juniper.64@example.invalid",
+            "avatarUrls": {
+              "48x48": "Synthetic hazel body line one.\r\nSecond line, 65 chars in the original.\r\nThird line.",
+              "24x24": "Synthetic maple body line one.\r\nSecond line, 76 chars in the original.\r\nThird line.",
+              "16x16": "Synthetic elm body line one.\r\nSecond line, 77 chars in the original.\r\nThird line.",
+              "32x32": "Synthetic kauri body line one.\r\nSecond line, 77 chars in the original.\r\nThird line."
+            },
+            "displayName": "Juniper Fixture",
+            "active": true,
+            "timeZone": "synthetic oak 359"
+          },
+          "priority": {
+            "self": "https://jira.example.invalid/rest/api/2/elm/194",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/fir/240",
+            "name": "Medium",
+            "id": "3"
+          },
+          "updated": "2026-09-08T10:33:52.000+0200",
+          "status": {
+            "self": "https://jira.example.invalid/rest/api/2/birch/956",
+            "description": "synthetic fir 140",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/juniper/304",
+            "name": "In External Fixing",
+            "id": "10601",
+            "statusCategory": {
+              "self": "https://jira.example.invalid/rest/api/2/larch/141",
+              "id": 4,
+              "key": "synthetic birch 681",
+              "colorName": "synthetic dogwood 678",
+              "name": "oak.fixture"
+            }
+          }
+        },
+        "renderedFields": null
+      },
+      {
+        "expand": "Synthetic maple body line one.\r\nSecond line, 69 chars in the original.\r\nThird line.",
+        "id": "synthetic nutmeg 608",
+        "self": "https://jira.example.invalid/rest/api/2/larch/806",
+        "key": "PROJ-455",
+        "fields": {
+          "summary": "synthetic kauri 370",
+          "issuetype": {
+            "self": "https://jira.example.invalid/rest/api/2/cedar/532",
+            "id": "10006",
+            "description": "Synthetic alder body line one.\r\nSecond line, 128 chars in the original.\r\nThird line.",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/cedar/132",
+            "name": "Defect",
+            "subtask": false,
+            "avatarId": 10303
+          },
+          "assignee": {
+            "self": "https://jira.example.invalid/rest/api/2/juniper/139",
+            "name": "nutmeg.fixture",
+            "key": "synthetic gum 806",
+            "emailAddress": "cedar.37@example.invalid",
+            "avatarUrls": {
+              "48x48": "Synthetic oak body line one.\r\nSecond line, 65 chars in the original.\r\nThird line.",
+              "24x24": "Synthetic nutmeg body line one.\r\nSecond line, 76 chars in the original.\r\nThird line.",
+              "16x16": "Synthetic birch body line one.\r\nSecond line, 77 chars in the original.\r\nThird line.",
+              "32x32": "Synthetic oak body line one.\r\nSecond line, 77 chars in the original.\r\nThird line."
+            },
+            "displayName": "Kauri Fixture",
+            "active": true,
+            "timeZone": "synthetic hazel 317"
+          },
+          "priority": {
+            "self": "https://jira.example.invalid/rest/api/2/gum/361",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/birch/216",
+            "name": "Medium",
+            "id": "3"
+          },
+          "updated": "2026-09-07T17:26:19.000+0200",
+          "status": {
+            "self": "https://jira.example.invalid/rest/api/2/kauri/415",
+            "description": "synthetic cedar 997",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/larch/146",
+            "name": "In External Fixing",
+            "id": "10601",
+            "statusCategory": {
+              "self": "https://jira.example.invalid/rest/api/2/cedar/252",
+              "id": 4,
+              "key": "synthetic dogwood 178",
+              "colorName": "synthetic elm 524",
+              "name": "gum.fixture"
+            }
+          }
+        },
+        "renderedFields": null
+      },
+      {
+        "expand": "Synthetic maple body line one.\r\nSecond line, 69 chars in the original.\r\nThird line.",
+        "id": "synthetic oak 854",
+        "self": "https://jira.example.invalid/rest/api/2/juniper/864",
+        "key": "OTHER-1788",
+        "fields": {
+          "summary": "Synthetic birch body line one.\r\nSecond line, 73 chars in the original.\r\nThird line.",
+          "issuetype": {
+            "self": "https://jira.example.invalid/rest/api/2/alder/690",
+            "id": "10003",
+            "description": "synthetic larch 861",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/dogwood/678",
+            "name": "Sub-task",
+            "subtask": true,
+            "avatarId": 10316
+          },
+          "assignee": {
+            "self": "https://jira.example.invalid/rest/api/2/elm/529",
+            "name": "maple.fixture",
+            "key": "synthetic kauri 760",
+            "emailAddress": "alder.15@example.invalid",
+            "avatarUrls": {
+              "48x48": "Synthetic birch body line one.\r\nSecond line, 65 chars in the original.\r\nThird line.",
+              "24x24": "Synthetic gum body line one.\r\nSecond line, 76 chars in the original.\r\nThird line.",
+              "16x16": "Synthetic dogwood body line one.\r\nSecond line, 77 chars in the original.\r\nThird line.",
+              "32x32": "Synthetic hazel body line one.\r\nSecond line, 77 chars in the original.\r\nThird line."
+            },
+            "displayName": "Juniper Fixture",
+            "active": true,
+            "timeZone": "synthetic cedar 837"
+          },
+          "priority": {
+            "self": "https://jira.example.invalid/rest/api/2/birch/776",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/alder/135",
+            "name": "Medium",
+            "id": "3"
+          },
+          "updated": "2026-09-07T11:22:25.000+0200",
+          "status": {
+            "self": "https://jira.example.invalid/rest/api/2/dogwood/428",
+            "description": "synthetic hazel 87",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/larch/191",
+            "name": "To Do",
+            "id": "10000",
+            "statusCategory": {
+              "self": "https://jira.example.invalid/rest/api/2/cedar/937",
+              "id": 2,
+              "key": "synthetic hazel 82",
+              "colorName": "synthetic dogwood 613",
+              "name": "fir.fixture"
+            }
+          }
+        },
+        "renderedFields": null
+      },
+      {
+        "expand": "Synthetic maple body line one.\r\nSecond line, 69 chars in the original.\r\nThird line.",
+        "id": "synthetic oak 759",
+        "self": "https://jira.example.invalid/rest/api/2/juniper/439",
+        "key": "PROJ-448",
+        "fields": {
+          "summary": "Synthetic elm body line one.\r\nSecond line, 80 chars in the original.\r\nThird line.",
+          "issuetype": {
+            "self": "https://jira.example.invalid/rest/api/2/alder/585",
+            "id": "10006",
+            "description": "Synthetic hazel body line one.\r\nSecond line, 128 chars in the original.\r\nThird line.",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/alder/130",
+            "name": "Defect",
+            "subtask": false,
+            "avatarId": 10303
+          },
+          "assignee": {
+            "self": "https://jira.example.invalid/rest/api/2/ilex/818",
+            "name": "juniper.fixture",
+            "key": "synthetic hazel 527",
+            "emailAddress": "dogwood.73@example.invalid",
+            "avatarUrls": {
+              "48x48": "Synthetic alder body line one.\r\nSecond line, 65 chars in the original.\r\nThird line.",
+              "24x24": "Synthetic fir body line one.\r\nSecond line, 76 chars in the original.\r\nThird line.",
+              "16x16": "Synthetic gum body line one.\r\nSecond line, 77 chars in the original.\r\nThird line.",
+              "32x32": "Synthetic nutmeg body line one.\r\nSecond line, 77 chars in the original.\r\nThird line."
+            },
+            "displayName": "Kauri Fixture",
+            "active": true,
+            "timeZone": "synthetic ilex 198"
+          },
+          "priority": {
+            "self": "https://jira.example.invalid/rest/api/2/ilex/933",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/ilex/603",
+            "name": "Medium",
+            "id": "3"
+          },
+          "updated": "2026-09-04T18:59:50.000+0200",
+          "status": {
+            "self": "https://jira.example.invalid/rest/api/2/gum/216",
+            "description": "synthetic gum 96",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/elm/894",
+            "name": "In External Fixing",
+            "id": "10601",
+            "statusCategory": {
+              "self": "https://jira.example.invalid/rest/api/2/juniper/379",
+              "id": 4,
+              "key": "synthetic elm 274",
+              "colorName": "synthetic ilex 648",
+              "name": "alder.fixture"
+            }
+          }
+        },
+        "renderedFields": null
+      }
+    ],
+    "warningMessages": null,
+    "names": null,
+    "schema": null
+  }
+}

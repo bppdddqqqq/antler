@@ -1,0 +1,1323 @@
+{
+ "detail": {},
+ "paths": {
+  "/access-tokens/latest/projects/{projectKey}": [
+   "GET",
+   "PUT"
+  ],
+  "/access-tokens/latest/projects/{projectKey}/repos/{repositorySlug}": [
+   "GET",
+   "PUT"
+  ],
+  "/access-tokens/latest/projects/{projectKey}/repos/{repositorySlug}/{tokenId}": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/access-tokens/latest/projects/{projectKey}/{tokenId}": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/access-tokens/latest/users/{userSlug}": [
+   "GET",
+   "PUT"
+  ],
+  "/access-tokens/latest/users/{userSlug}/{tokenId}": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/admin": [
+   "GET",
+   "PUT"
+  ],
+  "/admin/supported-key-types": [
+   "GET"
+  ],
+  "/api/latest/admin/banner": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/admin/cluster": [
+   "GET"
+  ],
+  "/api/latest/admin/default-branch": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/admin/git/mesh/config/control-plane.pem": [
+   "GET"
+  ],
+  "/api/latest/admin/git/mesh/diagnostics/connectivity": [
+   "GET"
+  ],
+  "/api/latest/admin/git/mesh/nodes": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/admin/git/mesh/nodes/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/admin/git/mesh/support-zips": [
+   "GET"
+  ],
+  "/api/latest/admin/git/mesh/support-zips/{id}": [
+   "GET"
+  ],
+  "/api/latest/admin/groups": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/api/latest/admin/groups/add-user": [
+   "POST"
+  ],
+  "/api/latest/admin/groups/add-users": [
+   "POST"
+  ],
+  "/api/latest/admin/groups/more-members": [
+   "GET"
+  ],
+  "/api/latest/admin/groups/more-non-members": [
+   "GET"
+  ],
+  "/api/latest/admin/groups/remove-user": [
+   "POST"
+  ],
+  "/api/latest/admin/license": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/admin/mail-server": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/admin/mail-server/sender-address": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/admin/permissions/groups": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/admin/permissions/groups/none": [
+   "GET"
+  ],
+  "/api/latest/admin/permissions/users": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/admin/permissions/users/none": [
+   "GET"
+  ],
+  "/api/latest/admin/pull-requests/{scmId}": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/admin/rate-limit/history": [
+   "GET"
+  ],
+  "/api/latest/admin/rate-limit/settings": [
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/admin/rate-limit/settings/users": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/admin/rate-limit/settings/users/{userSlug}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/admin/user-directories": [
+   "GET"
+  ],
+  "/api/latest/admin/users": [
+   "DELETE",
+   "GET",
+   "POST",
+   "PUT"
+  ],
+  "/api/latest/admin/users/add-group": [
+   "POST"
+  ],
+  "/api/latest/admin/users/add-groups": [
+   "POST"
+  ],
+  "/api/latest/admin/users/captcha": [
+   "DELETE"
+  ],
+  "/api/latest/admin/users/credentials": [
+   "PUT"
+  ],
+  "/api/latest/admin/users/erasure": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/admin/users/more-members": [
+   "GET"
+  ],
+  "/api/latest/admin/users/more-non-members": [
+   "GET"
+  ],
+  "/api/latest/admin/users/remove-group": [
+   "POST"
+  ],
+  "/api/latest/admin/users/rename": [
+   "POST"
+  ],
+  "/api/latest/application-properties": [
+   "GET"
+  ],
+  "/api/latest/build/capabilities": [
+   "GET"
+  ],
+  "/api/latest/dashboard/pull-request-suggestions": [
+   "GET"
+  ],
+  "/api/latest/dashboard/pull-requests": [
+   "GET"
+  ],
+  "/api/latest/deployment/capabilities": [
+   "GET"
+  ],
+  "/api/latest/groups": [
+   "GET"
+  ],
+  "/api/latest/hook-scripts": [
+   "POST"
+  ],
+  "/api/latest/hook-scripts/{scriptId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/hook-scripts/{scriptId}/content": [
+   "GET"
+  ],
+  "/api/latest/hooks/{hookKey}/avatar": [
+   "GET"
+  ],
+  "/api/latest/inbox/pull-requests": [
+   "GET"
+  ],
+  "/api/latest/inbox/pull-requests/count": [
+   "GET"
+  ],
+  "/api/latest/labels": [
+   "GET"
+  ],
+  "/api/latest/labels/{labelName}": [
+   "GET"
+  ],
+  "/api/latest/labels/{labelName}/labeled": [
+   "GET"
+  ],
+  "/api/latest/logs/logger/{loggerName}": [
+   "GET"
+  ],
+  "/api/latest/logs/logger/{loggerName}/{levelName}": [
+   "PUT"
+  ],
+  "/api/latest/logs/rootLogger": [
+   "GET"
+  ],
+  "/api/latest/logs/rootLogger/{levelName}": [
+   "PUT"
+  ],
+  "/api/latest/logs/settings": [
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/markup/preview": [
+   "POST"
+  ],
+  "/api/latest/migration/exports": [
+   "POST"
+  ],
+  "/api/latest/migration/exports/preview": [
+   "POST"
+  ],
+  "/api/latest/migration/exports/{jobId}": [
+   "GET"
+  ],
+  "/api/latest/migration/exports/{jobId}/cancel": [
+   "POST"
+  ],
+  "/api/latest/migration/exports/{jobId}/messages": [
+   "GET"
+  ],
+  "/api/latest/migration/imports": [
+   "POST"
+  ],
+  "/api/latest/migration/imports/{jobId}": [
+   "GET"
+  ],
+  "/api/latest/migration/imports/{jobId}/cancel": [
+   "POST"
+  ],
+  "/api/latest/migration/imports/{jobId}/messages": [
+   "GET"
+  ],
+  "/api/latest/migration/mesh": [
+   "POST"
+  ],
+  "/api/latest/migration/mesh/preview": [
+   "POST"
+  ],
+  "/api/latest/migration/mesh/repos": [
+   "GET"
+  ],
+  "/api/latest/migration/mesh/summaries": [
+   "GET"
+  ],
+  "/api/latest/migration/mesh/summary": [
+   "GET"
+  ],
+  "/api/latest/migration/mesh/{jobId}": [
+   "GET"
+  ],
+  "/api/latest/migration/mesh/{jobId}/cancel": [
+   "POST"
+  ],
+  "/api/latest/migration/mesh/{jobId}/messages": [
+   "GET"
+  ],
+  "/api/latest/migration/mesh/{jobId}/summary": [
+   "GET"
+  ],
+  "/api/latest/profile/recent/repos": [
+   "GET"
+  ],
+  "/api/latest/projects": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/avatar.png": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/hook-scripts": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/hook-scripts/{scriptId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/permissions": [
+   "DELETE"
+  ],
+  "/api/latest/projects/{projectKey}/permissions/groups": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/permissions/groups/none": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/permissions/search": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/permissions/users": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/permissions/users/none": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/permissions/{permission}/all": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}": [
+   "DELETE",
+   "GET",
+   "POST",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/archive": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/attachments/{attachmentId}": [
+   "DELETE",
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/attachments/{attachmentId}/metadata": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/branches": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/branches/default": [
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/browse": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/browse/{path}": [
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/changes": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/builds": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/changes": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/comments": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/comments/{commentId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/deployments": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/diff-stats-summary/{path}": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/diff/{path}": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/merge-base": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/pull-requests": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/watch": [
+   "DELETE",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/compare/changes": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/compare/commits": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/compare/diff-stats-summary{path}": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/compare/diff{path}": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/contributing": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/default-branch": [
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/diff": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/diff/{path}": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/files": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/files/{path}": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/forks": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/hook-scripts": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/hook-scripts/{scriptId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/labels": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/labels/{labelName}": [
+   "DELETE"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/last-modified": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/last-modified/{path}": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/license": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/participants": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/patch": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions": [
+   "DELETE"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions/groups": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions/groups/none": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions/search": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions/users": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/permissions/users/none": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}.diff": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}.patch": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/activities": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/approve": [
+   "DELETE",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/auto-merge": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/blocker-comments": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/blocker-comments/{commentId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/changes": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/comments": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/comments/{commentId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/comments/{commentId}/apply-suggestion": [
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/commit-message-suggestion": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/commits": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/decline": [
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/diff-stats-summary/{path}": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/diff/{path}": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/merge": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/merge-base": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/participants": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/participants/{userSlug}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/reopen": [
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/review": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/watch": [
+   "DELETE",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/raw/{path}": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/readme": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/recreate": [
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/ref-change-activities": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/ref-change-activities/branches": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/related": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/allowlist": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/allowlist/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/exempt": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/rules": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/secret-scanning/rules/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/auto-decline": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/auto-merge": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/change-author": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/hooks": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/hooks/{hookKey}": [
+   "DELETE",
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/hooks/{hookKey}/enabled": [
+   "DELETE",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/hooks/{hookKey}/settings": [
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/pull-requests": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/reviewer-groups": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/reviewer-groups/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/settings/reviewer-groups/{id}/users": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/tags": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/tags/{name}": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/watch": [
+   "DELETE",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks/search": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks/test": [
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks/{webhookId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks/{webhookId}/latest": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks/{webhookId}/statistics": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/repos/{repositorySlug}/webhooks/{webhookId}/statistics/summary": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/secret-scanning/allowlist": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/secret-scanning/allowlist/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/secret-scanning/exempt": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/secret-scanning/rules": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/secret-scanning/rules/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/settings-restriction": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/settings-restriction/all": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/settings/auto-decline": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/settings/auto-merge": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/settings/change-author": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/settings/hooks": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/settings/hooks/{hookKey}": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/settings/hooks/{hookKey}/enabled": [
+   "DELETE",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/settings/hooks/{hookKey}/settings": [
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/settings/pull-requests/{scmId}": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/settings/reviewer-groups": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/settings/reviewer-groups/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/webhooks": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/webhooks/test": [
+   "POST"
+  ],
+  "/api/latest/projects/{projectKey}/webhooks/{webhookId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/projects/{projectKey}/webhooks/{webhookId}/latest": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/webhooks/{webhookId}/statistics": [
+   "GET"
+  ],
+  "/api/latest/projects/{projectKey}/webhooks/{webhookId}/statistics/summary": [
+   "GET"
+  ],
+  "/api/latest/repos": [
+   "GET"
+  ],
+  "/api/latest/secret-scanning/exempt": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/secret-scanning/rules": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/secret-scanning/rules/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/signing/x509-certificates": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/signing/x509-certificates/crl/{id}": [
+   "PUT"
+  ],
+  "/api/latest/signing/x509-certificates/{id}": [
+   "DELETE"
+  ],
+  "/api/latest/system-signing/configuration": [
+   "GET",
+   "POST"
+  ],
+  "/api/latest/users": [
+   "GET",
+   "PUT"
+  ],
+  "/api/latest/users/credentials": [
+   "PUT"
+  ],
+  "/api/latest/users/{userSlug}": [
+   "GET"
+  ],
+  "/api/latest/users/{userSlug}/avatar.png": [
+   "DELETE",
+   "POST"
+  ],
+  "/api/latest/users/{userSlug}/settings": [
+   "GET",
+   "POST"
+  ],
+  "/audit/latest/notification-settings/retention-config-review": [
+   "DELETE"
+  ],
+  "/authconfig/latest/idps": [
+   "GET",
+   "POST"
+  ],
+  "/authconfig/latest/idps/{id}": [
+   "DELETE",
+   "GET",
+   "PATCH"
+  ],
+  "/authconfig/latest/jit-users": [
+   "GET"
+  ],
+  "/authconfig/latest/login-options": [
+   "GET"
+  ],
+  "/authconfig/latest/saml/certificate": [
+   "GET"
+  ],
+  "/authconfig/latest/saml/certificate/reset": [
+   "POST"
+  ],
+  "/authconfig/latest/sso": [
+   "GET",
+   "PATCH"
+  ],
+  "/basicauth/latest/config": [
+   "GET",
+   "PUT"
+  ],
+  "/branch-permissions/latest/projects/{projectKey}/repos/{repositorySlug}/restrictions": [
+   "GET",
+   "POST"
+  ],
+  "/branch-permissions/latest/projects/{projectKey}/repos/{repositorySlug}/restrictions/{id}": [
+   "DELETE",
+   "GET"
+  ],
+  "/branch-permissions/latest/projects/{projectKey}/restrictions": [
+   "GET",
+   "POST"
+  ],
+  "/branch-permissions/latest/projects/{projectKey}/restrictions/{id}": [
+   "DELETE",
+   "GET"
+  ],
+  "/branch-utils/latest/projects/{projectKey}/repos/{repositorySlug}/branches": [
+   "DELETE",
+   "POST"
+  ],
+  "/branch-utils/latest/projects/{projectKey}/repos/{repositorySlug}/branches/info/{commitId}": [
+   "GET"
+  ],
+  "/build-status/latest/commits/stats": [
+   "POST"
+  ],
+  "/build-status/latest/commits/stats/{commitId}": [
+   "GET"
+  ],
+  "/build-status/latest/commits/{commitId}": [
+   "GET",
+   "POST"
+  ],
+  "/comment-likes/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/comments/{commentId}/reactions/{emoticon}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/comment-likes/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/comments/{commentId}/reactions/{emoticon}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/csp/latest/settings": [
+   "PUT"
+  ],
+  "/default-reviewers/latest/projects/{projectKey}/condition": [
+   "POST"
+  ],
+  "/default-reviewers/latest/projects/{projectKey}/condition/{id}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/default-reviewers/latest/projects/{projectKey}/conditions": [
+   "GET"
+  ],
+  "/default-reviewers/latest/projects/{projectKey}/repos/{repositorySlug}/condition": [
+   "POST"
+  ],
+  "/default-reviewers/latest/projects/{projectKey}/repos/{repositorySlug}/condition/{id}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/default-reviewers/latest/projects/{projectKey}/repos/{repositorySlug}/conditions": [
+   "GET"
+  ],
+  "/default-reviewers/latest/projects/{projectKey}/repos/{repositorySlug}/reviewers": [
+   "GET"
+  ],
+  "/default-tasks/latest/projects/{projectKey}/repos/{repositorySlug}/tasks": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/default-tasks/latest/projects/{projectKey}/repos/{repositorySlug}/tasks/{taskId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/default-tasks/latest/projects/{projectKey}/tasks": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/default-tasks/latest/projects/{projectKey}/tasks/{taskId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/git/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/rebase": [
+   "GET",
+   "POST"
+  ],
+  "/git/latest/projects/{projectKey}/repos/{repositorySlug}/tags": [
+   "POST"
+  ],
+  "/git/latest/projects/{projectKey}/repos/{repositorySlug}/tags/{name}": [
+   "DELETE"
+  ],
+  "/gpg/latest/keys": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/gpg/latest/keys/{fingerprintOrId}": [
+   "DELETE"
+  ],
+  "/indexing/latest/projects/{projectKey}/repos/{repositorySlug}": [
+   "GET"
+  ],
+  "/indexing/latest/projects/{projectKey}/repos/{repositorySlug}/indexing-queue-details": [
+   "GET"
+  ],
+  "/indexing/latest/projects/{projectKey}/repos/{repositorySlug}/indexing-queued-status": [
+   "GET"
+  ],
+  "/indexing/latest/reindex": [
+   "POST"
+  ],
+  "/indexing/latest/restart": [
+   "POST"
+  ],
+  "/indexing/latest/support-info/broken-index-status-repos": [
+   "GET"
+  ],
+  "/indexing/latest/support-info/indexing-thread-snapshot": [
+   "GET"
+  ],
+  "/indexing/latest/threads": [
+   "PUT"
+  ],
+  "/insights/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/annotations": [
+   "GET"
+  ],
+  "/insights/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/reports": [
+   "GET"
+  ],
+  "/insights/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/reports/{key}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/insights/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/reports/{key}/annotations": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/insights/latest/projects/{projectKey}/repos/{repositorySlug}/commits/{commitId}/reports/{key}/annotations/{externalId}": [
+   "PUT"
+  ],
+  "/jira-dev/latest/devinfo-backfill": [
+   "DELETE",
+   "POST"
+  ],
+  "/jira-dev/latest/devinfo-backfill/report": [
+   "GET"
+  ],
+  "/jira-dev/latest/devinfo-backfill/status": [
+   "GET"
+  ],
+  "/jira/latest/comments/{commentId}/issues": [
+   "POST"
+  ],
+  "/jira/latest/issues/{issueKey}/commits": [
+   "GET"
+  ],
+  "/jira/latest/projects/{projectKey}/primary-enhanced-entitylink": [
+   "GET"
+  ],
+  "/jira/latest/projects/{projectKey}/repos/{repositorySlug}/pull-requests/{pullRequestId}/issues": [
+   "GET"
+  ],
+  "/keys/latest/projects/{projectKey}/repos/{repositorySlug}/ssh": [
+   "GET",
+   "POST"
+  ],
+  "/keys/latest/projects/{projectKey}/repos/{repositorySlug}/ssh/{keyId}": [
+   "DELETE",
+   "GET"
+  ],
+  "/keys/latest/projects/{projectKey}/repos/{repositorySlug}/ssh/{keyId}/permission/{permission}": [
+   "PUT"
+  ],
+  "/keys/latest/projects/{projectKey}/ssh": [
+   "GET",
+   "POST"
+  ],
+  "/keys/latest/projects/{projectKey}/ssh/{keyId}": [
+   "DELETE",
+   "GET"
+  ],
+  "/keys/latest/projects/{projectKey}/ssh/{keyId}/permission/{permission}": [
+   "PUT"
+  ],
+  "/keys/latest/ssh/{keyId}": [
+   "DELETE"
+  ],
+  "/keys/latest/ssh/{keyId}/projects": [
+   "GET"
+  ],
+  "/keys/latest/ssh/{keyId}/repos": [
+   "GET"
+  ],
+  "/mirroring/latest/account/settings/preferred-mirror": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/mirroring/latest/analyticsSettings": [
+   "GET"
+  ],
+  "/mirroring/latest/authenticate": [
+   "POST"
+  ],
+  "/mirroring/latest/farmNodes": [
+   "GET"
+  ],
+  "/mirroring/latest/mirrorRepos/delayed-sync": [
+   "GET"
+  ],
+  "/mirroring/latest/mirrorRepos/{externalRepositoryId}": [
+   "GET"
+  ],
+  "/mirroring/latest/mirrorServers": [
+   "GET"
+  ],
+  "/mirroring/latest/mirrorServers/{mirrorId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/mirroring/latest/mirrorServers/{mirrorId}/events": [
+   "POST"
+  ],
+  "/mirroring/latest/progress": [
+   "GET"
+  ],
+  "/mirroring/latest/projects/{projectId}": [
+   "GET"
+  ],
+  "/mirroring/latest/projects/{projectId}/repos": [
+   "GET"
+  ],
+  "/mirroring/latest/repos": [
+   "GET"
+  ],
+  "/mirroring/latest/repos/{repoId}": [
+   "GET"
+  ],
+  "/mirroring/latest/repos/{repoId}/mirrors": [
+   "GET"
+  ],
+  "/mirroring/latest/requests": [
+   "GET",
+   "POST"
+  ],
+  "/mirroring/latest/requests/{mirroringRequestId}": [
+   "DELETE",
+   "GET"
+  ],
+  "/mirroring/latest/requests/{mirroringRequestId}/accept": [
+   "POST"
+  ],
+  "/mirroring/latest/requests/{mirroringRequestId}/reject": [
+   "POST"
+  ],
+  "/mirroring/latest/supportInfo/projects/{projectKey}/repos/{repositorySlug}/repo-lock-owner": [
+   "GET"
+  ],
+  "/mirroring/latest/supportInfo/projects/{projectKey}/repos/{repositorySlug}/repoSyncStatus": [
+   "GET"
+  ],
+  "/mirroring/latest/supportInfo/refChangesQueue": [
+   "GET"
+  ],
+  "/mirroring/latest/supportInfo/refChangesQueue/count": [
+   "GET"
+  ],
+  "/mirroring/latest/supportInfo/repo-lock-owners": [
+   "GET"
+  ],
+  "/mirroring/latest/supportInfo/repoSyncStatus": [
+   "GET"
+  ],
+  "/mirroring/latest/syncSettings": [
+   "GET",
+   "PUT"
+  ],
+  "/mirroring/latest/syncSettings/mode": [
+   "GET",
+   "PUT"
+  ],
+  "/mirroring/latest/syncSettings/projects": [
+   "GET",
+   "POST"
+  ],
+  "/mirroring/latest/syncSettings/projects/{projectId}": [
+   "DELETE",
+   "POST"
+  ],
+  "/mirroring/latest/upstreamServer": [
+   "GET"
+  ],
+  "/mirroring/latest/zdu/end": [
+   "POST"
+  ],
+  "/mirroring/latest/zdu/start": [
+   "POST"
+  ],
+  "/policies/latest/admin/repos/archive": [
+   "GET",
+   "PUT"
+  ],
+  "/policies/latest/admin/repos/delete": [
+   "GET",
+   "PUT"
+  ],
+  "/required-builds/latest/projects/{projectKey}/repos/{repositorySlug}/condition": [
+   "POST"
+  ],
+  "/required-builds/latest/projects/{projectKey}/repos/{repositorySlug}/condition/{id}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/required-builds/latest/projects/{projectKey}/repos/{repositorySlug}/conditions": [
+   "GET"
+  ],
+  "/secrets/1.0/keys/inactive": [
+   "DELETE",
+   "GET"
+  ],
+  "/secrets/1.0/keys/rotate": [
+   "POST"
+  ],
+  "/ssh/latest/keys": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/ssh/latest/keys/{keyId}": [
+   "DELETE",
+   "GET"
+  ],
+  "/ssh/latest/settings": [
+   "GET"
+  ],
+  "/sync/latest/projects/{projectKey}/repos/{repositorySlug}": [
+   "GET",
+   "POST"
+  ],
+  "/sync/latest/projects/{projectKey}/repos/{repositorySlug}/synchronize": [
+   "POST"
+  ],
+  "/tsv/latest/authenticate": [
+   "POST"
+  ],
+  "/tsv/latest/authenticate/captcha": [
+   "GET"
+  ],
+  "/tsv/latest/authenticate/recovery-code": [
+   "POST"
+  ],
+  "/tsv/latest/authenticate/totp-code": [
+   "POST"
+  ],
+  "/tsv/latest/elevate-permissions": [
+   "GET"
+  ],
+  "/tsv/latest/elevate-permissions/password": [
+   "POST"
+  ],
+  "/tsv/latest/elevate-permissions/recovery-code": [
+   "POST"
+  ],
+  "/tsv/latest/elevate-permissions/totp": [
+   "POST"
+  ],
+  "/tsv/latest/sso-management-status": [
+   "GET"
+  ],
+  "/tsv/latest/status": [
+   "GET"
+  ],
+  "/tsv/latest/totp/complete-enforced-enrollment": [
+   "POST"
+  ],
+  "/tsv/latest/totp/complete-enrollment-update": [
+   "POST"
+  ],
+  "/tsv/latest/totp/complete-voluntary-enrollment": [
+   "POST"
+  ],
+  "/tsv/latest/totp/recovery-code/rotate": [
+   "POST"
+  ],
+  "/tsv/latest/totp/start-enforced-enrollment": [
+   "POST"
+  ],
+  "/tsv/latest/totp/start-enrollment-update": [
+   "POST"
+  ],
+  "/tsv/latest/totp/start-voluntary-enrollment": [
+   "POST"
+  ],
+  "/tsv/latest/totp/unenroll": [
+   "DELETE"
+  ],
+  "/tsv/latest/totp/unenroll/user/{userName}": [
+   "DELETE"
+  ]
+ },
+ "provenance": {
+  "fetched": "2026-09-21",
+  "note": "Pruned by dev/fetch-spec.py. Tier 1 (paths+methods) is complete; tier 2 (detail) covers the prefixes the adapters call. Presence here is weak evidence and absence is none: see D9.",
+  "servers": [
+   "http://{baseurl}/rest"
+  ],
+  "source": "https://dac-static.atlassian.com/server/bitbucket/10.4.swagger.v3.json",
+  "title": "Bitbucket Data Center",
+  "version": "10.4"
+ }
+}

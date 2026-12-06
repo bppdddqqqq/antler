@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/user",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "login": "walk-user",
+    "id": 1001,
+    "type": "User",
+    "url": "https://api.github.com/users/walk-user",
+    "html_url": "https://github.com/walk-user",
+    "name": "Walk User"
+  }
+}

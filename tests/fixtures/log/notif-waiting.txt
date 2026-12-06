@@ -1,0 +1,19 @@
+
+0 change(s) since last seen; 1 on others, 2 on you; 8 in scope, 0 watched
+
+  (nothing new)
+
+  waiting on others (quiet > 48h)
+  WAIT PR #932       Synthetic elm body line one. Second line, 71 chars in the ... [+21 chars]
+                     reviewers · quiet <FOR> · never pinged
+                     https://code.example/projects/OTHER/repos/repo-one/pull-requests/932
+
+  waiting on you (quiet > 24h)
+  YOU  PR #112       Synthetic juniper body line one. Second line, 96 chars in ... [+25 chars]
+                     fir.fixture · quiet <FOR> · never pinged
+                     https://code.example/projects/OTHER/repos/repo-two/pull-requests/112
+  YOU  PR #936       Synthetic fir body line one. Second line, 82 chars in the ... [+21 chars]
+                     cedar.fixture · quiet <FOR> · never pinged
+                     https://code.example/projects/OTHER/repos/repo-one/pull-requests/936
+
+  chase one with:  antler log ping repo-one/932

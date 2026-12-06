@@ -1,0 +1,24 @@
+┏━ PROJ/repo-one  (all-open) 2 ━━━━━━━━┓╭─ #823 ───────────────────────────────╮
+┃▌ #823   open     review Fix the thing┃│#823  Fix the thing                   │
+┃  #812   draft    draft  Tidy the oth…┃│                                      │
+┃                                      ┃│Branch   feature/x → master           │
+┃                                      ┃│Author   Pat Sample                   │
+┃                                      ┃│State    open                         │
+┃                                      ┃│Reviews  0/1 approved                 │
+┃                                      ┃│                                      │
+┃                                      ┃│Reviewers (1)                         │
+┃                                      ┃│  unapproved  Pat Sample              │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+-- comment on #823 -------------------------------------------------------------
+  Comment on pull request #823                                                  
+  in PROJ/repo-one on example.invalid                                           
+                                                                                
+  The comment:                                                                  
+    I think this is fine, but please double-check the "migration" step before   
+    it ships:                                                                   
+                                                                                
+    - the rollback is untested                                                  
+    - the index is built online                                                 
+  Preview — nothing sent yet.  ·  r: show the request                           
+  press y to send · Esc cancels                                                 
+  … › PROJ/repo-one  (all-…   2 rows, just now   y send · Esc cancel · r request

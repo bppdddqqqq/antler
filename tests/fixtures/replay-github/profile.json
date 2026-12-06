@@ -1,0 +1,30 @@
+{
+  "schema": "3.7",
+  "name": "walk-github",
+  "confidential": false,
+  "description": "Synthetic profile for dev/tui-walk.py's GitHub corpus, tests/fixtures/replay-github. Shaped like examples/profiles/github.json with its repositories filled in; names no real account.",
+  "sources": {
+    "walk-github": {
+      "kind": "github",
+      "host": "api.github.com",
+      "credentialKey": "walk-github-token",
+      "contract": "github-saas-v3",
+      "public": true
+    }
+  },
+  "organisations": {
+    "walk-github": {
+      "roles": {
+        "issues": "walk-github",
+        "code": "walk-github"
+      },
+      "defaults": {
+        "github": {
+          "project": "walk-org",
+          "repos": ["walk-org/repo-one", "walk-org/repo-two"]
+        },
+        "output": {"pretty": "auto"}
+      }
+    }
+  }
+}

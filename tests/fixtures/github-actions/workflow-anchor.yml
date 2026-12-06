@@ -1,0 +1,14 @@
+name: Anchored
+on:
+  workflow_dispatch:
+    inputs:
+      target: &target
+        description: Where the build is deployed
+        type: string
+        default: staging
+      fallback: *target
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi

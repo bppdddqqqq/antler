@@ -1,0 +1,487 @@
+{
+  "_measured": {
+    "when": "2026-11-30",
+    "for": "docs/superpowers/specs/2026-10-20-antler-setup-design.md D4, as amended 2026-11-30: the Cloud/Data Center classifier is written from these answers, not from Atlassian's documentation",
+    "how": "curl, one unauthenticated GET per endpoint: -q (no ~/.curlrc), no --netrc, no cookie, no credential, Accept: application/json, redirects not followed, 15 s limit, VPN connected. 19 requests: four paths on each Atlassian host, application-properties on Bitbucket, one each on github.com and gitlab.com.",
+    "added": "2026-12-01, the same way: one more request, /rest/api/space?limit=1 on confluence-dc only, so the classifier reads Confluence Data Center's own API rather than inferring it from /status and \"not a Jira\".",
+    "sanitised": "Real hosts are replaced by the hosts below. Every JSON value is a placeholder of its type (\"<string>\", 0, false, one list element) except the product constants a classifier reads: deploymentType, state, displayName, status-code, sub-code, and Atlassian's and GitLab's fixed error messages. A URL keeps only its host. Header values are dropped (\"<present>\") except server, x-ausername, warning, deprecation, x-github-media-type and ratelimit-name. An HTML body is replaced by a placeholder page that keeps the <!DOCTYPE prefix transport's HTML rail checks. Key order is the server's.",
+    "not_measured": [
+      "a Jira Data Center that allows anonymous access (Atlassian documents serverInfo 200 with deploymentType \"Server\" or \"DataCenter\")",
+      "/rest/api/space on a Jira, a Bitbucket or a Cloud site (it was measured on Confluence Data Center alone), and a Confluence Data Center that allows anonymous access (presumably 200 with a space listing)",
+      "a self-hosted GitLab, gitlab.com with a token, and GitHub Enterprise Server (refused by name: no contract)",
+      "bitbucket.org (Bitbucket Cloud: refused by name, the bitbucket-cloud contract fills no role)",
+      "a host behind a sign-in portal with the VPN down (the hosts here resolve only on the VPN; off it curl cannot resolve them, which is the unreachable case)",
+      "a host on a context path (https://example.com/jira): a source's host is a hostname only",
+      "any authenticated listing, so sign-in counts (projects, spaces, repositories) stay unmeasured"
+    ]
+  },
+  "hosts": {
+    "atlassian-cloud": "example.atlassian.net: an Atlassian Cloud site with Jira and Confluence",
+    "jira-dc": "jira.example.com: Jira Data Center, anonymous access off",
+    "confluence-dc": "confluence.example.com: Confluence Data Center at the root path",
+    "bitbucket-dc": "bitbucket.example.com: Bitbucket Data Center",
+    "github-com": "api.github.com",
+    "gitlab-com": "gitlab.com"
+  },
+  "answers": [
+    {
+      "host": "atlassian-cloud",
+      "path": "/rest/api/2/serverInfo",
+      "status": 200,
+      "contentType": "application/json;charset=UTF-8",
+      "headers": {
+        "server": "AtlassianEdge",
+        "x-arequestid": "<present>",
+        "atl-traceid": "<present>"
+      },
+      "body": "json",
+      "json": {
+        "baseUrl": "https://example.atlassian.net/<path>",
+        "displayUrl": "https://example.atlassian.net/<path>",
+        "displayUrlServicedeskHelpCenter": "https://example.atlassian.net/<path>",
+        "displayUrlCSMHelpSeeker": "https://example.atlassian.net/<path>",
+        "displayUrlConfluence": "https://example.atlassian.net/<path>",
+        "version": "<string>",
+        "versionNumbers": [
+          0
+        ],
+        "deploymentType": "Cloud",
+        "buildNumber": 0,
+        "buildDate": "<string>",
+        "scmInfo": "<string>",
+        "serverTitle": "<string>",
+        "defaultLocale": {
+          "locale": "<string>"
+        },
+        "serverTimeZone": "<string>"
+      },
+      "means": "Jira Cloud, anonymously: deploymentType is the classifier."
+    },
+    {
+      "host": "atlassian-cloud",
+      "path": "/rest/api/3/serverInfo",
+      "status": 200,
+      "contentType": "application/json;charset=UTF-8",
+      "headers": {
+        "server": "AtlassianEdge",
+        "x-arequestid": "<present>",
+        "atl-traceid": "<present>"
+      },
+      "body": "json",
+      "json": {
+        "baseUrl": "https://example.atlassian.net/<path>",
+        "displayUrl": "https://example.atlassian.net/<path>",
+        "displayUrlServicedeskHelpCenter": "https://example.atlassian.net/<path>",
+        "displayUrlCSMHelpSeeker": "https://example.atlassian.net/<path>",
+        "displayUrlConfluence": "https://example.atlassian.net/<path>",
+        "version": "<string>",
+        "versionNumbers": [
+          0
+        ],
+        "deploymentType": "Cloud",
+        "buildNumber": 0,
+        "buildDate": "<string>",
+        "scmInfo": "<string>",
+        "serverTitle": "<string>",
+        "defaultLocale": {
+          "locale": "<string>"
+        },
+        "serverTimeZone": "<string>"
+      },
+      "means": "The same answer as v2. Not probed by the classifier: Data Center has no v3 (see jira-dc)."
+    },
+    {
+      "host": "atlassian-cloud",
+      "path": "/wiki/rest/api/space?limit=1",
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "server": "AtlassianEdge",
+        "atl-traceid": "<present>",
+        "x-confluence-request-time": "<present>",
+        "warning": "299 - \"Deprecated API, will be removed on Mon, 31 Mar 2025 00:00:00 GMT\"",
+        "deprecation": "Wed, 1 Mar 2023 00:00:00 GMT"
+      },
+      "body": "json",
+      "json": {
+        "results": [
+          {
+            "id": 0,
+            "ari": "<string>",
+            "key": "<string>",
+            "alias": "<string>",
+            "name": "<string>",
+            "type": "<string>",
+            "status": "<string>",
+            "_expandable": {
+              "settings": "<string>",
+              "metadata": "<string>",
+              "identifiers": "<string>",
+              "roles": "<string>",
+              "icon": "<string>",
+              "typeSettings": "<string>",
+              "description": "<string>",
+              "history": "<string>",
+              "operations": "<string>",
+              "lookAndFeel": "<string>",
+              "permissions": "<string>",
+              "theme": "<string>",
+              "homepage": "<string>"
+            },
+            "_links": {
+              "webui": "<string>",
+              "self": "https://example.atlassian.net/<path>"
+            }
+          }
+        ],
+        "start": 0,
+        "limit": 0,
+        "size": 0,
+        "_links": {
+          "base": "https://example.atlassian.net/<path>",
+          "context": "<string>",
+          "next": "<string>",
+          "self": "https://example.atlassian.net/<path>"
+        }
+      },
+      "means": "Confluence Cloud on this site. The 2026-09-21 measurement cited in pkg/client/contract.go got 401 on the same path from a site that lists nothing anonymously; JSON from /wiki, 200 or 401, both mean Confluence Cloud. Carries Atlassian's deprecation warning for the v1 REST API."
+    },
+    {
+      "host": "atlassian-cloud",
+      "path": "/status",
+      "status": 200,
+      "contentType": "application/json;charset=utf-8",
+      "headers": {
+        "server": "AtlassianEdge",
+        "x-arequestid": "<present>",
+        "atl-traceid": "<present>"
+      },
+      "body": "json",
+      "json": {
+        "state": "RUNNING"
+      },
+      "means": "Answered alike by Cloud and by every Data Center product: an Atlassian product is here, not which one or which deployment."
+    },
+    {
+      "host": "bitbucket-dc",
+      "path": "/rest/api/2/serverInfo",
+      "status": 404,
+      "contentType": "text/html;charset=UTF-8",
+      "headers": {
+        "x-arequestid": "<present>"
+      },
+      "body": "html",
+      "text": "<!DOCTYPE html><html lang=\"en\"><head><title>placeholder</title></head><body>placeholder page</body></html>",
+      "means": "Bitbucket's 404 is an HTML page: HTML under a 404 is this host saying there is no such API, not a sign-in portal in front of it."
+    },
+    {
+      "host": "bitbucket-dc",
+      "path": "/rest/api/3/serverInfo",
+      "status": 404,
+      "contentType": "text/html;charset=UTF-8",
+      "headers": {
+        "x-arequestid": "<present>"
+      },
+      "body": "html",
+      "text": "<!DOCTYPE html><html lang=\"en\"><head><title>placeholder</title></head><body>placeholder page</body></html>",
+      "means": "As v2."
+    },
+    {
+      "host": "bitbucket-dc",
+      "path": "/wiki/rest/api/space?limit=1",
+      "status": 404,
+      "contentType": "application/json",
+      "headers": {
+        "x-arequestid": "<present>"
+      },
+      "body": "json",
+      "json": {
+        "message": "HTTP 404 Not Found",
+        "status-code": 404,
+        "sub-code": -1
+      },
+      "means": "Atlassian's REST 404 in JSON."
+    },
+    {
+      "host": "bitbucket-dc",
+      "path": "/status",
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "x-arequestid": "<present>"
+      },
+      "body": "json",
+      "json": {
+        "state": "RUNNING"
+      },
+      "means": "As on Cloud: an Atlassian product, nothing more."
+    },
+    {
+      "host": "bitbucket-dc",
+      "path": "/rest/api/1.0/application-properties",
+      "status": 200,
+      "contentType": "application/json;charset=UTF-8",
+      "headers": {
+        "x-arequestid": "<present>"
+      },
+      "body": "json",
+      "json": {
+        "version": "<string>",
+        "buildNumber": "<string>",
+        "buildDate": "<string>",
+        "displayName": "Bitbucket"
+      },
+      "means": "Bitbucket Data Center, anonymously: displayName is the classifier."
+    },
+    {
+      "host": "confluence-dc",
+      "path": "/rest/api/2/serverInfo",
+      "status": 404,
+      "contentType": "application/json",
+      "headers": {
+        "x-confluence-cluster-node": "<present>"
+      },
+      "body": "json",
+      "json": {
+        "message": "HTTP 404 Not Found",
+        "status-code": 404,
+        "sub-code": -1
+      },
+      "means": "Not a Jira: Atlassian's REST 404 in the JSON shape the Data Center products share."
+    },
+    {
+      "host": "confluence-dc",
+      "path": "/rest/api/3/serverInfo",
+      "status": 404,
+      "contentType": "application/json",
+      "headers": {
+        "x-confluence-cluster-node": "<present>"
+      },
+      "body": "json",
+      "json": {
+        "message": "HTTP 404 Not Found",
+        "status-code": 404,
+        "sub-code": -1
+      },
+      "means": "As v2."
+    },
+    {
+      "host": "confluence-dc",
+      "path": "/wiki/rest/api/space?limit=1",
+      "status": 302,
+      "contentType": "",
+      "location": "/login.action?os_destination=%2Ffourohfour.action%3Flimit%3D1&permissionViolation=true",
+      "headers": {
+        "x-confluence-cluster-node": "<present>"
+      },
+      "body": "empty",
+      "means": "Confluence Data Center serves its API at /rest/api, not /wiki/rest/api, and sends an unknown path to its own login page (login.action) on the same host."
+    },
+    {
+      "host": "confluence-dc",
+      "path": "/status",
+      "status": 200,
+      "contentType": "application/json;charset=UTF-8",
+      "headers": {
+        "x-confluence-cluster-node": "<present>"
+      },
+      "body": "json",
+      "json": {
+        "state": "RUNNING"
+      },
+      "means": "As on Cloud: an Atlassian product, nothing more."
+    },
+    {
+      "host": "confluence-dc",
+      "path": "/rest/api/space?limit=1",
+      "status": 401,
+      "contentType": "application/json",
+      "wwwAuthenticate": "OAuth realm=\"https%3A%2F%2Fconfluence.example.com\"",
+      "headers": {
+        "x-confluence-cluster-node": "<present>"
+      },
+      "body": "json",
+      "json": {
+        "message": "Client must be authenticated to access this resource.",
+        "status-code": 401,
+        "sub-code": -1
+      },
+      "means": "Confluence Data Center's own REST API, anonymously (measured 2026-12-01): the endpoint exists at the root path and wants sign-in, in the JSON error shape Jira Data Center gives serverInfo. With serverInfo's 404 before it (not a Jira), this is the classifier's evidence for confluence-dc-10."
+    },
+    {
+      "host": "jira-dc",
+      "path": "/rest/api/2/serverInfo",
+      "status": 401,
+      "contentType": "application/json;charset=UTF-8",
+      "wwwAuthenticate": "OAuth realm=\"https%3A%2F%2Fjira.example.com\"",
+      "headers": {
+        "x-ausername": "anonymous",
+        "x-anodeid": "<present>",
+        "x-arequestid": "<present>"
+      },
+      "body": "json",
+      "json": {
+        "message": "Client must be authenticated to access this resource.",
+        "status-code": 401,
+        "sub-code": -1
+      },
+      "means": "Jira Data Center with anonymous access off: the endpoint exists and wants sign-in. Cloud answered this path anonymously, so a 401 in JSON means the company's own server."
+    },
+    {
+      "host": "jira-dc",
+      "path": "/rest/api/3/serverInfo",
+      "status": 302,
+      "contentType": "text/html;charset=UTF-8",
+      "location": "/login.jsp?permissionViolation=true&os_destination=https%3A%2F%2Fjira.example.com%2Frest%2Fapi%2F3%2FserverInfo",
+      "headers": {
+        "x-ausername": "anonymous",
+        "x-anodeid": "<present>",
+        "x-arequestid": "<present>"
+      },
+      "body": "empty",
+      "means": "Data Center has no v3: a same-host redirect to Jira's login page. A probe that followed it would read an HTML page and blame the network."
+    },
+    {
+      "host": "jira-dc",
+      "path": "/wiki/rest/api/space?limit=1",
+      "status": 302,
+      "contentType": "text/html;charset=UTF-8",
+      "location": "/login.jsp?permissionViolation=true&os_destination=https%3A%2F%2Fjira.example.com%2Fwiki%2Frest%2Fapi%2Fspace%3Flimit%3D1",
+      "headers": {
+        "x-ausername": "anonymous",
+        "x-anodeid": "<present>",
+        "x-arequestid": "<present>"
+      },
+      "body": "empty",
+      "means": "No Confluence under /wiki on a Jira host: a same-host redirect to Jira's login page."
+    },
+    {
+      "host": "jira-dc",
+      "path": "/status",
+      "status": 200,
+      "contentType": "application/json;charset=UTF-8",
+      "headers": {
+        "x-ausername": "anonymous",
+        "x-anodeid": "<present>",
+        "x-arequestid": "<present>"
+      },
+      "body": "json",
+      "json": {
+        "state": "RUNNING"
+      },
+      "means": "As on Cloud: an Atlassian product, nothing more."
+    },
+    {
+      "host": "github-com",
+      "path": "/meta",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "server": "github.com",
+        "x-github-media-type": "github.v3"
+      },
+      "body": "json",
+      "json": {
+        "verifiable_password_authentication": false,
+        "ssh_key_fingerprints": {
+          "SHA256_ECDSA": "<string>",
+          "SHA256_ED25519": "<string>",
+          "SHA256_RSA": "<string>"
+        },
+        "ssh_keys": [
+          "<string>"
+        ],
+        "hooks": [
+          "<string>"
+        ],
+        "web": [
+          "<string>"
+        ],
+        "shared_ingress": [
+          "<string>"
+        ],
+        "api": [
+          "<string>"
+        ],
+        "git": [
+          "<string>"
+        ],
+        "github_enterprise_importer": [
+          "<string>"
+        ],
+        "packages": [
+          "<string>"
+        ],
+        "pages": [
+          "<string>"
+        ],
+        "importer": [
+          "<string>"
+        ],
+        "actions": [
+          "<string>"
+        ],
+        "actions_macos": [
+          "<string>"
+        ],
+        "codespaces": [
+          "<string>"
+        ],
+        "copilot": [
+          "<string>"
+        ],
+        "domains": {
+          "website": [
+            "<string>"
+          ],
+          "codespaces": [
+            "<string>"
+          ],
+          "copilot": [
+            "<string>"
+          ],
+          "packages": [
+            "<string>"
+          ],
+          "actions": [
+            "<string>"
+          ],
+          "actions_inbound": {
+            "full_domains": [
+              "<string>"
+            ],
+            "wildcard_domains": [
+              "<string>"
+            ]
+          },
+          "artifact_attestations": {
+            "trust_domain": "<string>",
+            "services": [
+              "<string>"
+            ]
+          }
+        },
+        "commit_signing_keys": [
+          "<string>"
+        ]
+      },
+      "means": "GitHub.com answers anonymously. It confirms the host only: github.com has one contract."
+    },
+    {
+      "host": "gitlab-com",
+      "path": "/api/v4/version",
+      "status": 401,
+      "contentType": "application/json",
+      "headers": {
+        "server": "cloudflare",
+        "x-gitlab-meta": "<present>",
+        "ratelimit-name": "throttle_unauthenticated_api"
+      },
+      "body": "json",
+      "json": {
+        "message": "401 Unauthorized"
+      },
+      "means": "gitlab.com refuses an anonymous version read, in GitLab's JSON error shape, which still proves GitLab answers at the host."
+    }
+  ]
+}

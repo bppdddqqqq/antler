@@ -1,0 +1,4 @@
+{"id":"7","name":"#7","status":"FAILED","durationMillis":700000,"stages":[
+{"id":"50","name":"Checkout","status":"SUCCESS","durationMillis":5000},
+{"id":"101","name":"Test","status":"FAILED","durationMillis":619639},
+{"id":"120","name":"Report","status":"UNSTABLE","durationMillis":1200}]}

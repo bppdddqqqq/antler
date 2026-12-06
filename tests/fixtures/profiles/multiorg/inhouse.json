@@ -1,0 +1,14 @@
+{
+  "schema": "3.3",
+  "name": "inhouse",
+  "sources": {
+    "inhouse-gitlab": { "kind": "gitlab", "host": "gitlab.inhouse.example", "credentialKey": "inhouse-gitlab-pat" }
+  },
+  "organisations": {
+    "inhouse": {
+      "roles": { "issues": "inhouse-gitlab", "code": "inhouse-gitlab" },
+      "trace": "tracked",
+      "defaults": { "gitlab": { "repos": ["inhouse/app"] } }
+    }
+  }
+}

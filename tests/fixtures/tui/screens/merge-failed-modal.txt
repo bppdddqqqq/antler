@@ -1,0 +1,24 @@
+┏━ PROJ/repo-one  (all-open) 2 ━━━━━━━━┓╭─ #823 ───────────────────────────────╮
+┃▌ #823   open     review Fix the thing┃│#823  Fix the thing                   │
+┃  #812   draft    draft  Tidy the oth…┃│                                      │
+┃                                      ┃│Branch   feature/x → master           │
+┃                                      ┃│Author   Pat Sample                   │
+┃                                      ┃│State    open                         │
+┃                                      ┃│Reviews  0/1 approved                 │
+┃                                      ┃│                                      │
+┃                                      ┃│Reviewers (1)                         │
+┃                                      ┃│  unapproved  Pat Sample              │
+┃                                      ┃│                                      │
+┃                                      ┃│Description                           │
+┃                                      ┃│(none)                                │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+-- merge #823 ------------------------------------------------------------------
+  HTTP 409 from code.invalid: the pull request cannot be merged until its       
+  merge checks pass:                                                            
+    - it needs 2 approvals and has 1                                            
+    - the build on feature/x has not passed                                     
+  y: copy it  ·  any other key closes                                           
+  … › PROJ/repo-one…   2 rows, just now   y copy · ! error · any other key close

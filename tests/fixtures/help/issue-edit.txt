@@ -1,0 +1,30 @@
+WRITE: change fields on an existing issue
+
+Usage:
+  antler issue edit <key> [flags]
+
+Arguments:
+  key   an issue key; or a <source>:<key> ref
+
+Flags:
+      --yes                        skip the confirmation prompt (required
+                                   non-interactively)
+      --dry-run                    print the request that would be sent,
+                                   and send nothing
+  -s, --summary string
+  -d, --description string         '-' reads stdin
+      --labels string              comma-separated; REPLACES the whole list
+      --add-label stringArray      add one label, keeping the rest; repeatable
+      --remove-label stringArray   remove one label, keeping the rest;
+                                   repeatable
+      --field stringArray          <fieldId>=<value> for anything else,
+                                   incl. custom fields; repeatable
+  -h, --help                       help for edit
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

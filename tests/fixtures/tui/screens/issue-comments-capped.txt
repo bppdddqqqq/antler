@@ -1,0 +1,24 @@
+┏━ Comments PROJ-1000 50 of 120 ━━━━━━━┓╭─ not loaded ─────────────────────────╮
+┃▌                (70 older comments n…┃│(70 older comments not loaded)        │
+┃  2026-09-14 Ann Comment 71.          ┃│                                      │
+┃  2026-09-14 Ann Comment 72.          ┃│antler tui reads an issue's newest 50 │
+┃  2026-09-14 Ann Comment 73.          ┃│comments; `antler issue comments      │
+┃  2026-09-14 Ann Comment 74.          ┃│PROJ-1000 -n 120` reads them all.     │
+┃  2026-09-14 Ann Comment 75.          ┃│                                      │
+┃  2026-09-14 Ann Comment 76.          ┃│                                      │
+┃  2026-09-14 Ann Comment 77.          ┃│                                      │
+┃  2026-09-14 Ann Comment 78.          ┃│                                      │
+┃  2026-09-14 Ann Comment 79.          ┃│                                      │
+┃  2026-09-14 Ann Comment 80.          ┃│                                      │
+┃  2026-09-14 Ann Comment 81.          ┃│                                      │
+┃  2026-09-14 Ann Comment 82.          ┃│                                      │
+┃  2026-09-14 Ann Comment 83.          ┃│                                      │
+┃  2026-09-14 Ann Comment 84.          ┃│                                      │
+┃  2026-09-14 Ann Comment 85.          ┃│                                      │
+┃  2026-09-14 Ann Comment 86.          ┃│                                      │
+┃  2026-09-14 Ann Comment 87.          ┃│                                      │
+┃  2026-09-14 Ann Comment 88.          ┃│                                      │
+┃  2026-09-14 Ann Comment 89.          ┃│                                      │
+┃  2026-09-14 Ann Comment 90.          ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+  … › Comments PROJ-1000   50 of 120 rows, just now   a assign me  ? help       

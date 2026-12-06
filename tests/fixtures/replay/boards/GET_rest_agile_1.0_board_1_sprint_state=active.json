@@ -1,0 +1,46 @@
+{
+  "provenance": "measured 2026-11-12 on Jira Data Center, anonymised; sprint goals removed; dates edited by hand so the test never depends on the clock: Sprint 1 (the cards' sprint) is the running one, ending in 2099, and Sprint 2 is weeks overdue yet still active, the measured situation",
+  "request": {
+    "method": "GET",
+    "path": "/rest/agile/1.0/board/1/sprint",
+    "params": {
+      "state": "active"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "maxResults": 50,
+    "startAt": 0,
+    "isLast": true,
+    "values": [
+      {
+        "id": 102,
+        "self": "https://jira.invalid/rest/agile/1.0/sprint/102",
+        "state": "active",
+        "name": "Sprint 2",
+        "startDate": "2026-08-28T10:24:00.000+02:00",
+        "endDate": "2026-09-25T10:24:00.000+02:00",
+        "activatedDate": "2026-08-28T10:25:00.000+02:00",
+        "originBoardId": 1,
+        "synced": false,
+        "autoStartStop": false
+      },
+      {
+        "id": 101,
+        "self": "https://jira.invalid/rest/agile/1.0/sprint/101",
+        "state": "active",
+        "name": "Sprint 1",
+        "startDate": "2026-09-25T13:33:00.000+02:00",
+        "endDate": "2099-12-31T13:33:00.000+01:00",
+        "activatedDate": "2026-10-01T13:37:30.615+02:00",
+        "originBoardId": 1,
+        "synced": false,
+        "autoStartStop": false
+      }
+    ]
+  }
+}

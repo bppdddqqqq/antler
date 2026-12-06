@@ -1,0 +1,24 @@
+{
+  "number": 12,
+  "state": "open",
+  "title": "Parse the header once",
+  "html_url": "https://github.invalid/octo-org/repo-one/pull/12",
+  "head": {
+    "label": "octo-org:feature/KEY-1-x",
+    "ref": "feature/KEY-1-x",
+    "sha": "4f2e8c1d9a7b6e5f3c2d1a0b9e8f7d6c5b4a3e2d",
+    "repo": {
+      "name": "repo-one",
+      "full_name": "octo-org/repo-one"
+    }
+  },
+  "base": {
+    "label": "octo-org:main",
+    "ref": "main",
+    "sha": "c5b97d5ae6c19d5c5df71a34c7fbeeda2479ccbc",
+    "repo": {
+      "name": "repo-one",
+      "full_name": "octo-org/repo-one"
+    }
+  }
+}

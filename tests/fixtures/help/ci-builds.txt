@@ -1,0 +1,35 @@
+list recent builds of a job, a branch, a pull request, a commit or a ticket key,
+newest first
+
+Usage:
+  antler ci builds [path] [flags]
+
+Arguments:
+  path   a job path; or search with one of --branch, --pr, --commit, --key
+         instead
+
+Flags:
+      --branch string      builds of this branch, as git spells it, in
+                           each covered repo
+      --pr string          builds of this pull request, in each covered repo
+      --commit string      builds of this commit (a prefix of at least 4
+                           characters) among the newest of each covered
+                           repo's two projects
+      --key string         builds for this ticket: branches naming it, and
+                           open or recently merged pull requests whose
+                           branch does
+      --repo stringArray   repo slug; repeatable. Default: remembered
+                           repos the ci source joins to builds
+      --limit int          at most N builds to list; for --commit and
+                           --key, also the newest builds read per job (a
+                           project is one request, bounded per job)
+                           (default 20)
+  -h, --help               help for builds
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

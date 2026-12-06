@@ -1,0 +1,30 @@
+ [Overview (3)]  Mine …                                                                                       
+ PROJ · 12:00 · refreshed just now                                                                            
+┏━ Needs you 3 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ My PRs ────────────────────────────────────────────╮
+┃  review repo-one#823 Add the overview 2h ago        ┃│  @this organisation: could not be read:             │
+┃  reply  repo-one#812 Fix the frame    5m ago        ┃│  ANTLER_HTTP_REPLAY: no recording for GET           │
+┃  new    PROJ-7       Login times out  30m ago       ┃│  /rest/api/2/search?jql=assignee%3DcurrentUser();   │
+┃                                                     ┃│  record one with ANTLER_HTTP_RECORD, or run without │
+┃                                                     ┃│  --fixtures                                         │
+┃                                                     ┃│                                                     │
+┃                                                     ┃│                                                     │
+┃                                                     ┃│                                                     │
+┃                                                     ┃│                                                     │
+┃                                                     ┃│                                                     │
+┃                                                     ┃│                                                     │
+┃                                                     ┃│                                                     │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰─────────────────────────────────────────────────────╯
+╭─ My issues ─────────────────────────────────────────╮╭─ CI ────────────────────────────────────────────────╮
+│  @this organisation: could not be read:             ││  @this organisation: could not be read:             │
+│  ANTLER_HTTP_REPLAY: no recording for GET           ││  ANTLER_HTTP_REPLAY: no recording for GET           │
+│  /rest/api/2/search?jql=assignee%3DcurrentUser();   ││  /rest/api/2/search?jql=assignee%3DcurrentUser();   │
+│  record one with ANTLER_HTTP_RECORD, or run without ││  record one with ANTLER_HTTP_RECORD, or run without │
+│  --fixtures                                         ││  --fixtures                                         │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+  Overview   ! error  q quit  Tab widget  j/k move  Enter open  h/l tab  r refresh  ? help                    

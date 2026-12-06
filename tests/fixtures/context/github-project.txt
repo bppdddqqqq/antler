@@ -1,0 +1,7 @@
+
+  project       widget
+  organisation  acme
+  because       --for flag
+
+  issues   acme-jira      jira.acme.example                jira
+  code     acme-code      github.example                   gerrit

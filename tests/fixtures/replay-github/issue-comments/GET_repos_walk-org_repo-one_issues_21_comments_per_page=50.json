@@ -1,0 +1,45 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/repos/walk-org/repo-one/issues/21/comments",
+    "params": {
+      "per_page": "50"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "id": 7021,
+      "body": "Synthetic oak comment line one.\n\nSecond line.",
+      "user": {
+        "login": "rowan-fixture",
+        "id": 1002,
+        "type": "User",
+        "url": "https://api.github.com/users/rowan-fixture",
+        "html_url": "https://github.com/rowan-fixture"
+      },
+      "created_at": "2026-11-26T09:00:00Z",
+      "updated_at": "2026-11-26T09:00:00Z",
+      "html_url": "https://github.com/walk-org/repo-one/pull/12#comment-7021"
+    },
+    {
+      "id": 7121,
+      "body": "Synthetic elm reply.",
+      "user": {
+        "login": "walk-user",
+        "id": 1001,
+        "type": "User",
+        "url": "https://api.github.com/users/walk-user",
+        "html_url": "https://github.com/walk-user",
+        "name": "Walk User"
+      },
+      "created_at": "2026-11-27T09:30:00Z",
+      "updated_at": "2026-11-27T09:30:00Z",
+      "html_url": "https://github.com/walk-org/repo-one/pull/12#comment-7121"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+┏━ My issues 50 of 312 ━━━━━━━━━━━━━━━━┓╭─ PROJ-1000 ──────────────────────────╮
+┃▌ PROJ-1000     Open Ticket 0         ┃│PROJ-1000  Ticket 0                   │
+┃  PROJ-1001     Open Ticket 1         ┃│                                      │
+┃  PROJ-1002     Open Ticket 2         ┃│Status    Open                        │
+┃  PROJ-1003     Open Ticket 3         ┃│Assignee  unassigned                  │
+┃  PROJ-1004     Open Ticket 4         ┃│Updated   2026-09-14                  │
+┃  PROJ-1005     Open Ticket 5         ┃│                                      │
+┃  PROJ-1006     Open Ticket 6         ┃│Description                           │
+┃  PROJ-1007     Open Ticket 7         ┃│(none)                                │
+┃  PROJ-1008     Open Ticket 8         ┃│                                      │
+┃  PROJ-1009     Open Ticket 9         ┃│Comments (50)                         │
+┃  PROJ-1010     Open Ticket 10        ┃│(70 older comments not loaded)        │
+┃  PROJ-1011     Open Ticket 11        ┃│                                      │
+┃  PROJ-1012     Open Ticket 12        ┃│Ann · 2026-09-14                      │
+┃  PROJ-1013     Open Ticket 13        ┃│Comment 71.                           │
+┃  PROJ-1014     Open Ticket 14        ┃│                                      │
+┃  PROJ-1015     Open Ticket 15        ┃│Ann · 2026-09-14                      │
+┃  PROJ-1016     Open Ticket 16        ┃│Comment 72.                           │
+┃  PROJ-1017     Open Ticket 17        ┃│                                      │
+┃  PROJ-1018     Open Ticket 18        ┃│Ann · 2026-09-14                      │
+┃  PROJ-1019     Open Ticket 19        ┃│Comment 73.                           │
+┃  PROJ-1020     Open Ticket 20        ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+  … › My issues   50 of 312 rows, just now   Enter open  a assign me  ? help    

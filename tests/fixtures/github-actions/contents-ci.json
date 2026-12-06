@@ -1,0 +1,18 @@
+{
+  "type": "file",
+  "encoding": "base64",
+  "size": 980,
+  "name": "ci.yml",
+  "path": ".github/workflows/ci.yml",
+  "content": "bmFtZTogQ0kKb246CiAgcHVzaDoKICAgIGJyYW5jaGVzOiBbbWFpbl0KICB3\nb3JrZmxvd19kaXNwYXRjaDoKICAgIGlucHV0czoKICAgICAgdGFyZ2V0Ogog\nICAgICAgIGRlc2NyaXB0aW9uOiBXaGVyZSB0aGUgYnVpbGQgaXMgZGVwbG95\nZWQKICAgICAgICB0eXBlOiBzdHJpbmcKICAgICAgICBkZWZhdWx0OiBzdGFn\naW5nCiAgICAgIGRyeV9ydW46CiAgICAgICAgZGVzY3JpcHRpb246IFNraXAg\ndGhlIHB1Ymxpc2ggc3RlcAogICAgICAgIHR5cGU6IGJvb2xlYW4KICAgICAg\nICBkZWZhdWx0OiB0cnVlCiAgICAgIGxldmVsOgogICAgICAgIGRlc2NyaXB0\naW9uOiBMb2cgbGV2ZWwKICAgICAgICB0eXBlOiBjaG9pY2UKICAgICAgICBv\ncHRpb25zOgogICAgICAgICAgLSBpbmZvCiAgICAgICAgICAtIGRlYnVnCiAg\nICAgICAgICAtIHRyYWNlCiAgICAgICAgZGVmYXVsdDogZGVidWcKICAgICAg\ndGlja2V0OgogICAgICAgIGRlc2NyaXB0aW9uOiBUaGUgdGlja2V0IHRoaXMg\ncnVuIGlzIGZvcgogICAgICAgIHR5cGU6IHN0cmluZwogICAgICAgIHJlcXVp\ncmVkOiB0cnVlCiAgICAgIHJldHJpZXM6CiAgICAgICAgdHlwZTogbnVtYmVy\nCiAgICAgICAgZGVmYXVsdDogMwogICAgICBkZXBsb3lfdG86CiAgICAgICAg\ndHlwZTogZW52aXJvbm1lbnQKICAgICAgICBkZWZhdWx0OiBwcm9kdWN0aW9u\nCiAgICAgIHZlcnNpb246CiAgICAgICAgZGVzY3JpcHRpb246IEEgdmVyc2lv\nbiB3cml0dGVuIGFzIGEgZmxvYXQgd291bGQgcmVhZAogICAgICAgIGRlZmF1\nbHQ6IDEuMTAKICAgICAgcmVmOgogICAgICAgIGRlc2NyaXB0aW9uOiBBbiBl\neHByZXNzaW9uIGlzIG5vdCBhIHZhbHVlIGFudGxlciBjYW4gc2hvdwogICAg\nICAgIGRlZmF1bHQ6ICR7eyBnaXRodWIucmVmIH19CmpvYnM6CiAgYnVpbGQ6\nCiAgICBydW5zLW9uOiB1YnVudHUtbGF0ZXN0CiAgICBzdGVwczoKICAgICAg\nLSBydW46IGVjaG8gIiR7eyBpbnB1dHMudGFyZ2V0IH19Igo=\n",
+  "sha": "3d21ec53a331a6f037a91c368710b99387d012c1",
+  "url": "https://api.github.invalid/repos/octo-org/repo-one/contents/.github/workflows/ci.yml?ref=main",
+  "git_url": "https://api.github.invalid/repos/octo-org/repo-one/git/blobs/3d21ec53a331a6f037a91c368710b99387d012c1",
+  "html_url": "https://github.invalid/octo-org/repo-one/blob/main/.github/workflows/ci.yml",
+  "download_url": "https://raw.githubusercontent.invalid/octo-org/repo-one/main/.github/workflows/ci.yml",
+  "_links": {
+    "self": "https://api.github.invalid/repos/octo-org/repo-one/contents/.github/workflows/ci.yml?ref=main",
+    "git": "https://api.github.invalid/repos/octo-org/repo-one/git/blobs/3d21ec53a331a6f037a91c368710b99387d012c1",
+    "html": "https://github.invalid/octo-org/repo-one/blob/main/.github/workflows/ci.yml"
+  }
+}

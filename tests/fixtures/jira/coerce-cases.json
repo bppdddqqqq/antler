@@ -1,0 +1,417 @@
+[
+  {
+    "field": {
+      "fieldId": "summary",
+      "name": "summary",
+      "required": false,
+      "schema": {
+        "type": "string"
+      }
+    },
+    "raw": "just text",
+    "json": "\"just text\""
+  },
+  {
+    "field": {
+      "fieldId": "bare",
+      "name": "bare",
+      "required": false
+    },
+    "raw": "just text",
+    "json": "\"just text\""
+  },
+  {
+    "field": {
+      "fieldId": "assignee",
+      "name": "assignee",
+      "required": false,
+      "schema": {
+        "type": "user"
+      }
+    },
+    "raw": "jan.novak",
+    "json": "{\"name\": \"jan.novak\"}"
+  },
+  {
+    "field": {
+      "fieldId": "priority",
+      "name": "priority",
+      "required": false,
+      "schema": {
+        "type": "priority"
+      }
+    },
+    "raw": "Major",
+    "json": "{\"name\": \"Major\"}"
+  },
+  {
+    "field": {
+      "fieldId": "resolution",
+      "name": "resolution",
+      "required": false,
+      "schema": {
+        "type": "resolution"
+      }
+    },
+    "raw": "Fixed",
+    "json": "{\"name\": \"Fixed\"}"
+  },
+  {
+    "field": {
+      "fieldId": "issuetype",
+      "name": "issuetype",
+      "required": false,
+      "schema": {
+        "type": "issuetype"
+      }
+    },
+    "raw": "Defect",
+    "json": "{\"name\": \"Defect\"}"
+  },
+  {
+    "field": {
+      "fieldId": "group",
+      "name": "group",
+      "required": false,
+      "schema": {
+        "type": "group"
+      }
+    },
+    "raw": "dev-all",
+    "json": "{\"name\": \"dev-all\"}"
+  },
+  {
+    "field": {
+      "fieldId": "customfield_1",
+      "name": "customfield_1",
+      "required": false,
+      "schema": {
+        "type": "option"
+      }
+    },
+    "raw": "Yes",
+    "json": "{\"value\": \"Yes\"}"
+  },
+  {
+    "field": {
+      "fieldId": "customfield_2",
+      "name": "customfield_2",
+      "required": false,
+      "schema": {
+        "type": "number"
+      }
+    },
+    "raw": "42",
+    "json": "42"
+  },
+  {
+    "field": {
+      "fieldId": "customfield_3",
+      "name": "customfield_3",
+      "required": false,
+      "schema": {
+        "type": "number"
+      }
+    },
+    "raw": "1.5",
+    "json": "1.5"
+  },
+  {
+    "field": {
+      "fieldId": "customfield_4",
+      "name": "customfield_4",
+      "required": false,
+      "schema": {
+        "type": "number"
+      }
+    },
+    "raw": "3.0",
+    "json": "3.0"
+  },
+  {
+    "field": {
+      "fieldId": "customfield_5",
+      "name": "customfield_5",
+      "required": false,
+      "schema": {
+        "type": "number"
+      }
+    },
+    "raw": "-7",
+    "json": "-7"
+  },
+  {
+    "field": {
+      "fieldId": "priority",
+      "name": "priority",
+      "required": false,
+      "schema": {
+        "type": "priority"
+      },
+      "allowedValues": [
+        {
+          "id": "1",
+          "name": "Blocker"
+        },
+        {
+          "id": "2",
+          "name": "Major"
+        }
+      ]
+    },
+    "raw": "major",
+    "json": "{\"name\": \"Major\"}"
+  },
+  {
+    "field": {
+      "fieldId": "priority",
+      "name": "priority",
+      "required": false,
+      "schema": {
+        "type": "priority"
+      },
+      "allowedValues": [
+        {
+          "id": "1",
+          "name": "Blocker"
+        },
+        {
+          "id": "2",
+          "name": "Major"
+        }
+      ]
+    },
+    "raw": "BLOCKER",
+    "json": "{\"name\": \"Blocker\"}"
+  },
+  {
+    "field": {
+      "fieldId": "customfield_6",
+      "name": "customfield_6",
+      "required": false,
+      "schema": {
+        "type": "option"
+      },
+      "allowedValues": [
+        {
+          "id": "10",
+          "value": "Yes"
+        },
+        {
+          "id": "11",
+          "value": "No"
+        }
+      ]
+    },
+    "raw": "no",
+    "json": "{\"value\": \"No\"}"
+  },
+  {
+    "field": {
+      "fieldId": "project",
+      "name": "project",
+      "required": false,
+      "schema": {
+        "type": "project"
+      },
+      "allowedValues": [
+        {
+          "key": "PROJ",
+          "name": "Project one"
+        }
+      ]
+    },
+    "raw": "proj",
+    "json": "{\"key\": \"PROJ\"}"
+  },
+  {
+    "field": {
+      "fieldId": "customfield_7",
+      "name": "customfield_7",
+      "required": false,
+      "schema": {
+        "type": "option"
+      },
+      "allowedValues": [
+        {
+          "id": "30",
+          "value": 2024
+        },
+        {
+          "id": "31",
+          "value": 2025
+        }
+      ]
+    },
+    "raw": "2025",
+    "json": "{\"value\": 2025}"
+  },
+  {
+    "field": {
+      "fieldId": "priority",
+      "name": "Priority",
+      "required": false,
+      "schema": {
+        "type": "priority"
+      },
+      "allowedValues": [
+        {
+          "id": "1",
+          "name": "Blocker"
+        },
+        {
+          "id": "2",
+          "name": "Major"
+        }
+      ]
+    },
+    "raw": "Trivial",
+    "error": "antler: 'Trivial' is not a valid value for priority (Priority). Allowed: Blocker, Major\n"
+  },
+  {
+    "field": {
+      "fieldId": "customfield_8",
+      "name": "Year",
+      "required": false,
+      "schema": {
+        "type": "option"
+      },
+      "allowedValues": [
+        {
+          "id": "30",
+          "value": 2024
+        },
+        {
+          "id": "31",
+          "value": 2025
+        }
+      ]
+    },
+    "raw": "1999",
+    "error": "antler: '1999' is not a valid value for customfield_8 (Year). Allowed: 2024, 2025\n"
+  },
+  {
+    "field": {
+      "fieldId": "labels",
+      "name": "labels",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "items": "string"
+      }
+    },
+    "raw": "one,two",
+    "json": "[\"one\", \"two\"]"
+  },
+  {
+    "field": {
+      "fieldId": "labels",
+      "name": "labels",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "items": "string"
+      }
+    },
+    "raw": " one , two ,, three ",
+    "json": "[\"one\", \"two\", \"three\"]"
+  },
+  {
+    "field": {
+      "fieldId": "components",
+      "name": "components",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "items": "component"
+      }
+    },
+    "raw": "ui,api",
+    "json": "[{\"name\": \"ui\"}, {\"name\": \"api\"}]"
+  },
+  {
+    "field": {
+      "fieldId": "fixVersions",
+      "name": "fixVersions",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "items": "version"
+      },
+      "allowedValues": [
+        {
+          "id": "20",
+          "name": "1.4.0"
+        },
+        {
+          "id": "21",
+          "name": "1.5.0"
+        }
+      ]
+    },
+    "raw": "1.5.0",
+    "json": "[{\"name\": \"1.5.0\"}]"
+  },
+  {
+    "field": {
+      "fieldId": "customfield_9",
+      "name": "customfield_9",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "items": "number"
+      }
+    },
+    "raw": "1,2.5",
+    "json": "[1, 2.5]"
+  },
+  {
+    "field": {
+      "fieldId": "labels",
+      "name": "labels",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "items": "string"
+      }
+    },
+    "raw": "",
+    "json": "[]"
+  },
+  {
+    "field": {
+      "fieldId": "labels",
+      "name": "labels",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "items": "string"
+      }
+    },
+    "raw": " , ",
+    "json": "[]"
+  },
+  {
+    "field": {
+      "fieldId": "fixVersions",
+      "name": "Fix Version/s",
+      "required": false,
+      "schema": {
+        "type": "array",
+        "items": "version"
+      },
+      "allowedValues": [
+        {
+          "id": "20",
+          "name": "1.4.0"
+        },
+        {
+          "id": "21",
+          "name": "1.5.0"
+        }
+      ]
+    },
+    "raw": "1.5.0,9.9.9",
+    "error": "antler: '9.9.9' is not a valid value for fixVersions (Fix Version/s). Allowed: 1.4.0, 1.5.0\n"
+  }
+]

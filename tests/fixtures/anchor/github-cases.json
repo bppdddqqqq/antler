@@ -1,0 +1,150 @@
+{
+  "_measured": {
+    "when": "2026-09-21",
+    "how": "Real review comments POSTed to a throwaway pull request against a diff with known added, removed and unchanged lines, then read back to see where each ACTUALLY anchored. The pull request, its branches and every comment were deleted afterwards.",
+    "why": "An anchor a server accepts and silently orphans produces no error at all. GitHub's published specification documents every field and says nothing about which combinations are wrong, so the contract cannot be read -- only measured. This is rail 12's reasoning applied to a third code host.",
+    "diff": {
+      "hunk": "@@ -1,10 +1,10 @@",
+      "added_new_lines": [
+        5,
+        6,
+        7
+      ],
+      "removed_old_lines": [
+        3,
+        4,
+        7
+      ],
+      "context_both_sides": [
+        1,
+        2,
+        8,
+        9,
+        10
+      ],
+      "outside_the_hunk": [
+        11,
+        12
+      ]
+    },
+    "correction": "An earlier reading of this data concluded that GitHub silently misanchors a wrong side. That was WRONG, and the error is recorded rather than quietly fixed. Every single-line case resolved exactly as (line, side) semantics say: LEFT line 5 is the OLD file's line 5, RIGHT line 5 is the NEW file's, and they are different lines. The probe labelled its cases by INTENT -- 'added line with LEFT' -- and a correct answer to a different question was read as a defect. GitHub is in fact the best-behaved of the three code hosts on single-line anchors."
+  },
+  "accepted": [
+    {
+      "case": "added line, RIGHT",
+      "line": 5,
+      "side": "RIGHT",
+      "anchored_on": "+ADDED-1",
+      "position": 8,
+      "correct": true
+    },
+    {
+      "case": "removed line, LEFT",
+      "line": 3,
+      "side": "LEFT",
+      "anchored_on": "-line 03 REMOVED-A",
+      "position": 3,
+      "correct": true
+    },
+    {
+      "case": "context line, RIGHT",
+      "line": 10,
+      "side": "RIGHT",
+      "anchored_on": " line 10 unchanged",
+      "position": 13,
+      "correct": true
+    },
+    {
+      "case": "context line, LEFT",
+      "line": 10,
+      "side": "LEFT",
+      "anchored_on": " line 10 unchanged",
+      "position": 13,
+      "correct": true
+    },
+    {
+      "case": "range over added lines, RIGHT",
+      "start_line": 5,
+      "line": 7,
+      "side": "RIGHT",
+      "start_side": "RIGHT",
+      "anchored_on": "+ADDED-3",
+      "position": 10,
+      "correct": true
+    }
+  ],
+  "refused": [
+    {
+      "case": "line outside the diff hunk",
+      "line": 12,
+      "side": "RIGHT",
+      "status": 422,
+      "field": "pull_request_review_thread.line",
+      "message": "could not be resolved"
+    },
+    {
+      "case": "line beyond the file",
+      "line": 999,
+      "side": "RIGHT",
+      "status": 422,
+      "field": "pull_request_review_thread.line",
+      "message": "could not be resolved"
+    },
+    {
+      "case": "inverted range",
+      "start_line": 7,
+      "line": 5,
+      "side": "RIGHT",
+      "start_side": "RIGHT",
+      "status": 422,
+      "field": "pull_request_review_thread.start_position"
+    },
+    {
+      "case": "path not in the diff",
+      "path": "NOPE.txt",
+      "line": 5,
+      "side": "RIGHT",
+      "status": 422,
+      "field": "pull_request_review_thread.path",
+      "message": "invalid"
+    },
+    {
+      "case": "no positioning at all",
+      "status": 422,
+      "message": "No subschema in \"oneOf\" matched"
+    }
+  ],
+  "accepted_resolving_to_the_other_side": [
+    {
+      "case": "added line with LEFT",
+      "line": 5,
+      "side": "LEFT",
+      "anchored_on": " line 05 unchanged",
+      "position": 5,
+      "correct": true,
+      "note": "Resolved correctly for the side asked for: this is that side's own line 5. It is not the line the probe INTENDED, which is a hazard for a caller that lets a user name a line without being explicit about the side -- not a server defect."
+    },
+    {
+      "case": "removed line with RIGHT",
+      "line": 3,
+      "side": "RIGHT",
+      "anchored_on": " line 05 unchanged",
+      "position": 5,
+      "correct": true,
+      "note": "Resolved correctly for the side asked for: this is that side's own line 3. It is not the line the probe INTENDED, which is a hazard for a caller that lets a user name a line without being explicit about the side -- not a server defect."
+    }
+  ],
+  "accepted_but_incoherent": [
+    {
+      "case": "range with mismatched sides",
+      "start_line": 3,
+      "start_side": "LEFT",
+      "line": 5,
+      "side": "RIGHT",
+      "anchored_on": "+ADDED-1",
+      "position": 8,
+      "correct": false,
+      "note": "A range whose ends are on different sides is stored verbatim. It spans nothing well-defined, and NO server-side check refuses it. This is the one case a client must refuse on GitHub's behalf."
+    }
+  ]
+}

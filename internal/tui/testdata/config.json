@@ -1,0 +1,6 @@
+{
+  "bitbucket": {
+    "project": "PROJ",
+    "repos": ["repo-one"]
+  }
+}

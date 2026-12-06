@@ -1,0 +1,24 @@
+┏━ Branches  PROJ/repo-one 2 ━━━━━━━━━━┓╭──────────────────────────────────────╮
+┃▌ feature/x #823 review               ┃│                                      │
+┃  feature/y                           ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+-- create from feature/x -------------------------------------------------------
+  Create a pull request from feature/x                                          
+  in PROJ/repo-one on example.invalid                                           
+                                                                                
+  warning: 1 reviewer login(s) the directory does not confirm                   
+  CREATE a pull request in PROJ/repo-one?                                       
+    feature/x -> develop                                                        
+                                                                                
+  The title:                                                                    
+    Add it                                                                      
+                                                                                
+  The description:                                                              
+    why                                                                         
+  Preview — nothing sent yet.  ·  r: show the request                           
+  type yes and press Enter to send · Esc cancels:                               
+  … › Branches  PROJ/r…   2 rows, just now   Enter send · Esc cancel · r request

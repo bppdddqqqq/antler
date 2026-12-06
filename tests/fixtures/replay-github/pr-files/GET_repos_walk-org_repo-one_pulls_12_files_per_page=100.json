@@ -1,0 +1,34 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/repos/walk-org/repo-one/pulls/12/files",
+    "params": {
+      "per_page": "100"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "sha": "f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1",
+      "filename": "parser/parse.go",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "patch": "@@ -1,4 +1,5 @@\n package parser\n \n-// Synthetic oak line one.\n+// Synthetic oak line one, revised.\n+// Synthetic oak line two.\n func Parse() {}\n"
+    },
+    {
+      "sha": "f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2",
+      "filename": "parser/util.go",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "patch": "@@ -3,2 +3,3 @@\n import \"strings\"\n+import \"bytes\"\n var x = 1\n"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+┏━ PROJ-100 2 ━━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ PROJ-100 … · refresh failed 2m ago ─╮
+┃    Description                       ┃│Ann · 2026-09-14                      │
+┃▌   Comments                          ┃│Reproduced on the second run.         │
+┃                                      ┃│                                      │
+┃                                      ┃│Bo · 2026-09-15                       │
+┃                                      ┃│Fixed on the branch.                  │
+┃                                      ┃│Needs a review.                       │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+  … › PROJ-100   2 rows, 2m ago   ! error  Enter open  a assign me  ? help      

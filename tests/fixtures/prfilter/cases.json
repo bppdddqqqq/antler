@@ -1,0 +1,64 @@
+{
+  "_measured": {
+    "when": "2026-09-29",
+    "issue": "#150 (#120 Phase B, #131 spec D3 and D4)",
+    "how": "Read-only: GET requests only, strictly serial, paced to each source's own budget. For every candidate the unfiltered listing was fetched first, and the set a working filter SHOULD return was computed from that listing's own reviewer and author fields, at no extra request. A candidate counts as honoured only when its result differs from the unfiltered listing AND equals the computed set. A parameter name no server can know was sent beside each endpoint, to establish whether that endpoint drops unknown parameters silently.",
+    "why": "A server that does not understand a query parameter usually ignores it and answers 200 with the unfiltered list, so a probe that checks for 200 reports success for a filter that does nothing. Every host here does exactly that with an unknown parameter, which is why a 200 alone is worth nothing below.",
+    "who": "Logins are replaced by roles. A NAMED login is somebody else, chosen because they review or authored SOME but not all of the open pull requests, which is what makes a result discriminating. THE CREDENTIAL is the account the token belongs to.",
+    "correction": "The first run graded the credential's own reviewer probe against the named reviewer's computed set and reported a filter that works as NARROWED BUT WRONG. The per-row evidence showed the result was exactly the pull requests the credential reviews. The harness now names, per probe, which computed set it is graded against; the verdicts below are from the corrected run. Recorded rather than quietly fixed, because a measurement is only as good as its question.",
+    "discriminating": "false where the computed set was empty because the credential reviews or authored nothing in that project. An empty answer then shows the parameter was NOT ignored (ignored would have returned the whole listing), but cannot tell a working filter from one that answers nothing to everybody. No feature below rests on such a case alone."
+  },
+  "hosts": {
+    "bitbucket-dc": {
+      "where": "a Data Center deployment, one repository, 7 open pull requests (drafts included)",
+      "calibration": [
+        {"probe": "unknown parameter name", "sent": "atlProbeNonsenseParameter=<login>", "got": 7, "verdict": "IGNORED"},
+        {"probe": "unknown role word", "sent": "role.1=ATL_PROBE_NOT_A_REAL_VALUE&username.1=<login>", "verdict": "REFUSED", "status": 400, "server_said": "The provided role ATL_PROBE_NOT_A_REAL_VALUE for user <login> is invalid"}
+      ],
+      "cases": [
+        {"feature": "reviewer-by-login", "sent": "role.1=REVIEWER&username.1=<named login>", "baseline": 7, "expected": 6, "got": 6, "verdict": "HONOURED", "discriminating": true},
+        {"feature": "reviewer-mine", "sent": "role.1=REVIEWER&username.1=<the credential's login>", "baseline": 7, "expected": 4, "got": 4, "verdict": "HONOURED", "discriminating": true},
+        {"feature": "author-mine", "sent": "role.1=AUTHOR&username.1=<the credential's login>", "baseline": 7, "expected": 3, "got": 3, "verdict": "HONOURED", "discriminating": true},
+        {"feature": "author-by-login", "sent": "role.1=AUTHOR&username.1=<named login>", "baseline": 7, "expected": 1, "got": 1, "verdict": "HONOURED", "discriminating": true},
+        {"feature": "author-and-reviewer", "sent": "role.1=AUTHOR&username.1=<the credential's login>&role.2=REVIEWER&username.2=<named login>", "baseline": 7, "expected": 0, "got": 0, "verdict": "HONOURED", "discriminating": true, "note": "The named reviewer is on one pull request the credential did not author. AND answers none; OR would have answered 4, and dropping the second pair 3, so the empty answer is discriminating here."}
+      ],
+      "not_used": [
+        {"sent": "/rest/api/1.0/dashboard/pull-requests?role=REVIEWER", "got": 4, "control_without_role": 7, "verdict": "HONOURED", "why_not_used": "It is credential-scoped and needs no login, but it spans every repository the credential can see. Narrowing it to one repository client-side after a bounded fetch would under-report with no error, which is the trap forge.ReviewerFilterUnsupportedError's comment names."}
+      ]
+    },
+    "gitlab": {
+      "where": "gitlab.com, gitlab-org/gitlab-vscode-extension, 29 opened merge requests",
+      "calibration": [
+        {"probe": "unknown parameter name", "sent": "atlProbeNonsenseParameter=<login>", "got": 29, "verdict": "IGNORED"}
+      ],
+      "cases": [
+        {"feature": "reviewer-by-login", "sent": "reviewer_username=<named login>", "baseline": 29, "expected": 7, "got": 7, "verdict": "HONOURED", "discriminating": true},
+        {"sent": "reviewer_id=<named login's numeric id>", "baseline": 29, "expected": 7, "got": 7, "verdict": "HONOURED", "discriminating": true, "note": "Not used: the login spelling works, so the numeric id would be an extra lookup for nothing."},
+        {"feature": "reviewer-mine", "sent": "reviewer_username=<the credential's login>", "baseline": 29, "expected": 0, "got": 0, "verdict": "HONOURED", "discriminating": false, "note": "Rests on reviewer-by-login: the same parameter, filled from the adapter's own Me()."},
+        {"feature": "author-by-login", "sent": "author_username=<named login>", "baseline": 29, "expected": 2, "got": 2, "verdict": "HONOURED", "discriminating": true},
+        {"feature": "author-mine", "sent": "author_username=<the credential's login>", "baseline": 29, "expected": 0, "got": 0, "verdict": "HONOURED", "discriminating": false, "note": "Rests on author-by-login: the same parameter, filled from the adapter's own Me()."},
+        {"sent": "author_id=<the credential's numeric id>", "baseline": 29, "expected": 0, "got": 0, "verdict": "HONOURED", "discriminating": false},
+        {"feature": "author-and-reviewer", "sent": "author_username=<named login>&reviewer_username=<named login>", "baseline": 29, "expected": 1, "got": 1, "verdict": "HONOURED", "discriminating": true, "note": "The author wrote 2, the reviewer reviews 7, and one merge request is both. AND answers 1; dropping either parameter would answer 2 or 7."},
+        {"sent": "scope=created_by_me", "baseline": 29, "expected": 0, "got": 0, "verdict": "HONOURED", "discriminating": false, "note": "NOT ignored on the per-project merge-request endpoint, unlike the per-project issues endpoint (tracker/gitlabv4/search.go). Not used: an empty answer cannot tell this apart from a scope that answers nothing."},
+        {"sent": "scope=assigned_to_me", "baseline": 29, "expected": 0, "got": 0, "verdict": "HONOURED", "discriminating": false, "note": "Assignee, not reviewer, so it answers a different question even where it works."}
+      ]
+    },
+    "github": {
+      "where": "api.github.com, charmbracelet/lipgloss, 80 open pull requests",
+      "calibration": [
+        {"probe": "unknown parameter name on the listing", "sent": "atlProbeNonsenseParameter=<login>", "got": 80, "verdict": "IGNORED"},
+        {"probe": "unknown search qualifier", "sent": "q=... atl-probe-nonsense:<login>", "got": 0, "verdict": "NOT IGNORED", "note": "Search reads an unknown qualifier as text to match, so it narrows to nothing rather than dropping it."}
+      ],
+      "cases": [
+        {"sent": "/repos/{owner}/{repo}/pulls?reviewer=<named login>", "baseline": 80, "expected": 33, "got": 80, "verdict": "IGNORED", "discriminating": true, "note": "The trap the harness exists for: 200, and every open pull request."},
+        {"feature": "reviewer-by-login", "sent": "/search/issues?q=repo:{owner}/{repo} is:pr is:open review-requested:<named login>", "baseline": 80, "expected": 33, "got": 33, "verdict": "HONOURED", "discriminating": true, "note": "Matches requested_reviewers exactly, so review-requested means a PENDING request. A different endpoint with its own pagination, payload and rate-limit bucket -- githubv3 sends it from search.go."},
+        {"sent": "review-requested:@me", "baseline": 80, "expected": 0, "got": 0, "verdict": "HONOURED", "discriminating": false},
+        {"feature": "reviewer-mine", "sent": "review-requested:<the credential's login>", "baseline": 80, "expected": 0, "got": 0, "verdict": "HONOURED", "discriminating": false, "note": "The form githubv3 sends: the credential's login from its own Me(), not @me. Rests on reviewer-by-login above."},
+        {"feature": "reviewer-by-login", "when": "2026-10-14", "sent": "/search/issues?q=repo:{owner}/{repo} is:pr is:open review-requested:<named login>", "baseline": 89, "expected": 33, "got": 33, "verdict": "HONOURED", "discriminating": true, "note": "Re-measured, unauthenticated, on 89 open pull requests: still exactly the requested_reviewers set."},
+        {"feature": "author-by-login", "when": "2026-10-14", "sent": "/search/issues?q=repo:{owner}/{repo} is:pr is:open author:<named login>", "baseline": 89, "expected": 5, "got": 5, "verdict": "HONOURED", "discriminating": true, "note": "Unauthenticated. The named author opened 5 of the 89; the result is exactly those 5."},
+        {"feature": "author-and-reviewer", "when": "2026-10-14", "sent": "/search/issues?q=repo:{owner}/{repo} is:pr is:open author:<named login> review-requested:<another named login>", "baseline": 89, "expected": 2, "got": 2, "verdict": "HONOURED", "discriminating": true, "note": "Unauthenticated. The author has 5, the reviewer 33, and they share 2. AND answers 2; OR would have answered 36, and dropping either qualifier 5 or 33, so the 2 is discriminating."},
+        {"feature": "author-mine", "when": "2026-10-14", "sent": "antler pr list --state all --mine, i.e. /search/issues?q=repo:{owner}/{repo} is:pr author:<the credential's login>, each hit completed with GET /pulls/{n}", "baseline": 154, "expected": 116, "got": 116, "verdict": "HONOURED", "discriminating": true, "note": "Authenticated, through githubv3 itself, on a different repository: the toolchain's own, every state, two authors. The baseline is the unfiltered antler pr list --state all, whose own author fields give the expected set; the result is exactly it, with every row's branch filled by the completing read."}
+      ]
+    }
+  }
+}

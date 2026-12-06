@@ -1,0 +1,32 @@
+{
+  "self": "https://example.atlassian.net/rest/api/2/project/search?maxResults=2&orderBy=key&startAt=0",
+  "nextPage": "https://example.atlassian.net/rest/api/2/project/search?maxResults=2&orderBy=key&startAt=2",
+  "maxResults": 2,
+  "startAt": 0,
+  "total": 3,
+  "isLast": false,
+  "values": [
+    {
+      "expand": "description,lead,issueTypes,url,projectKeys,permissions,insight",
+      "self": "https://example.atlassian.net/rest/api/2/project/10000",
+      "id": "10000",
+      "key": "ALPHA",
+      "name": "Alpha",
+      "projectTypeKey": "software",
+      "simplified": false,
+      "style": "classic",
+      "isPrivate": false
+    },
+    {
+      "expand": "description,lead,issueTypes,url,projectKeys,permissions,insight",
+      "self": "https://example.atlassian.net/rest/api/2/project/10001",
+      "id": "10001",
+      "key": "BETA",
+      "name": "Beta",
+      "projectTypeKey": "software",
+      "simplified": true,
+      "style": "next-gen",
+      "isPrivate": false
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/v4/glql",
+    "params": {},
+    "body": {
+      "glql_yaml": "query: \"type = Issue\"\nfields: title, state, assignee, author, updated, created, type, project\nlimit: 50"
+    }
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "success": true,
+    "data": {
+      "count": 4,
+      "nodes": [
+        {
+          "iid": "14",
+          "title": "Synthetic oak issue about the parser",
+          "state": "opened",
+          "createdAt": "2026-11-18T09:00:00.000Z",
+          "updatedAt": "2026-11-29T11:00:00.000Z",
+          "project": {
+            "fullPath": "walk-group/repo-one"
+          },
+          "workItemType": {
+            "name": "Issue"
+          },
+          "author": {
+            "id": 502,
+            "username": "rowan-fixture",
+            "name": "Rowan Fixture",
+            "state": "active",
+            "avatar_url": null,
+            "web_url": "https://gitlab.com/rowan-fixture"
+          },
+          "assignees": {
+            "nodes": [
+              {
+                "id": 501,
+                "username": "walk-user",
+                "name": "Walk User",
+                "state": "active",
+                "avatar_url": null,
+                "web_url": "https://gitlab.com/walk-user"
+              }
+            ]
+          }
+        },
+        {
+          "iid": "12",
+          "title": "Synthetic elm issue about the cache",
+          "state": "opened",
+          "createdAt": "2026-11-18T09:00:00.000Z",
+          "updatedAt": "2026-11-25T16:20:00.000Z",
+          "project": {
+            "fullPath": "walk-group/repo-one"
+          },
+          "workItemType": {
+            "name": "Issue"
+          },
+          "author": {
+            "id": 501,
+            "username": "walk-user",
+            "name": "Walk User",
+            "state": "active",
+            "avatar_url": null,
+            "web_url": "https://gitlab.com/walk-user"
+          },
+          "assignees": {
+            "nodes": [
+              {
+                "id": 501,
+                "username": "walk-user",
+                "name": "Walk User",
+                "state": "active",
+                "avatar_url": null,
+                "web_url": "https://gitlab.com/walk-user"
+              }
+            ]
+          }
+        },
+        {
+          "iid": "10",
+          "title": "Synthetic ash issue nobody owns",
+          "state": "opened",
+          "createdAt": "2026-11-18T09:00:00.000Z",
+          "updatedAt": "2026-11-22T10:05:00.000Z",
+          "project": {
+            "fullPath": "walk-group/repo-one"
+          },
+          "workItemType": {
+            "name": "Issue"
+          },
+          "author": {
+            "id": 503,
+            "username": "hazel-fixture",
+            "name": "Hazel Fixture",
+            "state": "active",
+            "avatar_url": null,
+            "web_url": "https://gitlab.com/hazel-fixture"
+          },
+          "assignees": {
+            "nodes": []
+          }
+        },
+        {
+          "iid": "2",
+          "title": "Synthetic birch issue about the docs",
+          "state": "opened",
+          "createdAt": "2026-11-18T09:00:00.000Z",
+          "updatedAt": "2026-11-28T13:40:00.000Z",
+          "project": {
+            "fullPath": "walk-group/sub/repo-two"
+          },
+          "workItemType": {
+            "name": "Issue"
+          },
+          "author": {
+            "id": 502,
+            "username": "rowan-fixture",
+            "name": "Rowan Fixture",
+            "state": "active",
+            "avatar_url": null,
+            "web_url": "https://gitlab.com/rowan-fixture"
+          },
+          "assignees": {
+            "nodes": [
+              {
+                "id": 501,
+                "username": "walk-user",
+                "name": "Walk User",
+                "state": "active",
+                "avatar_url": null,
+                "web_url": "https://gitlab.com/walk-user"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

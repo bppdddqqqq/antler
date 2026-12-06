@@ -1,0 +1,40 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/1.0/users",
+    "params": {
+      "filter": "example",
+      "limit": "25"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8",
+    "X-AUSERNAME": "gum.fixture"
+  },
+  "body": {
+    "size": 1,
+    "limit": 25,
+    "isLastPage": true,
+    "values": [
+      {
+        "name": "elm.fixture",
+        "emailAddress": "nutmeg.53@example.invalid",
+        "active": true,
+        "displayName": "Oak Fixture",
+        "id": 348552,
+        "slug": "larch.fixture",
+        "type": "NORMAL",
+        "links": {
+          "self": [
+            {
+              "href": "https://jira.example.invalid/rest/api/2/alder/415"
+            }
+          ]
+        }
+      }
+    ],
+    "start": 0
+  }
+}

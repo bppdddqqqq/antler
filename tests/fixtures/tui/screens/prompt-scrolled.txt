@@ -1,0 +1,20 @@
+━ PROJ/repo-one  (all-open) ━━ ─ #823 ──────────────────────
+▌ #823   open     review Fix … #823  Fix the thing          
+  #812   draft    draft  Tidy…                              
+                               Branch   feature/x → master  
+                               Author   Pat Sample          
+                               State    open                
+                               Reviews  0/1 approved        
+                                                            
+                               Reviewers (1)                
+                                 unapproved  Pat Sample     
+                                                            
+                               Description                  
+                               (none)                       
+                                                            
+                                                            
+                                                            
+                                                            
+                                                            
+  /…rogress") AND assignee = currentUser() ORDER BY updated_
+  … › PROJ/repo-o…   2 rows, just now   Enter ok  Esc cancel

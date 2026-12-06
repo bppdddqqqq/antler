@@ -1,0 +1,26 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/1.0/projects/OTHER/repos/repo-two/pull-requests",
+    "params": {
+      "state": "OPEN",
+      "limit": "15",
+      "order": "NEWEST",
+      "role.1": "AUTHOR",
+      "username.1": "gum.fixture"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8",
+    "X-AUSERNAME": "gum.fixture"
+  },
+  "body": {
+    "size": 0,
+    "limit": 15,
+    "isLastPage": true,
+    "values": [],
+    "start": 0
+  }
+}

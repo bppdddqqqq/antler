@@ -1,0 +1,24 @@
+╭─ Diff #823 2 ────────────────────────╮┏━ src/big.go ━━━━━━━━━━━━━━━━━━━━━━━━━┓
+│  src/app.go                   +1 -1  │┃src/big.go                            ┃
+│▏ src/big.go                   capped │┃(no hunks: past the diff cap)         ┃
+│                                      │┃                                      ┃
+│                                      │┃The diff was capped by the code host's┃
+│                                      │┃payload budget before this file's     ┃
+│                                      │┃hunks. Read it on its own with:       ┃
+│                                      │┃                                      ┃
+│                                      │┃antler pr diff 823 --file src/big.go  ┃
+│                                      │┃                                      ┃
+│                                      │┃                                      ┃
+│                                      │┃                                      ┃
+│                                      │┃                                      ┃
+│                                      │┃                                      ┃
+│                                      │┃                                      ┃
+│                                      │┃                                      ┃
+│                                      │┃                                      ┃
+│                                      │┃                                      ┃
+│                                      │┃                                      ┃
+│                                      │┃                                      ┃
+│                                      │┃                                      ┃
+│                                      │┃                                      ┃
+╰──────────────────────────────────────╯┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+  … › Diff #823   2 rows, just now   q quit  Esc back  c comment  ? help        

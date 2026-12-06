@@ -1,0 +1,28 @@
+changed files, or the diff with code
+
+Usage:
+  antler pr diff <id> [flags]
+
+Arguments:
+  id   a pull request id; or a <source>:<repo>#<id> ref
+
+Flags:
+      --project string     the project: a Bitbucket project key, a GitHub
+                           owner or a GitLab group (default: from config)
+      --repo stringArray   repo slug; repeatable. Default: remembered
+                           repos from config
+      --context int        context lines around each change (default 3
+                           with code, else 0)
+  -f, --file string        show this file's hunks with anchorable line numbers
+  -a, --full               show every file's code, not just the summary
+      --max-lines int      cap on printed diff lines (default 1500)
+      --width int          truncate each code line to this width (default 140)
+  -h, --help               help for diff
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

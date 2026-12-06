@@ -1,0 +1,30 @@
+ [Overview (3)]  Mine …                                                                                       
+ PROJ · 12:00 · refreshed just now                                                                            
+  cannot open: the code host, issues @public                                                                  
+┏━ Needs you 3 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ My PRs 0 ──────────────────────────────────────────╮
+┃  review repo-one#823 Add the overview 2h ago        ┃│  no open pull requests                              │
+┃  reply  repo-one#812 Fix the frame    5m ago        ┃│                                                     │
+┃  new    PROJ-7       Login times out  30m ago       ┃│                                                     │
+┃                                                     ┃│                                                     │
+┃                                                     ┃│                                                     │
+┃                                                     ┃│                                                     │
+┃                                                     ┃│                                                     │
+┃                                                     ┃│                                                     │
+┃                                                     ┃│                                                     │
+┃                                                     ┃│                                                     │
+┃                                                     ┃│                                                     │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰─────────────────────────────────────────────────────╯
+╭─ My issues 5 ───────────────────────────────────────╮╭─ CI 0 ──────────────────────────────────────────────╮
+│  To Do (2)                                          ││  no failing or running builds                       │
+│  PROJ-1   Write the spec                            ││                                                     │
+│  PROJ-2   Draw the grid                             ││                                                     │
+│  In Progress (3)                                    ││                                                     │
+│  PROJ-3   Load the seams                            ││                                                     │
+│  PROJ-4   Count the rows                            ││                                                     │
+│  PROJ-5   Colour the counts                         ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+  Overview   ! error  q quit  Tab widget  j/k move  Enter open  h/l tab  r refresh  ? help                    

@@ -1,0 +1,132 @@
+#!/bin/sh
+# antler's write guard, as Claude Code runs it: a POSIX front for `antler
+# __guard`, the guard compiled into the binary, which is where every decision
+# is made (internal/guard) and where the reasons for each are written down.
+#
+# The front exists because a hook that cannot start fails OPEN. Claude Code
+# treats any exit but 0 or 2 -- 127 when the program is missing, a crash -- as
+# a non-blocking error, and the call goes on to the ordinary permission flow,
+# where an allow rule such as Bash(antler:*), or an auto or bypass mode, runs
+# `antler pr merge 1 --yes` with nobody asked. So the front asks each antler it
+# can find, in the order the guard resolves them -- $ANTLER_WRITE_GUARD_BIN,
+# then PATH, then $CLAUDE_PLUGIN_ROOT/bin/antler -- and takes the first
+# answer. When none answers, every call that mentions antler is blocked: exit
+# 2, the reason on stderr, which Claude Code shows the agent. Everything else
+# passes, silently, as it would have with the guard running.
+#
+# An answer counts only when it opens with the protocol line `antler __guard 1`
+# (asked for with --front, and taken off here): an antler from before __guard
+# refuses the command, but a stand-in that exits 0 and prints nothing would
+# otherwise read as "no decision" -- a write let through unasked. Each binary is
+# run as a child, not exec'd, so one that cannot answer leaves the next to try.
+#
+# Blocked rather than asked: exit 2 stops the call whatever the permission
+# mode and whatever allow rule matches it, which is the property this failure
+# needs, and a shell that cannot tell an antler read from a write has nothing
+# better to offer a prompt. "Mentions antler" is a text match over the payload
+# with the shell's quoting removed, wider than the guard's on purpose: a wrong
+# block costs a rebuild, a wrong pass costs a write.
+#
+# What this does NOT cover: Claude Code's own hook timeout (10 seconds in
+# .claude-plugin/hooks.json) kills the hook, and a killed hook is a
+# non-blocking error like any other. A binary that hangs past it fails open;
+# nothing a hook does can outlive its own kill.
+
+payload=$(cat)
+nl='
+'
+line="antler __guard 1$nl"
+
+list=
+for arg in "$@"; do
+	if [ "$arg" = "--list-writes" ]; then
+		list=--list-writes
+	fi
+done
+
+# Whether the payload names antler anywhere a call could carry it. The
+# directory fields are left out: they name where the session is, not what it
+# runs, and a clone of antler itself would otherwise lose every Bash call. The
+# quoting the shell removes is removed first, in its JSON-escaped form --
+# `an''tler`, `an"t"ler`, `an\tler`, `an$'tler'` and a line continuation all
+# run `antler` -- once with the escaped newline of a continuation dropped whole
+# and once without, since matching either is the safe direction. Case is
+# ignored, as the guard reads a program word: a case-insensitive filesystem
+# runs `ANTLER` as antler. A tool that is missing or fails answers "it does":
+# only grep's own "no match" (status 1), on text every step produced, lets a
+# call through.
+mentions_antler() {
+	scrubbed=$(printf '%s' "$1" |
+		sed -E 's/"(cwd|transcript_path)"[[:space:]]*:[[:space:]]*"([^"\\]|\\.)*"//g') || return 0
+	joined=$(printf '%s' "$scrubbed" | sed 's/\\\\\\n//g') || return 0
+	for text in "$scrubbed" "$joined"; do
+		bare=$(printf '%s' "$text" | tr -d "\\\\'\"\$") || return 0
+		printf '%s' "$bare" |
+			grep -qi -e 'antler'
+		[ "$?" -eq 1 ] || return 0
+	done
+	return 1
+}
+
+# ask BINARY: run its guard on the payload; on a guard's answer, print the
+# answer and succeed. The exit status rides after the output, so a trailing
+# newline in the answer survives the command substitution.
+ask() {
+	answer=$(printf '%s' "$payload" | "$1" __guard --front $list 2>/dev/null; printf '|%s' "$?")
+	# Not "status": zsh, run as itself, reserves that name.
+	code=${answer##*|}
+	answer=${answer%|*}
+	[ "$code" = 0 ] || return 1
+	case $answer in
+		"$line"*) ;;
+		*) return 1 ;;
+	esac
+	printf '%s' "${answer#"$line"}"
+}
+
+override=${ANTLER_WRITE_GUARD_BIN-}
+on_path=$(command -v antler 2>/dev/null) || on_path=
+in_plugin=
+if [ -n "${CLAUDE_PLUGIN_ROOT-}" ] && [ -f "$CLAUDE_PLUGIN_ROOT/bin/antler" ] &&
+	[ -x "$CLAUDE_PLUGIN_ROOT/bin/antler" ]; then
+	in_plugin=$CLAUDE_PLUGIN_ROOT/bin/antler
+fi
+
+tried=
+for bin in "$override" "$on_path" "$in_plugin"; do
+	[ -n "$bin" ] || continue
+	case "$nl$tried" in
+		*"$nl$bin$nl"*) continue ;;
+	esac
+	tried="$tried$bin$nl"
+	ask "$bin" && exit 0
+done
+
+if [ -z "$tried" ]; then
+	why="no antler was found in ANTLER_WRITE_GUARD_BIN, on PATH or in the plugin"
+else
+	why="none of these answered \`antler __guard\`: $(printf '%s' "$tried" | tr '\n' ' ')"
+	why=${why% }
+fi
+
+# --list-writes is the queue mod's question, not a hook call. A non-zero exit
+# is its "the guard could not answer", after which the line is left to the
+# hook -- this file again, which blocks it below.
+if [ -n "$list" ]; then
+	printf 'antler-write-guard: cannot list writes: %s\n' "$why" >&2
+	exit 1
+fi
+
+# Nothing found is a missing install, not a stale one -- a plugin installed
+# from a git URL brings no binary -- so it is told the routes README lists
+# rather than to rebuild what is not there.
+if [ -z "$tried" ]; then
+	fix="Install an antler, whose \`antler __guard\` is the guard (README, \"Install\"): brew install bppdddqqqq/antler/antler; or a release archive from https://github.com/bppdddqqqq/antler/releases, its antler linked onto PATH; or, in a checkout of antler, ./dev/build-go.sh then ./install.sh (for a plugin installed from that checkout, also claude plugin update antler)."
+else
+	fix="Rebuild antler so that \`antler __guard\` answers: in its checkout, ./dev/build-go.sh (then ./install.sh if it is not on PATH); for the plugin's own copy, also claude plugin update antler; one from Homebrew or a release archive, upgrade it. Or point ANTLER_WRITE_GUARD_BIN at one that answers. ./doctor.sh names which one to rebuild."
+fi
+if mentions_antler "$payload"; then
+	printf '%s\n' "antler's write guard could not run ($why), so this call, which mentions antler, is blocked rather than let through unchecked. $fix Until then, run the command yourself in a terminal." >&2
+	exit 2
+fi
+exit 0

@@ -1,0 +1,24 @@
+┏━ PROJ/repo-one #823 ━━━━━━━━━━━━━━━━━┓╭─ #823  activity  2 events ───────────╮
+┃    Overview                          ┃│10-14 07:12  Pat Sample  opened       │
+┃    Diff                              ┃│10-14 09:03  Reviewer One  approved   │
+┃    Comments                          ┃│                                      │
+┃▌   Activity                          ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+  … › PROJ/repo-one #823   4 rows   Enter open  Esc back  v approve  ? help     

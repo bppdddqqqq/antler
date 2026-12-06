@@ -1,0 +1,27 @@
+connect antler to your Jira, Confluence, GitHub, GitLab or Bitbucket, a question
+at a time
+
+Usage:
+  antler setup [flags]
+  antler setup [command]
+
+Available Commands:
+  detect        ask a server, without signing in, which product and deployment
+                answers at an address
+  add           create a workspace: a profile for your Jira, Confluence, GitHub,
+                GitLab or Bitbucket, shown before it is written
+  edit          change a workspace's addresses, products, project or
+                repositories, shown before it is written
+  remove        delete a workspace's profile, shown first; its tokens stay in
+                the vault until antler auth remove
+  default       make a workspace the one antler acts for when nothing else
+                selects one
+
+Flags:
+  -h, --help   help for setup
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text
+
+Use "antler setup [command] --help" for more information about a command.

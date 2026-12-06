@@ -1,0 +1,58 @@
+fetch an issue
+
+Usage:
+  antler issue <key> [flags]
+  antler issue [command]
+
+Arguments:
+  key   an issue key; or a <source>:<key> ref
+
+Available Commands:
+  comments         fetch an issue's comments
+  history          an issue's history: assignments, status moves and edits,
+                   oldest first
+  attachments      list a Jira issue's attachments, with their ids
+  attachment-get   download a Jira issue's attachments
+  query            search issues in the tracker's own query language: JQL, GLQL
+                   or GitHub search
+  fields           what a Jira issue type requires before it can be created
+  create           WRITE: create an issue
+  edit             WRITE: change fields on an existing issue
+  link             WRITE: link two issues (Jira only; --types lists types)
+  transition       WRITE: move an issue through its workflow (no target = list
+                   options)
+  transitions      list the moves an issue can make from its status, and what
+                   each requires
+  comment          WRITE: comment on an issue
+  assign           WRITE: (re)assign an issue
+  watch            WRITE: start watching an issue (not GitHub)
+  unwatch          WRITE: stop watching an issue (not GitHub)
+  vote             WRITE: vote for an issue (Jira only)
+  unvote           WRITE: remove your vote (Jira only)
+  attach           WRITE: attach files to an issue (not GitHub)
+
+Flags:
+      --field stringArray   also show this field, by name or id;
+                            repeatable. Example Field is always shown
+      --pr                  print only the ids of the pull requests whose
+                            branch or title names this key
+      --all-fields          print every custom field this issue has a
+                            value in, by name and id (Jira only)
+      --repo stringArray    with --pr, the repo to search, as slug or
+                            PROJECT/slug; repeatable. Default: remembered
+                            repos from config
+  -h, --help                help for issue
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised. For one issue
+                        that is the fields this command asks for plus each
+                        --field, so a custom field not named is absent,
+                        not unset: name it with --field <name or id>, or
+                        read every field with --all-fields --json-raw
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)
+
+Use "antler issue [command] --help" for more information about a command.

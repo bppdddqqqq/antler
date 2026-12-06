@@ -1,0 +1,24 @@
+list branches across the remembered repos
+
+Usage:
+  antler branches [flags]
+
+Flags:
+      --project string     the project: a Bitbucket project key, a GitHub
+                           owner or a GitLab group (default: from config)
+      --repo stringArray   repo slug; repeatable. Default: remembered
+                           repos from config
+  -n, --limit int          at most N branches per repository (default 25)
+  -f, --filter string      substring filter on the branch name
+      --base string        compute ahead/behind against this branch
+      --order-by string    (one of: MODIFICATION, ALPHABETICAL) (default
+                           "MODIFICATION")
+  -h, --help               help for branches
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

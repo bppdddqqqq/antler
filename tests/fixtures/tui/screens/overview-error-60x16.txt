@@ -1,0 +1,16 @@
+ [Overview (3)]  Mine …                                     
+ PROJ · 12:00 · refreshed just now                          
+━ Needs you 3 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  review repo-one#823 Add the overview 2h ago               
+  reply  repo-one#812 Fix the frame    5m ago               
+  new    PROJ-7       Login times out  30m ago              
+─ My PRs ───────────────────────────────────────────────────
+  @this organisation: could not be read: ANTLER_HTTP_REPLAY:
+  no recording for GET …                                    
+─ My issues ────────────────────────────────────────────────
+  @this organisation: could not be read: ANTLER_HTTP_REPLAY:
+  no recording for GET …                                    
+─ CI ───────────────────────────────────────────────────────
+  @this organisation: could not be read: ANTLER_HTTP_REPLAY:
+  no recording for GET …                                    
+  Overview   ! error  q quit  Tab widget  Enter open  ? help

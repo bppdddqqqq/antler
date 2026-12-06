@@ -1,0 +1,574 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/content/search",
+    "params": {
+      "cql": "text ~ \"release notes\"",
+      "limit": "5",
+      "expand": "space,version"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "x-ausername": "nutmeg.fixture",
+    "content-type": "application/json"
+  },
+  "body": {
+    "results": [
+      {
+        "id": "synthetic nutmeg 918",
+        "type": "attachment",
+        "status": "current",
+        "title": "synthetic nutmeg 33",
+        "space": {
+          "id": 193167362,
+          "key": "synthetic dogwood 808",
+          "name": "hazel.fixture",
+          "status": "current",
+          "type": "global",
+          "creator": {
+            "type": "known",
+            "username": "alder.fixture",
+            "userKey": "synthetic larch 381",
+            "displayName": "Larch Fixture",
+            "_links": {
+              "self": "https://jira.example.invalid/rest/api/2/maple/147"
+            },
+            "_expandable": {
+              "profilePicture": "synthetic juniper 719",
+              "status": ""
+            }
+          },
+          "creationDate": "2019-12-11T12:19:47.722+01:00",
+          "lastModifier": {
+            "type": "known",
+            "username": "juniper.fixture",
+            "userKey": "synthetic hazel 962",
+            "displayName": "Oak Fixture",
+            "_links": {
+              "self": "https://jira.example.invalid/rest/api/2/cedar/387"
+            },
+            "_expandable": {
+              "profilePicture": "synthetic kauri 525",
+              "status": ""
+            }
+          },
+          "lastModificationDate": "2020-02-17T16:27:42.018+01:00",
+          "_links": {
+            "webui": "synthetic fir 310",
+            "self": "https://jira.example.invalid/rest/api/2/nutmeg/618"
+          },
+          "_expandable": {
+            "metadata": "synthetic elm 819",
+            "permissions": "synthetic fir 785",
+            "icon": "synthetic elm 909",
+            "description": "synthetic birch 366",
+            "retentionPolicy": "synthetic fir 235",
+            "homepage": "synthetic maple 292"
+          }
+        },
+        "version": {
+          "by": {
+            "email": "birch.36@example.invalid",
+            "type": "known",
+            "username": "gum.fixture",
+            "userKey": "synthetic elm 89",
+            "profilePicture": {
+              "path": "synthetic ilex 468",
+              "width": 48,
+              "height": 48,
+              "isDefault": true
+            },
+            "displayName": "Birch Fixture",
+            "_links": {
+              "self": "https://jira.example.invalid/rest/api/2/hazel/622"
+            },
+            "_expandable": {
+              "status": ""
+            }
+          },
+          "when": "2026-09-07T13:26:05.715+02:00",
+          "message": "synthetic dogwood 503",
+          "number": 1,
+          "minorEdit": false,
+          "hidden": false,
+          "_links": {
+            "self": "https://jira.example.invalid/rest/api/2/kauri/375"
+          },
+          "_expandable": {
+            "content": "synthetic fir 985"
+          }
+        },
+        "position": -1,
+        "metadata": {
+          "mediaType": "Synthetic cedar body line one.\r\nSecond line, 71 chars in the original.\r\nThird line."
+        },
+        "extensions": {
+          "mediaType": "Synthetic nutmeg body line one.\r\nSecond line, 71 chars in the original.\r\nThird line.",
+          "fileSize": 48597,
+          "comment": "synthetic cedar 462"
+        },
+        "_links": {
+          "download": "Synthetic gum body line one.\r\nSecond line, 116 chars in the original.\r\nThird line.",
+          "webui": "Synthetic juniper body line one.\r\nSecond line, 130 chars in the original.\r\nThird line.",
+          "self": "https://jira.example.invalid/rest/api/2/hazel/232"
+        },
+        "_expandable": {
+          "container": "synthetic kauri 995",
+          "operations": "synthetic maple 892",
+          "children": "synthetic ilex 173",
+          "restrictions": "synthetic cedar 982",
+          "history": "synthetic oak 984",
+          "ancestors": "synthetic dogwood 163",
+          "body": "synthetic hazel 397",
+          "descendants": "synthetic fir 85",
+          "relevantViewRestrictions": "Synthetic gum body line one.\r\nSecond line, 65 chars in the original.\r\nThird line."
+        }
+      },
+      {
+        "id": "synthetic dogwood 368",
+        "type": "page",
+        "status": "current",
+        "title": "synthetic dogwood 783",
+        "space": {
+          "id": 420216854,
+          "key": "synthetic ilex 268",
+          "name": "dogwood.fixture",
+          "status": "current",
+          "type": "global",
+          "creator": {
+            "type": "known",
+            "username": "larch.fixture",
+            "userKey": "synthetic dogwood 18",
+            "displayName": "Nutmeg Fixture",
+            "_links": {
+              "self": "https://jira.example.invalid/rest/api/2/oak/284"
+            },
+            "_expandable": {
+              "profilePicture": "synthetic dogwood 778",
+              "status": ""
+            }
+          },
+          "creationDate": "2022-06-01T06:23:20.651+02:00",
+          "lastModifier": {
+            "type": "known",
+            "username": "nutmeg.fixture",
+            "userKey": "synthetic oak 394",
+            "displayName": "Kauri Fixture",
+            "_links": {
+              "self": "https://jira.example.invalid/rest/api/2/gum/186"
+            },
+            "_expandable": {
+              "profilePicture": "synthetic kauri 655",
+              "status": ""
+            }
+          },
+          "lastModificationDate": "2024-06-28T13:36:07.543+02:00",
+          "_links": {
+            "webui": "synthetic ilex 433",
+            "self": "https://jira.example.invalid/rest/api/2/elm/704"
+          },
+          "_expandable": {
+            "metadata": "synthetic elm 619",
+            "permissions": "synthetic elm 419",
+            "icon": "synthetic hazel 822",
+            "description": "synthetic cedar 67",
+            "retentionPolicy": "synthetic kauri 355",
+            "homepage": "synthetic kauri 900"
+          }
+        },
+        "version": {
+          "by": {
+            "email": "nutmeg.28@example.invalid",
+            "type": "known",
+            "username": "kauri.fixture",
+            "userKey": "synthetic oak 264",
+            "profilePicture": {
+              "path": "synthetic maple 497",
+              "width": 48,
+              "height": 48,
+              "isDefault": false
+            },
+            "displayName": "Kauri Fixture",
+            "_links": {
+              "self": "https://jira.example.invalid/rest/api/2/cedar/317"
+            },
+            "_expandable": {
+              "status": ""
+            }
+          },
+          "when": "2026-09-09T11:17:15.986+02:00",
+          "message": "synthetic alder 815",
+          "number": 107,
+          "minorEdit": false,
+          "hidden": false,
+          "_links": {
+            "self": "https://jira.example.invalid/rest/api/2/elm/554"
+          },
+          "_expandable": {
+            "content": "synthetic fir 750"
+          }
+        },
+        "position": 17,
+        "extensions": {
+          "position": 17
+        },
+        "_links": {
+          "webui": "Synthetic kauri body line one.\r\nSecond line, 81 chars in the original.\r\nThird line.",
+          "edit": "Synthetic juniper body line one.\r\nSecond line, 94 chars in the original.\r\nThird line.",
+          "tinyui": "synthetic larch 741",
+          "self": "https://jira.example.invalid/rest/api/2/alder/970"
+        },
+        "_expandable": {
+          "container": "synthetic juniper 599",
+          "metadata": "synthetic fir 30",
+          "operations": "synthetic kauri 460",
+          "children": "synthetic dogwood 323",
+          "restrictions": "synthetic kauri 310",
+          "history": "synthetic hazel 612",
+          "ancestors": "synthetic ilex 398",
+          "body": "synthetic elm 149",
+          "descendants": "synthetic alder 995",
+          "relevantViewRestrictions": "Synthetic ilex body line one.\r\nSecond line, 65 chars in the original.\r\nThird line."
+        }
+      },
+      {
+        "id": "synthetic larch 206",
+        "type": "page",
+        "status": "current",
+        "title": "synthetic fir 815",
+        "space": {
+          "id": 298287138,
+          "key": "synthetic fir 490",
+          "name": "kauri.fixture",
+          "status": "current",
+          "type": "global",
+          "creator": {
+            "type": "known",
+            "username": "cedar.fixture",
+            "userKey": "synthetic juniper 989",
+            "displayName": "Ilex Fixture",
+            "_links": {
+              "self": "https://jira.example.invalid/rest/api/2/juniper/779"
+            },
+            "_expandable": {
+              "profilePicture": "synthetic birch 356",
+              "status": ""
+            }
+          },
+          "creationDate": "2021-05-03T07:21:06.420+02:00",
+          "lastModifier": {
+            "type": "known",
+            "username": "hazel.fixture",
+            "userKey": "synthetic juniper 89",
+            "displayName": "Nutmeg Fixture",
+            "_links": {
+              "self": "https://jira.example.invalid/rest/api/2/nutmeg/268"
+            },
+            "_expandable": {
+              "profilePicture": "synthetic birch 21",
+              "status": ""
+            }
+          },
+          "lastModificationDate": "2022-09-30T14:07:06.189+02:00",
+          "_links": {
+            "webui": "synthetic ilex 553",
+            "self": "https://jira.example.invalid/rest/api/2/fir/585"
+          },
+          "_expandable": {
+            "metadata": "synthetic elm 919",
+            "permissions": "synthetic cedar 777",
+            "icon": "synthetic dogwood 253",
+            "description": "synthetic gum 756",
+            "retentionPolicy": "synthetic maple 127",
+            "homepage": "synthetic dogwood 703"
+          }
+        },
+        "version": {
+          "by": {
+            "email": "dogwood.28@example.invalid",
+            "type": "known",
+            "username": "maple.fixture",
+            "userKey": "synthetic birch 996",
+            "profilePicture": {
+              "path": "synthetic fir 45",
+              "width": 48,
+              "height": 48,
+              "isDefault": false
+            },
+            "displayName": "Juniper Fixture",
+            "_links": {
+              "self": "https://jira.example.invalid/rest/api/2/gum/466"
+            },
+            "_expandable": {
+              "status": ""
+            }
+          },
+          "when": "2026-09-08T06:45:31.365+02:00",
+          "message": "synthetic elm 104",
+          "number": 29,
+          "minorEdit": false,
+          "hidden": false,
+          "_links": {
+            "self": "https://jira.example.invalid/rest/api/2/nutmeg/908"
+          },
+          "_expandable": {
+            "content": "synthetic ilex 883"
+          }
+        },
+        "position": -1,
+        "extensions": {
+          "position": "synthetic larch 46"
+        },
+        "_links": {
+          "webui": "Synthetic hazel body line one.\r\nSecond line, 87 chars in the original.\r\nThird line.",
+          "edit": "Synthetic juniper body line one.\r\nSecond line, 94 chars in the original.\r\nThird line.",
+          "tinyui": "synthetic larch 931",
+          "self": "https://jira.example.invalid/rest/api/2/oak/369"
+        },
+        "_expandable": {
+          "container": "synthetic elm 324",
+          "metadata": "synthetic ilex 323",
+          "operations": "synthetic nutmeg 23",
+          "children": "synthetic fir 795",
+          "restrictions": "synthetic alder 900",
+          "history": "synthetic ilex 328",
+          "ancestors": "synthetic hazel 402",
+          "body": "synthetic juniper 944",
+          "descendants": "synthetic larch 301",
+          "relevantViewRestrictions": "Synthetic elm body line one.\r\nSecond line, 65 chars in the original.\r\nThird line."
+        }
+      },
+      {
+        "id": "synthetic hazel 587",
+        "type": "page",
+        "status": "current",
+        "title": "synthetic cedar 522",
+        "space": {
+          "id": 420216854,
+          "key": "synthetic alder 15",
+          "name": "birch.fixture",
+          "status": "current",
+          "type": "global",
+          "creator": {
+            "type": "known",
+            "username": "elm.fixture",
+            "userKey": "synthetic gum 741",
+            "displayName": "Juniper Fixture",
+            "_links": {
+              "self": "https://jira.example.invalid/rest/api/2/cedar/842"
+            },
+            "_expandable": {
+              "profilePicture": "synthetic alder 395",
+              "status": ""
+            }
+          },
+          "creationDate": "2022-06-01T06:23:20.651+02:00",
+          "lastModifier": {
+            "type": "known",
+            "username": "kauri.fixture",
+            "userKey": "synthetic hazel 92",
+            "displayName": "Oak Fixture",
+            "_links": {
+              "self": "https://jira.example.invalid/rest/api/2/ilex/23"
+            },
+            "_expandable": {
+              "profilePicture": "synthetic hazel 422",
+              "status": ""
+            }
+          },
+          "lastModificationDate": "2024-06-28T13:36:07.543+02:00",
+          "_links": {
+            "webui": "synthetic elm 539",
+            "self": "https://jira.example.invalid/rest/api/2/birch/96"
+          },
+          "_expandable": {
+            "metadata": "synthetic juniper 214",
+            "permissions": "synthetic juniper 174",
+            "icon": "synthetic fir 750",
+            "description": "synthetic elm 584",
+            "retentionPolicy": "synthetic ilex 318",
+            "homepage": "synthetic fir 5"
+          }
+        },
+        "version": {
+          "by": {
+            "email": "gum.46@example.invalid",
+            "type": "known",
+            "username": "hazel.fixture",
+            "userKey": "synthetic gum 926",
+            "profilePicture": {
+              "path": "synthetic birch 571",
+              "width": 48,
+              "height": 48,
+              "isDefault": true
+            },
+            "displayName": "Dogwood Fixture",
+            "_links": {
+              "self": "https://jira.example.invalid/rest/api/2/oak/364"
+            },
+            "_expandable": {
+              "status": ""
+            }
+          },
+          "when": "2026-09-07T11:00:20.004+02:00",
+          "message": "synthetic oak 339",
+          "number": 166,
+          "minorEdit": false,
+          "hidden": false,
+          "_links": {
+            "self": "https://jira.example.invalid/rest/api/2/fir/950"
+          },
+          "_expandable": {
+            "content": "synthetic fir 655"
+          }
+        },
+        "position": 13,
+        "extensions": {
+          "position": 13
+        },
+        "_links": {
+          "webui": "Synthetic juniper body line one.\r\nSecond line, 81 chars in the original.\r\nThird line.",
+          "edit": "Synthetic birch body line one.\r\nSecond line, 94 chars in the original.\r\nThird line.",
+          "tinyui": "synthetic oak 264",
+          "self": "https://jira.example.invalid/rest/api/2/birch/681"
+        },
+        "_expandable": {
+          "container": "synthetic cedar 292",
+          "metadata": "synthetic oak 719",
+          "operations": "synthetic elm 709",
+          "children": "synthetic kauri 915",
+          "restrictions": "synthetic hazel 972",
+          "history": "synthetic larch 66",
+          "ancestors": "synthetic nutmeg 678",
+          "body": "synthetic cedar 202",
+          "descendants": "synthetic kauri 390",
+          "relevantViewRestrictions": "Synthetic juniper body line one.\r\nSecond line, 65 chars in the original.\r\nThird line."
+        }
+      },
+      {
+        "id": "synthetic hazel 577",
+        "type": "attachment",
+        "status": "current",
+        "title": "synthetic fir 175",
+        "space": {
+          "id": 193167362,
+          "key": "synthetic elm 354",
+          "name": "kauri.fixture",
+          "status": "current",
+          "type": "global",
+          "creator": {
+            "type": "known",
+            "username": "elm.fixture",
+            "userKey": "synthetic ilex 478",
+            "displayName": "Birch Fixture",
+            "_links": {
+              "self": "https://jira.example.invalid/rest/api/2/birch/701"
+            },
+            "_expandable": {
+              "profilePicture": "synthetic larch 116",
+              "status": ""
+            }
+          },
+          "creationDate": "2019-12-11T12:19:47.722+01:00",
+          "lastModifier": {
+            "type": "known",
+            "username": "birch.fixture",
+            "userKey": "synthetic nutmeg 768",
+            "displayName": "Juniper Fixture",
+            "_links": {
+              "self": "https://jira.example.invalid/rest/api/2/oak/254"
+            },
+            "_expandable": {
+              "profilePicture": "synthetic oak 599",
+              "status": ""
+            }
+          },
+          "lastModificationDate": "2020-02-17T16:27:42.018+01:00",
+          "_links": {
+            "webui": "synthetic kauri 975",
+            "self": "https://jira.example.invalid/rest/api/2/oak/164"
+          },
+          "_expandable": {
+            "metadata": "synthetic ilex 553",
+            "permissions": "synthetic maple 177",
+            "icon": "synthetic larch 456",
+            "description": "synthetic gum 661",
+            "retentionPolicy": "synthetic oak 209",
+            "homepage": "synthetic dogwood 208"
+          }
+        },
+        "version": {
+          "by": {
+            "email": "kauri.65@example.invalid",
+            "type": "known",
+            "username": "larch.fixture",
+            "userKey": "synthetic juniper 934",
+            "profilePicture": {
+              "path": "synthetic dogwood 903",
+              "width": 48,
+              "height": 48,
+              "isDefault": true
+            },
+            "displayName": "Dogwood Fixture",
+            "_links": {
+              "self": "https://jira.example.invalid/rest/api/2/birch/201"
+            },
+            "_expandable": {
+              "status": ""
+            }
+          },
+          "when": "2026-08-20T07:20:37.922+02:00",
+          "message": "synthetic juniper 314",
+          "number": 1,
+          "minorEdit": false,
+          "hidden": false,
+          "_links": {
+            "self": "https://jira.example.invalid/rest/api/2/gum/506"
+          },
+          "_expandable": {
+            "content": "synthetic oak 404"
+          }
+        },
+        "position": -1,
+        "metadata": {
+          "mediaType": "Synthetic birch body line one.\r\nSecond line, 71 chars in the original.\r\nThird line."
+        },
+        "extensions": {
+          "mediaType": "Synthetic larch body line one.\r\nSecond line, 71 chars in the original.\r\nThird line.",
+          "fileSize": 48597,
+          "comment": "synthetic dogwood 903"
+        },
+        "_links": {
+          "download": "Synthetic cedar body line one.\r\nSecond line, 116 chars in the original.\r\nThird line.",
+          "webui": "Synthetic gum body line one.\r\nSecond line, 133 chars in the original.\r\nThird line.",
+          "self": "https://jira.example.invalid/rest/api/2/gum/481"
+        },
+        "_expandable": {
+          "container": "synthetic nutmeg 968",
+          "operations": "synthetic ilex 428",
+          "children": "synthetic ilex 493",
+          "restrictions": "synthetic fir 950",
+          "history": "synthetic oak 519",
+          "ancestors": "synthetic maple 37",
+          "body": "synthetic cedar 902",
+          "descendants": "synthetic fir 825",
+          "relevantViewRestrictions": "Synthetic maple body line one.\r\nSecond line, 65 chars in the original.\r\nThird line."
+        }
+      }
+    ],
+    "start": 0,
+    "limit": 5,
+    "size": 5,
+    "cqlQuery": "synthetic ilex 378",
+    "searchDuration": 390,
+    "totalSize": 30652,
+    "_links": {
+      "self": "https://jira.example.invalid/rest/api/2/maple/967",
+      "next": "Synthetic juniper body line one.\r\nSecond line, 94 chars in the original.\r\nThird line.",
+      "base": "synthetic dogwood 583",
+      "context": "synthetic dogwood 313"
+    }
+  }
+}

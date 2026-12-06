@@ -1,0 +1,17 @@
+{
+  "schema": "3.2",
+  "name": "backend",
+  "sources": {
+    "backend-gitlab": { "kind": "gitlab", "host": "gitlab.company.example", "credentialKey": "backend-gitlab-pat" }
+  },
+  "organisations": {
+    "backend": {
+      "extends": "company",
+      "roles": { "code": "backend-gitlab" },
+      "defaults": {
+        "jira": { "project": "BE" },
+        "gitlab": { "repos": ["company/backend"] }
+      }
+    }
+  }
+}

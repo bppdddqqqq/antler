@@ -1,0 +1,19 @@
+{
+  "schema": "3.2",
+  "name": "company",
+  "sources": {
+    "company-jira": { "kind": "jira",      "host": "jira.company.example",      "credentialKey": "company-jira-pat" },
+    "company-bb":   { "kind": "bitbucket", "host": "bitbucket.company.example", "credentialKey": "company-bb-pat" }
+  },
+  "organisations": {
+    "company": {
+      "roles": { "issues": "company-jira", "code": "company-bb" },
+      "alwaysShowFields": ["Company Field"],
+      "defaults": {
+        "jira": { "project": "CO", "issueKeyPrefixes": ["CO"] },
+        "bitbucket": { "project": "CO", "repos": ["co-app"] },
+        "output": { "pretty": "auto" }
+      }
+    }
+  }
+}

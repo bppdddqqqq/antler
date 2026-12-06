@@ -1,0 +1,149 @@
+{
+  "provenance": "measured 2026-11-12 on Jira Data Center, anonymised; the sub-query is Jira's own default for a new kanban board, kept as measured",
+  "request": {
+    "method": "GET",
+    "path": "/rest/agile/1.0/board/2/configuration",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "id": 2,
+    "name": "Board Two",
+    "type": "kanban",
+    "self": "https://jira.invalid/rest/agile/1.0/board/2/configuration",
+    "filter": {
+      "id": "20002",
+      "self": "https://jira.invalid/rest/api/2/filter/20002"
+    },
+    "columnConfig": {
+      "columns": [
+        {
+          "name": "Backlog",
+          "statuses": []
+        },
+        {
+          "name": "To Do",
+          "statuses": [
+            {
+              "id": "2",
+              "self": "https://jira.invalid/rest/api/2/status/2"
+            },
+            {
+              "id": "3",
+              "self": "https://jira.invalid/rest/api/2/status/3"
+            },
+            {
+              "id": "4",
+              "self": "https://jira.invalid/rest/api/2/status/4"
+            },
+            {
+              "id": "5",
+              "self": "https://jira.invalid/rest/api/2/status/5"
+            }
+          ]
+        },
+        {
+          "name": "In Progress",
+          "statuses": [
+            {
+              "id": "9",
+              "self": "https://jira.invalid/rest/api/2/status/9"
+            },
+            {
+              "id": "14",
+              "self": "https://jira.invalid/rest/api/2/status/14"
+            },
+            {
+              "id": "17",
+              "self": "https://jira.invalid/rest/api/2/status/17"
+            },
+            {
+              "id": "10",
+              "self": "https://jira.invalid/rest/api/2/status/10"
+            },
+            {
+              "id": "18",
+              "self": "https://jira.invalid/rest/api/2/status/18"
+            },
+            {
+              "id": "8",
+              "self": "https://jira.invalid/rest/api/2/status/8"
+            },
+            {
+              "id": "11",
+              "self": "https://jira.invalid/rest/api/2/status/11"
+            },
+            {
+              "id": "23",
+              "self": "https://jira.invalid/rest/api/2/status/23"
+            },
+            {
+              "id": "15",
+              "self": "https://jira.invalid/rest/api/2/status/15"
+            },
+            {
+              "id": "7",
+              "self": "https://jira.invalid/rest/api/2/status/7"
+            },
+            {
+              "id": "12",
+              "self": "https://jira.invalid/rest/api/2/status/12"
+            },
+            {
+              "id": "24",
+              "self": "https://jira.invalid/rest/api/2/status/24"
+            },
+            {
+              "id": "13",
+              "self": "https://jira.invalid/rest/api/2/status/13"
+            },
+            {
+              "id": "16",
+              "self": "https://jira.invalid/rest/api/2/status/16"
+            },
+            {
+              "id": "6",
+              "self": "https://jira.invalid/rest/api/2/status/6"
+            },
+            {
+              "id": "1",
+              "self": "https://jira.invalid/rest/api/2/status/1"
+            }
+          ]
+        },
+        {
+          "name": "Done",
+          "statuses": [
+            {
+              "id": "19",
+              "self": "https://jira.invalid/rest/api/2/status/19"
+            },
+            {
+              "id": "20",
+              "self": "https://jira.invalid/rest/api/2/status/20"
+            },
+            {
+              "id": "21",
+              "self": "https://jira.invalid/rest/api/2/status/21"
+            },
+            {
+              "id": "22",
+              "self": "https://jira.invalid/rest/api/2/status/22"
+            }
+          ]
+        }
+      ],
+      "constraintType": "issueCount"
+    },
+    "subQuery": {
+      "query": "fixVersion in unreleasedVersions() OR fixVersion is EMPTY"
+    },
+    "ranking": {
+      "rankCustomFieldId": 10005
+    }
+  }
+}

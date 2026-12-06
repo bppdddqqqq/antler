@@ -1,0 +1,92 @@
+{
+  "sections": [
+    {
+      "title": "Overview",
+      "role": "overview",
+      "limit": 0,
+      "from": "",
+      "issues": {
+        "project": "",
+        "mine": false,
+        "assignee": "",
+        "sprint": false,
+        "jql": ""
+      },
+      "code": {
+        "repos": null,
+        "state": "",
+        "mine": false,
+        "reviewer": "",
+        "reviewerMine": false
+      },
+      "wiki": {
+        "space": "",
+        "cql": ""
+      }
+    },
+    {
+      "title": "hub-org/repo-one",
+      "role": "issues",
+      "limit": 0,
+      "from": "",
+      "issues": {
+        "project": "hub-org/repo-one",
+        "mine": false,
+        "assignee": "",
+        "sprint": false,
+        "jql": ""
+      },
+      "code": {
+        "repos": null,
+        "state": "",
+        "mine": false,
+        "reviewer": "",
+        "reviewerMine": false
+      },
+      "wiki": {
+        "space": "",
+        "cql": ""
+      }
+    },
+    {
+      "title": "repo-one",
+      "role": "code",
+      "limit": 0,
+      "from": "",
+      "issues": {
+        "project": "",
+        "mine": false,
+        "assignee": "",
+        "sprint": false,
+        "jql": ""
+      },
+      "code": {
+        "repos": [
+          "hub-org/repo-one"
+        ],
+        "state": "open",
+        "mine": false,
+        "reviewer": "",
+        "reviewerMine": false
+      },
+      "wiki": {
+        "space": "",
+        "cql": ""
+      }
+    }
+  ],
+  "fills": {
+    "code": true,
+    "issues": true,
+    "wiki": false
+  },
+  "repos": [
+    "hub-org/repo-one"
+  ],
+  "noRepos": "",
+  "noProject": "",
+  "overviewNeeds": true,
+  "overviewWork": true,
+  "dropped": null,
+  "boardNotes": null
+}

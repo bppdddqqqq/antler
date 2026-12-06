@@ -1,0 +1,24 @@
+ [Inbox (4)]  Mine …                                                            
+┏━ Inbox 4 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ #823 ───────────────────────────────╮
+┃  NEW  PROJ-100 The first ticket      ┃│UPD · repo-one · 0/1 approved · 1d ago│
+┃▌ UPD  PR #823  Fix the thing         ┃│                                      │
+┃  WAIT PR #812  Tidy the other thing  ┃│#823  Fix the thing                   │
+┃  YOU  PROJ-101 The second ticket     ┃│                                      │
+┃                                      ┃│Branch   feature/x → master           │
+┃                                      ┃│Author   Pat Sample                   │
+┃                                      ┃│State    open                         │
+┃                                      ┃│Reviews  0/1 approved                 │
+┃                                      ┃│                                      │
+┃                                      ┃│Reviewers (1)                         │
+┃                                      ┃│  unapproved  Pat Sample              │
+┃                                      ┃│                                      │
+┃                                      ┃│Description                           │
+┃                                      ┃│(none)                                │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+  Inbox   4 rows, just now   q quit  h/l tab  Enter open  r refresh  ? help     

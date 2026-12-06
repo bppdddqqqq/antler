@@ -1,0 +1,28 @@
+{
+  "schema": "3.7",
+  "name": "github",
+  "confidential": false,
+  "description": "GitHub.com for code and issues: an example to start from. After antler profile import, edit the installed copy (antler profile list says where): replace \"your-account/your-repo\" under defaults.github.repos with the owner/repository you work in, and add one entry per repository antler pr list, the issue lists and antler tui should cover. Then store a token under \"github-token\" with antler auth setup. Select it with --for github, or set \"defaultOrganisation\": \"github\" in ~/.config/antler/config.json once a second organisation is installed.",
+  "sources": {
+    "github-com": {
+      "kind": "github",
+      "host": "api.github.com",
+      "credentialKey": "github-token",
+      "contract": "github-saas-v3",
+      "public": true
+    }
+  },
+  "organisations": {
+    "github": {
+      "roles": {
+        "issues": "github-com",
+        "code": "github-com"
+      },
+      "defaults": {
+        "github": {
+          "repos": ["your-account/your-repo"]
+        }
+      }
+    }
+  }
+}

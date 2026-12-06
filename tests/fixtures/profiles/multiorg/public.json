@@ -1,0 +1,14 @@
+{
+  "schema": "3.3",
+  "name": "public",
+  "sources": {
+    "public-github": { "kind": "github", "host": "api.github.public.example", "credentialKey": "public-github-pat" }
+  },
+  "organisations": {
+    "public": {
+      "roles": { "issues": "public-github", "code": "public-github" },
+      "trace": "tracked",
+      "defaults": { "github": { "repos": ["public/antler"] } }
+    }
+  }
+}

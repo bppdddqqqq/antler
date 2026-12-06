@@ -1,0 +1,168 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/repos/walk-org/repo-one/issues",
+    "params": {
+      "direction": "desc",
+      "page": "1",
+      "per_page": "100",
+      "sort": "updated"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "url": "https://api.github.com/repos/walk-org/repo-one/issues/21",
+      "html_url": "https://github.com/walk-org/repo-one/issues/21",
+      "repository_url": "https://api.github.com/repos/walk-org/repo-one",
+      "number": 21,
+      "title": "Synthetic oak issue about the parser",
+      "state": "open",
+      "body": "Synthetic oak body line one.\n\nSecond line of the synthetic body.",
+      "user": {
+        "login": "rowan-fixture",
+        "id": 1002,
+        "type": "User",
+        "url": "https://api.github.com/users/rowan-fixture",
+        "html_url": "https://github.com/rowan-fixture"
+      },
+      "assignee": {
+        "login": "walk-user",
+        "id": 1001,
+        "type": "User",
+        "url": "https://api.github.com/users/walk-user",
+        "html_url": "https://github.com/walk-user",
+        "name": "Walk User"
+      },
+      "assignees": [
+        {
+          "login": "walk-user",
+          "id": 1001,
+          "type": "User",
+          "url": "https://api.github.com/users/walk-user",
+          "html_url": "https://github.com/walk-user",
+          "name": "Walk User"
+        }
+      ],
+      "labels": [
+        {
+          "name": "bug"
+        }
+      ],
+      "milestone": null,
+      "comments": 2,
+      "created_at": "2026-11-18T09:00:00Z",
+      "updated_at": "2026-11-29T11:00:00Z"
+    },
+    {
+      "url": "https://api.github.com/repos/walk-org/repo-one/issues/12",
+      "html_url": "https://github.com/walk-org/repo-one/issues/12",
+      "repository_url": "https://api.github.com/repos/walk-org/repo-one",
+      "number": 12,
+      "title": "Synthetic oak change to the parser",
+      "state": "open",
+      "body": "",
+      "user": {
+        "login": "walk-user",
+        "id": 1001,
+        "type": "User",
+        "url": "https://api.github.com/users/walk-user",
+        "html_url": "https://github.com/walk-user",
+        "name": "Walk User"
+      },
+      "assignee": {
+        "login": "walk-user",
+        "id": 1001,
+        "type": "User",
+        "url": "https://api.github.com/users/walk-user",
+        "html_url": "https://github.com/walk-user",
+        "name": "Walk User"
+      },
+      "assignees": [
+        {
+          "login": "walk-user",
+          "id": 1001,
+          "type": "User",
+          "url": "https://api.github.com/users/walk-user",
+          "html_url": "https://github.com/walk-user",
+          "name": "Walk User"
+        }
+      ],
+      "labels": [],
+      "milestone": null,
+      "comments": 2,
+      "created_at": "2026-11-18T09:00:00Z",
+      "updated_at": "2026-11-29T15:30:00Z",
+      "pull_request": {
+        "url": "https://api.github.com/repos/walk-org/repo-one/pulls/12"
+      }
+    },
+    {
+      "url": "https://api.github.com/repos/walk-org/repo-one/issues/19",
+      "html_url": "https://github.com/walk-org/repo-one/issues/19",
+      "repository_url": "https://api.github.com/repos/walk-org/repo-one",
+      "number": 19,
+      "title": "Synthetic elm issue about the cache",
+      "state": "open",
+      "body": "Synthetic elm body line one.",
+      "user": {
+        "login": "walk-user",
+        "id": 1001,
+        "type": "User",
+        "url": "https://api.github.com/users/walk-user",
+        "html_url": "https://github.com/walk-user",
+        "name": "Walk User"
+      },
+      "assignee": {
+        "login": "walk-user",
+        "id": 1001,
+        "type": "User",
+        "url": "https://api.github.com/users/walk-user",
+        "html_url": "https://github.com/walk-user",
+        "name": "Walk User"
+      },
+      "assignees": [
+        {
+          "login": "walk-user",
+          "id": 1001,
+          "type": "User",
+          "url": "https://api.github.com/users/walk-user",
+          "html_url": "https://github.com/walk-user",
+          "name": "Walk User"
+        }
+      ],
+      "labels": [],
+      "milestone": null,
+      "comments": 2,
+      "created_at": "2026-11-18T09:00:00Z",
+      "updated_at": "2026-11-25T16:20:00Z"
+    },
+    {
+      "url": "https://api.github.com/repos/walk-org/repo-one/issues/17",
+      "html_url": "https://github.com/walk-org/repo-one/issues/17",
+      "repository_url": "https://api.github.com/repos/walk-org/repo-one",
+      "number": 17,
+      "title": "Synthetic ash issue nobody owns",
+      "state": "open",
+      "body": "Synthetic ash body line one.",
+      "user": {
+        "login": "hazel-fixture",
+        "id": 1003,
+        "type": "User",
+        "url": "https://api.github.com/users/hazel-fixture",
+        "html_url": "https://github.com/hazel-fixture"
+      },
+      "assignee": null,
+      "assignees": [],
+      "labels": [],
+      "milestone": null,
+      "comments": 2,
+      "created_at": "2026-11-18T09:00:00Z",
+      "updated_at": "2026-11-22T10:05:00Z"
+    }
+  ]
+}

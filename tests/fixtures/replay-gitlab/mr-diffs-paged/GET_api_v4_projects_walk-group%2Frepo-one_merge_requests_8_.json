@@ -1,0 +1,52 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v4/projects/walk-group%2Frepo-one/merge_requests/8",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": 90008,
+    "iid": 8,
+    "project_id": 601,
+    "title": "Synthetic birch sweep across the importer",
+    "description": "Synthetic birch body line one.",
+    "state": "opened",
+    "draft": false,
+    "work_in_progress": false,
+    "author": {
+      "id": 501,
+      "username": "walk-user",
+      "name": "Walk User",
+      "state": "active",
+      "avatar_url": null,
+      "web_url": "https://gitlab.com/walk-user"
+    },
+    "assignees": [],
+    "reviewers": [],
+    "source_branch": "walk/birch-sweep",
+    "target_branch": "main",
+    "source_project_id": 601,
+    "target_project_id": 601,
+    "sha": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5",
+    "merge_status": "can_be_merged",
+    "detailed_merge_status": "mergeable",
+    "has_conflicts": false,
+    "created_at": "2026-11-21T10:00:00.000Z",
+    "updated_at": "2026-11-25T12:00:00.000Z",
+    "web_url": "https://gitlab.com/walk-group/repo-one/-/merge_requests/8",
+    "references": {
+      "full": "walk-group/repo-one!8"
+    },
+    "changes_count": "130",
+    "diff_refs": {
+      "base_sha": "0000000000000000000000000000000000000001",
+      "start_sha": "0000000000000000000000000000000000000001",
+      "head_sha": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+    }
+  }
+}

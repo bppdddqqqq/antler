@@ -1,0 +1,4557 @@
+{
+ "detail": {
+  "/rest/api/3/announcementBanner": {
+   "GET": [],
+   "PUT": []
+  },
+  "/rest/api/3/app/field/context/configuration/list": {
+   "POST": [
+    "fieldContextId",
+    "id",
+    "issueId",
+    "issueTypeId",
+    "maxResults",
+    "projectKeyOrId",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/app/field/value": {
+   "POST": [
+    "generateAppEvents",
+    "generateChangelog"
+   ]
+  },
+  "/rest/api/3/app/field/{fieldIdOrKey}/context/configuration": {
+   "GET": [
+    "fieldContextId",
+    "fieldIdOrKey",
+    "id",
+    "issueId",
+    "issueTypeId",
+    "maxResults",
+    "projectKeyOrId",
+    "startAt"
+   ],
+   "PUT": [
+    "fieldIdOrKey"
+   ]
+  },
+  "/rest/api/3/app/field/{fieldIdOrKey}/value": {
+   "PUT": [
+    "fieldIdOrKey",
+    "generateAppEvents",
+    "generateChangelog"
+   ]
+  },
+  "/rest/api/3/application-properties": {
+   "GET": [
+    "key",
+    "keyFilter",
+    "permissionLevel"
+   ]
+  },
+  "/rest/api/3/application-properties/advanced-settings": {
+   "GET": []
+  },
+  "/rest/api/3/application-properties/{id}": {
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/applicationrole": {
+   "GET": []
+  },
+  "/rest/api/3/applicationrole/{key}": {
+   "GET": [
+    "key"
+   ]
+  },
+  "/rest/api/3/attachment/content/{id}": {
+   "GET": [
+    "id",
+    "redirect"
+   ]
+  },
+  "/rest/api/3/attachment/meta": {
+   "GET": []
+  },
+  "/rest/api/3/attachment/thumbnail/{id}": {
+   "GET": [
+    "fallbackToDefault",
+    "height",
+    "id",
+    "redirect",
+    "width"
+   ]
+  },
+  "/rest/api/3/attachment/{id}": {
+   "DELETE": [
+    "id"
+   ],
+   "GET": [
+    "id"
+   ]
+  },
+  "/rest/api/3/attachment/{id}/expand/human": {
+   "GET": [
+    "id"
+   ]
+  },
+  "/rest/api/3/attachment/{id}/expand/raw": {
+   "GET": [
+    "id"
+   ]
+  },
+  "/rest/api/3/auditing/record": {
+   "GET": [
+    "filter",
+    "from",
+    "limit",
+    "offset",
+    "to"
+   ]
+  },
+  "/rest/api/3/avatar/{type}/system": {
+   "GET": [
+    "type"
+   ]
+  },
+  "/rest/api/3/bulk/issues/delete": {
+   "POST": []
+  },
+  "/rest/api/3/bulk/issues/fields": {
+   "GET": [
+    "endingBefore",
+    "issueIdsOrKeys",
+    "searchText",
+    "startingAfter"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/bulk/issues/move": {
+   "POST": []
+  },
+  "/rest/api/3/bulk/issues/transition": {
+   "GET": [
+    "endingBefore",
+    "issueIdsOrKeys",
+    "startingAfter"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/bulk/issues/unwatch": {
+   "POST": []
+  },
+  "/rest/api/3/bulk/issues/watch": {
+   "POST": []
+  },
+  "/rest/api/3/bulk/queue/{taskId}": {
+   "GET": [
+    "taskId"
+   ]
+  },
+  "/rest/api/3/changelog/bulkfetch": {
+   "POST": []
+  },
+  "/rest/api/3/classification-levels": {
+   "GET": [
+    "orderBy",
+    "status"
+   ]
+  },
+  "/rest/api/3/comment/list": {
+   "POST": [
+    "expand"
+   ]
+  },
+  "/rest/api/3/comment/{commentId}/properties": {
+   "GET": [
+    "commentId"
+   ]
+  },
+  "/rest/api/3/comment/{commentId}/properties/{propertyKey}": {
+   "DELETE": [
+    "commentId",
+    "propertyKey"
+   ],
+   "GET": [
+    "commentId",
+    "propertyKey"
+   ],
+   "PUT": [
+    "commentId",
+    "propertyKey"
+   ]
+  },
+  "/rest/api/3/component": {
+   "GET": [
+    "maxResults",
+    "orderBy",
+    "projectIdsOrKeys",
+    "query",
+    "startAt"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/component/{id}": {
+   "DELETE": [
+    "id",
+    "moveIssuesTo"
+   ],
+   "GET": [
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/component/{id}/relatedIssueCounts": {
+   "GET": [
+    "id"
+   ]
+  },
+  "/rest/api/3/config/fieldschemes": {
+   "GET": [
+    "maxResults",
+    "projectId",
+    "query",
+    "startAt"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/config/fieldschemes/fields": {
+   "DELETE": [],
+   "PUT": []
+  },
+  "/rest/api/3/config/fieldschemes/fields/parameters": {
+   "DELETE": [],
+   "PUT": []
+  },
+  "/rest/api/3/config/fieldschemes/projects": {
+   "GET": [
+    "maxResults",
+    "projectId",
+    "startAt"
+   ],
+   "PUT": []
+  },
+  "/rest/api/3/config/fieldschemes/{id}": {
+   "DELETE": [
+    "id"
+   ],
+   "GET": [
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/config/fieldschemes/{id}/clone": {
+   "POST": [
+    "id"
+   ]
+  },
+  "/rest/api/3/config/fieldschemes/{id}/fields": {
+   "GET": [
+    "fieldId",
+    "id",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/config/fieldschemes/{id}/fields/{fieldId}/parameters": {
+   "GET": [
+    "fieldId",
+    "id"
+   ]
+  },
+  "/rest/api/3/config/fieldschemes/{id}/projects": {
+   "GET": [
+    "id",
+    "maxResults",
+    "projectId",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/configuration": {
+   "GET": []
+  },
+  "/rest/api/3/configuration/timetracking": {
+   "GET": [],
+   "PUT": []
+  },
+  "/rest/api/3/configuration/timetracking/list": {
+   "GET": []
+  },
+  "/rest/api/3/configuration/timetracking/options": {
+   "GET": [],
+   "PUT": []
+  },
+  "/rest/api/3/customFieldOption/{id}": {
+   "GET": [
+    "id"
+   ]
+  },
+  "/rest/api/3/dashboard": {
+   "GET": [
+    "filter",
+    "maxResults",
+    "startAt"
+   ],
+   "POST": [
+    "extendAdminPermissions"
+   ]
+  },
+  "/rest/api/3/dashboard/bulk/edit": {
+   "PUT": []
+  },
+  "/rest/api/3/dashboard/gadgets": {
+   "GET": []
+  },
+  "/rest/api/3/dashboard/search": {
+   "GET": [
+    "accountId",
+    "dashboardName",
+    "expand",
+    "groupId",
+    "groupname",
+    "maxResults",
+    "orderBy",
+    "owner",
+    "projectId",
+    "startAt",
+    "status"
+   ]
+  },
+  "/rest/api/3/dashboard/{dashboardId}/gadget": {
+   "GET": [
+    "dashboardId",
+    "gadgetId",
+    "moduleKey",
+    "uri"
+   ],
+   "POST": [
+    "dashboardId"
+   ]
+  },
+  "/rest/api/3/dashboard/{dashboardId}/gadget/{gadgetId}": {
+   "DELETE": [
+    "dashboardId",
+    "gadgetId"
+   ],
+   "PUT": [
+    "dashboardId",
+    "gadgetId"
+   ]
+  },
+  "/rest/api/3/dashboard/{dashboardId}/items/{itemId}/properties": {
+   "GET": [
+    "dashboardId",
+    "itemId"
+   ]
+  },
+  "/rest/api/3/dashboard/{dashboardId}/items/{itemId}/properties/{propertyKey}": {
+   "DELETE": [
+    "dashboardId",
+    "itemId",
+    "propertyKey"
+   ],
+   "GET": [
+    "dashboardId",
+    "itemId",
+    "propertyKey"
+   ],
+   "PUT": [
+    "dashboardId",
+    "itemId",
+    "propertyKey"
+   ]
+  },
+  "/rest/api/3/dashboard/{id}": {
+   "DELETE": [
+    "id"
+   ],
+   "GET": [
+    "id"
+   ],
+   "PUT": [
+    "extendAdminPermissions",
+    "id"
+   ]
+  },
+  "/rest/api/3/dashboard/{id}/copy": {
+   "POST": [
+    "extendAdminPermissions",
+    "id"
+   ]
+  },
+  "/rest/api/3/data-policy": {
+   "GET": []
+  },
+  "/rest/api/3/data-policy/project": {
+   "GET": [
+    "ids"
+   ]
+  },
+  "/rest/api/3/events": {
+   "GET": []
+  },
+  "/rest/api/3/expression/analyse": {
+   "POST": [
+    "check"
+   ]
+  },
+  "/rest/api/3/expression/eval": {
+   "POST": [
+    "expand"
+   ]
+  },
+  "/rest/api/3/expression/evaluate": {
+   "POST": [
+    "expand"
+   ]
+  },
+  "/rest/api/3/field": {
+   "GET": [],
+   "POST": []
+  },
+  "/rest/api/3/field/association": {
+   "DELETE": [],
+   "PUT": []
+  },
+  "/rest/api/3/field/search": {
+   "GET": [
+    "expand",
+    "id",
+    "maxResults",
+    "orderBy",
+    "projectIds",
+    "query",
+    "startAt",
+    "type"
+   ]
+  },
+  "/rest/api/3/field/search/trashed": {
+   "GET": [
+    "expand",
+    "id",
+    "maxResults",
+    "orderBy",
+    "query",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}": {
+   "PUT": [
+    "fieldId"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/association/project": {
+   "GET": [
+    "fieldId",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/context": {
+   "GET": [
+    "contextId",
+    "fieldId",
+    "isAnyIssueType",
+    "isGlobalContext",
+    "maxResults",
+    "startAt"
+   ],
+   "POST": [
+    "fieldId"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/context/defaultValue": {
+   "GET": [
+    "contextId",
+    "fieldId",
+    "maxResults",
+    "startAt"
+   ],
+   "PUT": [
+    "fieldId"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/context/defaultValues": {
+   "GET": [
+    "contextId",
+    "fieldId",
+    "issueTypeId",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/context/issuetypemapping": {
+   "GET": [
+    "contextId",
+    "fieldId",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/context/mapping": {
+   "POST": [
+    "fieldId",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/context/projectmapping": {
+   "GET": [
+    "contextId",
+    "fieldId",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/context/{contextId}": {
+   "DELETE": [
+    "contextId",
+    "fieldId"
+   ],
+   "PUT": [
+    "contextId",
+    "fieldId"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/context/{contextId}/issuetype": {
+   "PUT": [
+    "contextId",
+    "fieldId"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/context/{contextId}/issuetype/remove": {
+   "POST": [
+    "contextId",
+    "fieldId"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/context/{contextId}/option": {
+   "GET": [
+    "contextId",
+    "fieldId",
+    "maxResults",
+    "onlyOptions",
+    "optionId",
+    "startAt"
+   ],
+   "POST": [
+    "contextId",
+    "fieldId"
+   ],
+   "PUT": [
+    "contextId",
+    "fieldId"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/context/{contextId}/option/move": {
+   "PUT": [
+    "contextId",
+    "fieldId"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/context/{contextId}/option/{optionId}": {
+   "DELETE": [
+    "contextId",
+    "fieldId",
+    "optionId"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/context/{contextId}/option/{optionId}/issue": {
+   "DELETE": [
+    "contextId",
+    "fieldId",
+    "jql",
+    "optionId",
+    "replaceWith"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/context/{contextId}/project": {
+   "PUT": [
+    "contextId",
+    "fieldId"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/context/{contextId}/project/remove": {
+   "POST": [
+    "contextId",
+    "fieldId"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/contexts": {
+   "GET": [
+    "fieldId",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/field/{fieldId}/screens": {
+   "GET": [
+    "expand",
+    "fieldId",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/field/{fieldKey}/option": {
+   "GET": [
+    "fieldKey",
+    "maxResults",
+    "startAt"
+   ],
+   "POST": [
+    "fieldKey"
+   ]
+  },
+  "/rest/api/3/field/{fieldKey}/option/suggestions/edit": {
+   "GET": [
+    "fieldKey",
+    "maxResults",
+    "projectId",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/field/{fieldKey}/option/suggestions/search": {
+   "GET": [
+    "fieldKey",
+    "maxResults",
+    "projectId",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/field/{fieldKey}/option/{optionId}": {
+   "DELETE": [
+    "fieldKey",
+    "optionId"
+   ],
+   "GET": [
+    "fieldKey",
+    "optionId"
+   ],
+   "PUT": [
+    "fieldKey",
+    "optionId"
+   ]
+  },
+  "/rest/api/3/field/{fieldKey}/option/{optionId}/issue": {
+   "DELETE": [
+    "fieldKey",
+    "jql",
+    "optionId",
+    "overrideEditableFlag",
+    "overrideScreenSecurity",
+    "replaceWith"
+   ]
+  },
+  "/rest/api/3/field/{id}": {
+   "DELETE": [
+    "id"
+   ]
+  },
+  "/rest/api/3/field/{id}/restore": {
+   "POST": [
+    "id"
+   ]
+  },
+  "/rest/api/3/field/{id}/trash": {
+   "POST": [
+    "id"
+   ]
+  },
+  "/rest/api/3/fieldconfiguration": {
+   "GET": [
+    "id",
+    "isDefault",
+    "maxResults",
+    "query",
+    "startAt"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/fieldconfiguration/{id}": {
+   "DELETE": [
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/fieldconfiguration/{id}/fields": {
+   "GET": [
+    "id",
+    "maxResults",
+    "startAt"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/fieldconfigurationscheme": {
+   "GET": [
+    "id",
+    "maxResults",
+    "startAt"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/fieldconfigurationscheme/mapping": {
+   "GET": [
+    "fieldConfigurationSchemeId",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/fieldconfigurationscheme/project": {
+   "GET": [
+    "maxResults",
+    "projectId",
+    "startAt"
+   ],
+   "PUT": []
+  },
+  "/rest/api/3/fieldconfigurationscheme/{id}": {
+   "DELETE": [
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/fieldconfigurationscheme/{id}/mapping": {
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/fieldconfigurationscheme/{id}/mapping/delete": {
+   "POST": [
+    "id"
+   ]
+  },
+  "/rest/api/3/filter": {
+   "POST": [
+    "expand",
+    "overrideSharePermissions"
+   ]
+  },
+  "/rest/api/3/filter/defaultShareScope": {
+   "GET": [],
+   "PUT": []
+  },
+  "/rest/api/3/filter/favourite": {
+   "GET": [
+    "expand"
+   ]
+  },
+  "/rest/api/3/filter/my": {
+   "GET": [
+    "expand",
+    "includeFavourites"
+   ]
+  },
+  "/rest/api/3/filter/search": {
+   "GET": [
+    "accountId",
+    "expand",
+    "filterName",
+    "groupId",
+    "groupname",
+    "id",
+    "isSubstringMatch",
+    "maxResults",
+    "orderBy",
+    "overrideSharePermissions",
+    "owner",
+    "projectId",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/filter/{id}": {
+   "DELETE": [
+    "id"
+   ],
+   "GET": [
+    "expand",
+    "id",
+    "overrideSharePermissions"
+   ],
+   "PUT": [
+    "expand",
+    "id",
+    "overrideSharePermissions"
+   ]
+  },
+  "/rest/api/3/filter/{id}/columns": {
+   "DELETE": [
+    "id"
+   ],
+   "GET": [
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/filter/{id}/favourite": {
+   "DELETE": [
+    "expand",
+    "id"
+   ],
+   "PUT": [
+    "expand",
+    "id"
+   ]
+  },
+  "/rest/api/3/filter/{id}/owner": {
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/filter/{id}/permission": {
+   "GET": [
+    "id"
+   ],
+   "POST": [
+    "id"
+   ]
+  },
+  "/rest/api/3/filter/{id}/permission/{permissionId}": {
+   "DELETE": [
+    "id",
+    "permissionId"
+   ],
+   "GET": [
+    "id",
+    "permissionId"
+   ]
+  },
+  "/rest/api/3/forge/panel/action/bulk/async": {
+   "POST": []
+  },
+  "/rest/api/3/forge/panel/action/bulk/status": {
+   "POST": []
+  },
+  "/rest/api/3/group": {
+   "DELETE": [
+    "groupId",
+    "groupname",
+    "swapGroup",
+    "swapGroupId"
+   ],
+   "GET": [
+    "expand",
+    "groupId",
+    "groupname"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/group/bulk": {
+   "GET": [
+    "accessType",
+    "applicationKey",
+    "groupId",
+    "groupName",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/group/member": {
+   "GET": [
+    "groupId",
+    "groupname",
+    "includeInactiveUsers",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/group/user": {
+   "DELETE": [
+    "accountId",
+    "groupId",
+    "groupname",
+    "username"
+   ],
+   "POST": [
+    "groupId",
+    "groupname"
+   ]
+  },
+  "/rest/api/3/groups/picker": {
+   "GET": [
+    "accountId",
+    "caseInsensitive",
+    "exclude",
+    "excludeId",
+    "maxResults",
+    "query",
+    "userName"
+   ]
+  },
+  "/rest/api/3/groupuserpicker": {
+   "GET": [
+    "avatarSize",
+    "caseInsensitive",
+    "excludeConnectAddons",
+    "fieldId",
+    "includeAiAgents",
+    "issueTypeId",
+    "maxResults",
+    "projectId",
+    "query",
+    "showAvatar"
+   ]
+  },
+  "/rest/api/3/instance/license": {
+   "GET": []
+  },
+  "/rest/api/3/issue": {
+   "POST": [
+    "updateHistory"
+   ]
+  },
+  "/rest/api/3/issue/archive": {
+   "POST": [],
+   "PUT": []
+  },
+  "/rest/api/3/issue/bulk": {
+   "POST": []
+  },
+  "/rest/api/3/issue/bulkfetch": {
+   "POST": []
+  },
+  "/rest/api/3/issue/createmeta": {
+   "GET": [
+    "expand",
+    "issuetypeIds",
+    "issuetypeNames",
+    "projectIds",
+    "projectKeys"
+   ]
+  },
+  "/rest/api/3/issue/createmeta/{projectIdOrKey}/issuetypes": {
+   "GET": [
+    "maxResults",
+    "projectIdOrKey",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/issue/createmeta/{projectIdOrKey}/issuetypes/{issueTypeId}": {
+   "GET": [
+    "issueTypeId",
+    "maxResults",
+    "projectIdOrKey",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/issue/limit/adf/report": {
+   "GET": [
+    "fieldType",
+    "isReturningKeys"
+   ]
+  },
+  "/rest/api/3/issue/limit/report": {
+   "GET": [
+    "isReturningKeys"
+   ]
+  },
+  "/rest/api/3/issue/picker": {
+   "GET": [
+    "currentIssueKey",
+    "currentJQL",
+    "currentProjectId",
+    "query",
+    "showSubTaskParent",
+    "showSubTasks"
+   ]
+  },
+  "/rest/api/3/issue/properties": {
+   "POST": []
+  },
+  "/rest/api/3/issue/properties/multi": {
+   "POST": []
+  },
+  "/rest/api/3/issue/properties/{propertyKey}": {
+   "DELETE": [
+    "propertyKey"
+   ],
+   "PUT": [
+    "propertyKey"
+   ]
+  },
+  "/rest/api/3/issue/unarchive": {
+   "PUT": []
+  },
+  "/rest/api/3/issue/watching": {
+   "POST": []
+  },
+  "/rest/api/3/issue/{issueIdOrKey}": {
+   "DELETE": [
+    "deleteSubtasks",
+    "issueIdOrKey"
+   ],
+   "GET": [
+    "expand",
+    "failFast",
+    "fields",
+    "fieldsByKeys",
+    "issueIdOrKey",
+    "properties",
+    "updateHistory"
+   ],
+   "PUT": [
+    "expand",
+    "issueIdOrKey",
+    "notifyUsers",
+    "overrideEditableFlag",
+    "overrideScreenSecurity",
+    "returnIssue"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/assignee": {
+   "PUT": [
+    "issueIdOrKey"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/attachments": {
+   "POST": [
+    "issueIdOrKey"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/changelog": {
+   "GET": [
+    "issueIdOrKey",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/changelog/list": {
+   "POST": [
+    "issueIdOrKey"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/comment": {
+   "GET": [
+    "expand",
+    "issueIdOrKey",
+    "maxResults",
+    "orderBy",
+    "startAt"
+   ],
+   "POST": [
+    "expand",
+    "issueIdOrKey"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/comment/{id}": {
+   "DELETE": [
+    "id",
+    "issueIdOrKey"
+   ],
+   "GET": [
+    "expand",
+    "id",
+    "issueIdOrKey"
+   ],
+   "PUT": [
+    "expand",
+    "id",
+    "issueIdOrKey",
+    "notifyUsers",
+    "overrideEditableFlag"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/editmeta": {
+   "GET": [
+    "issueIdOrKey",
+    "overrideEditableFlag",
+    "overrideScreenSecurity"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/notify": {
+   "POST": [
+    "issueIdOrKey"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/properties": {
+   "GET": [
+    "issueIdOrKey"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/properties/{propertyKey}": {
+   "DELETE": [
+    "issueIdOrKey",
+    "propertyKey"
+   ],
+   "GET": [
+    "issueIdOrKey",
+    "propertyKey"
+   ],
+   "PUT": [
+    "issueIdOrKey",
+    "propertyKey"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/remotelink": {
+   "DELETE": [
+    "globalId",
+    "issueIdOrKey"
+   ],
+   "GET": [
+    "globalId",
+    "issueIdOrKey"
+   ],
+   "POST": [
+    "issueIdOrKey"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/remotelink/{linkId}": {
+   "DELETE": [
+    "issueIdOrKey",
+    "linkId"
+   ],
+   "GET": [
+    "issueIdOrKey",
+    "linkId"
+   ],
+   "PUT": [
+    "issueIdOrKey",
+    "linkId"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/transitions": {
+   "GET": [
+    "expand",
+    "includeUnavailableTransitions",
+    "issueIdOrKey",
+    "skipRemoteOnlyCondition",
+    "sortByOpsBarAndStatus",
+    "transitionId"
+   ],
+   "POST": [
+    "issueIdOrKey"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/votes": {
+   "DELETE": [
+    "issueIdOrKey"
+   ],
+   "GET": [
+    "issueIdOrKey"
+   ],
+   "POST": [
+    "issueIdOrKey"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/watchers": {
+   "DELETE": [
+    "accountId",
+    "issueIdOrKey",
+    "username"
+   ],
+   "GET": [
+    "issueIdOrKey"
+   ],
+   "POST": [
+    "issueIdOrKey"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/worklog": {
+   "DELETE": [
+    "adjustEstimate",
+    "issueIdOrKey",
+    "overrideEditableFlag"
+   ],
+   "GET": [
+    "expand",
+    "issueIdOrKey",
+    "maxResults",
+    "startAt",
+    "startedAfter",
+    "startedBefore"
+   ],
+   "POST": [
+    "adjustEstimate",
+    "expand",
+    "issueIdOrKey",
+    "newEstimate",
+    "notifyUsers",
+    "overrideEditableFlag",
+    "reduceBy"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/worklog/move": {
+   "POST": [
+    "adjustEstimate",
+    "issueIdOrKey",
+    "overrideEditableFlag"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/worklog/{id}": {
+   "DELETE": [
+    "adjustEstimate",
+    "id",
+    "increaseBy",
+    "issueIdOrKey",
+    "newEstimate",
+    "notifyUsers",
+    "overrideEditableFlag"
+   ],
+   "GET": [
+    "expand",
+    "id",
+    "issueIdOrKey"
+   ],
+   "PUT": [
+    "adjustEstimate",
+    "expand",
+    "id",
+    "issueIdOrKey",
+    "newEstimate",
+    "notifyUsers",
+    "overrideEditableFlag"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/worklog/{worklogId}/properties": {
+   "GET": [
+    "issueIdOrKey",
+    "worklogId"
+   ]
+  },
+  "/rest/api/3/issue/{issueIdOrKey}/worklog/{worklogId}/properties/{propertyKey}": {
+   "DELETE": [
+    "issueIdOrKey",
+    "propertyKey",
+    "worklogId"
+   ],
+   "GET": [
+    "issueIdOrKey",
+    "propertyKey",
+    "worklogId"
+   ],
+   "PUT": [
+    "issueIdOrKey",
+    "propertyKey",
+    "worklogId"
+   ]
+  },
+  "/rest/api/3/issueLink": {
+   "POST": []
+  },
+  "/rest/api/3/issueLink/{linkId}": {
+   "DELETE": [
+    "linkId"
+   ],
+   "GET": [
+    "linkId"
+   ]
+  },
+  "/rest/api/3/issueLinkType": {
+   "GET": [],
+   "POST": []
+  },
+  "/rest/api/3/issueLinkType/{issueLinkTypeId}": {
+   "DELETE": [
+    "issueLinkTypeId"
+   ],
+   "GET": [
+    "issueLinkTypeId"
+   ],
+   "PUT": [
+    "issueLinkTypeId"
+   ]
+  },
+  "/rest/api/3/issues/archive/export": {
+   "PUT": []
+  },
+  "/rest/api/3/issuesecurityschemes": {
+   "GET": [],
+   "POST": []
+  },
+  "/rest/api/3/issuesecurityschemes/level": {
+   "GET": [
+    "id",
+    "maxResults",
+    "onlyDefault",
+    "schemeId",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/issuesecurityschemes/level/default": {
+   "PUT": []
+  },
+  "/rest/api/3/issuesecurityschemes/level/member": {
+   "GET": [
+    "expand",
+    "id",
+    "levelId",
+    "maxResults",
+    "schemeId",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/issuesecurityschemes/project": {
+   "GET": [
+    "issueSecuritySchemeId",
+    "maxResults",
+    "projectId",
+    "startAt"
+   ],
+   "PUT": []
+  },
+  "/rest/api/3/issuesecurityschemes/search": {
+   "GET": [
+    "id",
+    "maxResults",
+    "projectId",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/issuesecurityschemes/{id}": {
+   "GET": [
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/issuesecurityschemes/{issueSecuritySchemeId}/members": {
+   "GET": [
+    "expand",
+    "issueSecurityLevelId",
+    "issueSecuritySchemeId",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/issuesecurityschemes/{schemeId}": {
+   "DELETE": [
+    "schemeId"
+   ]
+  },
+  "/rest/api/3/issuesecurityschemes/{schemeId}/level": {
+   "PUT": [
+    "schemeId"
+   ]
+  },
+  "/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}": {
+   "DELETE": [
+    "levelId",
+    "replaceWith",
+    "schemeId"
+   ],
+   "PUT": [
+    "levelId",
+    "schemeId"
+   ]
+  },
+  "/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}/member": {
+   "PUT": [
+    "levelId",
+    "schemeId"
+   ]
+  },
+  "/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}/member/{memberId}": {
+   "DELETE": [
+    "levelId",
+    "memberId",
+    "schemeId"
+   ]
+  },
+  "/rest/api/3/issuetype": {
+   "GET": [],
+   "POST": []
+  },
+  "/rest/api/3/issuetype/project": {
+   "GET": [
+    "level",
+    "projectId"
+   ]
+  },
+  "/rest/api/3/issuetype/{id}": {
+   "DELETE": [
+    "alternativeIssueTypeId",
+    "id"
+   ],
+   "GET": [
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/issuetype/{id}/alternatives": {
+   "GET": [
+    "id"
+   ]
+  },
+  "/rest/api/3/issuetype/{id}/avatar2": {
+   "POST": [
+    "id",
+    "size",
+    "x",
+    "y"
+   ]
+  },
+  "/rest/api/3/issuetype/{issueTypeId}/properties": {
+   "GET": [
+    "issueTypeId"
+   ]
+  },
+  "/rest/api/3/issuetype/{issueTypeId}/properties/{propertyKey}": {
+   "DELETE": [
+    "issueTypeId",
+    "propertyKey"
+   ],
+   "GET": [
+    "issueTypeId",
+    "propertyKey"
+   ],
+   "PUT": [
+    "issueTypeId",
+    "propertyKey"
+   ]
+  },
+  "/rest/api/3/issuetypescheme": {
+   "GET": [
+    "expand",
+    "id",
+    "maxResults",
+    "orderBy",
+    "queryString",
+    "startAt"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/issuetypescheme/mapping": {
+   "GET": [
+    "issueTypeSchemeId",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/issuetypescheme/project": {
+   "GET": [
+    "maxResults",
+    "projectId",
+    "startAt"
+   ],
+   "PUT": []
+  },
+  "/rest/api/3/issuetypescheme/{issueTypeSchemeId}": {
+   "DELETE": [
+    "issueTypeSchemeId"
+   ],
+   "PUT": [
+    "issueTypeSchemeId"
+   ]
+  },
+  "/rest/api/3/issuetypescheme/{issueTypeSchemeId}/issuetype": {
+   "PUT": [
+    "issueTypeSchemeId"
+   ]
+  },
+  "/rest/api/3/issuetypescheme/{issueTypeSchemeId}/issuetype/move": {
+   "PUT": [
+    "issueTypeSchemeId"
+   ]
+  },
+  "/rest/api/3/issuetypescheme/{issueTypeSchemeId}/issuetype/{issueTypeId}": {
+   "DELETE": [
+    "issueTypeId",
+    "issueTypeSchemeId"
+   ]
+  },
+  "/rest/api/3/issuetypescreenscheme": {
+   "GET": [
+    "expand",
+    "id",
+    "maxResults",
+    "orderBy",
+    "queryString",
+    "startAt"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/issuetypescreenscheme/mapping": {
+   "GET": [
+    "issueTypeScreenSchemeId",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/issuetypescreenscheme/project": {
+   "GET": [
+    "maxResults",
+    "projectId",
+    "startAt"
+   ],
+   "PUT": []
+  },
+  "/rest/api/3/issuetypescreenscheme/{issueTypeScreenSchemeId}": {
+   "DELETE": [
+    "issueTypeScreenSchemeId"
+   ],
+   "PUT": [
+    "issueTypeScreenSchemeId"
+   ]
+  },
+  "/rest/api/3/issuetypescreenscheme/{issueTypeScreenSchemeId}/mapping": {
+   "PUT": [
+    "issueTypeScreenSchemeId"
+   ]
+  },
+  "/rest/api/3/issuetypescreenscheme/{issueTypeScreenSchemeId}/mapping/default": {
+   "PUT": [
+    "issueTypeScreenSchemeId"
+   ]
+  },
+  "/rest/api/3/issuetypescreenscheme/{issueTypeScreenSchemeId}/mapping/remove": {
+   "POST": [
+    "issueTypeScreenSchemeId"
+   ]
+  },
+  "/rest/api/3/issuetypescreenscheme/{issueTypeScreenSchemeId}/project": {
+   "GET": [
+    "issueTypeScreenSchemeId",
+    "maxResults",
+    "query",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/jql/autocompletedata": {
+   "GET": [],
+   "POST": []
+  },
+  "/rest/api/3/jql/autocompletedata/suggestions": {
+   "GET": [
+    "fieldName",
+    "fieldValue",
+    "predicateName",
+    "predicateValue"
+   ]
+  },
+  "/rest/api/3/jql/function/computation": {
+   "GET": [
+    "functionKey",
+    "maxResults",
+    "orderBy",
+    "startAt"
+   ],
+   "POST": [
+    "skipNotFoundPrecomputations"
+   ]
+  },
+  "/rest/api/3/jql/function/computation/search": {
+   "POST": [
+    "orderBy"
+   ]
+  },
+  "/rest/api/3/jql/match": {
+   "POST": []
+  },
+  "/rest/api/3/jql/parse": {
+   "POST": [
+    "validation"
+   ]
+  },
+  "/rest/api/3/jql/pdcleaner": {
+   "POST": []
+  },
+  "/rest/api/3/jql/sanitize": {
+   "POST": []
+  },
+  "/rest/api/3/label": {
+   "GET": [
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/license/approximateLicenseCount": {
+   "GET": []
+  },
+  "/rest/api/3/license/approximateLicenseCount/product/{applicationKey}": {
+   "GET": [
+    "applicationKey"
+   ]
+  },
+  "/rest/api/3/mypermissions": {
+   "GET": [
+    "commentId",
+    "issueId",
+    "issueKey",
+    "permissions",
+    "projectConfigurationUuid",
+    "projectId",
+    "projectKey",
+    "projectUuid"
+   ]
+  },
+  "/rest/api/3/mypreferences": {
+   "DELETE": [
+    "key"
+   ],
+   "GET": [
+    "key"
+   ],
+   "PUT": [
+    "key"
+   ]
+  },
+  "/rest/api/3/mypreferences/locale": {
+   "GET": [],
+   "PUT": []
+  },
+  "/rest/api/3/myself": {
+   "GET": [
+    "expand"
+   ]
+  },
+  "/rest/api/3/notificationscheme": {
+   "GET": [
+    "expand",
+    "id",
+    "maxResults",
+    "onlyDefault",
+    "projectId",
+    "startAt"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/notificationscheme/project": {
+   "GET": [
+    "maxResults",
+    "notificationSchemeId",
+    "projectId",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/notificationscheme/{id}": {
+   "GET": [
+    "expand",
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/notificationscheme/{id}/notification": {
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/notificationscheme/{notificationSchemeId}": {
+   "DELETE": [
+    "notificationSchemeId"
+   ]
+  },
+  "/rest/api/3/notificationscheme/{notificationSchemeId}/notification/{notificationId}": {
+   "DELETE": [
+    "notificationId",
+    "notificationSchemeId"
+   ]
+  },
+  "/rest/api/3/permissions": {
+   "GET": []
+  },
+  "/rest/api/3/permissions/check": {
+   "POST": []
+  },
+  "/rest/api/3/permissions/project": {
+   "POST": []
+  },
+  "/rest/api/3/permissionscheme": {
+   "GET": [
+    "expand"
+   ],
+   "POST": [
+    "expand"
+   ]
+  },
+  "/rest/api/3/permissionscheme/{schemeId}": {
+   "DELETE": [
+    "schemeId"
+   ],
+   "GET": [
+    "expand",
+    "schemeId"
+   ],
+   "PUT": [
+    "expand",
+    "schemeId"
+   ]
+  },
+  "/rest/api/3/permissionscheme/{schemeId}/permission": {
+   "GET": [
+    "expand",
+    "schemeId"
+   ],
+   "POST": [
+    "expand",
+    "schemeId"
+   ]
+  },
+  "/rest/api/3/permissionscheme/{schemeId}/permission/{permissionId}": {
+   "DELETE": [
+    "permissionId",
+    "schemeId"
+   ],
+   "GET": [
+    "expand",
+    "permissionId",
+    "schemeId"
+   ]
+  },
+  "/rest/api/3/plans/plan": {
+   "GET": [
+    "cursor",
+    "includeArchived",
+    "includeTrashed",
+    "maxResults"
+   ],
+   "POST": [
+    "useGroupId"
+   ]
+  },
+  "/rest/api/3/plans/plan/{planId}": {
+   "GET": [
+    "planId",
+    "useGroupId"
+   ],
+   "PUT": [
+    "planId",
+    "useGroupId"
+   ]
+  },
+  "/rest/api/3/plans/plan/{planId}/archive": {
+   "PUT": [
+    "planId"
+   ]
+  },
+  "/rest/api/3/plans/plan/{planId}/duplicate": {
+   "POST": [
+    "planId"
+   ]
+  },
+  "/rest/api/3/plans/plan/{planId}/team": {
+   "GET": [
+    "cursor",
+    "maxResults",
+    "planId"
+   ]
+  },
+  "/rest/api/3/plans/plan/{planId}/team/atlassian": {
+   "POST": [
+    "planId"
+   ]
+  },
+  "/rest/api/3/plans/plan/{planId}/team/atlassian/{atlassianTeamId}": {
+   "DELETE": [
+    "atlassianTeamId",
+    "planId"
+   ],
+   "GET": [
+    "atlassianTeamId",
+    "planId"
+   ],
+   "PUT": [
+    "atlassianTeamId",
+    "planId"
+   ]
+  },
+  "/rest/api/3/plans/plan/{planId}/team/planonly": {
+   "POST": [
+    "planId"
+   ]
+  },
+  "/rest/api/3/plans/plan/{planId}/team/planonly/{planOnlyTeamId}": {
+   "DELETE": [
+    "planId",
+    "planOnlyTeamId"
+   ],
+   "GET": [
+    "planId",
+    "planOnlyTeamId"
+   ],
+   "PUT": [
+    "planId",
+    "planOnlyTeamId"
+   ]
+  },
+  "/rest/api/3/plans/plan/{planId}/trash": {
+   "PUT": [
+    "planId"
+   ]
+  },
+  "/rest/api/3/priority": {
+   "GET": [],
+   "POST": []
+  },
+  "/rest/api/3/priority/default": {
+   "PUT": []
+  },
+  "/rest/api/3/priority/move": {
+   "PUT": []
+  },
+  "/rest/api/3/priority/search": {
+   "GET": [
+    "expand",
+    "id",
+    "maxResults",
+    "onlyDefault",
+    "priorityName",
+    "projectId",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/priority/{id}": {
+   "DELETE": [
+    "id"
+   ],
+   "GET": [
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/priorityscheme": {
+   "GET": [
+    "expand",
+    "maxResults",
+    "onlyDefault",
+    "orderBy",
+    "priorityId",
+    "schemeId",
+    "schemeName",
+    "startAt"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/priorityscheme/mappings": {
+   "POST": []
+  },
+  "/rest/api/3/priorityscheme/priorities/available": {
+   "GET": [
+    "exclude",
+    "maxResults",
+    "query",
+    "schemeId",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/priorityscheme/{schemeId}": {
+   "DELETE": [
+    "schemeId"
+   ],
+   "PUT": [
+    "schemeId"
+   ]
+  },
+  "/rest/api/3/priorityscheme/{schemeId}/priorities": {
+   "GET": [
+    "maxResults",
+    "schemeId",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/priorityscheme/{schemeId}/projects": {
+   "GET": [
+    "maxResults",
+    "projectId",
+    "query",
+    "schemeId",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/project": {
+   "GET": [
+    "expand",
+    "properties",
+    "recent"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/project-template": {
+   "POST": []
+  },
+  "/rest/api/3/project-template/edit-template": {
+   "PUT": []
+  },
+  "/rest/api/3/project-template/live-template": {
+   "GET": [
+    "projectId",
+    "templateKey"
+   ]
+  },
+  "/rest/api/3/project-template/remove-template": {
+   "DELETE": [
+    "templateKey"
+   ]
+  },
+  "/rest/api/3/project-template/save-template": {
+   "POST": []
+  },
+  "/rest/api/3/project/recent": {
+   "GET": [
+    "expand",
+    "properties"
+   ]
+  },
+  "/rest/api/3/project/search": {
+   "GET": [
+    "action",
+    "categoryId",
+    "expand",
+    "id",
+    "keys",
+    "maxResults",
+    "orderBy",
+    "properties",
+    "propertyQuery",
+    "query",
+    "startAt",
+    "status",
+    "typeKey"
+   ]
+  },
+  "/rest/api/3/project/type": {
+   "GET": []
+  },
+  "/rest/api/3/project/type/accessible": {
+   "GET": []
+  },
+  "/rest/api/3/project/type/{projectTypeKey}": {
+   "GET": [
+    "projectTypeKey"
+   ]
+  },
+  "/rest/api/3/project/type/{projectTypeKey}/accessible": {
+   "GET": [
+    "projectTypeKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}": {
+   "DELETE": [
+    "enableUndo",
+    "projectIdOrKey"
+   ],
+   "GET": [
+    "expand",
+    "projectIdOrKey",
+    "properties"
+   ],
+   "PUT": [
+    "expand",
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/archive": {
+   "POST": [
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/avatar": {
+   "PUT": [
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/avatar/{id}": {
+   "DELETE": [
+    "id",
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/avatar2": {
+   "POST": [
+    "projectIdOrKey",
+    "size",
+    "x",
+    "y"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/avatars": {
+   "GET": [
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/classification-config": {
+   "GET": [
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/classification-level/default": {
+   "DELETE": [
+    "projectIdOrKey"
+   ],
+   "GET": [
+    "projectIdOrKey"
+   ],
+   "PUT": [
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/component": {
+   "GET": [
+    "componentSource",
+    "maxResults",
+    "orderBy",
+    "projectIdOrKey",
+    "query",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/components": {
+   "GET": [
+    "componentSource",
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/delete": {
+   "POST": [
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/features": {
+   "GET": [
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/features/{featureKey}": {
+   "PUT": [
+    "featureKey",
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/properties": {
+   "GET": [
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/properties/{propertyKey}": {
+   "DELETE": [
+    "projectIdOrKey",
+    "propertyKey"
+   ],
+   "GET": [
+    "projectIdOrKey",
+    "propertyKey"
+   ],
+   "PUT": [
+    "projectIdOrKey",
+    "propertyKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/restore": {
+   "POST": [
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/role": {
+   "GET": [
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/role/{id}": {
+   "DELETE": [
+    "group",
+    "groupId",
+    "id",
+    "projectIdOrKey",
+    "user"
+   ],
+   "GET": [
+    "excludeInactiveUsers",
+    "id",
+    "projectIdOrKey"
+   ],
+   "POST": [
+    "id",
+    "projectIdOrKey"
+   ],
+   "PUT": [
+    "id",
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/roledetails": {
+   "GET": [
+    "currentMember",
+    "excludeConnectAddons",
+    "excludeOtherServiceRoles",
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/statuses": {
+   "GET": [
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/version": {
+   "GET": [
+    "expand",
+    "maxResults",
+    "orderBy",
+    "projectIdOrKey",
+    "query",
+    "startAt",
+    "status"
+   ]
+  },
+  "/rest/api/3/project/{projectIdOrKey}/versions": {
+   "GET": [
+    "expand",
+    "projectIdOrKey"
+   ]
+  },
+  "/rest/api/3/project/{projectId}/email": {
+   "GET": [
+    "projectId"
+   ],
+   "PUT": [
+    "projectId"
+   ]
+  },
+  "/rest/api/3/project/{projectId}/hierarchy": {
+   "GET": [
+    "projectId"
+   ]
+  },
+  "/rest/api/3/project/{projectKeyOrId}/issuesecuritylevelscheme": {
+   "GET": [
+    "projectKeyOrId"
+   ]
+  },
+  "/rest/api/3/project/{projectKeyOrId}/notificationscheme": {
+   "GET": [
+    "expand",
+    "projectKeyOrId"
+   ]
+  },
+  "/rest/api/3/project/{projectKeyOrId}/permissionscheme": {
+   "GET": [
+    "expand",
+    "projectKeyOrId"
+   ],
+   "PUT": [
+    "expand",
+    "projectKeyOrId"
+   ]
+  },
+  "/rest/api/3/project/{projectKeyOrId}/securitylevel": {
+   "GET": [
+    "projectKeyOrId"
+   ]
+  },
+  "/rest/api/3/projectCategory": {
+   "GET": [],
+   "POST": []
+  },
+  "/rest/api/3/projectCategory/{id}": {
+   "DELETE": [
+    "id"
+   ],
+   "GET": [
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/projects/fields": {
+   "GET": [
+    "fieldId",
+    "maxResults",
+    "projectId",
+    "startAt",
+    "workTypeId"
+   ]
+  },
+  "/rest/api/3/projectvalidate/key": {
+   "GET": [
+    "key"
+   ]
+  },
+  "/rest/api/3/projectvalidate/validProjectKey": {
+   "GET": [
+    "key"
+   ]
+  },
+  "/rest/api/3/projectvalidate/validProjectName": {
+   "GET": [
+    "name"
+   ]
+  },
+  "/rest/api/3/redact": {
+   "POST": []
+  },
+  "/rest/api/3/redact/status/{jobId}": {
+   "GET": [
+    "jobId"
+   ]
+  },
+  "/rest/api/3/resolution": {
+   "GET": [],
+   "POST": []
+  },
+  "/rest/api/3/resolution/default": {
+   "PUT": []
+  },
+  "/rest/api/3/resolution/move": {
+   "PUT": []
+  },
+  "/rest/api/3/resolution/search": {
+   "GET": [
+    "id",
+    "maxResults",
+    "onlyDefault",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/resolution/{id}": {
+   "DELETE": [
+    "id",
+    "replaceWith"
+   ],
+   "GET": [
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/role": {
+   "GET": [],
+   "POST": []
+  },
+  "/rest/api/3/role/{id}": {
+   "DELETE": [
+    "id",
+    "swap"
+   ],
+   "GET": [
+    "id"
+   ],
+   "POST": [
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/role/{id}/actors": {
+   "DELETE": [
+    "group",
+    "groupId",
+    "id",
+    "user"
+   ],
+   "GET": [
+    "id"
+   ],
+   "POST": [
+    "id"
+   ]
+  },
+  "/rest/api/3/screens": {
+   "GET": [
+    "id",
+    "maxResults",
+    "orderBy",
+    "queryString",
+    "scope",
+    "startAt"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/screens/addToDefault/{fieldId}": {
+   "POST": [
+    "fieldId"
+   ]
+  },
+  "/rest/api/3/screens/tabs": {
+   "GET": [
+    "maxResult",
+    "screenId",
+    "startAt",
+    "tabId"
+   ]
+  },
+  "/rest/api/3/screens/{screenId}": {
+   "DELETE": [
+    "screenId"
+   ],
+   "PUT": [
+    "screenId"
+   ]
+  },
+  "/rest/api/3/screens/{screenId}/availableFields": {
+   "GET": [
+    "screenId"
+   ]
+  },
+  "/rest/api/3/screens/{screenId}/tabs": {
+   "GET": [
+    "projectKey",
+    "screenId"
+   ],
+   "POST": [
+    "screenId"
+   ]
+  },
+  "/rest/api/3/screens/{screenId}/tabs/{tabId}": {
+   "DELETE": [
+    "screenId",
+    "tabId"
+   ],
+   "PUT": [
+    "screenId",
+    "tabId"
+   ]
+  },
+  "/rest/api/3/screens/{screenId}/tabs/{tabId}/fields": {
+   "GET": [
+    "projectKey",
+    "screenId",
+    "tabId"
+   ],
+   "POST": [
+    "screenId",
+    "skipFieldAssociation",
+    "tabId"
+   ]
+  },
+  "/rest/api/3/screens/{screenId}/tabs/{tabId}/fields/{id}": {
+   "DELETE": [
+    "id",
+    "screenId",
+    "tabId"
+   ]
+  },
+  "/rest/api/3/screens/{screenId}/tabs/{tabId}/fields/{id}/move": {
+   "POST": [
+    "id",
+    "screenId",
+    "tabId"
+   ]
+  },
+  "/rest/api/3/screens/{screenId}/tabs/{tabId}/move/{pos}": {
+   "POST": [
+    "pos",
+    "screenId",
+    "tabId"
+   ]
+  },
+  "/rest/api/3/screenscheme": {
+   "GET": [
+    "expand",
+    "id",
+    "maxResults",
+    "orderBy",
+    "queryString",
+    "startAt"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/screenscheme/{screenSchemeId}": {
+   "DELETE": [
+    "screenSchemeId"
+   ],
+   "PUT": [
+    "screenSchemeId"
+   ]
+  },
+  "/rest/api/3/search": {
+   "GET": [
+    "expand",
+    "failFast",
+    "fields",
+    "fieldsByKeys",
+    "jql",
+    "maxResults",
+    "properties",
+    "startAt",
+    "validateQuery"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/search/approximate-count": {
+   "POST": []
+  },
+  "/rest/api/3/search/jql": {
+   "GET": [
+    "expand",
+    "failFast",
+    "fields",
+    "fieldsByKeys",
+    "includeArchivedProjects",
+    "jql",
+    "maxResults",
+    "nextPageToken",
+    "properties",
+    "reconcileIssues"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/securitylevel/{id}": {
+   "GET": [
+    "id"
+   ]
+  },
+  "/rest/api/3/serverInfo": {
+   "GET": []
+  },
+  "/rest/api/3/settings/columns": {
+   "GET": [],
+   "PUT": []
+  },
+  "/rest/api/3/status": {
+   "GET": []
+  },
+  "/rest/api/3/status/{idOrName}": {
+   "GET": [
+    "idOrName"
+   ]
+  },
+  "/rest/api/3/statuscategory": {
+   "GET": []
+  },
+  "/rest/api/3/statuscategory/{idOrKey}": {
+   "GET": [
+    "idOrKey"
+   ]
+  },
+  "/rest/api/3/statuses": {
+   "DELETE": [
+    "id"
+   ],
+   "GET": [
+    "id"
+   ],
+   "POST": [],
+   "PUT": []
+  },
+  "/rest/api/3/statuses/byNames": {
+   "GET": [
+    "name",
+    "projectId"
+   ]
+  },
+  "/rest/api/3/statuses/search": {
+   "GET": [
+    "includeGlobalStatuses",
+    "maxResults",
+    "projectId",
+    "searchString",
+    "startAt",
+    "statusCategory"
+   ]
+  },
+  "/rest/api/3/statuses/{statusId}/project/{projectId}/issueTypeUsages": {
+   "GET": [
+    "maxResults",
+    "nextPageToken",
+    "projectId",
+    "statusId"
+   ]
+  },
+  "/rest/api/3/statuses/{statusId}/projectUsages": {
+   "GET": [
+    "maxResults",
+    "nextPageToken",
+    "statusId"
+   ]
+  },
+  "/rest/api/3/statuses/{statusId}/workflowUsages": {
+   "GET": [
+    "maxResults",
+    "nextPageToken",
+    "statusId"
+   ]
+  },
+  "/rest/api/3/task/{taskId}": {
+   "GET": [
+    "taskId"
+   ]
+  },
+  "/rest/api/3/task/{taskId}/cancel": {
+   "POST": [
+    "taskId"
+   ]
+  },
+  "/rest/api/3/uiModifications": {
+   "GET": [
+    "expand",
+    "maxResults",
+    "startAt"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/uiModifications/{uiModificationId}": {
+   "DELETE": [
+    "uiModificationId"
+   ],
+   "PUT": [
+    "uiModificationId"
+   ]
+  },
+  "/rest/api/3/universal_avatar/type/{type}/owner/{entityId}": {
+   "GET": [
+    "entityId",
+    "type"
+   ],
+   "POST": [
+    "entityId",
+    "size",
+    "type",
+    "x",
+    "y"
+   ]
+  },
+  "/rest/api/3/universal_avatar/type/{type}/owner/{owningObjectId}/avatar/{id}": {
+   "DELETE": [
+    "id",
+    "owningObjectId",
+    "type"
+   ]
+  },
+  "/rest/api/3/universal_avatar/view/type/{type}": {
+   "GET": [
+    "format",
+    "size",
+    "type"
+   ]
+  },
+  "/rest/api/3/universal_avatar/view/type/{type}/avatar/{id}": {
+   "GET": [
+    "format",
+    "id",
+    "size",
+    "type"
+   ]
+  },
+  "/rest/api/3/universal_avatar/view/type/{type}/owner/{entityId}": {
+   "GET": [
+    "entityId",
+    "format",
+    "size",
+    "type"
+   ]
+  },
+  "/rest/api/3/user": {
+   "DELETE": [
+    "accountId",
+    "key",
+    "username"
+   ],
+   "GET": [
+    "accountId",
+    "expand",
+    "key",
+    "username"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/user/assignable/multiProjectSearch": {
+   "GET": [
+    "accountId",
+    "maxResults",
+    "projectKeys",
+    "query",
+    "startAt",
+    "username"
+   ]
+  },
+  "/rest/api/3/user/assignable/search": {
+   "GET": [
+    "accountId",
+    "accountType",
+    "actionDescriptorId",
+    "appType",
+    "issueId",
+    "issueKey",
+    "maxResults",
+    "project",
+    "query",
+    "recommend",
+    "sessionId",
+    "startAt",
+    "username"
+   ]
+  },
+  "/rest/api/3/user/bulk": {
+   "GET": [
+    "accountId",
+    "key",
+    "maxResults",
+    "startAt",
+    "username"
+   ]
+  },
+  "/rest/api/3/user/bulk/migration": {
+   "GET": [
+    "key",
+    "maxResults",
+    "startAt",
+    "username"
+   ]
+  },
+  "/rest/api/3/user/columns": {
+   "DELETE": [
+    "accountId",
+    "username"
+   ],
+   "GET": [
+    "accountId",
+    "username"
+   ],
+   "PUT": [
+    "accountId"
+   ]
+  },
+  "/rest/api/3/user/email": {
+   "GET": [
+    "accountId"
+   ]
+  },
+  "/rest/api/3/user/email/bulk": {
+   "GET": [
+    "accountId"
+   ]
+  },
+  "/rest/api/3/user/groups": {
+   "GET": [
+    "accountId",
+    "key",
+    "username"
+   ]
+  },
+  "/rest/api/3/user/permission/search": {
+   "GET": [
+    "accountId",
+    "issueKey",
+    "maxResults",
+    "permissions",
+    "projectKey",
+    "query",
+    "startAt",
+    "username"
+   ]
+  },
+  "/rest/api/3/user/picker": {
+   "GET": [
+    "avatarSize",
+    "exclude",
+    "excludeAccountIds",
+    "excludeConnectUsers",
+    "maxResults",
+    "query",
+    "showAvatar"
+   ]
+  },
+  "/rest/api/3/user/properties": {
+   "GET": [
+    "accountId",
+    "userKey",
+    "username"
+   ]
+  },
+  "/rest/api/3/user/properties/{propertyKey}": {
+   "DELETE": [
+    "accountId",
+    "propertyKey",
+    "userKey",
+    "username"
+   ],
+   "GET": [
+    "accountId",
+    "propertyKey",
+    "userKey",
+    "username"
+   ],
+   "PUT": [
+    "accountId",
+    "propertyKey",
+    "userKey",
+    "username"
+   ]
+  },
+  "/rest/api/3/user/search": {
+   "GET": [
+    "accountId",
+    "maxResults",
+    "property",
+    "query",
+    "startAt",
+    "username"
+   ]
+  },
+  "/rest/api/3/user/search/query": {
+   "GET": [
+    "maxResults",
+    "query",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/user/search/query/key": {
+   "GET": [
+    "maxResult",
+    "query",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/user/viewissue/search": {
+   "GET": [
+    "accountId",
+    "issueKey",
+    "maxResults",
+    "projectKey",
+    "query",
+    "startAt",
+    "username"
+   ]
+  },
+  "/rest/api/3/users": {
+   "GET": [
+    "expand",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/users/search": {
+   "GET": [
+    "expand",
+    "maxResults",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/version": {
+   "POST": []
+  },
+  "/rest/api/3/version/{id}": {
+   "DELETE": [
+    "id",
+    "moveAffectedIssuesTo",
+    "moveFixIssuesTo"
+   ],
+   "GET": [
+    "expand",
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/version/{id}/mergeto/{moveIssuesTo}": {
+   "PUT": [
+    "id",
+    "moveIssuesTo"
+   ]
+  },
+  "/rest/api/3/version/{id}/move": {
+   "POST": [
+    "id"
+   ]
+  },
+  "/rest/api/3/version/{id}/relatedIssueCounts": {
+   "GET": [
+    "id"
+   ]
+  },
+  "/rest/api/3/version/{id}/relatedwork": {
+   "GET": [
+    "id"
+   ],
+   "POST": [
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/version/{id}/removeAndSwap": {
+   "POST": [
+    "id"
+   ]
+  },
+  "/rest/api/3/version/{id}/unresolvedIssueCount": {
+   "GET": [
+    "id"
+   ]
+  },
+  "/rest/api/3/version/{versionId}/relatedwork/{relatedWorkId}": {
+   "DELETE": [
+    "relatedWorkId",
+    "versionId"
+   ]
+  },
+  "/rest/api/3/webhook": {
+   "DELETE": [],
+   "GET": [
+    "maxResults",
+    "startAt"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/webhook/failed": {
+   "GET": [
+    "after",
+    "maxResults"
+   ]
+  },
+  "/rest/api/3/webhook/refresh": {
+   "PUT": []
+  },
+  "/rest/api/3/workflow/history": {
+   "POST": []
+  },
+  "/rest/api/3/workflow/history/list": {
+   "POST": [
+    "expand"
+   ]
+  },
+  "/rest/api/3/workflow/rule/config": {
+   "GET": [
+    "draft",
+    "expand",
+    "keys",
+    "maxResults",
+    "startAt",
+    "types",
+    "withTags",
+    "workflowNames"
+   ],
+   "PUT": []
+  },
+  "/rest/api/3/workflow/rule/config/delete": {
+   "PUT": []
+  },
+  "/rest/api/3/workflow/search": {
+   "GET": [
+    "expand",
+    "isActive",
+    "maxResults",
+    "orderBy",
+    "queryString",
+    "startAt",
+    "workflowName"
+   ]
+  },
+  "/rest/api/3/workflow/{entityId}": {
+   "DELETE": [
+    "entityId"
+   ]
+  },
+  "/rest/api/3/workflow/{workflowId}/project/{projectId}/issueTypeUsages": {
+   "GET": [
+    "maxResults",
+    "nextPageToken",
+    "projectId",
+    "workflowId"
+   ]
+  },
+  "/rest/api/3/workflow/{workflowId}/projectUsages": {
+   "GET": [
+    "maxResults",
+    "nextPageToken",
+    "workflowId"
+   ]
+  },
+  "/rest/api/3/workflow/{workflowId}/workflowSchemes": {
+   "GET": [
+    "maxResults",
+    "nextPageToken",
+    "workflowId"
+   ]
+  },
+  "/rest/api/3/workflows": {
+   "POST": []
+  },
+  "/rest/api/3/workflows/capabilities": {
+   "GET": [
+    "issueTypeId",
+    "projectId",
+    "workflowId"
+   ]
+  },
+  "/rest/api/3/workflows/copy": {
+   "POST": []
+  },
+  "/rest/api/3/workflows/create": {
+   "POST": []
+  },
+  "/rest/api/3/workflows/create/validation": {
+   "POST": []
+  },
+  "/rest/api/3/workflows/defaultEditor": {
+   "GET": []
+  },
+  "/rest/api/3/workflows/preview": {
+   "POST": []
+  },
+  "/rest/api/3/workflows/search": {
+   "GET": [
+    "expand",
+    "isActive",
+    "maxResults",
+    "orderBy",
+    "projectId",
+    "queryString",
+    "scope",
+    "startAt"
+   ]
+  },
+  "/rest/api/3/workflows/update": {
+   "POST": []
+  },
+  "/rest/api/3/workflows/update/validation": {
+   "POST": []
+  },
+  "/rest/api/3/workflowscheme": {
+   "GET": [
+    "maxResults",
+    "startAt"
+   ],
+   "POST": []
+  },
+  "/rest/api/3/workflowscheme/project": {
+   "GET": [
+    "projectId"
+   ],
+   "PUT": []
+  },
+  "/rest/api/3/workflowscheme/project/switch": {
+   "POST": []
+  },
+  "/rest/api/3/workflowscheme/read": {
+   "POST": []
+  },
+  "/rest/api/3/workflowscheme/update": {
+   "POST": []
+  },
+  "/rest/api/3/workflowscheme/update/mappings": {
+   "POST": []
+  },
+  "/rest/api/3/workflowscheme/{id}": {
+   "DELETE": [
+    "id"
+   ],
+   "GET": [
+    "id",
+    "returnDraftIfExists"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/workflowscheme/{id}/createdraft": {
+   "POST": [
+    "id"
+   ]
+  },
+  "/rest/api/3/workflowscheme/{id}/default": {
+   "DELETE": [
+    "id",
+    "updateDraftIfNeeded"
+   ],
+   "GET": [
+    "id",
+    "returnDraftIfExists"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/workflowscheme/{id}/draft": {
+   "DELETE": [
+    "id"
+   ],
+   "GET": [
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/workflowscheme/{id}/draft/default": {
+   "DELETE": [
+    "id"
+   ],
+   "GET": [
+    "id"
+   ],
+   "PUT": [
+    "id"
+   ]
+  },
+  "/rest/api/3/workflowscheme/{id}/draft/issuetype/{issueType}": {
+   "DELETE": [
+    "id",
+    "issueType"
+   ],
+   "GET": [
+    "id",
+    "issueType"
+   ],
+   "PUT": [
+    "id",
+    "issueType"
+   ]
+  },
+  "/rest/api/3/workflowscheme/{id}/draft/publish": {
+   "POST": [
+    "id",
+    "validateOnly"
+   ]
+  },
+  "/rest/api/3/workflowscheme/{id}/draft/workflow": {
+   "DELETE": [
+    "id",
+    "workflowName"
+   ],
+   "GET": [
+    "id",
+    "workflowName"
+   ],
+   "PUT": [
+    "id",
+    "workflowName"
+   ]
+  },
+  "/rest/api/3/workflowscheme/{id}/issuetype/{issueType}": {
+   "DELETE": [
+    "id",
+    "issueType",
+    "updateDraftIfNeeded"
+   ],
+   "GET": [
+    "id",
+    "issueType",
+    "returnDraftIfExists"
+   ],
+   "PUT": [
+    "id",
+    "issueType"
+   ]
+  },
+  "/rest/api/3/workflowscheme/{id}/workflow": {
+   "DELETE": [
+    "id",
+    "updateDraftIfNeeded",
+    "workflowName"
+   ],
+   "GET": [
+    "id",
+    "returnDraftIfExists",
+    "workflowName"
+   ],
+   "PUT": [
+    "id",
+    "workflowName"
+   ]
+  },
+  "/rest/api/3/workflowscheme/{workflowSchemeId}/projectUsages": {
+   "GET": [
+    "maxResults",
+    "nextPageToken",
+    "workflowSchemeId"
+   ]
+  },
+  "/rest/api/3/worklog/deleted": {
+   "GET": [
+    "since"
+   ]
+  },
+  "/rest/api/3/worklog/list": {
+   "POST": [
+    "expand"
+   ]
+  },
+  "/rest/api/3/worklog/updated": {
+   "GET": [
+    "expand",
+    "since"
+   ]
+  }
+ },
+ "paths": {
+  "/rest/api/3/announcementBanner": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/app/field/context/configuration/list": [
+   "POST"
+  ],
+  "/rest/api/3/app/field/value": [
+   "POST"
+  ],
+  "/rest/api/3/app/field/{fieldIdOrKey}/context/configuration": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/app/field/{fieldIdOrKey}/value": [
+   "PUT"
+  ],
+  "/rest/api/3/application-properties": [
+   "GET"
+  ],
+  "/rest/api/3/application-properties/advanced-settings": [
+   "GET"
+  ],
+  "/rest/api/3/application-properties/{id}": [
+   "PUT"
+  ],
+  "/rest/api/3/applicationrole": [
+   "GET"
+  ],
+  "/rest/api/3/applicationrole/{key}": [
+   "GET"
+  ],
+  "/rest/api/3/attachment/content/{id}": [
+   "GET"
+  ],
+  "/rest/api/3/attachment/meta": [
+   "GET"
+  ],
+  "/rest/api/3/attachment/thumbnail/{id}": [
+   "GET"
+  ],
+  "/rest/api/3/attachment/{id}": [
+   "DELETE",
+   "GET"
+  ],
+  "/rest/api/3/attachment/{id}/expand/human": [
+   "GET"
+  ],
+  "/rest/api/3/attachment/{id}/expand/raw": [
+   "GET"
+  ],
+  "/rest/api/3/auditing/record": [
+   "GET"
+  ],
+  "/rest/api/3/avatar/{type}/system": [
+   "GET"
+  ],
+  "/rest/api/3/bulk/issues/delete": [
+   "POST"
+  ],
+  "/rest/api/3/bulk/issues/fields": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/bulk/issues/move": [
+   "POST"
+  ],
+  "/rest/api/3/bulk/issues/transition": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/bulk/issues/unwatch": [
+   "POST"
+  ],
+  "/rest/api/3/bulk/issues/watch": [
+   "POST"
+  ],
+  "/rest/api/3/bulk/queue/{taskId}": [
+   "GET"
+  ],
+  "/rest/api/3/changelog/bulkfetch": [
+   "POST"
+  ],
+  "/rest/api/3/classification-levels": [
+   "GET"
+  ],
+  "/rest/api/3/comment/list": [
+   "POST"
+  ],
+  "/rest/api/3/comment/{commentId}/properties": [
+   "GET"
+  ],
+  "/rest/api/3/comment/{commentId}/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/component": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/component/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/component/{id}/relatedIssueCounts": [
+   "GET"
+  ],
+  "/rest/api/3/config/fieldschemes": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/config/fieldschemes/fields": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/config/fieldschemes/fields/parameters": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/config/fieldschemes/projects": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/config/fieldschemes/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/config/fieldschemes/{id}/clone": [
+   "POST"
+  ],
+  "/rest/api/3/config/fieldschemes/{id}/fields": [
+   "GET"
+  ],
+  "/rest/api/3/config/fieldschemes/{id}/fields/{fieldId}/parameters": [
+   "GET"
+  ],
+  "/rest/api/3/config/fieldschemes/{id}/projects": [
+   "GET"
+  ],
+  "/rest/api/3/configuration": [
+   "GET"
+  ],
+  "/rest/api/3/configuration/timetracking": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/configuration/timetracking/list": [
+   "GET"
+  ],
+  "/rest/api/3/configuration/timetracking/options": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/customFieldOption/{id}": [
+   "GET"
+  ],
+  "/rest/api/3/dashboard": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/dashboard/bulk/edit": [
+   "PUT"
+  ],
+  "/rest/api/3/dashboard/gadgets": [
+   "GET"
+  ],
+  "/rest/api/3/dashboard/search": [
+   "GET"
+  ],
+  "/rest/api/3/dashboard/{dashboardId}/gadget": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/dashboard/{dashboardId}/gadget/{gadgetId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/dashboard/{dashboardId}/items/{itemId}/properties": [
+   "GET"
+  ],
+  "/rest/api/3/dashboard/{dashboardId}/items/{itemId}/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/dashboard/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/dashboard/{id}/copy": [
+   "POST"
+  ],
+  "/rest/api/3/data-policy": [
+   "GET"
+  ],
+  "/rest/api/3/data-policy/project": [
+   "GET"
+  ],
+  "/rest/api/3/events": [
+   "GET"
+  ],
+  "/rest/api/3/expression/analyse": [
+   "POST"
+  ],
+  "/rest/api/3/expression/eval": [
+   "POST"
+  ],
+  "/rest/api/3/expression/evaluate": [
+   "POST"
+  ],
+  "/rest/api/3/field": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/field/association": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/field/search": [
+   "GET"
+  ],
+  "/rest/api/3/field/search/trashed": [
+   "GET"
+  ],
+  "/rest/api/3/field/{fieldId}": [
+   "PUT"
+  ],
+  "/rest/api/3/field/{fieldId}/association/project": [
+   "GET"
+  ],
+  "/rest/api/3/field/{fieldId}/context": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/field/{fieldId}/context/defaultValue": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/field/{fieldId}/context/defaultValues": [
+   "GET"
+  ],
+  "/rest/api/3/field/{fieldId}/context/issuetypemapping": [
+   "GET"
+  ],
+  "/rest/api/3/field/{fieldId}/context/mapping": [
+   "POST"
+  ],
+  "/rest/api/3/field/{fieldId}/context/projectmapping": [
+   "GET"
+  ],
+  "/rest/api/3/field/{fieldId}/context/{contextId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/field/{fieldId}/context/{contextId}/issuetype": [
+   "PUT"
+  ],
+  "/rest/api/3/field/{fieldId}/context/{contextId}/issuetype/remove": [
+   "POST"
+  ],
+  "/rest/api/3/field/{fieldId}/context/{contextId}/option": [
+   "GET",
+   "POST",
+   "PUT"
+  ],
+  "/rest/api/3/field/{fieldId}/context/{contextId}/option/move": [
+   "PUT"
+  ],
+  "/rest/api/3/field/{fieldId}/context/{contextId}/option/{optionId}": [
+   "DELETE"
+  ],
+  "/rest/api/3/field/{fieldId}/context/{contextId}/option/{optionId}/issue": [
+   "DELETE"
+  ],
+  "/rest/api/3/field/{fieldId}/context/{contextId}/project": [
+   "PUT"
+  ],
+  "/rest/api/3/field/{fieldId}/context/{contextId}/project/remove": [
+   "POST"
+  ],
+  "/rest/api/3/field/{fieldId}/contexts": [
+   "GET"
+  ],
+  "/rest/api/3/field/{fieldId}/screens": [
+   "GET"
+  ],
+  "/rest/api/3/field/{fieldKey}/option": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/field/{fieldKey}/option/suggestions/edit": [
+   "GET"
+  ],
+  "/rest/api/3/field/{fieldKey}/option/suggestions/search": [
+   "GET"
+  ],
+  "/rest/api/3/field/{fieldKey}/option/{optionId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/field/{fieldKey}/option/{optionId}/issue": [
+   "DELETE"
+  ],
+  "/rest/api/3/field/{id}": [
+   "DELETE"
+  ],
+  "/rest/api/3/field/{id}/restore": [
+   "POST"
+  ],
+  "/rest/api/3/field/{id}/trash": [
+   "POST"
+  ],
+  "/rest/api/3/fieldconfiguration": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/fieldconfiguration/{id}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/fieldconfiguration/{id}/fields": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/fieldconfigurationscheme": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/fieldconfigurationscheme/mapping": [
+   "GET"
+  ],
+  "/rest/api/3/fieldconfigurationscheme/project": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/fieldconfigurationscheme/{id}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/fieldconfigurationscheme/{id}/mapping": [
+   "PUT"
+  ],
+  "/rest/api/3/fieldconfigurationscheme/{id}/mapping/delete": [
+   "POST"
+  ],
+  "/rest/api/3/filter": [
+   "POST"
+  ],
+  "/rest/api/3/filter/defaultShareScope": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/filter/favourite": [
+   "GET"
+  ],
+  "/rest/api/3/filter/my": [
+   "GET"
+  ],
+  "/rest/api/3/filter/search": [
+   "GET"
+  ],
+  "/rest/api/3/filter/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/filter/{id}/columns": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/filter/{id}/favourite": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/filter/{id}/owner": [
+   "PUT"
+  ],
+  "/rest/api/3/filter/{id}/permission": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/filter/{id}/permission/{permissionId}": [
+   "DELETE",
+   "GET"
+  ],
+  "/rest/api/3/forge/panel/action/bulk/async": [
+   "POST"
+  ],
+  "/rest/api/3/forge/panel/action/bulk/status": [
+   "POST"
+  ],
+  "/rest/api/3/group": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/group/bulk": [
+   "GET"
+  ],
+  "/rest/api/3/group/member": [
+   "GET"
+  ],
+  "/rest/api/3/group/user": [
+   "DELETE",
+   "POST"
+  ],
+  "/rest/api/3/groups/picker": [
+   "GET"
+  ],
+  "/rest/api/3/groupuserpicker": [
+   "GET"
+  ],
+  "/rest/api/3/instance/license": [
+   "GET"
+  ],
+  "/rest/api/3/issue": [
+   "POST"
+  ],
+  "/rest/api/3/issue/archive": [
+   "POST",
+   "PUT"
+  ],
+  "/rest/api/3/issue/bulk": [
+   "POST"
+  ],
+  "/rest/api/3/issue/bulkfetch": [
+   "POST"
+  ],
+  "/rest/api/3/issue/createmeta": [
+   "GET"
+  ],
+  "/rest/api/3/issue/createmeta/{projectIdOrKey}/issuetypes": [
+   "GET"
+  ],
+  "/rest/api/3/issue/createmeta/{projectIdOrKey}/issuetypes/{issueTypeId}": [
+   "GET"
+  ],
+  "/rest/api/3/issue/limit/adf/report": [
+   "GET"
+  ],
+  "/rest/api/3/issue/limit/report": [
+   "GET"
+  ],
+  "/rest/api/3/issue/picker": [
+   "GET"
+  ],
+  "/rest/api/3/issue/properties": [
+   "POST"
+  ],
+  "/rest/api/3/issue/properties/multi": [
+   "POST"
+  ],
+  "/rest/api/3/issue/properties/{propertyKey}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/issue/unarchive": [
+   "PUT"
+  ],
+  "/rest/api/3/issue/watching": [
+   "POST"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/assignee": [
+   "PUT"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/attachments": [
+   "POST"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/changelog": [
+   "GET"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/changelog/list": [
+   "POST"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/comment": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/comment/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/editmeta": [
+   "GET"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/notify": [
+   "POST"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/properties": [
+   "GET"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/remotelink": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/remotelink/{linkId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/transitions": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/votes": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/watchers": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/worklog": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/worklog/move": [
+   "POST"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/worklog/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/worklog/{worklogId}/properties": [
+   "GET"
+  ],
+  "/rest/api/3/issue/{issueIdOrKey}/worklog/{worklogId}/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/issueLink": [
+   "POST"
+  ],
+  "/rest/api/3/issueLink/{linkId}": [
+   "DELETE",
+   "GET"
+  ],
+  "/rest/api/3/issueLinkType": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/issueLinkType/{issueLinkTypeId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/issues/archive/export": [
+   "PUT"
+  ],
+  "/rest/api/3/issuesecurityschemes": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/issuesecurityschemes/level": [
+   "GET"
+  ],
+  "/rest/api/3/issuesecurityschemes/level/default": [
+   "PUT"
+  ],
+  "/rest/api/3/issuesecurityschemes/level/member": [
+   "GET"
+  ],
+  "/rest/api/3/issuesecurityschemes/project": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/issuesecurityschemes/search": [
+   "GET"
+  ],
+  "/rest/api/3/issuesecurityschemes/{id}": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/issuesecurityschemes/{issueSecuritySchemeId}/members": [
+   "GET"
+  ],
+  "/rest/api/3/issuesecurityschemes/{schemeId}": [
+   "DELETE"
+  ],
+  "/rest/api/3/issuesecurityschemes/{schemeId}/level": [
+   "PUT"
+  ],
+  "/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}/member": [
+   "PUT"
+  ],
+  "/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}/member/{memberId}": [
+   "DELETE"
+  ],
+  "/rest/api/3/issuetype": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/issuetype/project": [
+   "GET"
+  ],
+  "/rest/api/3/issuetype/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/issuetype/{id}/alternatives": [
+   "GET"
+  ],
+  "/rest/api/3/issuetype/{id}/avatar2": [
+   "POST"
+  ],
+  "/rest/api/3/issuetype/{issueTypeId}/properties": [
+   "GET"
+  ],
+  "/rest/api/3/issuetype/{issueTypeId}/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/issuetypescheme": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/issuetypescheme/mapping": [
+   "GET"
+  ],
+  "/rest/api/3/issuetypescheme/project": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/issuetypescheme/{issueTypeSchemeId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/issuetypescheme/{issueTypeSchemeId}/issuetype": [
+   "PUT"
+  ],
+  "/rest/api/3/issuetypescheme/{issueTypeSchemeId}/issuetype/move": [
+   "PUT"
+  ],
+  "/rest/api/3/issuetypescheme/{issueTypeSchemeId}/issuetype/{issueTypeId}": [
+   "DELETE"
+  ],
+  "/rest/api/3/issuetypescreenscheme": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/issuetypescreenscheme/mapping": [
+   "GET"
+  ],
+  "/rest/api/3/issuetypescreenscheme/project": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/issuetypescreenscheme/{issueTypeScreenSchemeId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/issuetypescreenscheme/{issueTypeScreenSchemeId}/mapping": [
+   "PUT"
+  ],
+  "/rest/api/3/issuetypescreenscheme/{issueTypeScreenSchemeId}/mapping/default": [
+   "PUT"
+  ],
+  "/rest/api/3/issuetypescreenscheme/{issueTypeScreenSchemeId}/mapping/remove": [
+   "POST"
+  ],
+  "/rest/api/3/issuetypescreenscheme/{issueTypeScreenSchemeId}/project": [
+   "GET"
+  ],
+  "/rest/api/3/jql/autocompletedata": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/jql/autocompletedata/suggestions": [
+   "GET"
+  ],
+  "/rest/api/3/jql/function/computation": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/jql/function/computation/search": [
+   "POST"
+  ],
+  "/rest/api/3/jql/match": [
+   "POST"
+  ],
+  "/rest/api/3/jql/parse": [
+   "POST"
+  ],
+  "/rest/api/3/jql/pdcleaner": [
+   "POST"
+  ],
+  "/rest/api/3/jql/sanitize": [
+   "POST"
+  ],
+  "/rest/api/3/label": [
+   "GET"
+  ],
+  "/rest/api/3/license/approximateLicenseCount": [
+   "GET"
+  ],
+  "/rest/api/3/license/approximateLicenseCount/product/{applicationKey}": [
+   "GET"
+  ],
+  "/rest/api/3/mypermissions": [
+   "GET"
+  ],
+  "/rest/api/3/mypreferences": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/mypreferences/locale": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/myself": [
+   "GET"
+  ],
+  "/rest/api/3/notificationscheme": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/notificationscheme/project": [
+   "GET"
+  ],
+  "/rest/api/3/notificationscheme/{id}": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/notificationscheme/{id}/notification": [
+   "PUT"
+  ],
+  "/rest/api/3/notificationscheme/{notificationSchemeId}": [
+   "DELETE"
+  ],
+  "/rest/api/3/notificationscheme/{notificationSchemeId}/notification/{notificationId}": [
+   "DELETE"
+  ],
+  "/rest/api/3/permissions": [
+   "GET"
+  ],
+  "/rest/api/3/permissions/check": [
+   "POST"
+  ],
+  "/rest/api/3/permissions/project": [
+   "POST"
+  ],
+  "/rest/api/3/permissionscheme": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/permissionscheme/{schemeId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/permissionscheme/{schemeId}/permission": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/permissionscheme/{schemeId}/permission/{permissionId}": [
+   "DELETE",
+   "GET"
+  ],
+  "/rest/api/3/plans/plan": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/plans/plan/{planId}": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/plans/plan/{planId}/archive": [
+   "PUT"
+  ],
+  "/rest/api/3/plans/plan/{planId}/duplicate": [
+   "POST"
+  ],
+  "/rest/api/3/plans/plan/{planId}/team": [
+   "GET"
+  ],
+  "/rest/api/3/plans/plan/{planId}/team/atlassian": [
+   "POST"
+  ],
+  "/rest/api/3/plans/plan/{planId}/team/atlassian/{atlassianTeamId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/plans/plan/{planId}/team/planonly": [
+   "POST"
+  ],
+  "/rest/api/3/plans/plan/{planId}/team/planonly/{planOnlyTeamId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/plans/plan/{planId}/trash": [
+   "PUT"
+  ],
+  "/rest/api/3/priority": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/priority/default": [
+   "PUT"
+  ],
+  "/rest/api/3/priority/move": [
+   "PUT"
+  ],
+  "/rest/api/3/priority/search": [
+   "GET"
+  ],
+  "/rest/api/3/priority/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/priorityscheme": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/priorityscheme/mappings": [
+   "POST"
+  ],
+  "/rest/api/3/priorityscheme/priorities/available": [
+   "GET"
+  ],
+  "/rest/api/3/priorityscheme/{schemeId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/priorityscheme/{schemeId}/priorities": [
+   "GET"
+  ],
+  "/rest/api/3/priorityscheme/{schemeId}/projects": [
+   "GET"
+  ],
+  "/rest/api/3/project": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/project-template": [
+   "POST"
+  ],
+  "/rest/api/3/project-template/edit-template": [
+   "PUT"
+  ],
+  "/rest/api/3/project-template/live-template": [
+   "GET"
+  ],
+  "/rest/api/3/project-template/remove-template": [
+   "DELETE"
+  ],
+  "/rest/api/3/project-template/save-template": [
+   "POST"
+  ],
+  "/rest/api/3/project/recent": [
+   "GET"
+  ],
+  "/rest/api/3/project/search": [
+   "GET"
+  ],
+  "/rest/api/3/project/type": [
+   "GET"
+  ],
+  "/rest/api/3/project/type/accessible": [
+   "GET"
+  ],
+  "/rest/api/3/project/type/{projectTypeKey}": [
+   "GET"
+  ],
+  "/rest/api/3/project/type/{projectTypeKey}/accessible": [
+   "GET"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/archive": [
+   "POST"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/avatar": [
+   "PUT"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/avatar/{id}": [
+   "DELETE"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/avatar2": [
+   "POST"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/avatars": [
+   "GET"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/classification-config": [
+   "GET"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/classification-level/default": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/component": [
+   "GET"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/components": [
+   "GET"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/delete": [
+   "POST"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/features": [
+   "GET"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/features/{featureKey}": [
+   "PUT"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/properties": [
+   "GET"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/restore": [
+   "POST"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/role": [
+   "GET"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/role/{id}": [
+   "DELETE",
+   "GET",
+   "POST",
+   "PUT"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/roledetails": [
+   "GET"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/statuses": [
+   "GET"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/version": [
+   "GET"
+  ],
+  "/rest/api/3/project/{projectIdOrKey}/versions": [
+   "GET"
+  ],
+  "/rest/api/3/project/{projectId}/email": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/project/{projectId}/hierarchy": [
+   "GET"
+  ],
+  "/rest/api/3/project/{projectKeyOrId}/issuesecuritylevelscheme": [
+   "GET"
+  ],
+  "/rest/api/3/project/{projectKeyOrId}/notificationscheme": [
+   "GET"
+  ],
+  "/rest/api/3/project/{projectKeyOrId}/permissionscheme": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/project/{projectKeyOrId}/securitylevel": [
+   "GET"
+  ],
+  "/rest/api/3/projectCategory": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/projectCategory/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/projects/fields": [
+   "GET"
+  ],
+  "/rest/api/3/projectvalidate/key": [
+   "GET"
+  ],
+  "/rest/api/3/projectvalidate/validProjectKey": [
+   "GET"
+  ],
+  "/rest/api/3/projectvalidate/validProjectName": [
+   "GET"
+  ],
+  "/rest/api/3/redact": [
+   "POST"
+  ],
+  "/rest/api/3/redact/status/{jobId}": [
+   "GET"
+  ],
+  "/rest/api/3/resolution": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/resolution/default": [
+   "PUT"
+  ],
+  "/rest/api/3/resolution/move": [
+   "PUT"
+  ],
+  "/rest/api/3/resolution/search": [
+   "GET"
+  ],
+  "/rest/api/3/resolution/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/role": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/role/{id}": [
+   "DELETE",
+   "GET",
+   "POST",
+   "PUT"
+  ],
+  "/rest/api/3/role/{id}/actors": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/screens": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/screens/addToDefault/{fieldId}": [
+   "POST"
+  ],
+  "/rest/api/3/screens/tabs": [
+   "GET"
+  ],
+  "/rest/api/3/screens/{screenId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/screens/{screenId}/availableFields": [
+   "GET"
+  ],
+  "/rest/api/3/screens/{screenId}/tabs": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/screens/{screenId}/tabs/{tabId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/screens/{screenId}/tabs/{tabId}/fields": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/screens/{screenId}/tabs/{tabId}/fields/{id}": [
+   "DELETE"
+  ],
+  "/rest/api/3/screens/{screenId}/tabs/{tabId}/fields/{id}/move": [
+   "POST"
+  ],
+  "/rest/api/3/screens/{screenId}/tabs/{tabId}/move/{pos}": [
+   "POST"
+  ],
+  "/rest/api/3/screenscheme": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/screenscheme/{screenSchemeId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/search": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/search/approximate-count": [
+   "POST"
+  ],
+  "/rest/api/3/search/jql": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/securitylevel/{id}": [
+   "GET"
+  ],
+  "/rest/api/3/serverInfo": [
+   "GET"
+  ],
+  "/rest/api/3/settings/columns": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/status": [
+   "GET"
+  ],
+  "/rest/api/3/status/{idOrName}": [
+   "GET"
+  ],
+  "/rest/api/3/statuscategory": [
+   "GET"
+  ],
+  "/rest/api/3/statuscategory/{idOrKey}": [
+   "GET"
+  ],
+  "/rest/api/3/statuses": [
+   "DELETE",
+   "GET",
+   "POST",
+   "PUT"
+  ],
+  "/rest/api/3/statuses/byNames": [
+   "GET"
+  ],
+  "/rest/api/3/statuses/search": [
+   "GET"
+  ],
+  "/rest/api/3/statuses/{statusId}/project/{projectId}/issueTypeUsages": [
+   "GET"
+  ],
+  "/rest/api/3/statuses/{statusId}/projectUsages": [
+   "GET"
+  ],
+  "/rest/api/3/statuses/{statusId}/workflowUsages": [
+   "GET"
+  ],
+  "/rest/api/3/task/{taskId}": [
+   "GET"
+  ],
+  "/rest/api/3/task/{taskId}/cancel": [
+   "POST"
+  ],
+  "/rest/api/3/uiModifications": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/uiModifications/{uiModificationId}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/rest/api/3/universal_avatar/type/{type}/owner/{entityId}": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/universal_avatar/type/{type}/owner/{owningObjectId}/avatar/{id}": [
+   "DELETE"
+  ],
+  "/rest/api/3/universal_avatar/view/type/{type}": [
+   "GET"
+  ],
+  "/rest/api/3/universal_avatar/view/type/{type}/avatar/{id}": [
+   "GET"
+  ],
+  "/rest/api/3/universal_avatar/view/type/{type}/owner/{entityId}": [
+   "GET"
+  ],
+  "/rest/api/3/user": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/user/assignable/multiProjectSearch": [
+   "GET"
+  ],
+  "/rest/api/3/user/assignable/search": [
+   "GET"
+  ],
+  "/rest/api/3/user/bulk": [
+   "GET"
+  ],
+  "/rest/api/3/user/bulk/migration": [
+   "GET"
+  ],
+  "/rest/api/3/user/columns": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/user/email": [
+   "GET"
+  ],
+  "/rest/api/3/user/email/bulk": [
+   "GET"
+  ],
+  "/rest/api/3/user/groups": [
+   "GET"
+  ],
+  "/rest/api/3/user/permission/search": [
+   "GET"
+  ],
+  "/rest/api/3/user/picker": [
+   "GET"
+  ],
+  "/rest/api/3/user/properties": [
+   "GET"
+  ],
+  "/rest/api/3/user/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/user/search": [
+   "GET"
+  ],
+  "/rest/api/3/user/search/query": [
+   "GET"
+  ],
+  "/rest/api/3/user/search/query/key": [
+   "GET"
+  ],
+  "/rest/api/3/user/viewissue/search": [
+   "GET"
+  ],
+  "/rest/api/3/users": [
+   "GET"
+  ],
+  "/rest/api/3/users/search": [
+   "GET"
+  ],
+  "/rest/api/3/version": [
+   "POST"
+  ],
+  "/rest/api/3/version/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/version/{id}/mergeto/{moveIssuesTo}": [
+   "PUT"
+  ],
+  "/rest/api/3/version/{id}/move": [
+   "POST"
+  ],
+  "/rest/api/3/version/{id}/relatedIssueCounts": [
+   "GET"
+  ],
+  "/rest/api/3/version/{id}/relatedwork": [
+   "GET",
+   "POST",
+   "PUT"
+  ],
+  "/rest/api/3/version/{id}/removeAndSwap": [
+   "POST"
+  ],
+  "/rest/api/3/version/{id}/unresolvedIssueCount": [
+   "GET"
+  ],
+  "/rest/api/3/version/{versionId}/relatedwork/{relatedWorkId}": [
+   "DELETE"
+  ],
+  "/rest/api/3/webhook": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/webhook/failed": [
+   "GET"
+  ],
+  "/rest/api/3/webhook/refresh": [
+   "PUT"
+  ],
+  "/rest/api/3/workflow/history": [
+   "POST"
+  ],
+  "/rest/api/3/workflow/history/list": [
+   "POST"
+  ],
+  "/rest/api/3/workflow/rule/config": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/workflow/rule/config/delete": [
+   "PUT"
+  ],
+  "/rest/api/3/workflow/search": [
+   "GET"
+  ],
+  "/rest/api/3/workflow/{entityId}": [
+   "DELETE"
+  ],
+  "/rest/api/3/workflow/{workflowId}/project/{projectId}/issueTypeUsages": [
+   "GET"
+  ],
+  "/rest/api/3/workflow/{workflowId}/projectUsages": [
+   "GET"
+  ],
+  "/rest/api/3/workflow/{workflowId}/workflowSchemes": [
+   "GET"
+  ],
+  "/rest/api/3/workflows": [
+   "POST"
+  ],
+  "/rest/api/3/workflows/capabilities": [
+   "GET"
+  ],
+  "/rest/api/3/workflows/copy": [
+   "POST"
+  ],
+  "/rest/api/3/workflows/create": [
+   "POST"
+  ],
+  "/rest/api/3/workflows/create/validation": [
+   "POST"
+  ],
+  "/rest/api/3/workflows/defaultEditor": [
+   "GET"
+  ],
+  "/rest/api/3/workflows/preview": [
+   "POST"
+  ],
+  "/rest/api/3/workflows/search": [
+   "GET"
+  ],
+  "/rest/api/3/workflows/update": [
+   "POST"
+  ],
+  "/rest/api/3/workflows/update/validation": [
+   "POST"
+  ],
+  "/rest/api/3/workflowscheme": [
+   "GET",
+   "POST"
+  ],
+  "/rest/api/3/workflowscheme/project": [
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/workflowscheme/project/switch": [
+   "POST"
+  ],
+  "/rest/api/3/workflowscheme/read": [
+   "POST"
+  ],
+  "/rest/api/3/workflowscheme/update": [
+   "POST"
+  ],
+  "/rest/api/3/workflowscheme/update/mappings": [
+   "POST"
+  ],
+  "/rest/api/3/workflowscheme/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/workflowscheme/{id}/createdraft": [
+   "POST"
+  ],
+  "/rest/api/3/workflowscheme/{id}/default": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/workflowscheme/{id}/draft": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/workflowscheme/{id}/draft/default": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/workflowscheme/{id}/draft/issuetype/{issueType}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/workflowscheme/{id}/draft/publish": [
+   "POST"
+  ],
+  "/rest/api/3/workflowscheme/{id}/draft/workflow": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/workflowscheme/{id}/issuetype/{issueType}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/workflowscheme/{id}/workflow": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/api/3/workflowscheme/{workflowSchemeId}/projectUsages": [
+   "GET"
+  ],
+  "/rest/api/3/worklog/deleted": [
+   "GET"
+  ],
+  "/rest/api/3/worklog/list": [
+   "POST"
+  ],
+  "/rest/api/3/worklog/updated": [
+   "GET"
+  ],
+  "/rest/atlassian-connect/1/addons/{addonKey}/properties": [
+   "GET"
+  ],
+  "/rest/atlassian-connect/1/addons/{addonKey}/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/atlassian-connect/1/app/module/dynamic": [
+   "DELETE",
+   "GET",
+   "POST"
+  ],
+  "/rest/atlassian-connect/1/migration/field": [
+   "PUT"
+  ],
+  "/rest/atlassian-connect/1/migration/properties/{entityType}": [
+   "PUT"
+  ],
+  "/rest/atlassian-connect/1/migration/workflow/rule/search": [
+   "POST"
+  ],
+  "/rest/atlassian-connect/1/migration/{connectKey}/{jiraIssueFieldsKey}/task": [
+   "GET",
+   "POST"
+  ],
+  "/rest/atlassian-connect/1/service-registry": [
+   "GET"
+  ],
+  "/rest/forge/1/app/properties": [
+   "GET"
+  ],
+  "/rest/forge/1/app/properties/{propertyKey}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/rest/internal/api/latest/worklog/bulk": [
+   "POST"
+  ]
+ },
+ "provenance": {
+  "fetched": "2026-09-21",
+  "note": "Pruned by dev/fetch-spec.py. Tier 1 (paths+methods) is complete; tier 2 (detail) covers the prefixes the adapters call. Presence here is weak evidence and absence is none: see D9.",
+  "servers": [
+   "https://your-domain.atlassian.net"
+  ],
+  "source": "https://dac-static.atlassian.com/cloud/jira/platform/swagger-v3.v3.json",
+  "title": "The Jira Cloud platform REST API",
+  "version": "1001.0.0-SNAPSHOT-14f5de29141a25f8aaa17539cb4ba0e2f811e924"
+ }
+}

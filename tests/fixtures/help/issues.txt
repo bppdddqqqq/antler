@@ -1,0 +1,26 @@
+issues in a project, by sprint or assignee
+
+Usage:
+  antler issues [flags]
+
+Flags:
+      --project string    a Jira project key, a GitLab project path or a
+                          GitHub owner/repo (default: from config)
+      --sprint            only issues in the project's open sprint (Jira only)
+      --assignee string   only issues assigned to this login
+      --unassigned        only issues with no assignee
+      --sort string       ordering; updated is newest first (one of:
+                          updated, priority, key, summary, assignee,
+                          status) (default "updated")
+  -n, --limit int         at most N issues (default 50)
+      --all-orgs          read every organisation this project binds,
+                          primary first; rows carry their refs
+  -h, --help              help for issues
+
+Global Flags:
+      --for string      act on this project or organisation (see: antler
+                        context)
+      --json            normalised JSON instead of formatted text
+      --json-raw        the server's own JSON, unnormalised
+      --max-chars int   truncate long bodies; 0 = no limit. --json is
+                        always complete and ignores this (default 6000)

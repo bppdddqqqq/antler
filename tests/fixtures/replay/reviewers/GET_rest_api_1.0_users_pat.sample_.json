@@ -1,0 +1,29 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/1.0/users/pat.sample",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8",
+    "X-AUSERNAME": "gum.fixture"
+  },
+  "body": {
+    "name": "juniper.fixture",
+    "emailAddress": "maple.97@example.invalid",
+    "active": true,
+    "displayName": "Cedar Fixture",
+    "id": 348552,
+    "slug": "larch.fixture",
+    "type": "NORMAL",
+    "links": {
+      "self": [
+        {
+          "href": "https://jira.example.invalid/rest/api/2/cedar/572"
+        }
+      ]
+    }
+  }
+}

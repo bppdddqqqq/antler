@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Log every Bash prompt a person answered yes to, as one JSON line.
+
+The write guard decides which `antler` lines need nobody's say. Everything else
+reaches the harness's own Bash prompt, and which of those prompts people keep
+approving is the evidence for routing more of them away from a prompt later --
+a read the guard could prove, an allow rule, a skill telling the agent which
+spelling to use. This hook only collects that evidence. It approves nothing,
+denies nothing and prints nothing, so the prompt and the tool call are exactly
+what they would have been without it.
+
+"Approved" needs two events, because no single one says it. PermissionRequest
+fires when the prompt is about to be shown; PostToolUse (or PostToolUseFailure,
+for a command that ran and exited non-zero) fires when the command ran. A run
+that follows an ask is an approval. A run with no ask before it was approved by
+something else -- the guard, a settings rule, the mode -- and is not logged.
+PermissionDenied clears the ask, so a refused command that a person later runs
+some other way is not counted as a yes.
+
+PermissionRequest carries no tool_use_id, so an ask is paired with its run by
+session, agent and the exact command, oldest first. Asks older than a day are
+forgotten: an ask whose answer never arrived (an interrupted turn) must not
+turn a much later unprompted run into a false yes.
+
+It is OFF unless the person switches it on, with `antler config set
+approvalLog true` -- a boolean in their own config.json, read here directly
+from the one file antler's Path() names, with no profile or project layer.
+Switched off it exits at once, reading nothing from stdin and writing nothing,
+pending asks included: every approved Bash command, in every project, forever,
+is more than a hook installed for one tool should collect by default.
+
+The log stays on this machine, in $XDG_STATE_HOME/antler (default
+~/.local/state/antler), mode 0600, and is never sent anywhere. Past
+ROTATE_BYTES it is renamed to approvals.jsonl.1 (replacing the one before)
+before the next line goes in, so it holds at most about twice that. A command
+line can carry a secret even though antler's own never do, so values that look
+like credentials are masked before anything is written, the pending ask
+included. Masking is a list of shapes, not a proof: a secret in a shape the
+list does not know is written as typed, which is one more reason the log is
+off by default.
+
+Bookkeeping never fails a tool call: any error here is swallowed and the hook
+exits 0.
+"""
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+
+LOG_NAME = "approvals.jsonl"
+PENDING_DIR = "approvals-pending"
+STALE_SECONDS = 86400
+
+# Past this the log is rotated (see append_approval). A module constant so a
+# test can rotate a few hundred bytes rather than write ten mebibytes.
+ROTATE_BYTES = 10 * 1024 * 1024
+
+# The key in the person's config.json that switches the log on. Only the JSON
+# literal true does: `antler config set` refuses any other value for it, and a
+# hand-written "yes" reads as off rather than as a guess.
+SWITCH_KEY = "approvalLog"
+
+# Values that look like credentials, masked with "***". Each pattern keeps the
+# name and replaces only the value, so the log still says what kind of command
+# was approved.
+_MASKS = [
+    # Authorization: Bearer xyz / Basic xyz, quoted or not.
+    (re.compile(r"(?i)(authorization\s*:\s*(?:bearer|basic|token)?\s*)[^\s'\"]+"), r"\1***"),
+    (re.compile(r"(?i)(\bbearer\s+)[^\s'\"]+"), r"\1***"),
+    # user:password@ in a URL.
+    (re.compile(r"(://[^/\s:@'\"]+:)[^@\s'\"]+@"), r"\1***@"),
+    # --password x, --token=x, -p (not masked: too ambiguous), and NAME=value
+    # for names that say what they hold.
+    (re.compile(r"(?i)(--?[\w-]*(?:password|passwd|token|secret|api[-_]?key|auth)[\w-]*(?:=|\s+))"
+                r"(['\"]?)[^\s'\"]+\2"), r"\1***"),
+    (re.compile(r"(?i)(\b[\w-]*(?:password|passwd|token|secret|api[-_]?key)[\w-]*=)(['\"]?)[^\s'\"]+\2"),
+     r"\1***"),
+    # The shapes below were measured missing. Each is keyed to its program or
+    # its header name, because the bare flag (-u, -p) means something else in
+    # most programs: `git push -u origin`, `mkdir -p`, `ssh -p 2222`.
+    #
+    # curl -u user:pass, --user user:pass, --user=user:pass, -uuser:pass.
+    (re.compile(r"(?<![\w-])(-u\s*|--user(?:\s+|=))(['\"]?)([^\s:'\"]*):(?!\*\*\*)[^\s'\"]+"),
+     r"\1\2\3:***"),
+    # A header whose name says what it holds: X-API-Key, PRIVATE-TOKEN,
+    # X-Auth-Token. Authorization has its own rule above, scheme kept.
+    (re.compile(r"(?i)(\b(?!authorization\b)[\w-]*(?:api[-_]?key|token|secret|passw(?:or)?d|auth)[\w-]*"
+                r"\s*:\s*)(?!\*\*\*)[^\s'\"]+"), r"\1***"),
+    # mysql -pSECRET: the password attached to -p (a separate word after -p
+    # is the database, and mysql prompts). -P is the port, so -p is matched
+    # case-sensitively and only the program name is not.
+    (re.compile(r"(\b(?i:mysql\w*|mariadb[\w-]*)\b[^|;&\n]*?\s-p)(?!\*\*\*)(['\"]?)[^\s'\"]+\2"),
+     r"\1***"),
+    # docker login -p X (--password X is the generic flag rule's).
+    (re.compile(r"(\b(?:docker|podman)\s+login\b[^|;&\n]*?\s-p(?:\s+|=)?)(?!\*\*\*)(['\"]?)[^\s'\"]+\2"),
+     r"\1***"),
+    # sshpass -p X, attached or not.
+    (re.compile(r"(\bsshpass\b[^|;&\n]*?\s-p\s*)(?!\*\*\*)(['\"]?)[^\s'\"]+\2"), r"\1***"),
+    # aws configure set aws_secret_access_key X (any key naming a secret).
+    (re.compile(r"(\baws\s+configure\s+set\b[^|;&\n]*?\s[\w.-]*(?:secret|token|password)[\w.-]*\s+)"
+                r"(?!\*\*\*)(['\"]?)[^\s'\"]+\2"), r"\1***"),
+    # npm config set //registry/:_authToken X, or :_auth=X.
+    (re.compile(r"(\b(?:npm|pnpm|yarn)\s+config\s+set\s+\S*_(?:authToken|auth|password)(?:\s+|=))"
+                r"(?!\*\*\*)(['\"]?)[^\s'\"]+\2"), r"\1***"),
+]
+
+
+def mask(command):
+    for pattern, repl in _MASKS:
+        command = pattern.sub(repl, command)
+    return command
+
+
+def config_path(environ=None):
+    """The config file antler reads and `antler config set` writes: pkg/config's
+    Path(), spelled again here because a hook cannot ask the binary without
+    running it on every Bash call. $ANTLER_CONFIG when it is set and not
+    empty; then antler/config.json under $XDG_CONFIG_HOME or ~/.config."""
+    environ = os.environ if environ is None else environ
+    explicit = environ.get("ANTLER_CONFIG", "")
+    if explicit:
+        return explicit
+    base = environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
+    return os.path.join(base, "antler", "config.json")
+
+
+def enabled():
+    """Whether the person switched the log on. Anything unreadable is off."""
+    try:
+        with open(config_path()) as f:
+            doc = json.load(f)
+    except (OSError, ValueError):
+        return False
+    return isinstance(doc, dict) and doc.get(SWITCH_KEY) is True
+
+
+def state_dir():
+    base = os.environ.get("XDG_STATE_HOME") or os.path.join(os.path.expanduser("~"), ".local", "state")
+    return os.path.join(base, "antler")
+
+
+def _private_dir(path):
+    os.makedirs(path, mode=0o700, exist_ok=True)
+
+
+def _pair_key(ev, command):
+    who = "\0".join([ev.get("session_id") or "", ev.get("agent_id") or "", command])
+    return hashlib.sha256(who.encode("utf-8", "replace")).hexdigest()[:32]
+
+
+def _pending_for(pending, key):
+    """The asks for one key, oldest first, after forgetting stale ones."""
+    now = time.time()
+    found = []
+    for name in os.listdir(pending):
+        path = os.path.join(pending, name)
+        try:
+            if now - os.path.getmtime(path) > STALE_SECONDS:
+                os.remove(path)
+                continue
+        except OSError:
+            continue
+        if name.startswith(key + "."):
+            found.append(path)
+    return sorted(found)
+
+
+def record_ask(ev, command):
+    pending = os.path.join(state_dir(), PENDING_DIR)
+    _private_dir(pending)
+    path = os.path.join(pending, "%s.%d" % (_pair_key(ev, command), time.time_ns()))
+    body = {"asked_at": _now(), "permission_mode": ev.get("permission_mode")}
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w") as f:
+        json.dump(body, f)
+
+
+def take_ask(ev, command):
+    """Remove and return the oldest ask matching this run, or None."""
+    pending = os.path.join(state_dir(), PENDING_DIR)
+    if not os.path.isdir(pending):
+        return None
+    for path in _pending_for(pending, _pair_key(ev, command)):
+        try:
+            with open(path) as f:
+                body = json.load(f)
+        except (OSError, ValueError):
+            body = {}
+        try:
+            os.remove(path)
+        except OSError:
+            continue
+        return body
+    return None
+
+
+def append_approval(ev, command, ask, outcome):
+    root = state_dir()
+    _private_dir(root)
+    entry = {
+        "approved_at": _now(),
+        "asked_at": ask.get("asked_at"),
+        "session_id": ev.get("session_id"),
+        "agent_id": ev.get("agent_id"),
+        "cwd": ev.get("cwd"),
+        "permission_mode": ask.get("permission_mode") or ev.get("permission_mode"),
+        "tool": "Bash",
+        "command": command,
+        "outcome": outcome,
+    }
+    path = os.path.join(root, LOG_NAME)
+    _rotate(path)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+    with os.fdopen(fd, "a") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
+def _rotate(path):
+    """Keep one previous log, replaced whole, once this one is past
+    ROTATE_BYTES. A rename keeps the 0600 mode, and a second hook racing this
+    one finds the name gone and appends to a fresh file."""
+    try:
+        if os.path.getsize(path) > ROTATE_BYTES:
+            os.replace(path, path + ".1")
+    except OSError:
+        pass
+
+
+def _now():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def handle(ev):
+    if not isinstance(ev, dict) or ev.get("tool_name") != "Bash":
+        return
+    tool_input = ev.get("tool_input")
+    raw = tool_input.get("command") if isinstance(tool_input, dict) else None
+    if not isinstance(raw, str) or not raw.strip():
+        return
+    # Masked before the pairing key is taken too, so the two halves agree and
+    # no raw secret is hashed into a file name either.
+    command = mask(raw)
+    name = ev.get("hook_event_name")
+    if name == "PermissionRequest":
+        record_ask(ev, command)
+    elif name in ("PostToolUse", "PostToolUseFailure"):
+        ask = take_ask(ev, command)
+        if ask is not None:
+            append_approval(ev, command, ask, "ran" if name == "PostToolUse" else "failed")
+    elif name == "PermissionDenied":
+        take_ask(ev, command)
+
+
+def main():
+    try:
+        if enabled():
+            handle(json.load(sys.stdin))
+    except Exception:  # noqa: BLE001 -- bookkeeping never fails a tool call
+        pass
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

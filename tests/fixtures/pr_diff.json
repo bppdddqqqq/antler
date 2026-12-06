@@ -1,0 +1,34 @@
+{
+  "diffs": [
+    {
+      "source": {"toString": "src/auth/login.ts"},
+      "destination": {"toString": "src/auth/login.ts"},
+      "hunks": [
+        {
+          "sourceLine": 39, "sourceSpan": 4,
+          "destinationLine": 39, "destinationSpan": 5,
+          "segments": [
+            {"type": "CONTEXT", "lines": [
+              {"source": 39, "destination": 39, "line": "function go() {"}
+            ]},
+            {"type": "REMOVED", "lines": [
+              {"source": 40, "destination": 39, "line": "  redirect('/')"}
+            ]},
+            {"type": "ADDED", "lines": [
+              {"source": 40, "destination": 40, "line": "  redirect(next ?? '/')"},
+              {"source": 40, "destination": 41, "line": "  log('redirected')"}
+            ]},
+            {"type": "CONTEXT", "lines": [
+              {"source": 41, "destination": 42, "line": "}"}
+            ]}
+          ]
+        }
+      ]
+    },
+    {
+      "source": {"toString": "README.md"},
+      "destination": {"toString": "README.md"},
+      "hunks": []
+    }
+  ]
+}

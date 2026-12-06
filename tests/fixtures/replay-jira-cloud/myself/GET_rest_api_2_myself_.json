@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/2/myself",
+    "params": {},
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "self": "https://walk-site.invalid/rest/api/2/user?accountId=5f0000000000000000000001",
+    "accountId": "5f0000000000000000000001",
+    "accountType": "atlassian",
+    "displayName": "Walk User",
+    "active": true,
+    "timeZone": "Etc/UTC"
+  }
+}

@@ -1,0 +1,24 @@
+┏━ PROJ/repo-one  (all-open) 2 ━━━━━━━━┓╭─ #823 ───────────────────────────────╮
+┃▌ #823   open     review Fix the thing┃│#823  Fix the thing                   │
+┃  #812   draft    draft  Tidy the oth…┃│                                      │
+┃                                      ┃│Branch   feature/x → master           │
+┃                                      ┃│Author   Pat Sample                   │
+┃                                      ┃│State    open                         │
+┃                                      ┃│Reviews  0/1 approved                 │
+┃                                      ┃│                                      │
+┃                                      ┃│Reviewers (1)                         │
+┃                                      ┃│  unapproved  Pat Sample              │
+┃                                      ┃│                                      │
+┃                                      ┃│Description                           │
+┃                                      ┃│(none)                                │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+-- comment on #823 -------------------------------------------------------------
+  HTTP 409 from code.invalid: the pull request was updated since it was read    
+  e: reopen in editor  ·  y: copy it  ·  any other key closes and keeps a draft 
+  2 rows, just now   e reopen in editor · ! error · any other key close         

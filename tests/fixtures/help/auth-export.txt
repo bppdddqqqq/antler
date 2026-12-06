@@ -1,0 +1,12 @@
+write a passphrase-wrapped copy of the vault to a file
+
+Usage:
+  antler auth export [flags]
+
+Flags:
+  -o, --output string   the file to write (required)
+  -h, --help            help for export
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

@@ -1,0 +1,44 @@
+.DS_Store
+
+# Python bytecode, in case a tool is ever run from inside the checkout
+__pycache__/
+*.py[cod]
+
+# Never let a real config or a token file land here by accident -- configs
+# belong in ~/.config/<tool>/, tokens only in the Keychain.
+config/*/config.json
+*.pat
+.env
+
+# Scratch belonging to the agent tooling, not to the toolchain: isolated
+# worktrees, and the per-plan ledgers and review packages that go with them.
+.claude/worktrees/
+.superpowers/
+# Claude Code's per-person settings for this checkout: permissions and
+# environment granted on one machine, never meant to be shared.
+.claude/settings.local.json
+
+# The Go binary IS `antler` since the cutover. Built by dev/build-go.sh, never
+# committed: it is a per-platform artifact, and the version it carries is
+# internal/version.Number, compiled in.
+bin/antler
+
+# Release archives: where both workflows have dev/dist.sh write them, and
+# where a local run of it would. Per-platform artifacts, like bin/antler.
+/dist/
+
+# Dependencies are fetched by the go tool, not committed.
+vendor/
+
+# Raw HTTP recordings: real ticket text, logins and hostnames. Never committed.
+tests/fixtures/recordings/
+
+# `antler context --init`'s own marker excludes locally per clone (git's own
+# exclude file, never this file -- see pkg/config/marker.go), but this
+# toolchain's own checkout is the one place --init gets run while hacking on
+# it, so it is listed here too as a second line of defence.
+.antler.json
+
+# Claude Code lays its API declarations beside a hooks module it loads from a
+# folder (--plugin-dir), regenerated on every load; mod/ is the module.
+.claude-plugin/types/

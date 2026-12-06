@@ -1,0 +1,648 @@
+{
+ "detail": {},
+ "paths": {
+  "/addon": [
+   "DELETE",
+   "PUT"
+  ],
+  "/addon/{addon_key}/client-key": [
+   "GET"
+  ],
+  "/hook_events": [
+   "GET"
+  ],
+  "/hook_events/{subject_type}": [
+   "GET"
+  ],
+  "/repositories/{workspace}": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}": [
+   "DELETE",
+   "GET",
+   "POST",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/branch-restrictions": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/branch-restrictions/{id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/branching-model": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/branching-model/settings": [
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/commit/{commit}": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/commit/{commit}/approve": [
+   "DELETE",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/commit/{commit}/comments": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/commit/{commit}/comments/{comment_id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/commit/{commit}/properties/{app_key}/{property_name}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/commit/{commit}/pullrequests": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/commit/{commit}/reports": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/commit/{commit}/reports/{reportId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/commit/{commit}/reports/{reportId}/annotations": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/commit/{commit}/reports/{reportId}/annotations/{annotationId}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/commit/{commit}/statuses": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/commit/{commit}/statuses/build": [
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/commit/{commit}/statuses/build/{key}": [
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/commits": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/commits/{revision}": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/default-reviewers": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/default-reviewers/{target_username}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/deploy-keys": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/deploy-keys/{key_id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/deployments": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/deployments/{deployment_uuid}": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/deployments_config/environments/{environment_uuid}/variables": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/deployments_config/environments/{environment_uuid}/variables/{variable_uuid}": [
+   "DELETE",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/diff/{spec}": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/diffstat/{spec}": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/downloads": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/downloads/{filename}": [
+   "DELETE",
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/effective-branching-model": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/effective-default-reviewers": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/environments": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/environments/{environment_uuid}": [
+   "DELETE",
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/environments/{environment_uuid}/changes": [
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/file-conflicts/{spec}": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/filehistory/{commit}/{path}": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/forks": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/hooks": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/hooks/{uid}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/merge-base/{revspec}": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/override-settings": [
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/patch/{spec}": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/permissions-config/groups": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/permissions-config/groups/{group_slug}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/permissions-config/users": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/permissions-config/users/{selected_user_id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines-config/caches": [
+   "DELETE",
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines-config/caches/{cache_uuid}": [
+   "DELETE"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines-config/caches/{cache_uuid}/content-uri": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines-config/runners": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines-config/runners/{runner_uuid}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines/{pipeline_uuid}": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines/{pipeline_uuid}/steps": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines/{pipeline_uuid}/steps/{step_uuid}": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines/{pipeline_uuid}/steps/{step_uuid}/log": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines/{pipeline_uuid}/steps/{step_uuid}/logs/{log_uuid}": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines/{pipeline_uuid}/steps/{step_uuid}/test_reports": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines/{pipeline_uuid}/steps/{step_uuid}/test_reports/test_cases": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines/{pipeline_uuid}/steps/{step_uuid}/test_reports/test_cases/{test_case_uuid}/test_case_reasons": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines/{pipeline_uuid}/stopPipeline": [
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines_config": [
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines_config/build_number": [
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines_config/schedules": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines_config/schedules/{schedule_uuid}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines_config/schedules/{schedule_uuid}/executions": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines_config/ssh/key_pair": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines_config/ssh/known_hosts": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines_config/ssh/known_hosts/{known_host_uuid}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines_config/variables": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pipelines_config/variables/{variable_uuid}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/properties/{app_key}/{property_name}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/activity": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}": [
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/activity": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/approve": [
+   "DELETE",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/comments": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/comments/{comment_id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/comments/{comment_id}/resolve": [
+   "DELETE",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/commits": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/conflicts": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/decline": [
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/diff": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/diffstat": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/merge": [
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/merge/task-status/{task_id}": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/patch": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/request-changes": [
+   "DELETE",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/statuses": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/tasks": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pull_request_id}/tasks/{task_id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/pullrequests/{pullrequest_id}/properties/{app_key}/{property_name}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/repositories/{workspace}/{repo_slug}/refs": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/refs/branches": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/refs/branches/{name}": [
+   "DELETE",
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/refs/tags": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/refs/tags/{name}": [
+   "DELETE",
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/src": [
+   "GET",
+   "POST"
+  ],
+  "/repositories/{workspace}/{repo_slug}/src/{commit}/{path}": [
+   "GET"
+  ],
+  "/repositories/{workspace}/{repo_slug}/watchers": [
+   "GET"
+  ],
+  "/snippets": [
+   "POST"
+  ],
+  "/snippets/{workspace}": [
+   "GET",
+   "POST"
+  ],
+  "/snippets/{workspace}/{encoded_id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/snippets/{workspace}/{encoded_id}/comments": [
+   "GET",
+   "POST"
+  ],
+  "/snippets/{workspace}/{encoded_id}/comments/{comment_id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/snippets/{workspace}/{encoded_id}/commits": [
+   "GET"
+  ],
+  "/snippets/{workspace}/{encoded_id}/commits/{revision}": [
+   "GET"
+  ],
+  "/snippets/{workspace}/{encoded_id}/files/{path}": [
+   "GET"
+  ],
+  "/snippets/{workspace}/{encoded_id}/watch": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/snippets/{workspace}/{encoded_id}/watchers": [
+   "GET"
+  ],
+  "/snippets/{workspace}/{encoded_id}/{node_id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/snippets/{workspace}/{encoded_id}/{node_id}/files/{path}": [
+   "GET"
+  ],
+  "/snippets/{workspace}/{encoded_id}/{revision}/diff": [
+   "GET"
+  ],
+  "/snippets/{workspace}/{encoded_id}/{revision}/patch": [
+   "GET"
+  ],
+  "/teams/{username}/pipelines_config/variables": [
+   "GET",
+   "POST"
+  ],
+  "/teams/{username}/pipelines_config/variables/{variable_uuid}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/teams/{username}/search/code": [
+   "GET"
+  ],
+  "/user": [
+   "GET"
+  ],
+  "/user/emails": [
+   "GET"
+  ],
+  "/user/emails/{email}": [
+   "GET"
+  ],
+  "/user/workspaces": [
+   "GET"
+  ],
+  "/user/workspaces/{workspace}/permission": [
+   "GET"
+  ],
+  "/user/workspaces/{workspace}/permissions/repositories": [
+   "GET"
+  ],
+  "/users/{selected_user}": [
+   "GET"
+  ],
+  "/users/{selected_user}/gpg-keys": [
+   "GET",
+   "POST"
+  ],
+  "/users/{selected_user}/gpg-keys/{fingerprint}": [
+   "DELETE",
+   "GET"
+  ],
+  "/users/{selected_user}/pipelines_config/variables": [
+   "GET",
+   "POST"
+  ],
+  "/users/{selected_user}/pipelines_config/variables/{variable_uuid}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/users/{selected_user}/properties/{app_key}/{property_name}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/users/{selected_user}/search/code": [
+   "GET"
+  ],
+  "/users/{selected_user}/ssh-keys": [
+   "GET",
+   "POST"
+  ],
+  "/users/{selected_user}/ssh-keys/{key_id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/workspaces/{workspace}": [
+   "GET"
+  ],
+  "/workspaces/{workspace}/hooks": [
+   "GET",
+   "POST"
+  ],
+  "/workspaces/{workspace}/hooks/{uid}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/workspaces/{workspace}/members": [
+   "GET"
+  ],
+  "/workspaces/{workspace}/members/{member}": [
+   "GET"
+  ],
+  "/workspaces/{workspace}/permissions": [
+   "GET"
+  ],
+  "/workspaces/{workspace}/permissions/repositories": [
+   "GET"
+  ],
+  "/workspaces/{workspace}/permissions/repositories/{repo_slug}": [
+   "GET"
+  ],
+  "/workspaces/{workspace}/pipelines-config/identity/oidc/.well-known/openid-configuration": [
+   "GET"
+  ],
+  "/workspaces/{workspace}/pipelines-config/identity/oidc/keys.json": [
+   "GET"
+  ],
+  "/workspaces/{workspace}/pipelines-config/runners": [
+   "GET",
+   "POST"
+  ],
+  "/workspaces/{workspace}/pipelines-config/runners/{runner_uuid}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/workspaces/{workspace}/pipelines-config/variables": [
+   "GET",
+   "POST"
+  ],
+  "/workspaces/{workspace}/pipelines-config/variables/{variable_uuid}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/workspaces/{workspace}/projects": [
+   "GET",
+   "POST"
+  ],
+  "/workspaces/{workspace}/projects/{project_key}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/workspaces/{workspace}/projects/{project_key}/branching-model": [
+   "GET"
+  ],
+  "/workspaces/{workspace}/projects/{project_key}/branching-model/settings": [
+   "GET",
+   "PUT"
+  ],
+  "/workspaces/{workspace}/projects/{project_key}/default-reviewers": [
+   "GET"
+  ],
+  "/workspaces/{workspace}/projects/{project_key}/default-reviewers/{selected_user}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/workspaces/{workspace}/projects/{project_key}/deploy-keys": [
+   "GET",
+   "POST"
+  ],
+  "/workspaces/{workspace}/projects/{project_key}/deploy-keys/{key_id}": [
+   "DELETE",
+   "GET"
+  ],
+  "/workspaces/{workspace}/projects/{project_key}/permissions-config/groups": [
+   "GET"
+  ],
+  "/workspaces/{workspace}/projects/{project_key}/permissions-config/groups/{group_slug}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/workspaces/{workspace}/projects/{project_key}/permissions-config/users": [
+   "GET"
+  ],
+  "/workspaces/{workspace}/projects/{project_key}/permissions-config/users/{selected_user_id}": [
+   "DELETE",
+   "GET",
+   "PUT"
+  ],
+  "/workspaces/{workspace}/pullrequests/{selected_user}": [
+   "GET"
+  ],
+  "/workspaces/{workspace}/search/code": [
+   "GET"
+  ],
+  "/workspaces/{workspace}/settings/gpg/public-key": [
+   "GET"
+  ]
+ },
+ "provenance": {
+  "fetched": "2026-09-21",
+  "note": "Pruned by dev/fetch-spec.py. Tier 1 (paths+methods) is complete; tier 2 (detail) covers the prefixes the adapters call. Presence here is weak evidence and absence is none: see D9.",
+  "servers": [
+   "https://api.bitbucket.org/2.0"
+  ],
+  "source": "https://dac-static.atlassian.com/cloud/bitbucket/swagger.v3.json",
+  "title": "Bitbucket API",
+  "version": "2.0"
+ }
+}

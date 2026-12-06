@@ -1,0 +1,11 @@
+serve antler's read commands as MCP tools over stdio
+
+Usage:
+  antler mcp [flags]
+
+Flags:
+  -h, --help   help for mcp
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

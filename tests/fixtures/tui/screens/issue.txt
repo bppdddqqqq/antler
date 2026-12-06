@@ -1,0 +1,24 @@
+┏━ PROJ-100 2 ━━━━━━━━━━━━━━━━━━━━━━━━━┓╭─ PROJ-100 ───────────────────────────╮
+┃▌   Description                       ┃│PROJ-100  The first ticket            │
+┃    Comments                          ┃│                                      │
+┃                                      ┃│Type      Bug                         │
+┃                                      ┃│Status    In Progress                 │
+┃                                      ┃│Priority  High                        │
+┃                                      ┃│Assignee  Ann                         │
+┃                                      ┃│Reporter  Bo                          │
+┃                                      ┃│Updated   2026-09-14                  │
+┃                                      ┃│                                      │
+┃                                      ┃│Description                           │
+┃                                      ┃│What happened                         │
+┃                                      ┃│  - it broke                          │
+┃                                      ┃│  - twice                             │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+  … › PROJ-100   2 rows, just now   Enter open  Esc back  a assign me  ? help   

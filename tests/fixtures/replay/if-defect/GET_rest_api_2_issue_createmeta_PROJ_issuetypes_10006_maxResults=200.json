@@ -1,0 +1,685 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/2/issue/createmeta/PROJ/issuetypes/10006",
+    "params": {
+      "maxResults": "200"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "x-ausername": "nutmeg.fixture",
+    "content-type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "maxResults": 200,
+    "startAt": 0,
+    "total": 29,
+    "isLast": true,
+    "values": [
+      {
+        "required": true,
+        "schema": {
+          "type": "issuetype",
+          "system": "synthetic ilex 503"
+        },
+        "name": "nutmeg.fixture",
+        "fieldId": "synthetic cedar 917",
+        "hasDefaultValue": false,
+        "operations": [],
+        "allowedValues": [
+          {
+            "self": "https://jira.example.invalid/rest/api/2/ilex/388",
+            "id": "synthetic alder 860",
+            "description": "Synthetic oak body line one.\r\nSecond line, 128 chars in the original.\r\nThird line.",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/gum/96",
+            "name": "fir.fixture",
+            "subtask": false,
+            "avatarId": 10303
+          }
+        ]
+      },
+      {
+        "required": true,
+        "schema": {
+          "type": "string",
+          "system": "synthetic oak 784"
+        },
+        "name": "larch.fixture",
+        "fieldId": "synthetic hazel 472",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic gum 861"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "priority",
+          "system": "synthetic kauri 825"
+        },
+        "name": "fir.fixture",
+        "fieldId": "synthetic maple 577",
+        "hasDefaultValue": true,
+        "operations": [
+          "synthetic elm 479"
+        ],
+        "allowedValues": [
+          {
+            "self": "https://jira.example.invalid/rest/api/2/elm/769",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/cedar/627",
+            "name": "dogwood.fixture",
+            "id": "synthetic alder 505"
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/kauri/600",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/oak/429",
+            "name": "maple.fixture",
+            "id": "synthetic juniper 39"
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/larch/866",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/nutmeg/423",
+            "name": "hazel.fixture",
+            "id": "synthetic fir 625"
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/elm/999",
+            "iconUrl": "https://jira.example.invalid/rest/api/2/alder/655",
+            "name": "juniper.fixture",
+            "id": "synthetic larch 551"
+          }
+        ],
+        "defaultValue": {
+          "self": "https://jira.example.invalid/rest/api/2/alder/595",
+          "iconUrl": "https://jira.example.invalid/rest/api/2/birch/106",
+          "name": "fir.fixture",
+          "id": "synthetic birch 446"
+        }
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "option",
+          "custom": "synthetic birch 936",
+          "customId": 15800
+        },
+        "name": "maple.fixture",
+        "fieldId": "synthetic cedar 42",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic maple 492"
+        ],
+        "allowedValues": [
+          {
+            "self": "https://jira.example.invalid/rest/api/2/juniper/189",
+            "value": "synthetic maple 12",
+            "id": "synthetic birch 141",
+            "disabled": false
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/dogwood/603",
+            "value": "synthetic maple 187",
+            "id": "synthetic oak 864",
+            "disabled": false
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/hazel/972",
+            "value": "synthetic maple 217",
+            "id": "synthetic cedar 417",
+            "disabled": false
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/oak/644",
+            "value": "synthetic fir 610",
+            "id": "synthetic cedar 577",
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": "synthetic dogwood 738",
+          "custom": "Synthetic dogwood body line one.\r\nSecond line, 65 chars in the original.\r\nThird line.",
+          "customId": 10018
+        },
+        "name": "elm.fixture",
+        "fieldId": "synthetic elm 669",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic cedar 212",
+          "synthetic nutmeg 523",
+          "synthetic birch 31"
+        ],
+        "allowedValues": [
+          {
+            "self": "https://jira.example.invalid/rest/api/2/larch/321",
+            "value": "synthetic hazel 627",
+            "id": "synthetic dogwood 728",
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "string",
+          "custom": "Synthetic gum body line one.\r\nSecond line, 61 chars in the original.\r\nThird line.",
+          "customId": 11014
+        },
+        "name": "nutmeg.fixture",
+        "fieldId": "synthetic fir 770",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic juniper 274"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "string",
+          "custom": "Synthetic oak body line one.\r\nSecond line, 61 chars in the original.\r\nThird line.",
+          "customId": 17701
+        },
+        "name": "larch.fixture",
+        "fieldId": "synthetic fir 580",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic nutmeg 73"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": "synthetic dogwood 708",
+          "custom": "Synthetic maple body line one.\r\nSecond line, 65 chars in the original.\r\nThird line.",
+          "customId": 11005
+        },
+        "name": "larch.fixture",
+        "fieldId": "synthetic elm 104",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic elm 644",
+          "synthetic kauri 185",
+          "synthetic kauri 530"
+        ],
+        "allowedValues": [
+          {
+            "self": "https://jira.example.invalid/rest/api/2/fir/105",
+            "value": "synthetic dogwood 583",
+            "id": "synthetic larch 551",
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "required": true,
+        "schema": {
+          "type": "string",
+          "custom": "Synthetic gum body line one.\r\nSecond line, 61 chars in the original.\r\nThird line.",
+          "customId": 10804
+        },
+        "name": "fir.fixture",
+        "fieldId": "synthetic nutmeg 603",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic elm 354"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": "synthetic dogwood 963",
+          "system": "synthetic maple 597"
+        },
+        "name": "elm.fixture",
+        "fieldId": "synthetic dogwood 848",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic juniper 359",
+          "synthetic cedar 327",
+          "synthetic ilex 133"
+        ],
+        "allowedValues": [
+          {
+            "self": "https://jira.example.invalid/rest/api/2/juniper/144",
+            "id": "synthetic kauri 380",
+            "name": "dogwood.fixture"
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/maple/7",
+            "id": "synthetic alder 245",
+            "name": "nutmeg.fixture"
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/larch/416",
+            "id": "synthetic kauri 430",
+            "name": "alder.fixture"
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/larch/956",
+            "id": "synthetic maple 352",
+            "name": "alder.fixture"
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/birch/281",
+            "id": "synthetic fir 585",
+            "name": "alder.fixture"
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/dogwood/773",
+            "id": "synthetic maple 962",
+            "name": "nutmeg.fixture"
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/juniper/554",
+            "id": "synthetic dogwood 463",
+            "name": "ilex.fixture"
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/larch/741",
+            "id": "synthetic kauri 160",
+            "name": "hazel.fixture"
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/alder/455",
+            "id": "synthetic hazel 87",
+            "name": "elm.fixture"
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/hazel/732",
+            "id": "synthetic oak 834",
+            "name": "juniper.fixture"
+          }
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": "synthetic hazel 707",
+          "system": "synthetic elm 594"
+        },
+        "name": "ilex.fixture",
+        "fieldId": "synthetic kauri 555",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic alder 990",
+          "synthetic alder 520",
+          "synthetic hazel 457"
+        ],
+        "allowedValues": [
+          {
+            "self": "https://jira.example.invalid/rest/api/2/fir/785",
+            "id": "synthetic elm 569",
+            "name": "oak.fixture",
+            "archived": false,
+            "released": false,
+            "projectId": 42112
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/cedar/952",
+            "id": "synthetic oak 464",
+            "description": "synthetic dogwood 768",
+            "name": "kauri.fixture",
+            "archived": false,
+            "released": false,
+            "projectId": 42112
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/nutmeg/873",
+            "id": "synthetic cedar 67",
+            "name": "ilex.fixture",
+            "archived": false,
+            "released": false,
+            "projectId": 42112
+          }
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "string",
+          "custom": "Synthetic fir body line one.\r\nSecond line, 61 chars in the original.\r\nThird line.",
+          "customId": 21907
+        },
+        "name": "elm.fixture",
+        "fieldId": "synthetic elm 794",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic juniper 939"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "any",
+          "custom": "synthetic fir 925",
+          "customId": 10100
+        },
+        "name": "dogwood.fixture",
+        "fieldId": "synthetic dogwood 888",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic larch 336"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": "synthetic elm 29",
+          "system": "synthetic alder 125"
+        },
+        "name": "birch.fixture",
+        "fieldId": "synthetic juniper 929",
+        "autoCompleteUrl": "https://jira.example.invalid/rest/api/2/elm/299",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic maple 232"
+        ]
+      },
+      {
+        "required": true,
+        "schema": {
+          "type": "string",
+          "system": "synthetic ilex 623"
+        },
+        "name": "gum.fixture",
+        "fieldId": "synthetic cedar 492",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic fir 385"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "option",
+          "custom": "synthetic birch 136",
+          "customId": 11016
+        },
+        "name": "juniper.fixture",
+        "fieldId": "synthetic elm 224",
+        "hasDefaultValue": true,
+        "operations": [
+          "synthetic nutmeg 788"
+        ],
+        "allowedValues": [
+          {
+            "self": "https://jira.example.invalid/rest/api/2/fir/410",
+            "value": "synthetic juniper 274",
+            "id": "synthetic cedar 577",
+            "disabled": false
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/dogwood/578",
+            "value": "synthetic juniper 914",
+            "id": "synthetic oak 714",
+            "disabled": false
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/fir/165",
+            "value": "synthetic juniper 854",
+            "id": "synthetic larch 576",
+            "disabled": false
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/ilex/618",
+            "value": "synthetic maple 632",
+            "id": "synthetic maple 42",
+            "disabled": false
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/maple/737",
+            "value": "synthetic oak 434",
+            "id": "synthetic oak 414",
+            "disabled": false
+          }
+        ],
+        "defaultValue": {
+          "self": "https://jira.example.invalid/rest/api/2/hazel/102",
+          "value": "synthetic ilex 578",
+          "id": "synthetic juniper 364",
+          "disabled": false
+        }
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "string",
+          "system": "synthetic alder 565"
+        },
+        "name": "dogwood.fixture",
+        "fieldId": "synthetic larch 911",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic fir 625"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": "synthetic elm 724",
+          "system": "synthetic kauri 655"
+        },
+        "name": "nutmeg.fixture",
+        "fieldId": "synthetic kauri 320",
+        "autoCompleteUrl": "https://jira.example.invalid/rest/api/2/cedar/447",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic oak 319",
+          "synthetic larch 696",
+          "synthetic dogwood 243"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "string",
+          "custom": "synthetic cedar 402",
+          "customId": 10801
+        },
+        "name": "fir.fixture",
+        "fieldId": "synthetic kauri 700",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic nutmeg 283"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "string",
+          "custom": "synthetic cedar 207",
+          "customId": 10016
+        },
+        "name": "juniper.fixture",
+        "fieldId": "synthetic ilex 163",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic larch 671"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": "synthetic oak 584",
+          "system": "synthetic kauri 650"
+        },
+        "name": "fir.fixture",
+        "fieldId": "synthetic cedar 137",
+        "hasDefaultValue": false,
+        "operations": []
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "string",
+          "custom": "synthetic birch 566",
+          "customId": 11011
+        },
+        "name": "juniper.fixture",
+        "fieldId": "synthetic alder 320",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic dogwood 948"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "any",
+          "custom": "synthetic maple 722",
+          "customId": 16300
+        },
+        "name": "alder.fixture",
+        "fieldId": "synthetic nutmeg 403",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic birch 156"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "string",
+          "custom": "synthetic dogwood 768",
+          "customId": 20002
+        },
+        "name": "oak.fixture",
+        "fieldId": "synthetic oak 869",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic ilex 853"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "string",
+          "custom": "synthetic larch 696",
+          "customId": 20003
+        },
+        "name": "cedar.fixture",
+        "fieldId": "synthetic juniper 429",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic dogwood 943"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "user",
+          "system": "synthetic ilex 368"
+        },
+        "name": "fir.fixture",
+        "fieldId": "synthetic kauri 800",
+        "autoCompleteUrl": "https://jira.example.invalid/rest/api/2/ilex/583",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic kauri 490"
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "array",
+          "items": "synthetic dogwood 433",
+          "system": "synthetic cedar 402"
+        },
+        "name": "nutmeg.fixture",
+        "fieldId": "synthetic kauri 785",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic cedar 557",
+          "synthetic elm 179",
+          "synthetic larch 126"
+        ],
+        "allowedValues": [
+          {
+            "self": "https://jira.example.invalid/rest/api/2/elm/649",
+            "id": "synthetic nutmeg 83",
+            "name": "fir.fixture",
+            "archived": false,
+            "released": false,
+            "projectId": 42112
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/oak/694",
+            "id": "synthetic juniper 389",
+            "description": "synthetic maple 932",
+            "name": "birch.fixture",
+            "archived": false,
+            "released": false,
+            "projectId": 42112
+          },
+          {
+            "self": "https://jira.example.invalid/rest/api/2/maple/52",
+            "id": "synthetic dogwood 148",
+            "name": "maple.fixture",
+            "archived": false,
+            "released": false,
+            "projectId": 42112
+          }
+        ]
+      },
+      {
+        "required": false,
+        "schema": {
+          "type": "string",
+          "custom": "synthetic birch 791",
+          "customId": 10019
+        },
+        "name": "larch.fixture",
+        "fieldId": "synthetic ilex 783",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic oak 554"
+        ]
+      },
+      {
+        "required": true,
+        "schema": {
+          "type": "project",
+          "system": "synthetic cedar 332"
+        },
+        "name": "kauri.fixture",
+        "fieldId": "synthetic kauri 155",
+        "hasDefaultValue": false,
+        "operations": [
+          "synthetic kauri 405"
+        ],
+        "allowedValues": [
+          {
+            "self": "https://jira.example.invalid/rest/api/2/gum/206",
+            "id": "synthetic hazel 512",
+            "key": "synthetic gum 311",
+            "name": "gum.fixture",
+            "projectTypeKey": "synthetic juniper 319",
+            "avatarUrls": {
+              "48x48": "Synthetic dogwood body line one.\r\nSecond line, 68 chars in the original.\r\nThird line.",
+              "24x24": "Synthetic elm body line one.\r\nSecond line, 79 chars in the original.\r\nThird line.",
+              "16x16": "Synthetic elm body line one.\r\nSecond line, 80 chars in the original.\r\nThird line.",
+              "32x32": "Synthetic alder body line one.\r\nSecond line, 80 chars in the original.\r\nThird line."
+            },
+            "projectCategory": {
+              "self": "https://jira.example.invalid/rest/api/2/cedar/892",
+              "id": "synthetic kauri 770",
+              "description": "synthetic gum 41",
+              "name": "kauri.fixture"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

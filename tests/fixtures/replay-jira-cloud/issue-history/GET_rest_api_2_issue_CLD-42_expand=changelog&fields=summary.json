@@ -1,0 +1,67 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/rest/api/2/issue/CLD-42",
+    "params": {
+      "expand": "changelog",
+      "fields": "summary"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "id": "20042",
+    "key": "CLD-42",
+    "fields": {
+      "summary": "Synthetic oak story about the parser"
+    },
+    "changelog": {
+      "startAt": 0,
+      "maxResults": 2,
+      "total": 2,
+      "histories": [
+        {
+          "id": "10042",
+          "author": {
+            "self": "https://walk-site.invalid/rest/api/2/user?accountId=5f0000000000000000000002",
+            "accountId": "5f0000000000000000000002",
+            "displayName": "Rowan Fixture",
+            "active": true,
+            "accountType": "atlassian",
+            "timeZone": "Etc/UTC"
+          },
+          "created": "2026-11-19T09:00:00.000+0000",
+          "items": [
+            {
+              "field": "status",
+              "fromString": "To Do",
+              "toString": "In Progress"
+            }
+          ]
+        },
+        {
+          "id": "20042",
+          "author": {
+            "self": "https://walk-site.invalid/rest/api/2/user?accountId=5f0000000000000000000002",
+            "accountId": "5f0000000000000000000002",
+            "displayName": "Rowan Fixture",
+            "active": true,
+            "accountType": "atlassian",
+            "timeZone": "Etc/UTC"
+          },
+          "created": "2026-11-19T09:05:00.000+0000",
+          "items": [
+            {
+              "field": "labels",
+              "fromString": "",
+              "toString": "parser"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

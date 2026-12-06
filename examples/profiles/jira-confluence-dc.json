@@ -1,0 +1,41 @@
+{
+  "schema": "3.7",
+  "name": "datacenter",
+  "confidential": false,
+  "description": "Jira, Bitbucket and Confluence Data Center on your own servers: an example to start from. After antler profile import, edit the installed copy (antler profile list says where): replace the hosts jira.example.com, bitbucket.example.com and confluence.example.com with your servers' hostnames (no https://, no path), \"YOURKEY\" under defaults.jira.project with the key of the Jira project antler issues should list, \"YOURPROJECT\" under defaults.bitbucket.project with the Bitbucket project key, and \"your-repo\" under defaults.bitbucket.repos with the slug of each repository antler pr list and antler tui should cover. Without Bitbucket, delete its source and the code role. Then store a personal access token for each server under \"jira-dc-token\", \"bitbucket-dc-token\" and \"confluence-dc-token\" with antler auth setup. Select it with --for datacenter, or set \"defaultOrganisation\": \"datacenter\" in ~/.config/antler/config.json once a second organisation is installed.",
+  "sources": {
+    "datacenter-jira": {
+      "kind": "jira",
+      "host": "jira.example.com",
+      "credentialKey": "jira-dc-token"
+    },
+    "datacenter-bitbucket": {
+      "kind": "bitbucket",
+      "host": "bitbucket.example.com",
+      "credentialKey": "bitbucket-dc-token"
+    },
+    "datacenter-confluence": {
+      "kind": "confluence",
+      "host": "confluence.example.com",
+      "credentialKey": "confluence-dc-token"
+    }
+  },
+  "organisations": {
+    "datacenter": {
+      "roles": {
+        "issues": "datacenter-jira",
+        "code": "datacenter-bitbucket",
+        "wiki": "datacenter-confluence"
+      },
+      "defaults": {
+        "jira": {
+          "project": "YOURKEY"
+        },
+        "bitbucket": {
+          "project": "YOURPROJECT",
+          "repos": ["your-repo"]
+        }
+      }
+    }
+  }
+}

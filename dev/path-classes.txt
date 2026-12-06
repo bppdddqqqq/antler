@@ -1,0 +1,33 @@
+# Which repository each path of this tree belongs to. A path no line below
+# claims is PUBLIC: it is Antler's, and through Antler every fork's. The rest
+# is one of two other classes:
+#
+#   overlay   a fork's own: one organisation's facts (`org-*`, after the
+#             organisation plugins) or the fork's own machinery (`overlay-*`).
+#             A fork keeps them; Antler's CI refuses them.
+#   archive   neither: the history of the repository this tree was split
+#             from -- plans, specs, handovers -- which stays in its archive.
+#
+# A pattern ending in / claims a directory and everything under it; any other
+# pattern claims one path. Either is matched segment by segment, and `*`
+# matches within one segment. An entry in .claude-plugin/marketplace.json
+# whose `source` is a claimed directory belongs to that directory's class:
+# the public copy drops it. dev/path-classes.py is the one reader. The full
+# reasons for each line are in the split design, which stays in the archive:
+# they name what the lines below are careful not to.
+
+# Organisation profiles: an organisation's hosts, keys and repositories.
+overlay  profiles/
+# Organisation plugins: one organisation's skills.
+overlay  plugins/org-*/
+# One organisation's own output as goldens, graded by tests that find the
+# organisation by this folder's name.
+overlay  tests/fixtures/org-*/
+# A fork's development rules for its agents. Claude Code loads every file in
+# .claude/rules/ beside CLAUDE.md, so a fork adds its own without editing it.
+overlay  .claude/rules/overlay-*.md
+# A fork's own CI: graduation, upstream merges, divergence.
+overlay  .github/workflows/overlay-*.yml
+
+archive  docs/superpowers/
+archive  docs/*handover*.md

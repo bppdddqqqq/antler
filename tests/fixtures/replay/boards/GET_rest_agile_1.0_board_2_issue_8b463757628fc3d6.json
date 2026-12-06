@@ -1,0 +1,469 @@
+{
+  "provenance": "measured 2026-11-12 on Jira Data Center, anonymised; read with --limit 50, the request here is the default 200; at most 8 issues kept, total set to the kept count (the server's was in the tens of thousands); the request's JQL edited by hand to carry the two-week Done window (decided after the measurement), the response kept as measured, so it still holds finished cards older than the window would let through",
+  "request": {
+    "method": "GET",
+    "path": "/rest/agile/1.0/board/2/issue",
+    "params": {
+      "fields": "summary,status,issuetype,assignee,priority,updated,customfield_10002",
+      "jql": "(fixVersion in unreleasedVersions() OR fixVersion is EMPTY) AND (statusCategory != Done OR updated >= -14d)",
+      "maxResults": "200"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json;charset=UTF-8"
+  },
+  "body": {
+    "expand": "schema,names",
+    "startAt": 0,
+    "maxResults": 200,
+    "total": 8,
+    "maxResultWindow": null,
+    "warningMessages": null,
+    "names": null,
+    "schema": null,
+    "issues": [
+      {
+        "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+        "id": "10010",
+        "self": "https://jira.invalid/rest/agile/1.0/issue/10010",
+        "key": "SYN-10",
+        "fields": {
+          "summary": "synthetic summary 10",
+          "issuetype": {
+            "self": "https://jira.invalid/rest/api/2/issuetype/4",
+            "id": "4",
+            "description": "",
+            "iconUrl": "https://jira.invalid/secure/viewavatar?size=xsmall&avatarId=10300&avatarType=issuetype",
+            "name": "Story",
+            "subtask": false
+          },
+          "customfield_10002": 30.0,
+          "assignee": {
+            "self": "https://jira.invalid/rest/api/2/user?username=msample",
+            "name": "msample",
+            "key": "JIRAUSER10007",
+            "emailAddress": "msample@example.invalid",
+            "avatarUrls": {
+              "48x48": "https://jira.invalid/secure/useravatar?size=48x48&avatarId=10122",
+              "24x24": "https://jira.invalid/secure/useravatar?size=24x24&avatarId=10122",
+              "16x16": "https://jira.invalid/secure/useravatar?size=16x16&avatarId=10122",
+              "32x32": "https://jira.invalid/secure/useravatar?size=32x32&avatarId=10122"
+            },
+            "displayName": "Max Sample",
+            "active": true,
+            "timeZone": "UTC"
+          },
+          "priority": {
+            "self": "https://jira.invalid/rest/api/2/priority/1",
+            "iconUrl": "https://jira.invalid/images/icons/priorities/medium.svg",
+            "name": "Medium",
+            "id": "1"
+          },
+          "updated": "2025-12-19T09:10:17.000+0100",
+          "status": {
+            "self": "https://jira.invalid/rest/api/2/status/22",
+            "description": "",
+            "iconUrl": "https://jira.invalid/images/icons/statuses/generic.png",
+            "name": "Done",
+            "id": "22",
+            "statusCategory": {
+              "self": "https://jira.invalid/rest/api/2/statuscategory/3",
+              "id": 3,
+              "key": "done",
+              "colorName": "success",
+              "name": "Done"
+            }
+          }
+        },
+        "renderedFields": null
+      },
+      {
+        "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+        "id": "10011",
+        "self": "https://jira.invalid/rest/agile/1.0/issue/10011",
+        "key": "SYN-11",
+        "fields": {
+          "summary": "synthetic summary 11",
+          "issuetype": {
+            "self": "https://jira.invalid/rest/api/2/issuetype/3",
+            "id": "3",
+            "description": "",
+            "iconUrl": "https://jira.invalid/secure/viewavatar?size=xsmall&avatarId=10300&avatarType=issuetype",
+            "name": "Sub-task",
+            "subtask": true,
+            "avatarId": 10300
+          },
+          "assignee": {
+            "self": "https://jira.invalid/rest/api/2/user?username=msample",
+            "name": "msample",
+            "key": "JIRAUSER10007",
+            "emailAddress": "msample@example.invalid",
+            "avatarUrls": {
+              "48x48": "https://jira.invalid/secure/useravatar?size=48x48&avatarId=10122",
+              "24x24": "https://jira.invalid/secure/useravatar?size=24x24&avatarId=10122",
+              "16x16": "https://jira.invalid/secure/useravatar?size=16x16&avatarId=10122",
+              "32x32": "https://jira.invalid/secure/useravatar?size=32x32&avatarId=10122"
+            },
+            "displayName": "Max Sample",
+            "active": true,
+            "timeZone": "UTC"
+          },
+          "priority": {
+            "self": "https://jira.invalid/rest/api/2/priority/1",
+            "iconUrl": "https://jira.invalid/images/icons/priorities/medium.svg",
+            "name": "Medium",
+            "id": "1"
+          },
+          "updated": "2025-11-21T14:39:13.000+0100",
+          "status": {
+            "self": "https://jira.invalid/rest/api/2/status/22",
+            "description": "",
+            "iconUrl": "https://jira.invalid/images/icons/statuses/generic.png",
+            "name": "Done",
+            "id": "22",
+            "statusCategory": {
+              "self": "https://jira.invalid/rest/api/2/statuscategory/3",
+              "id": 3,
+              "key": "done",
+              "colorName": "success",
+              "name": "Done"
+            }
+          }
+        },
+        "renderedFields": null
+      },
+      {
+        "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+        "id": "10012",
+        "self": "https://jira.invalid/rest/agile/1.0/issue/10012",
+        "key": "SYN-12",
+        "fields": {
+          "summary": "synthetic summary 12",
+          "issuetype": {
+            "self": "https://jira.invalid/rest/api/2/issuetype/3",
+            "id": "3",
+            "description": "",
+            "iconUrl": "https://jira.invalid/secure/viewavatar?size=xsmall&avatarId=10300&avatarType=issuetype",
+            "name": "Sub-task",
+            "subtask": true,
+            "avatarId": 10300
+          },
+          "assignee": {
+            "self": "https://jira.invalid/rest/api/2/user?username=tsample",
+            "name": "tsample",
+            "key": "JIRAUSER10008",
+            "emailAddress": "tsample@example.invalid",
+            "avatarUrls": {
+              "48x48": "https://jira.invalid/secure/useravatar?size=48x48&avatarId=10122",
+              "24x24": "https://jira.invalid/secure/useravatar?size=24x24&avatarId=10122",
+              "16x16": "https://jira.invalid/secure/useravatar?size=16x16&avatarId=10122",
+              "32x32": "https://jira.invalid/secure/useravatar?size=32x32&avatarId=10122"
+            },
+            "displayName": "Taylor Sample",
+            "active": true,
+            "timeZone": "UTC"
+          },
+          "priority": {
+            "self": "https://jira.invalid/rest/api/2/priority/1",
+            "iconUrl": "https://jira.invalid/images/icons/priorities/medium.svg",
+            "name": "Medium",
+            "id": "1"
+          },
+          "updated": "2025-09-04T12:07:56.000+0200",
+          "status": {
+            "self": "https://jira.invalid/rest/api/2/status/22",
+            "description": "",
+            "iconUrl": "https://jira.invalid/images/icons/statuses/generic.png",
+            "name": "Done",
+            "id": "22",
+            "statusCategory": {
+              "self": "https://jira.invalid/rest/api/2/statuscategory/3",
+              "id": 3,
+              "key": "done",
+              "colorName": "success",
+              "name": "Done"
+            }
+          }
+        },
+        "renderedFields": null
+      },
+      {
+        "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+        "id": "10013",
+        "self": "https://jira.invalid/rest/agile/1.0/issue/10013",
+        "key": "SYN-13",
+        "fields": {
+          "summary": "synthetic summary 13",
+          "issuetype": {
+            "self": "https://jira.invalid/rest/api/2/issuetype/3",
+            "id": "3",
+            "description": "",
+            "iconUrl": "https://jira.invalid/secure/viewavatar?size=xsmall&avatarId=10300&avatarType=issuetype",
+            "name": "Sub-task",
+            "subtask": true,
+            "avatarId": 10300
+          },
+          "assignee": {
+            "self": "https://jira.invalid/rest/api/2/user?username=msample",
+            "name": "msample",
+            "key": "JIRAUSER10007",
+            "emailAddress": "msample@example.invalid",
+            "avatarUrls": {
+              "48x48": "https://jira.invalid/secure/useravatar?size=48x48&avatarId=10122",
+              "24x24": "https://jira.invalid/secure/useravatar?size=24x24&avatarId=10122",
+              "16x16": "https://jira.invalid/secure/useravatar?size=16x16&avatarId=10122",
+              "32x32": "https://jira.invalid/secure/useravatar?size=32x32&avatarId=10122"
+            },
+            "displayName": "Max Sample",
+            "active": true,
+            "timeZone": "UTC"
+          },
+          "priority": {
+            "self": "https://jira.invalid/rest/api/2/priority/1",
+            "iconUrl": "https://jira.invalid/images/icons/priorities/medium.svg",
+            "name": "Medium",
+            "id": "1"
+          },
+          "updated": "2025-10-10T09:19:21.000+0200",
+          "status": {
+            "self": "https://jira.invalid/rest/api/2/status/22",
+            "description": "",
+            "iconUrl": "https://jira.invalid/images/icons/statuses/generic.png",
+            "name": "Done",
+            "id": "22",
+            "statusCategory": {
+              "self": "https://jira.invalid/rest/api/2/statuscategory/3",
+              "id": 3,
+              "key": "done",
+              "colorName": "success",
+              "name": "Done"
+            }
+          }
+        },
+        "renderedFields": null
+      },
+      {
+        "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+        "id": "10014",
+        "self": "https://jira.invalid/rest/agile/1.0/issue/10014",
+        "key": "SYN-14",
+        "fields": {
+          "summary": "synthetic summary 14",
+          "issuetype": {
+            "self": "https://jira.invalid/rest/api/2/issuetype/3",
+            "id": "3",
+            "description": "",
+            "iconUrl": "https://jira.invalid/secure/viewavatar?size=xsmall&avatarId=10300&avatarType=issuetype",
+            "name": "Sub-task",
+            "subtask": true,
+            "avatarId": 10300
+          },
+          "assignee": {
+            "self": "https://jira.invalid/rest/api/2/user?username=msample",
+            "name": "msample",
+            "key": "JIRAUSER10007",
+            "emailAddress": "msample@example.invalid",
+            "avatarUrls": {
+              "48x48": "https://jira.invalid/secure/useravatar?size=48x48&avatarId=10122",
+              "24x24": "https://jira.invalid/secure/useravatar?size=24x24&avatarId=10122",
+              "16x16": "https://jira.invalid/secure/useravatar?size=16x16&avatarId=10122",
+              "32x32": "https://jira.invalid/secure/useravatar?size=32x32&avatarId=10122"
+            },
+            "displayName": "Max Sample",
+            "active": true,
+            "timeZone": "UTC"
+          },
+          "priority": {
+            "self": "https://jira.invalid/rest/api/2/priority/1",
+            "iconUrl": "https://jira.invalid/images/icons/priorities/medium.svg",
+            "name": "Medium",
+            "id": "1"
+          },
+          "updated": "2025-12-19T09:50:00.000+0100",
+          "status": {
+            "self": "https://jira.invalid/rest/api/2/status/22",
+            "description": "",
+            "iconUrl": "https://jira.invalid/images/icons/statuses/generic.png",
+            "name": "Done",
+            "id": "22",
+            "statusCategory": {
+              "self": "https://jira.invalid/rest/api/2/statuscategory/3",
+              "id": 3,
+              "key": "done",
+              "colorName": "success",
+              "name": "Done"
+            }
+          }
+        },
+        "renderedFields": null
+      },
+      {
+        "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+        "id": "10015",
+        "self": "https://jira.invalid/rest/agile/1.0/issue/10015",
+        "key": "SYN-15",
+        "fields": {
+          "summary": "synthetic summary 15",
+          "issuetype": {
+            "self": "https://jira.invalid/rest/api/2/issuetype/4",
+            "id": "4",
+            "description": "",
+            "iconUrl": "https://jira.invalid/secure/viewavatar?size=xsmall&avatarId=10300&avatarType=issuetype",
+            "name": "Story",
+            "subtask": false
+          },
+          "customfield_10002": 9.0,
+          "assignee": {
+            "self": "https://jira.invalid/rest/api/2/user?username=tsample",
+            "name": "tsample",
+            "key": "JIRAUSER10008",
+            "emailAddress": "tsample@example.invalid",
+            "avatarUrls": {
+              "48x48": "https://jira.invalid/secure/useravatar?size=48x48&avatarId=10122",
+              "24x24": "https://jira.invalid/secure/useravatar?size=24x24&avatarId=10122",
+              "16x16": "https://jira.invalid/secure/useravatar?size=16x16&avatarId=10122",
+              "32x32": "https://jira.invalid/secure/useravatar?size=32x32&avatarId=10122"
+            },
+            "displayName": "Taylor Sample",
+            "active": true,
+            "timeZone": "UTC"
+          },
+          "priority": {
+            "self": "https://jira.invalid/rest/api/2/priority/1",
+            "iconUrl": "https://jira.invalid/images/icons/priorities/medium.svg",
+            "name": "Medium",
+            "id": "1"
+          },
+          "updated": "2025-11-14T10:48:51.000+0100",
+          "status": {
+            "self": "https://jira.invalid/rest/api/2/status/22",
+            "description": "",
+            "iconUrl": "https://jira.invalid/images/icons/statuses/generic.png",
+            "name": "Done",
+            "id": "22",
+            "statusCategory": {
+              "self": "https://jira.invalid/rest/api/2/statuscategory/3",
+              "id": 3,
+              "key": "done",
+              "colorName": "success",
+              "name": "Done"
+            }
+          }
+        },
+        "renderedFields": null
+      },
+      {
+        "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+        "id": "10016",
+        "self": "https://jira.invalid/rest/agile/1.0/issue/10016",
+        "key": "SYN-16",
+        "fields": {
+          "summary": "synthetic summary 16",
+          "issuetype": {
+            "self": "https://jira.invalid/rest/api/2/issuetype/4",
+            "id": "4",
+            "description": "",
+            "iconUrl": "https://jira.invalid/secure/viewavatar?size=xsmall&avatarId=10300&avatarType=issuetype",
+            "name": "Story",
+            "subtask": false
+          },
+          "customfield_10002": 11.0,
+          "assignee": {
+            "self": "https://jira.invalid/rest/api/2/user?username=csample",
+            "name": "csample",
+            "key": "JIRAUSER10009",
+            "emailAddress": "csample@example.invalid",
+            "avatarUrls": {
+              "48x48": "https://jira.invalid/secure/useravatar?size=48x48&avatarId=10122",
+              "24x24": "https://jira.invalid/secure/useravatar?size=24x24&avatarId=10122",
+              "16x16": "https://jira.invalid/secure/useravatar?size=16x16&avatarId=10122",
+              "32x32": "https://jira.invalid/secure/useravatar?size=32x32&avatarId=10122"
+            },
+            "displayName": "Cam Sample",
+            "active": true,
+            "timeZone": "UTC"
+          },
+          "priority": {
+            "self": "https://jira.invalid/rest/api/2/priority/2",
+            "iconUrl": "https://jira.invalid/images/icons/priorities/high.svg",
+            "name": "High",
+            "id": "2"
+          },
+          "updated": "2026-05-21T09:25:39.000+0200",
+          "status": {
+            "self": "https://jira.invalid/rest/api/2/status/22",
+            "description": "",
+            "iconUrl": "https://jira.invalid/images/icons/statuses/generic.png",
+            "name": "Done",
+            "id": "22",
+            "statusCategory": {
+              "self": "https://jira.invalid/rest/api/2/statuscategory/3",
+              "id": 3,
+              "key": "done",
+              "colorName": "success",
+              "name": "Done"
+            }
+          }
+        },
+        "renderedFields": null
+      },
+      {
+        "expand": "operations,versionedRepresentations,editmeta,changelog,renderedFields",
+        "id": "10017",
+        "self": "https://jira.invalid/rest/agile/1.0/issue/10017",
+        "key": "SYN-17",
+        "fields": {
+          "summary": "synthetic summary 17",
+          "issuetype": {
+            "self": "https://jira.invalid/rest/api/2/issuetype/3",
+            "id": "3",
+            "description": "",
+            "iconUrl": "https://jira.invalid/secure/viewavatar?size=xsmall&avatarId=10300&avatarType=issuetype",
+            "name": "Sub-task",
+            "subtask": true,
+            "avatarId": 10300
+          },
+          "assignee": {
+            "self": "https://jira.invalid/rest/api/2/user?username=rsample",
+            "name": "rsample",
+            "key": "JIRAUSER10002",
+            "emailAddress": "rsample@example.invalid",
+            "avatarUrls": {
+              "48x48": "https://jira.invalid/secure/useravatar?size=48x48&avatarId=10122",
+              "24x24": "https://jira.invalid/secure/useravatar?size=24x24&avatarId=10122",
+              "16x16": "https://jira.invalid/secure/useravatar?size=16x16&avatarId=10122",
+              "32x32": "https://jira.invalid/secure/useravatar?size=32x32&avatarId=10122"
+            },
+            "displayName": "Robin Sample",
+            "active": true,
+            "timeZone": "UTC"
+          },
+          "priority": {
+            "self": "https://jira.invalid/rest/api/2/priority/1",
+            "iconUrl": "https://jira.invalid/images/icons/priorities/medium.svg",
+            "name": "Medium",
+            "id": "1"
+          },
+          "updated": "2026-09-25T08:05:09.000+0200",
+          "status": {
+            "self": "https://jira.invalid/rest/api/2/status/22",
+            "description": "",
+            "iconUrl": "https://jira.invalid/images/icons/statuses/generic.png",
+            "name": "Done",
+            "id": "22",
+            "statusCategory": {
+              "self": "https://jira.invalid/rest/api/2/statuscategory/3",
+              "id": 3,
+              "key": "done",
+              "colorName": "success",
+              "name": "Done"
+            }
+          }
+        },
+        "renderedFields": null
+      }
+    ]
+  }
+}

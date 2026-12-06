@@ -1,0 +1,11 @@
+every installed pack, where it came from, its version and when it was installed
+
+Usage:
+  antler pack list [flags]
+
+Flags:
+  -h, --help   help for list
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

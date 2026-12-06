@@ -1,0 +1,816 @@
+{
+  "payloads": {
+    "mixed": {
+      "diffs": [
+        {
+          "destination": {
+            "toString": "src/auth/login.ts"
+          },
+          "hunks": [
+            {
+              "segments": [
+                {
+                  "type": "CONTEXT",
+                  "lines": [
+                    {
+                      "source": 40,
+                      "destination": 40
+                    },
+                    {
+                      "source": 41,
+                      "destination": 41
+                    },
+                    {
+                      "source": 42,
+                      "destination": 42
+                    }
+                  ]
+                },
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "source": 42,
+                      "destination": 43
+                    },
+                    {
+                      "source": 42,
+                      "destination": 44
+                    }
+                  ]
+                },
+                {
+                  "type": "REMOVED",
+                  "lines": [
+                    {
+                      "source": 43,
+                      "destination": 44
+                    }
+                  ]
+                },
+                {
+                  "type": "CONTEXT",
+                  "lines": [
+                    {
+                      "source": 44,
+                      "destination": 45
+                    },
+                    {
+                      "source": 45,
+                      "destination": 46
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "gapped": {
+      "diffs": [
+        {
+          "destination": {
+            "toString": "src/auth/login.ts"
+          },
+          "hunks": [
+            {
+              "segments": [
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "source": 10,
+                      "destination": 10
+                    },
+                    {
+                      "source": 10,
+                      "destination": 11
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segments": [
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "source": 50,
+                      "destination": 51
+                    },
+                    {
+                      "source": 50,
+                      "destination": 52
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "removed-only": {
+      "diffs": [
+        {
+          "destination": {
+            "toString": "src/auth/login.ts"
+          },
+          "hunks": [
+            {
+              "segments": [
+                {
+                  "type": "REMOVED",
+                  "lines": [
+                    {
+                      "source": 7,
+                      "destination": 6
+                    },
+                    {
+                      "source": 8,
+                      "destination": 6
+                    },
+                    {
+                      "source": 9,
+                      "destination": 6
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "renamed": {
+      "diffs": [
+        {
+          "source": {
+            "toString": "old/name.ts"
+          },
+          "destination": {
+            "toString": "new/name.ts"
+          },
+          "hunks": [
+            {
+              "segments": [
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "source": 1,
+                      "destination": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "odd": {
+      "diffs": [
+        {
+          "hunks": [
+            {
+              "segments": [
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "source": 1,
+                      "destination": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "destination": {
+            "toString": "src/auth/login.ts"
+          },
+          "hunks": [
+            {
+              "segments": [
+                {
+                  "type": "ADDED",
+                  "lines": [
+                    {
+                      "source": 2,
+                      "destination": 2
+                    }
+                  ]
+                },
+                {
+                  "type": "MYSTERY",
+                  "lines": [
+                    {
+                      "source": 3,
+                      "destination": 3
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "source": {
+            "toString": "deleted.ts"
+          },
+          "hunks": [
+            {
+              "segments": [
+                {
+                  "type": "REMOVED",
+                  "lines": [
+                    {
+                      "source": 4,
+                      "destination": 3
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sparse": {
+      "diffs": [
+        {
+          "destination": {
+            "toString": "src/auth/login.ts"
+          },
+          "hunks": [
+            {
+              "segments": [
+                {
+                  "type": "ADDED"
+                },
+                {
+                  "type": "CONTEXT",
+                  "lines": [
+                    {}
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "empty": {},
+    "no diffs": {
+      "diffs": []
+    }
+  },
+  "index": [
+    {
+      "payload": "mixed",
+      "index": {
+        "src/auth/login.ts": {
+          "ADDED": [
+            43,
+            44
+          ],
+          "REMOVED": [
+            43
+          ],
+          "CONTEXT": [
+            40,
+            41,
+            42,
+            45,
+            46
+          ]
+        }
+      }
+    },
+    {
+      "payload": "gapped",
+      "index": {
+        "src/auth/login.ts": {
+          "ADDED": [
+            10,
+            11,
+            51,
+            52
+          ],
+          "REMOVED": [],
+          "CONTEXT": []
+        }
+      }
+    },
+    {
+      "payload": "removed-only",
+      "index": {
+        "src/auth/login.ts": {
+          "ADDED": [],
+          "REMOVED": [
+            7,
+            8,
+            9
+          ],
+          "CONTEXT": []
+        }
+      }
+    },
+    {
+      "payload": "renamed",
+      "index": {
+        "new/name.ts": {
+          "ADDED": [
+            1
+          ],
+          "REMOVED": [],
+          "CONTEXT": []
+        }
+      }
+    },
+    {
+      "payload": "odd",
+      "index": {
+        "src/auth/login.ts": {
+          "ADDED": [
+            2
+          ],
+          "REMOVED": [],
+          "CONTEXT": []
+        },
+        "deleted.ts": {
+          "ADDED": [],
+          "REMOVED": [
+            4
+          ],
+          "CONTEXT": []
+        }
+      }
+    },
+    {
+      "payload": "sparse",
+      "index": {
+        "src/auth/login.ts": {
+          "ADDED": [],
+          "REMOVED": [],
+          "CONTEXT": []
+        }
+      }
+    },
+    {
+      "payload": "empty",
+      "index": {}
+    },
+    {
+      "payload": "no diffs",
+      "index": {}
+    }
+  ],
+  "hunks": [
+    {
+      "payload": "mixed",
+      "hunks": {
+        "src/auth/login.ts": [
+          [
+            [
+              "CONTEXT",
+              40,
+              40
+            ],
+            [
+              "CONTEXT",
+              41,
+              41
+            ],
+            [
+              "CONTEXT",
+              42,
+              42
+            ],
+            [
+              "ADDED",
+              42,
+              43
+            ],
+            [
+              "ADDED",
+              42,
+              44
+            ],
+            [
+              "REMOVED",
+              43,
+              44
+            ],
+            [
+              "CONTEXT",
+              44,
+              45
+            ],
+            [
+              "CONTEXT",
+              45,
+              46
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "payload": "gapped",
+      "hunks": {
+        "src/auth/login.ts": [
+          [
+            [
+              "ADDED",
+              10,
+              10
+            ],
+            [
+              "ADDED",
+              10,
+              11
+            ]
+          ],
+          [
+            [
+              "ADDED",
+              50,
+              51
+            ],
+            [
+              "ADDED",
+              50,
+              52
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "payload": "removed-only",
+      "hunks": {
+        "src/auth/login.ts": [
+          [
+            [
+              "REMOVED",
+              7,
+              6
+            ],
+            [
+              "REMOVED",
+              8,
+              6
+            ],
+            [
+              "REMOVED",
+              9,
+              6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "payload": "renamed",
+      "hunks": {
+        "new/name.ts": [
+          [
+            [
+              "ADDED",
+              1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "payload": "odd",
+      "hunks": {
+        "src/auth/login.ts": [
+          [
+            [
+              "ADDED",
+              2,
+              2
+            ]
+          ]
+        ],
+        "deleted.ts": [
+          [
+            [
+              "REMOVED",
+              4,
+              3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "payload": "sparse",
+      "hunks": {
+        "src/auth/login.ts": [
+          [
+            [
+              "CONTEXT",
+              null,
+              null
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "payload": "empty",
+      "hunks": {}
+    },
+    {
+      "payload": "no diffs",
+      "hunks": {}
+    }
+  ],
+  "spans": [
+    {
+      "payload": "mixed",
+      "start": 43,
+      "startType": "ADDED",
+      "end": 44,
+      "endType": "ADDED",
+      "span": {
+        "dstSpanStart": 43,
+        "dstSpanEnd": 44
+      },
+      "why": null
+    },
+    {
+      "payload": "mixed",
+      "start": 43,
+      "startType": "ADDED",
+      "end": 43,
+      "endType": "REMOVED",
+      "span": {
+        "dstSpanStart": 43,
+        "dstSpanEnd": 44,
+        "srcSpanStart": 43,
+        "srcSpanEnd": 43
+      },
+      "why": null
+    },
+    {
+      "payload": "mixed",
+      "start": 43,
+      "startType": "ADDED",
+      "end": 44,
+      "endType": "REMOVED",
+      "span": null,
+      "why": "line 44 is not a REMOVED line in this diff"
+    },
+    {
+      "payload": "mixed",
+      "start": 40,
+      "startType": "CONTEXT",
+      "end": 44,
+      "endType": "ADDED",
+      "span": {
+        "dstSpanStart": 40,
+        "dstSpanEnd": 44,
+        "srcSpanStart": 40,
+        "srcSpanEnd": 42
+      },
+      "why": null
+    },
+    {
+      "payload": "mixed",
+      "start": 40,
+      "startType": "CONTEXT",
+      "end": 46,
+      "endType": "CONTEXT",
+      "span": {
+        "dstSpanStart": 40,
+        "dstSpanEnd": 46,
+        "srcSpanStart": 40,
+        "srcSpanEnd": 45
+      },
+      "why": null
+    },
+    {
+      "payload": "mixed",
+      "start": 43,
+      "startType": "REMOVED",
+      "end": 46,
+      "endType": "CONTEXT",
+      "span": {
+        "dstSpanStart": 45,
+        "dstSpanEnd": 46,
+        "srcSpanStart": 43,
+        "srcSpanEnd": 45
+      },
+      "why": null
+    },
+    {
+      "payload": "mixed",
+      "start": 43,
+      "startType": "ADDED",
+      "end": 43,
+      "endType": "ADDED",
+      "span": {
+        "dstSpanStart": 43,
+        "dstSpanEnd": 43
+      },
+      "why": null
+    },
+    {
+      "payload": "mixed",
+      "start": 44,
+      "startType": "ADDED",
+      "end": 43,
+      "endType": "ADDED",
+      "span": null,
+      "why": "line 43 comes before 44 in the diff"
+    },
+    {
+      "payload": "gapped",
+      "start": 11,
+      "startType": "ADDED",
+      "end": 51,
+      "endType": "ADDED",
+      "span": null,
+      "why": "lines 11 and 51 are not in the same hunk -- a range cannot span the unchanged file between them"
+    },
+    {
+      "payload": "mixed",
+      "start": 43,
+      "startType": "ADDED",
+      "end": 99,
+      "endType": "ADDED",
+      "span": null,
+      "why": "line 99 is not a ADDED line in this diff"
+    },
+    {
+      "payload": "mixed",
+      "start": 99,
+      "startType": "ADDED",
+      "end": 43,
+      "endType": "ADDED",
+      "span": null,
+      "why": "line 99 is not a ADDED line in this diff"
+    },
+    {
+      "payload": "mixed",
+      "start": 43,
+      "startType": "CONTEXT",
+      "end": 44,
+      "endType": "ADDED",
+      "span": null,
+      "why": "line 43 is not a CONTEXT line in this diff"
+    },
+    {
+      "payload": "removed-only",
+      "start": 6,
+      "startType": "REMOVED",
+      "end": 6,
+      "endType": "REMOVED",
+      "span": null,
+      "why": "line 6 is not a REMOVED line in this diff"
+    },
+    {
+      "payload": "removed-only",
+      "start": 7,
+      "startType": "REMOVED",
+      "end": 9,
+      "endType": "REMOVED",
+      "span": {
+        "srcSpanStart": 7,
+        "srcSpanEnd": 9
+      },
+      "why": null
+    }
+  ],
+  "anchors": [
+    {
+      "path": "src/auth/login.ts",
+      "line": 43,
+      "lineType": "ADDED",
+      "start": null,
+      "startType": null,
+      "anchor": {
+        "path": "src/auth/login.ts",
+        "srcPath": "src/auth/login.ts",
+        "line": 43,
+        "lineType": "ADDED",
+        "fileType": "TO",
+        "diffType": "EFFECTIVE"
+      }
+    },
+    {
+      "path": "src/auth/login.ts",
+      "line": 43,
+      "lineType": "REMOVED",
+      "start": null,
+      "startType": null,
+      "anchor": {
+        "path": "src/auth/login.ts",
+        "srcPath": "src/auth/login.ts",
+        "line": 43,
+        "lineType": "REMOVED",
+        "fileType": "FROM",
+        "diffType": "EFFECTIVE"
+      }
+    },
+    {
+      "path": "src/auth/login.ts",
+      "line": 42,
+      "lineType": "CONTEXT",
+      "start": null,
+      "startType": null,
+      "anchor": {
+        "path": "src/auth/login.ts",
+        "srcPath": "src/auth/login.ts",
+        "line": 42,
+        "lineType": "CONTEXT",
+        "fileType": "TO",
+        "diffType": "EFFECTIVE"
+      }
+    },
+    {
+      "path": "src/auth/login.ts",
+      "line": 44,
+      "lineType": "ADDED",
+      "start": 43,
+      "startType": "ADDED",
+      "anchor": {
+        "path": "src/auth/login.ts",
+        "srcPath": "src/auth/login.ts",
+        "line": 44,
+        "lineType": "ADDED",
+        "fileType": "TO",
+        "diffType": "EFFECTIVE",
+        "multilineMarker": {
+          "startLine": 43,
+          "startLineType": "ADDED"
+        },
+        "multilineSpan": {
+          "dstSpanStart": 43,
+          "dstSpanEnd": 44
+        }
+      }
+    },
+    {
+      "path": "src/auth/login.ts",
+      "line": 43,
+      "lineType": "REMOVED",
+      "start": 43,
+      "startType": "ADDED",
+      "anchor": {
+        "path": "src/auth/login.ts",
+        "srcPath": "src/auth/login.ts",
+        "line": 43,
+        "lineType": "REMOVED",
+        "fileType": "FROM",
+        "diffType": "EFFECTIVE",
+        "multilineMarker": {
+          "startLine": 43,
+          "startLineType": "ADDED"
+        },
+        "multilineSpan": {
+          "dstSpanStart": 43,
+          "dstSpanEnd": 44,
+          "srcSpanStart": 43,
+          "srcSpanEnd": 43
+        }
+      }
+    },
+    {
+      "path": "src/auth/login.ts",
+      "line": 46,
+      "lineType": "CONTEXT",
+      "start": 40,
+      "startType": "CONTEXT",
+      "anchor": {
+        "path": "src/auth/login.ts",
+        "srcPath": "src/auth/login.ts",
+        "line": 46,
+        "lineType": "CONTEXT",
+        "fileType": "TO",
+        "diffType": "EFFECTIVE",
+        "multilineMarker": {
+          "startLine": 40,
+          "startLineType": "CONTEXT"
+        },
+        "multilineSpan": {
+          "dstSpanStart": 40,
+          "dstSpanEnd": 46,
+          "srcSpanStart": 40,
+          "srcSpanEnd": 45
+        }
+      }
+    }
+  ]
+}

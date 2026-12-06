@@ -1,0 +1,24 @@
+┏━ PROJ/repo-one  (all-open) 2 ━━━━━━━━┓╭─ #823 ───────────────────────────────╮
+┃▌ #823   open     review Fix the thing┃│#823  Fix the thing                   │
+┃  #812   draft    draft  Tidy the oth…┃│                                      │
+┃                                      ┃│Branch   feature/x → master           │
+┃                                      ┃│Author   Pat Sample                   │
+┃                                      ┃│State    open                         │
+┃                                      ┃│Reviews  0/1 approved                 │
+┃                                      ┃│                                      │
+┃                                      ┃│Reviewers (1)                         │
+┃                                      ┃│  unapproved  Pat Sample              │
+┃                                      ┃│                                      │
+┃                                      ┃│Description                           │
+┃                                      ┃│(none)                                │
+┃                                      ┃│                                      │
+┃                                      ┃│                                      │
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛╰──────────────────────────────────────╯
+-- merge #823 ------------------------------------------------------------------
+  Merge pull request #823                                                       
+  in PROJ/repo-one on example.invalid                                           
+                                                                                
+  The pull request is merged.                                                   
+  Preview — nothing sent yet.  ·  r: show the request                           
+  type yes and press Enter to send · Esc cancels:                               
+  … › PROJ/repo-one  (…   2 rows, just now   Enter send · Esc cancel · r request

@@ -1,0 +1,323 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v4/projects/walk-group%2Frepo-one/merge_requests/8/diffs",
+    "params": {
+      "page": "2",
+      "per_page": "100"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8",
+    "X-Page": "2",
+    "X-Per-Page": "100",
+    "X-Total": "130",
+    "X-Total-Pages": "2",
+    "X-Prev-Page": "1",
+    "X-Next-Page": ""
+  },
+  "body": [
+    {
+      "old_path": "importer/birch/step_100.go",
+      "new_path": "importer/birch/step_100.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 100.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_101.go",
+      "new_path": "importer/birch/step_101.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 101.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_102.go",
+      "new_path": "importer/birch/step_102.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 102.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_103.go",
+      "new_path": "importer/birch/step_103.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 103.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_104.go",
+      "new_path": "importer/birch/step_104.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 104.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_105.go",
+      "new_path": "importer/birch/step_105.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 105.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_106.go",
+      "new_path": "importer/birch/step_106.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 106.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_107.go",
+      "new_path": "importer/birch/step_107.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 107.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_108.go",
+      "new_path": "importer/birch/step_108.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 108.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_109.go",
+      "new_path": "importer/birch/step_109.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 109.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_110.go",
+      "new_path": "importer/birch/step_110.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 110.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_111.go",
+      "new_path": "importer/birch/step_111.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 111.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_112.go",
+      "new_path": "importer/birch/step_112.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 112.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_113.go",
+      "new_path": "importer/birch/step_113.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 113.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_114.go",
+      "new_path": "importer/birch/step_114.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 114.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_115.go",
+      "new_path": "importer/birch/step_115.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 115.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_116.go",
+      "new_path": "importer/birch/step_116.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 116.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_117.go",
+      "new_path": "importer/birch/step_117.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 117.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_118.go",
+      "new_path": "importer/birch/step_118.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 118.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_119.go",
+      "new_path": "importer/birch/step_119.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 119.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_120.go",
+      "new_path": "importer/birch/step_120.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 120.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_121.go",
+      "new_path": "importer/birch/step_121.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 121.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_122.go",
+      "new_path": "importer/birch/step_122.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 122.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_123.go",
+      "new_path": "importer/birch/step_123.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 123.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_124.go",
+      "new_path": "importer/birch/step_124.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 124.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_125.go",
+      "new_path": "importer/birch/step_125.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 125.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_126.go",
+      "new_path": "importer/birch/step_126.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 126.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_127.go",
+      "new_path": "importer/birch/step_127.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 127.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_128.go",
+      "new_path": "importer/birch/step_128.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 128.\n func Step() {}\n"
+    },
+    {
+      "old_path": "importer/birch/step_129.go",
+      "new_path": "importer/birch/step_129.go",
+      "a_mode": "100644",
+      "b_mode": "100644",
+      "new_file": false,
+      "renamed_file": false,
+      "deleted_file": false,
+      "diff": "@@ -1,2 +1,3 @@\n package birch\n+// Synthetic birch step 129.\n func Step() {}\n"
+    }
+  ]
+}

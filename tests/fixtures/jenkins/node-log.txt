@@ -1,0 +1,5 @@
+one
+two
+three
+[31mfour[0m
+five

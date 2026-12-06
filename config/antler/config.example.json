@@ -1,0 +1,10 @@
+{
+  "defaultOrganisation": null,
+  "reviewers": {},
+  "notif": {
+    "staleHours": { "them": 48, "me": 24 }
+  },
+  "output": {
+    "pretty": "auto"
+  }
+}

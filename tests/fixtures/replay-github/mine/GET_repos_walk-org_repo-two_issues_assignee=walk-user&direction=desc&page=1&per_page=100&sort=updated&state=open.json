@@ -1,0 +1,64 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/repos/walk-org/repo-two/issues",
+    "params": {
+      "assignee": "walk-user",
+      "direction": "desc",
+      "page": "1",
+      "per_page": "100",
+      "sort": "updated",
+      "state": "open"
+    },
+    "body": null
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": [
+    {
+      "url": "https://api.github.com/repos/walk-org/repo-two/issues/5",
+      "html_url": "https://github.com/walk-org/repo-two/issues/5",
+      "repository_url": "https://api.github.com/repos/walk-org/repo-two",
+      "number": 5,
+      "title": "Synthetic birch issue about the docs",
+      "state": "open",
+      "body": "Synthetic birch body line one.",
+      "user": {
+        "login": "rowan-fixture",
+        "id": 1002,
+        "type": "User",
+        "url": "https://api.github.com/users/rowan-fixture",
+        "html_url": "https://github.com/rowan-fixture"
+      },
+      "assignee": {
+        "login": "walk-user",
+        "id": 1001,
+        "type": "User",
+        "url": "https://api.github.com/users/walk-user",
+        "html_url": "https://github.com/walk-user",
+        "name": "Walk User"
+      },
+      "assignees": [
+        {
+          "login": "walk-user",
+          "id": 1001,
+          "type": "User",
+          "url": "https://api.github.com/users/walk-user",
+          "html_url": "https://github.com/walk-user",
+          "name": "Walk User"
+        }
+      ],
+      "labels": [
+        {
+          "name": "docs"
+        }
+      ],
+      "milestone": null,
+      "comments": 2,
+      "created_at": "2026-11-18T09:00:00Z",
+      "updated_at": "2026-11-28T13:40:00Z"
+    }
+  ]
+}

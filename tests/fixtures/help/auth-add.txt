@@ -1,0 +1,16 @@
+store a credential for a source, prompting for the token
+
+Usage:
+  antler auth add <source> [flags]
+
+Arguments:
+  source   the source, or its credential key, as antler auth list names it
+
+Flags:
+      --account string   the account the token authenticates as (Cloud
+                         Basic auth)
+  -h, --help             help for add
+
+Global Flags:
+      --for string   act on this project or organisation (see: antler context)
+      --json         normalised JSON instead of formatted text

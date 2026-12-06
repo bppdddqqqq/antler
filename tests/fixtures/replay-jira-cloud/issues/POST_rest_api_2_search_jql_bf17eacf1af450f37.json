@@ -1,0 +1,149 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/rest/api/2/search/jql",
+    "params": {},
+    "body": {
+      "fields": [
+        "summary",
+        "status",
+        "issuetype",
+        "assignee",
+        "priority",
+        "updated"
+      ],
+      "jql": "project = CLD ORDER BY updated DESC",
+      "maxResults": 50
+    }
+  },
+  "status": 200,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": {
+    "issues": [
+      {
+        "id": "20042",
+        "key": "CLD-42",
+        "self": "https://walk-site.invalid/rest/api/2/issue/20042",
+        "fields": {
+          "summary": "Synthetic oak story about the parser",
+          "status": {
+            "id": "3",
+            "name": "In Progress",
+            "statusCategory": {
+              "id": 4,
+              "key": "indeterminate",
+              "name": "In Progress"
+            }
+          },
+          "issuetype": {
+            "name": "Story"
+          },
+          "assignee": {
+            "self": "https://walk-site.invalid/rest/api/2/user?accountId=5f0000000000000000000001",
+            "accountId": "5f0000000000000000000001",
+            "displayName": "Walk User",
+            "active": true,
+            "accountType": "atlassian",
+            "timeZone": "Etc/UTC"
+          },
+          "priority": {
+            "name": "High"
+          },
+          "updated": "2026-11-29T11:00:00.000+0000"
+        }
+      },
+      {
+        "id": "20041",
+        "key": "CLD-41",
+        "self": "https://walk-site.invalid/rest/api/2/issue/20041",
+        "fields": {
+          "summary": "Synthetic elm bug in the cache",
+          "status": {
+            "id": "10000",
+            "name": "To Do",
+            "statusCategory": {
+              "id": 2,
+              "key": "new",
+              "name": "To Do"
+            }
+          },
+          "issuetype": {
+            "name": "Bug"
+          },
+          "assignee": {
+            "self": "https://walk-site.invalid/rest/api/2/user?accountId=5f0000000000000000000001",
+            "accountId": "5f0000000000000000000001",
+            "displayName": "Walk User",
+            "active": true,
+            "accountType": "atlassian",
+            "timeZone": "Etc/UTC"
+          },
+          "priority": {
+            "name": "Medium"
+          },
+          "updated": "2026-11-27T16:20:00.000+0000"
+        }
+      },
+      {
+        "id": "20039",
+        "key": "CLD-39",
+        "self": "https://walk-site.invalid/rest/api/2/issue/20039",
+        "fields": {
+          "summary": "Synthetic ash task nobody owns",
+          "status": {
+            "id": "10000",
+            "name": "To Do",
+            "statusCategory": {
+              "id": 2,
+              "key": "new",
+              "name": "To Do"
+            }
+          },
+          "issuetype": {
+            "name": "Task"
+          },
+          "assignee": null,
+          "priority": {
+            "name": "Low"
+          },
+          "updated": "2026-11-24T10:05:00.000+0000"
+        }
+      },
+      {
+        "id": "20037",
+        "key": "CLD-37",
+        "self": "https://walk-site.invalid/rest/api/2/issue/20037",
+        "fields": {
+          "summary": "Synthetic birch story already shipped",
+          "status": {
+            "id": "10001",
+            "name": "Done",
+            "statusCategory": {
+              "id": 3,
+              "key": "done",
+              "name": "Done"
+            }
+          },
+          "issuetype": {
+            "name": "Story"
+          },
+          "assignee": {
+            "self": "https://walk-site.invalid/rest/api/2/user?accountId=5f0000000000000000000002",
+            "accountId": "5f0000000000000000000002",
+            "displayName": "Rowan Fixture",
+            "active": true,
+            "accountType": "atlassian",
+            "timeZone": "Etc/UTC"
+          },
+          "priority": {
+            "name": "Medium"
+          },
+          "updated": "2026-11-22T13:40:00.000+0000"
+        }
+      }
+    ],
+    "isLast": true
+  }
+}
