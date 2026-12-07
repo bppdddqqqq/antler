@@ -400,6 +400,9 @@ func (e *Env) menuEdit(ctx context.Context, r workspaceRow) error {
 	if err != nil {
 		return err
 	}
+	if len(change.Set) > 0 && change.Set[0].Product == setup.Actions {
+		notes = append(notes, actionsNote(w))
+	}
 	return e.previewThenWrite(setupChange{
 		Title: "SETUP EDIT " + r.profile, ProfilePath: path, Profile: next,
 		Notes: append(notes, credNotes...), Next: nextSteps,
@@ -411,7 +414,7 @@ func (e *Env) menuEdit(ctx context.Context, r workspaceRow) error {
 func (e *Env) askChange(ctx context.Context, w *setup.Workspace) (*setup.Change, error) {
 	out := e.Stdout
 	present := w.Products()
-	e.printOptions("Change which?", []string{"an address", "add a product", "drop a product", "the Jira project", "the repositories"})
+	e.printOptions("Change which?", []string{"an address", "add a product", "drop a product", "the Jira project", "the repositories", "the Jenkins folders"})
 	n := 0
 	for range 3 {
 		got, err := e.ask("  number (Enter to go back)", "")
@@ -425,11 +428,11 @@ func (e *Env) askChange(ctx context.Context, w *setup.Workspace) (*setup.Change,
 			fmt.Fprintln(out, renameRefusal)
 			return nil, nil
 		}
-		if k, err := strconv.Atoi(got); err == nil && k >= 1 && k <= 5 {
+		if k, err := strconv.Atoi(got); err == nil && k >= 1 && k <= 6 {
 			n = k
 			break
 		}
-		fmt.Fprintln(out, "  a number from 1 to 5, please")
+		fmt.Fprintln(out, "  a number from 1 to 6, please")
 	}
 	if n == 0 {
 		return nil, errNoAnswer("number")
@@ -437,10 +440,11 @@ func (e *Env) askChange(ctx context.Context, w *setup.Workspace) (*setup.Change,
 	var c setup.Change
 	switch n {
 	case 1:
-		// github.com is the only GitHub (A2): it has no address to change.
+		// github.com is the only GitHub (A2), and Actions is GitHub's own: neither
+		// has an address to change.
 		var movable []setup.Product
 		for _, p := range present {
-			if p != setup.GitHub {
+			if p != setup.GitHub && p != setup.Actions {
 				movable = append(movable, p)
 			}
 		}
@@ -461,6 +465,9 @@ func (e *Env) askChange(ctx context.Context, w *setup.Workspace) (*setup.Change,
 		}
 		c.Set = []setup.Pick{pk}
 	case 2:
+		// The first question's products, then the two that fill the ci role.
+		// Actions is offered only beside GitHub, as the wizard offers it; a
+		// second CI is left for Apply to refuse in its own words.
 		var options []productChoice
 		var labels []string
 		all := productChoices()
@@ -470,6 +477,14 @@ func (e *Env) askChange(ctx context.Context, w *setup.Workspace) (*setup.Change,
 				labels = append(labels, setupProductOptions()[i])
 			}
 		}
+		if !containsProduct(present, setup.Jenkins) {
+			options = append(options, productChoice{p: setup.Jenkins})
+			labels = append(labels, "Jenkins")
+		}
+		if containsProduct(present, setup.GitHub) && !containsProduct(present, setup.Actions) {
+			options = append(options, productChoice{p: setup.Actions, host: setup.GitHubHost})
+			labels = append(labels, "GitHub Actions (experimental)")
+		}
 		if len(options) == 0 {
 			return nil, errors.New("every product is already here")
 		}
@@ -477,11 +492,25 @@ func (e *Env) askChange(ctx context.Context, w *setup.Workspace) (*setup.Change,
 		if err != nil {
 			return nil, err
 		}
+		if options[i].p == setup.Actions {
+			// It rides on GitHub's host and token: nothing to detect or ask.
+			c.Set = []setup.Pick{{Product: setup.Actions, Host: setup.GitHubHost, Contract: setup.ActionsContract}}
+			break
+		}
 		pk, ok, err := e.locateFor(ctx, options[i], "")
 		if err != nil || !ok {
 			return nil, err
 		}
 		c.Set = []setup.Pick{pk}
+		if pk.Product == setup.Jenkins {
+			// Edit never holds a token, so there is no listing to offer: the
+			// names are typed.
+			folders, err := e.askFolders(nil, nil, "")
+			if err != nil {
+				return nil, err
+			}
+			c.Folders = folders
+		}
 	case 3:
 		i, err := e.askChoice("Drop which?", productNames(present))
 		if err != nil {
@@ -521,6 +550,15 @@ func (e *Env) askChange(ctx context.Context, w *setup.Workspace) (*setup.Change,
 			return nil, err
 		}
 		c.Repos = append([]string{}, repos...)
+	case 6:
+		if !containsProduct(present, setup.Jenkins) {
+			return nil, errors.New("this workspace has no Jenkins, so no Jenkins folders")
+		}
+		folders, err := e.askFolders(nil, w.JenkinsFolders, "")
+		if err != nil {
+			return nil, err
+		}
+		c.Folders = folders
 	}
 	return &c, nil
 }

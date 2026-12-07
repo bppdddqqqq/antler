@@ -4,10 +4,12 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
 	"github.com/bppdddqqqq/antler/internal/render"
+	"github.com/bppdddqqqq/antler/internal/setup"
 	"github.com/bppdddqqqq/antler/pkg/config"
 	"github.com/bppdddqqqq/antler/pkg/transport"
 )
@@ -389,5 +391,96 @@ func TestEnterAtAnExamplesAddressQuestionAsksAgainAndSendsNothing(t *testing.T) 
 	}
 	if asked != 6 {
 		t.Errorf("the address was asked %d times, want 6\n%q", asked, log.prompts)
+	}
+}
+
+// actionsWorkspace is a GitHub workspace that already runs its builds on
+// GitHub Actions: the one a second CI is refused on.
+const actionsWorkspace = `{
+  "schema": "3.7",
+  "name": "other",
+  "sources": {
+    "other-github": {"kind": "github", "host": "api.github.com", "credentialKey": "api-github-com", "contract": "github-saas-v3", "public": true},
+    "other-actions": {"kind": "github", "host": "api.github.com", "credentialKey": "api-github-com", "contract": "github-actions-saas-v3", "public": true}
+  },
+  "organisations": {"other": {"roles": {"issues": "other-github", "code": "other-github", "ci": "other-actions"}}}
+}
+`
+
+// C7: Edit adds Jenkins with its folders typed (no token is held, so no
+// listing), and asks for no secret.
+func TestTheMenuAddsJenkinsWithTypedFolders(t *testing.T) {
+	dir := profileHome(t)
+	installWorkspaces(t, dir, "", map[string]string{"other": otherWorkspace})
+	srv := detectServer(t, rehost(fixtureAnswers(t), "jenkins.example.com", jenkinsHost))
+	env, log := wizardEnv(t, srv, nil, []string{"e", "other", "2", "Jenkins", jenkinsHost, "team", "y", "q"})
+	if err := env.menu(context.Background()); err != nil {
+		t.Fatalf("%v\n%s", err, log.stdout())
+	}
+	raw, w := readProfile(t, dir, "other")
+	if i := sourceIndex(w, setup.Jenkins); i < 0 || w.Sources[i].Name != "other-jenkins" || w.Roles[config.RoleCI] != "other-jenkins" ||
+		!reflect.DeepEqual(w.JenkinsFolders, []string{"team"}) {
+		t.Errorf("profile:\n%s", raw)
+	}
+	if out := log.stdout(); !strings.Contains(out, "antler auth add other-jenkins --account <your Jenkins user id>") {
+		t.Errorf("the summary lacks the auth step:\n%s", out)
+	}
+	for _, p := range log.prompts {
+		if strings.Contains(strings.ToLower(p), "token") {
+			t.Errorf("a secret was asked for: %q", p)
+		}
+	}
+}
+
+func TestTheMenuAddsActionsWithTheNote(t *testing.T) {
+	dir := profileHome(t)
+	installWorkspaces(t, dir, "", map[string]string{"other": otherWorkspace})
+	env, log := wizardEnv(t, nil, nil, []string{"e", "other", "2", "GitHub Actions (experimental)", "y", "q"})
+	if err := env.menu(context.Background()); err != nil {
+		t.Fatalf("%v\n%s", err, log.stdout())
+	}
+	raw, w := readProfile(t, dir, "other")
+	i := sourceIndex(w, setup.Actions)
+	if i < 0 || w.Sources[i].CredentialKey != "api-github-com" || w.Sources[i].Host != setup.GitHubHost {
+		t.Errorf("profile:\n%s", raw)
+	}
+	if out := log.stdout(); !strings.Contains(out, "GitHub Actions reads with the GitHub token") {
+		t.Errorf("the summary lacks the Actions note:\n%s", out)
+	}
+}
+
+func TestTheMenuRefusesASecondCI(t *testing.T) {
+	dir := profileHome(t)
+	installWorkspaces(t, dir, "", map[string]string{"other": actionsWorkspace})
+	srv := detectServer(t, rehost(fixtureAnswers(t), "jenkins.example.com", jenkinsHost))
+	env, log := wizardEnv(t, srv, nil, []string{"e", "other", "2", "Jenkins", jenkinsHost, "", "q"})
+	if err := env.menu(context.Background()); err != nil {
+		t.Fatalf("%v\n%s", err, log.stdout())
+	}
+	if out := log.stdout(); !strings.Contains(out, "not both") {
+		t.Errorf("stdout:\n%s", out)
+	}
+	if got, _ := os.ReadFile(filepath.Join(dir, "other.json")); string(got) != actionsWorkspace {
+		t.Error("the profile changed")
+	}
+}
+
+func TestTheMenuChangesJenkinsFolders(t *testing.T) {
+	const withJenkins = `{"schema": "3.7", "name": "ci",
+  "sources": {"ci-jenkins": {"kind": "jenkins", "host": "jenkins.acme.example.invalid", "credentialKey": "jenkins-acme-example-invalid", "contract": "jenkins-2"}},
+  "organisations": {"ci": {"roles": {"ci": "ci-jenkins"}, "defaults": {"jenkins": {"folders": ["team"]}}}}}
+`
+	dir := profileHome(t)
+	installWorkspaces(t, dir, "", map[string]string{"ci": withJenkins, "other": otherWorkspace})
+	env, log := wizardEnv(t, nil, nil, []string{"e", "ci", "6", "-", "y", "e", "other", "6", "q"})
+	if err := env.menu(context.Background()); err != nil {
+		t.Fatalf("%v\n%s", err, log.stdout())
+	}
+	raw, w := readProfile(t, dir, "ci")
+	if w.JenkinsFolders == nil || len(w.JenkinsFolders) != 0 || strings.Contains(raw, "team") {
+		t.Errorf("folders %#v:\n%s", w.JenkinsFolders, raw)
+	}
+	if out := log.stdout(); !strings.Contains(out, "this workspace has no Jenkins, so no Jenkins folders") {
+		t.Errorf("stdout:\n%s", out)
 	}
 }
