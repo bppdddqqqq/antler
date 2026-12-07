@@ -13,9 +13,10 @@ import (
 	"github.com/bppdddqqqq/antler/pkg/config"
 )
 
-// setupAddressFlags are the five products, in the order every list of them
-// is shown. GitHub takes no address: it is github.com or it is not supported
-// (A2).
+// setupAddressFlags are the products a flag names, in the order every list of
+// them is shown. GitHub takes no address: it is github.com or it is not
+// supported (A2). GitHub Actions takes none either: it is GitHub's, so it is
+// a switch beside --github.
 func setupAddressFlags() []Flag {
 	return []Flag{
 		{Long: "--jira", Kind: String, Help: "your Jira's address: a host, a URL or a link to a ticket"},
@@ -23,6 +24,8 @@ func setupAddressFlags() []Flag {
 		{Long: "--github", Kind: Bool, Help: "GitHub, at github.com"},
 		{Long: "--gitlab", Kind: String, Help: "your GitLab's address: gitlab.com, or your company's own"},
 		{Long: "--bitbucket", Kind: String, Help: "your Bitbucket Data Center's address"},
+		{Long: "--jenkins", Kind: String, Help: "your Jenkins' address"},
+		{Long: "--actions", Kind: Bool, Help: "GitHub Actions, beside GitHub: its builds read with the GitHub token"},
 	}
 }
 
@@ -47,6 +50,7 @@ func setupAddRegistration() registration {
 		Flag{Long: "--project", Kind: String, Help: "the key of the Jira project antler issues lists"},
 		Flag{Long: "--repo", Kind: StringSlice, Help: "a repository on the code host, repeatable: owner/repo on GitHub, " +
 			"group/project on GitLab, PROJECT/slug on Bitbucket"},
+		Flag{Long: "--jenkins-folder", Kind: StringSlice, Help: "a top-level Jenkins folder antler lists, repeatable"},
 		setupDeploymentFlag,
 		Flag{Long: "--default", Kind: Bool, Help: "make it the workspace antler acts for when nothing else selects one " +
 			"(the first workspace is, without it)"},
@@ -75,13 +79,17 @@ type named struct {
 	address string
 }
 
-// namedProducts reads the five address flags, in Products order.
+// namedProducts reads the address flags, in AllProducts order.
 func namedProducts(flags flagLookup) []named {
 	var out []named
-	for _, p := range setup.Products {
+	for _, p := range setup.AllProducts {
 		switch {
 		case p == setup.GitHub:
 			if flags.Bool("github") {
+				out = append(out, named{p, "github.com"})
+			}
+		case p == setup.Actions:
+			if flags.Bool("actions") {
 				out = append(out, named{p, "github.com"})
 			}
 		case flags.Changed(string(p)):
@@ -108,7 +116,7 @@ func runSetupAdd(env *Env, spec Spec, flags flagLookup, args []string) error {
 	}
 	picked := namedProducts(flags)
 	if len(picked) == 0 {
-		return errors.New("name what to connect: at least one of --jira, --confluence, --github, --gitlab or --bitbucket")
+		return errors.New("name what to connect: at least one of --jira, --confluence, --github, --gitlab, --bitbucket or --jenkins")
 	}
 	if err := checkDeploymentFlag(flags, picked); err != nil {
 		return err
@@ -151,6 +159,14 @@ func runSetupAdd(env *Env, spec Spec, flags flagLookup, args []string) error {
 	if err != nil {
 		return err
 	}
+	if flags.Changed("jenkins-folder") {
+		if err := w.SetFolders(nonEmpty(flags.Strings("jenkins-folder"))); err != nil {
+			return err
+		}
+	}
+	if n := actionsNote(w); n != "" {
+		notes = append(notes, n)
+	}
 	raw := w.Render()
 	doc, err := validateWorkspaceProfile(raw, dest)
 	if err != nil {
@@ -189,7 +205,7 @@ func checkDeploymentFlag(flags flagLookup, picked []named) error {
 		return nil
 	}
 	for _, n := range picked {
-		if !n.p.CodeHost() {
+		if !n.p.SingleContract() {
 			return nil
 		}
 	}
@@ -221,15 +237,15 @@ func pendingNote(pk setup.Pick) string {
 func undecidedSources(w *setup.Workspace, undecided map[setup.Product]bool) map[string]bool {
 	out := map[string]bool{}
 	for _, s := range w.Sources {
-		if undecided[setup.Product(s.Kind)] && s.Contract == "" {
+		if undecided[setup.ProductOf(s)] && s.Contract == "" {
 			out[s.Name] = true
 		}
 	}
 	return out
 }
 
-// setupPicks turns each named product into a host and a contract. A code
-// host is not probed: it has one contract, so there is nothing to decide,
+// setupPicks turns each named product into a host and a contract. A product
+// with one contract (a code host, Jenkins, GitHub Actions) is not probed: it has one contract, so there is nothing to decide,
 // and `setup detect` confirms one on request (A6). Jira and Confluence are
 // detected unless --deployment says which they are; detection that cannot
 // tell, or that finds no such product there, refuses rather than guesses.
@@ -255,7 +271,7 @@ func (e *Env) setupPicks(picked []named, deployment string, detect bool) (picks 
 		}
 		var contract string
 		switch {
-		case n.p.CodeHost():
+		case n.p.SingleContract():
 			contract, err = setup.ContractFor(n.p, "")
 		case deployment != "":
 			contract, err = setup.ContractFor(n.p, deployment)
@@ -296,4 +312,16 @@ func anyOrganisation(found *config.Discovery) bool {
 		}
 	}
 	return false
+}
+
+// nonEmpty is ss without its blank entries: --jenkins-folder ” is how an
+// edit says "none", and it must not be listed as a folder named "".
+func nonEmpty(ss []string) []string {
+	out := []string{}
+	for _, s := range ss {
+		if s != "" {
+			out = append(out, s)
+		}
+	}
+	return out
 }

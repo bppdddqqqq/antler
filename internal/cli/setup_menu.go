@@ -75,7 +75,7 @@ func (e *Env) workspaceRows() ([]workspaceRow, string) {
 			if !ok {
 				continue
 			}
-			products = appendOnce(products, productWord(src.Kind))
+			products = appendOnce(products, productWord(src.Kind, src.Contract))
 			places = appendOnce(places, placeWord(src))
 			if src.CredentialKey == "" || keys[src.CredentialKey] {
 				continue
@@ -114,9 +114,10 @@ func appendOnce(list []string, s string) []string {
 	return append(list, s)
 }
 
-// productWord is a source's kind as the wizard says it (D2).
-func productWord(kind string) string {
-	if p, err := setup.ParseProduct(kind); err == nil {
+// productWord is a source's kind, and its contract, as the wizard says it
+// (D2): GitHub's source on the Actions contract is GitHub Actions.
+func productWord(kind, contract string) string {
+	if p, err := setup.ParseProduct(string(setup.ProductOf(setup.Source{Kind: kind, Contract: contract}))); err == nil {
 		return p.Name()
 	}
 	return kind
@@ -551,7 +552,7 @@ func containsProduct(ps []setup.Product, p setup.Product) bool {
 
 func sourceIndex(w *setup.Workspace, p setup.Product) int {
 	for i, s := range w.Sources {
-		if s.Kind == string(p) {
+		if setup.ProductOf(s) == p {
 			return i
 		}
 	}
@@ -562,7 +563,7 @@ func sourceIndex(w *setup.Workspace, p setup.Product) int {
 func picksOf(w *setup.Workspace) []setup.Pick {
 	var out []setup.Pick
 	for _, s := range w.Sources {
-		out = append(out, setup.Pick{Product: setup.Product(s.Kind), Host: s.Host, Contract: s.Contract})
+		out = append(out, setup.Pick{Product: setup.ProductOf(s), Host: s.Host, Contract: s.Contract})
 	}
 	return out
 }

@@ -5,7 +5,7 @@ Usage:
   antler setup detect <product> [address] [flags]
 
 Arguments:
-  product   jira, confluence, github, gitlab or bitbucket
+  product   jira, confluence, github, gitlab, bitbucket or jenkins
   address   the server's address, a URL or a link into it; github.com and
             gitlab.com when left out for github and gitlab
 

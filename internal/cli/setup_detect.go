@@ -19,7 +19,7 @@ func setupDetectRegistration() registration {
 		spec: Spec{
 			Name: "detect",
 			Args: []Arg{
-				{Name: "product", Help: "jira, confluence, github, gitlab or bitbucket"},
+				{Name: "product", Help: "jira, confluence, github, gitlab, bitbucket or jenkins"},
 				{Name: "address", Nargs: "?", Help: "the server's address, a URL or a link into it; " +
 					"github.com and gitlab.com when left out for github and gitlab"},
 			},
@@ -47,7 +47,7 @@ func runSetupDetect(env *Env, spec Spec, flags flagLookup, args []string) error 
 	}
 	if address == "" {
 		switch p {
-		case setup.GitHub:
+		case setup.GitHub, setup.Actions:
 			address = "github.com"
 		case setup.GitLab:
 			address = setup.GitLabComHost

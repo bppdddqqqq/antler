@@ -19,6 +19,10 @@ do.
 
 `antler ci jobs --json`: a GitHub Organization or Bitbucket Team/Project folder on Jenkins reports `kind` `folder`, where it reported `other`.
 
+`antler setup detect <product> --json`: `product` now also takes `jenkins` and `actions` (`actions` answers `unsupported` without a request: it reads with GitHub's token), and `antler setup detect jenkins <address>` is new.
+
+`antler setup add` and `antler setup edit` gain `--jenkins <address>`, `--actions` and `--jenkins-folder <folder>` (repeatable; on edit it replaces the list and `--jenkins-folder ''` empties it); `--drop` also takes `jenkins` and `actions`.
+
 ## 2.37.0
 
 ### The first public release

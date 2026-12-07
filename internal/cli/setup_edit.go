@@ -21,7 +21,9 @@ func setupEditRegistration() registration {
 		Flag{Long: "--no-project", Kind: Bool, Help: "remove the Jira project"},
 		Flag{Long: "--repo", Kind: StringSlice, Help: "a repository on the code host, repeatable; replaces the list, " +
 			"and --repo '' empties it"},
-		Flag{Long: "--drop", Kind: StringSlice, Help: "a product to disconnect, repeatable: jira, confluence, github, gitlab or bitbucket"},
+		Flag{Long: "--drop", Kind: StringSlice, Help: "a product to disconnect, repeatable: jira, confluence, github, gitlab, bitbucket, jenkins or actions"},
+		Flag{Long: "--jenkins-folder", Kind: StringSlice, Help: "a top-level Jenkins folder antler lists, repeatable; replaces the list, " +
+			"and --jenkins-folder '' empties it"},
 		setupDeploymentFlag,
 	)
 	return registration{
@@ -104,6 +106,9 @@ func runSetupEdit(env *Env, spec Spec, flags flagLookup, args []string) error {
 	if err != nil {
 		return err
 	}
+	if n := actionsNote(w); n != "" {
+		notes = append(notes, n)
+	}
 	return env.applySetupChange(flags, setupChange{
 		Title: "SETUP EDIT " + name, ProfilePath: path, Profile: next,
 		Notes: append(notes, credNotes...), Next: nextSteps, Undecided: pending,
@@ -152,8 +157,11 @@ func setupEditChange(flags flagLookup) (setup.Change, []named, error) {
 			}
 		}
 	}
-	if len(picked) == 0 && len(c.Drop) == 0 && c.Project == nil && c.Repos == nil {
-		return c, nil, errors.New("nothing to change: pass an address, --drop, --project, --no-project or --repo")
+	if flags.Changed("jenkins-folder") {
+		c.Folders = nonEmpty(flags.Strings("jenkins-folder"))
+	}
+	if len(picked) == 0 && len(c.Drop) == 0 && c.Project == nil && c.Repos == nil && c.Folders == nil {
+		return c, nil, errors.New("nothing to change: pass an address, --drop, --project, --no-project, --repo or --jenkins-folder")
 	}
 	return c, picked, nil
 }

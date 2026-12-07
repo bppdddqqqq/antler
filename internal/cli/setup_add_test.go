@@ -2,9 +2,11 @@ package cli
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -480,7 +482,7 @@ func TestSetupAddRefusesWhatItCannotWrite(t *testing.T) {
 		args []string
 		want string
 	}{
-		{[]string{"setup", "add", "acme", "--yes"}, "--jira, --confluence, --github, --gitlab or --bitbucket"},
+		{[]string{"setup", "add", "acme", "--yes"}, "--jira, --confluence, --github, --gitlab, --bitbucket or --jenkins"},
 		{[]string{"setup", "add", "../x", "--github", "--yes"}, "not one antler can store"},
 		{[]string{"setup", "add", "acme", "--github", "--gitlab", "gitlab.com", "--yes"}, "one code host"},
 		{[]string{"setup", "add", "acme", "--github", "--deployment", "cloud", "--yes"}, "--deployment"},
@@ -512,5 +514,127 @@ func TestSetupAddRefusesTheExamplesPlaceholderSiteBeforeAnyRequest(t *testing.T)
 	sameFiles(t, before, snapshot(t, profiles, filepath.Dir(configPath)))
 	if keys, _ := store.List(); len(keys) != 0 {
 		t.Errorf("vault holds %v", keys)
+	}
+}
+
+// parsedProfile is the profile a setup command wrote, parsed as antler reads
+// it, with its raw bytes.
+func parsedProfile(t *testing.T, dir, name string) (*config.Document, []byte) {
+	t.Helper()
+	path := filepath.Join(dir, name+".json")
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	d, err := config.ParseProfile(raw, path)
+	if err != nil {
+		t.Fatalf("the written profile does not parse: %v\n%s", err, raw)
+	}
+	return d, raw
+}
+
+// The addresses are under .invalid: example.com is the placeholder an example
+// profile ships, and setup answers it with "set your own address first"
+// rather than the auth step.
+func TestSetupAddConnectsJenkins(t *testing.T) {
+	profiles, _, _ := setupHome(t)
+	srv := detectServer(t, fixtureAnswers(t))
+	env := workspaceEnv(t, srv)
+	err := runOn(env, setupAddRegistration(), "add", "acme", "--jira", "jira.example.invalid", "--deployment", "dc",
+		"--jenkins", "https://jenkins.example.invalid/job/team/", "--jenkins-folder", "team", "--yes")
+	if err != nil {
+		t.Fatalf("%v\n%s", err, stdoutOf(env))
+	}
+	d, raw := parsedProfile(t, profiles, "acme")
+	s := d.Sources["acme-jenkins"]
+	if s.Kind != "jenkins" || s.Host != "jenkins.example.invalid" || s.Contract != "jenkins-2" {
+		t.Errorf("acme-jenkins: %+v", s)
+	}
+	if got := d.Organisations["acme"].Roles["ci"]; got != "acme-jenkins" {
+		t.Errorf("the ci role is %q", got)
+	}
+	var defaults struct {
+		Jenkins struct{ Folders []string } `json:"jenkins"`
+	}
+	if err := json.Unmarshal(d.Organisations["acme"].Defaults, &defaults); err != nil || !reflect.DeepEqual(defaults.Jenkins.Folders, []string{"team"}) {
+		t.Errorf("defaults %s: %v", d.Organisations["acme"].Defaults, err)
+	}
+	if _, err := setup.Editable(raw); err != nil {
+		t.Errorf("not editable: %v", err)
+	}
+	if want := "next: antler auth add acme-jenkins --account <your Jenkins user id>"; !strings.Contains(stdoutOf(env), want) {
+		t.Errorf("stdout lacks %q:\n%s", want, stdoutOf(env))
+	}
+	// A Jenkins is never probed by a flag command: --jenkins names one
+	// contract, so there is nothing to decide.
+	for _, r := range srv.Seen() {
+		if r.Host == "jenkins.example.invalid" {
+			t.Errorf("a request reached the Jenkins: %s %s", r.Method, r.URL.RequestURI())
+		}
+	}
+}
+
+func TestSetupAddConnectsActionsOnGitHubsToken(t *testing.T) {
+	profiles, _, _ := setupHome(t)
+	env := workspaceEnv(t, detectServer(t, fixtureAnswers(t)))
+	err := runOn(env, setupAddRegistration(), "add", "acme", "--github", "--actions", "--repo", "acme/widgets", "--yes")
+	if err != nil {
+		t.Fatalf("%v\n%s", err, stdoutOf(env))
+	}
+	d, _ := parsedProfile(t, profiles, "acme")
+	a, g := d.Sources["acme-actions"], d.Sources["acme-github"]
+	if a.CredentialKey != "api-github-com" || a.CredentialKey != g.CredentialKey || a.Contract != setup.ActionsContract {
+		t.Errorf("acme-actions %+v, acme-github %+v", a, g)
+	}
+	out := stdoutOf(env)
+	if n := strings.Count(out, "next: antler auth add acme-github"); n != 1 {
+		t.Errorf("%d auth lines:\n%s", n, out)
+	}
+	if strings.Contains(out, "auth add acme-actions") {
+		t.Errorf("a line for the shared key's second source:\n%s", out)
+	}
+	if want := `GitHub Actions reads with the GitHub token (credential "api-github-com")`; !strings.Contains(out, want) {
+		t.Errorf("stdout lacks %q:\n%s", want, out)
+	}
+}
+
+func TestSetupAddRefusesActionsWithoutGitHub(t *testing.T) {
+	profiles, configPath, _ := setupHome(t)
+	env := workspaceEnv(t, detectServer(t, fixtureAnswers(t)))
+	before := snapshot(t, profiles, filepath.Dir(configPath))
+	err := runOn(env, setupAddRegistration(), "add", "acme", "--jira", "jira.example.com", "--deployment", "dc", "--actions", "--yes")
+	if err == nil || !strings.Contains(err.Error(), "GitHub Actions needs GitHub in the same workspace") {
+		t.Fatalf("err = %v", err)
+	}
+	sameFiles(t, before, snapshot(t, profiles, filepath.Dir(configPath)))
+}
+
+func TestAJenkinsOnlyWorkspaceSuggestsCIJobs(t *testing.T) {
+	setupHome(t)
+	env := workspaceEnv(t, detectServer(t, fixtureAnswers(t)))
+	// The first workspace is the default and suggests nothing; this one is
+	// the second, so it says how to act for it.
+	if err := runOn(env, setupAddRegistration(), "add", "other", "--github", "--yes"); err != nil {
+		t.Fatal(err)
+	}
+	if err := runOn(env, setupAddRegistration(), "add", "acme", "--jenkins", "jenkins.example.com", "--yes"); err != nil {
+		t.Fatalf("%v\n%s", err, stdoutOf(env))
+	}
+	if want := "next: antler --for acme ci jobs --all, "; !strings.Contains(stdoutOf(env), want) {
+		t.Errorf("stdout lacks %q:\n%s", want, stdoutOf(env))
+	}
+}
+
+func TestFirstReadForACIOnlyWorkspace(t *testing.T) {
+	for folders, want := range map[string]string{"": "ci jobs --all", "team": "ci jobs"} {
+		w := &setup.Workspace{Name: "acme",
+			Sources: []setup.Source{{Name: "acme-jenkins", Kind: "jenkins", Host: "jenkins.example.com", Contract: "jenkins-2"}},
+			Roles:   map[config.Role]string{config.RoleCI: "acme-jenkins"}}
+		if folders != "" {
+			w.JenkinsFolders = []string{folders}
+		}
+		if got := firstRead(w); got != want {
+			t.Errorf("folders %q: firstRead = %q, want %q", folders, got, want)
+		}
 	}
 }

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -205,7 +206,7 @@ func TestSetupEditNeedsSomethingToChange(t *testing.T) {
 		args []string
 		want string
 	}{
-		{[]string{"setup", "edit", "github", "--yes"}, "nothing to change: pass an address, --drop, --project, --no-project or --repo"},
+		{[]string{"setup", "edit", "github", "--yes"}, "nothing to change: pass an address, --drop, --project, --no-project, --repo or --jenkins-folder"},
 		{[]string{"setup", "edit", "github", "--project", "K", "--no-project", "--yes"}, "not allowed with argument"},
 		{[]string{"setup", "edit", "github", "--drop", "travis", "--yes"}, "not a product"},
 		{[]string{"setup", "edit", "nosuch", "--project", "K", "--yes"}, `no profile "nosuch" is installed`},
@@ -287,5 +288,93 @@ func TestSetupEditRefusesTheExamplesPlaceholderSite(t *testing.T) {
 	}
 	if after, _ := os.ReadFile(path); string(after) != string(before) {
 		t.Error("the profile changed")
+	}
+}
+
+func addActionsWorkspace(t *testing.T) (profiles string, env *Env) {
+	t.Helper()
+	profiles, _, _ = setupHome(t)
+	env = workspaceEnv(t, detectServer(t, fixtureAnswers(t)))
+	if err := runOn(env, setupAddRegistration(), "add", "acme", "--github", "--actions", "--repo", "acme/widgets", "--yes"); err != nil {
+		t.Fatalf("%v\n%s", err, stdoutOf(env))
+	}
+	return profiles, env
+}
+
+func TestSetupEditSwitchingCIIsRefused(t *testing.T) {
+	profiles, env := addActionsWorkspace(t)
+	path := filepath.Join(profiles, "acme.json")
+	before, _ := os.ReadFile(path)
+	err := runOn(env, setupEditRegistration(), "edit", "acme", "--jenkins", "jenkins.example.com", "--yes")
+	if err == nil || !strings.Contains(err.Error(), "not both") {
+		t.Fatalf("err = %v", err)
+	}
+	if after, _ := os.ReadFile(path); !bytes.Equal(before, after) {
+		t.Errorf("the refused edit changed the file:\n%s", after)
+	}
+	if err := runOn(env, setupEditRegistration(), "edit", "acme", "--jenkins", "jenkins.example.com", "--drop", "actions", "--yes"); err != nil {
+		t.Fatalf("with --drop actions: %v", err)
+	}
+	d := readProfileDoc(t, path)
+	if d.Organisations["acme"].Roles["ci"] != "acme-jenkins" || d.Sources["acme-actions"].Kind != "" {
+		t.Errorf("sources %v roles %v", d.Sources, d.Organisations["acme"].Roles)
+	}
+}
+
+func TestSetupEditKeepsJenkinsReposOnAnUnrelatedChange(t *testing.T) {
+	profiles, _, _ := setupHome(t)
+	const handRepos = `{"týmový-repo": {"pullRequests": "team/týmový-repo.pullrequests", "branches": "team/týmový-repo.commit.check"}, "other": {"branches": "team/other.branches"}}`
+	writeProfile(t, profiles, "acme.json", `{"schema": "3.7", "name": "acme",
+  "sources": {
+    "acme-jira": {"kind": "jira", "host": "jira.example.com", "credentialKey": "jira-example-com", "contract": "jira-dc-11"},
+    "acme-jenkins": {"kind": "jenkins", "host": "jenkins.example.com", "credentialKey": "jenkins-example-com", "contract": "jenkins-2"}
+  },
+  "organisations": {"acme": {"roles": {"issues": "acme-jira", "ci": "acme-jenkins"},
+    "defaults": {"jenkins": {"folders": ["team"], "repos": `+handRepos+`}}}}}`)
+	env := workspaceEnv(t, detectServer(t, fixtureAnswers(t)))
+	if err := runOn(env, setupEditRegistration(), "edit", "acme", "--project", "NEW", "--yes"); err != nil {
+		t.Fatalf("%v\n%s", err, stdoutOf(env))
+	}
+	d := readProfileDoc(t, filepath.Join(profiles, "acme.json"))
+	var got struct {
+		Jenkins struct {
+			Repos json.RawMessage `json:"repos"`
+		} `json:"jenkins"`
+	}
+	if err := json.Unmarshal(d.Organisations["acme"].Defaults, &got); err != nil {
+		t.Fatal(err)
+	}
+	var a, b any
+	if json.Unmarshal(got.Jenkins.Repos, &a) != nil || json.Unmarshal([]byte(handRepos), &b) != nil || !reflect.DeepEqual(a, b) {
+		t.Errorf("jenkins.repos = %s, want %s", got.Jenkins.Repos, handRepos)
+	}
+}
+
+func TestSetupEditReplacesAndEmptiesFolders(t *testing.T) {
+	profiles, env := addActionsWorkspace(t)
+	if err := runOn(env, setupAddRegistration(), "add", "ci", "--jenkins", "jenkins.example.com", "--yes"); err != nil {
+		t.Fatal(err)
+	}
+	folders := func() []string {
+		d := readProfileDoc(t, filepath.Join(profiles, "ci.json"))
+		var got struct {
+			Jenkins struct{ Folders []string } `json:"jenkins"`
+		}
+		if err := json.Unmarshal(d.Organisations["ci"].Defaults, &got); err != nil {
+			t.Fatal(err)
+		}
+		return got.Jenkins.Folders
+	}
+	if err := runOn(env, setupEditRegistration(), "edit", "ci", "--jenkins-folder", "a", "--jenkins-folder", "b", "--yes"); err != nil {
+		t.Fatalf("%v\n%s", err, stdoutOf(env))
+	}
+	if got := folders(); !reflect.DeepEqual(got, []string{"a", "b"}) {
+		t.Errorf("folders = %v", got)
+	}
+	if err := runOn(env, setupEditRegistration(), "edit", "ci", "--jenkins-folder", "", "--yes"); err != nil {
+		t.Fatalf("%v\n%s", err, stdoutOf(env))
+	}
+	if got := folders(); len(got) != 0 {
+		t.Errorf("folders = %v, want none", got)
 	}
 }

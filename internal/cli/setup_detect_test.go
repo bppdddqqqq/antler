@@ -401,3 +401,34 @@ func TestSetupDetectNeedsAnAddressForAServer(t *testing.T) {
 		t.Fatal("an unsupported address was probed")
 	}
 }
+
+func TestSetupDetectAnswersForJenkins(t *testing.T) {
+	profileHome(t)
+	srv := detectServer(t, fixtureAnswers(t))
+	env := workspaceEnv(t, srv)
+	env.Opts.JSON = true
+	if err := runOn(env, setupDetectRegistration(), "detect", "jenkins", "jenkins.example.com"); err != nil {
+		t.Fatalf("%v\n%s", err, stdoutOf(env))
+	}
+	var d setup.Detection
+	if err := json.Unmarshal([]byte(stdoutOf(env)), &d); err != nil || d.Outcome != setup.Found || d.Contract != "jenkins-2" {
+		t.Fatalf("detection %+v: %v\n%s", d, err, stdoutOf(env))
+	}
+
+	// GitHub Actions is Unsupported without a request: it reads with GitHub's
+	// token, so there is nothing to ask a server.
+	before := len(srv.Seen())
+	env = workspaceEnv(t, srv)
+	env.Opts.JSON = true
+	err := runOn(env, setupDetectRegistration(), "detect", "actions")
+	if err == nil {
+		t.Fatalf("actions exited 0:\n%s", stdoutOf(env))
+	}
+	var u setup.Detection
+	if json.Unmarshal([]byte(stdoutOf(env)), &u) != nil || u.Outcome != setup.Unsupported {
+		t.Fatalf("detection %+v\n%s", u, stdoutOf(env))
+	}
+	if n := len(srv.Seen()); n != before {
+		t.Errorf("detect actions sent %d requests", n-before)
+	}
+}

@@ -82,7 +82,7 @@ func defaultsFrom(w *setup.Workspace) *wizardDefaults {
 	d := &wizardDefaults{name: w.Name, hosts: map[setup.Product]string{}, project: w.JiraProject}
 	for _, p := range w.Products() {
 		for _, s := range w.Sources {
-			if s.Kind != string(p) {
+			if setup.ProductOf(s) != p {
 				continue
 			}
 			d.hosts[p] = s.Host

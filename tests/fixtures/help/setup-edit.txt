@@ -8,26 +8,36 @@ Arguments:
   name   the workspace's name, as antler profile list prints it
 
 Flags:
-      --jira string         your Jira's address: a host, a URL or a link
-                            to a ticket
-      --confluence string   your Confluence's address
-      --github              GitHub, at github.com
-      --gitlab string       your GitLab's address: gitlab.com, or your
-                            company's own
-      --bitbucket string    your Bitbucket Data Center's address
-      --project string      the key of the Jira project antler issues lists
-      --no-project          remove the Jira project
-      --repo stringArray    a repository on the code host, repeatable;
-                            replaces the list, and --repo '' empties it
-      --drop stringArray    a product to disconnect, repeatable: jira,
-                            confluence, github, gitlab or bitbucket
-      --deployment string   whether Jira and Confluence are Atlassian
-                            Cloud or your company's own server; detection
-                            is skipped (one of: cloud, dc)
-      --yes                 go ahead without asking (required when stdin
-                            is not a terminal)
-      --dry-run             show what would change, and change nothing
-  -h, --help                help for edit
+      --jira string                  your Jira's address: a host, a URL or
+                                     a link to a ticket
+      --confluence string            your Confluence's address
+      --github                       GitHub, at github.com
+      --gitlab string                your GitLab's address: gitlab.com, or
+                                     your company's own
+      --bitbucket string             your Bitbucket Data Center's address
+      --jenkins string               your Jenkins' address
+      --actions                      GitHub Actions, beside GitHub: its
+                                     builds read with the GitHub token
+      --project string               the key of the Jira project antler
+                                     issues lists
+      --no-project                   remove the Jira project
+      --repo stringArray             a repository on the code host,
+                                     repeatable; replaces the list, and
+                                     --repo '' empties it
+      --drop stringArray             a product to disconnect, repeatable:
+                                     jira, confluence, github, gitlab,
+                                     bitbucket, jenkins or actions
+      --jenkins-folder stringArray   a top-level Jenkins folder antler
+                                     lists, repeatable; replaces the list,
+                                     and --jenkins-folder '' empties it
+      --deployment string            whether Jira and Confluence are
+                                     Atlassian Cloud or your company's own
+                                     server; detection is skipped (one of:
+                                     cloud, dc)
+      --yes                          go ahead without asking (required
+                                     when stdin is not a terminal)
+      --dry-run                      show what would change, and change nothing
+  -h, --help                         help for edit
 
 Global Flags:
       --for string   act on this project or organisation (see: antler context)

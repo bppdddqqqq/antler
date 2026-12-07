@@ -8,27 +8,35 @@ Arguments:
   name   the workspace's name, which its profile and organisation take
 
 Flags:
-      --jira string         your Jira's address: a host, a URL or a link
-                            to a ticket
-      --confluence string   your Confluence's address
-      --github              GitHub, at github.com
-      --gitlab string       your GitLab's address: gitlab.com, or your
-                            company's own
-      --bitbucket string    your Bitbucket Data Center's address
-      --project string      the key of the Jira project antler issues lists
-      --repo stringArray    a repository on the code host, repeatable:
-                            owner/repo on GitHub, group/project on GitLab,
-                            PROJECT/slug on Bitbucket
-      --deployment string   whether Jira and Confluence are Atlassian
-                            Cloud or your company's own server; detection
-                            is skipped (one of: cloud, dc)
-      --default             make it the workspace antler acts for when
-                            nothing else selects one (the first workspace
-                            is, without it)
-      --yes                 go ahead without asking (required when stdin
-                            is not a terminal)
-      --dry-run             show what would change, and change nothing
-  -h, --help                help for add
+      --jira string                  your Jira's address: a host, a URL or
+                                     a link to a ticket
+      --confluence string            your Confluence's address
+      --github                       GitHub, at github.com
+      --gitlab string                your GitLab's address: gitlab.com, or
+                                     your company's own
+      --bitbucket string             your Bitbucket Data Center's address
+      --jenkins string               your Jenkins' address
+      --actions                      GitHub Actions, beside GitHub: its
+                                     builds read with the GitHub token
+      --project string               the key of the Jira project antler
+                                     issues lists
+      --repo stringArray             a repository on the code host,
+                                     repeatable: owner/repo on GitHub,
+                                     group/project on GitLab, PROJECT/slug
+                                     on Bitbucket
+      --jenkins-folder stringArray   a top-level Jenkins folder antler
+                                     lists, repeatable
+      --deployment string            whether Jira and Confluence are
+                                     Atlassian Cloud or your company's own
+                                     server; detection is skipped (one of:
+                                     cloud, dc)
+      --default                      make it the workspace antler acts for
+                                     when nothing else selects one (the
+                                     first workspace is, without it)
+      --yes                          go ahead without asking (required
+                                     when stdin is not a terminal)
+      --dry-run                      show what would change, and change nothing
+  -h, --help                         help for add
 
 Global Flags:
       --for string   act on this project or organisation (see: antler context)

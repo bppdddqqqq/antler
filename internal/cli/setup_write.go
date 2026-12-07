@@ -486,6 +486,9 @@ func authAddLine(s setup.Source, undecided bool) string {
 	if c, ok := contractDeployment(s.Contract); ok && c == "cloud" {
 		return fmt.Sprintf("next: antler auth add %s --account <email>", s.Name)
 	}
+	if s.Kind == string(setup.Jenkins) {
+		return fmt.Sprintf("next: antler auth add %s --account <your Jenkins user id>", s.Name)
+	}
 	if undecided {
 		return fmt.Sprintf("next: antler auth add %s, with --account <email> if it is found on Atlassian Cloud", s.Name)
 	}
@@ -496,7 +499,7 @@ func authAddLine(s setup.Source, undecided bool) string {
 // has none.
 func codeHost(w *setup.Workspace) (setup.Product, []string) {
 	for _, s := range w.Sources {
-		if p := setup.Product(s.Kind); p.CodeHost() {
+		if p := setup.ProductOf(s); p.CodeHost() {
 			return p, w.Repos[s.Kind]
 		}
 	}
@@ -543,6 +546,26 @@ func firstRead(w *setup.Workspace) string {
 		return ""
 	case w.Roles[config.RoleWiki] != "":
 		return "spaces"
+	case w.Roles[config.RoleCI] != "":
+		// A Jenkins with folders lists them; one without lists every job
+		// the account can see, which is what --all says.
+		if len(w.JenkinsFolders) > 0 {
+			return "ci jobs"
+		}
+		return "ci jobs --all"
+	}
+	return ""
+}
+
+// actionsNote is what a person must know about GitHub Actions' credential:
+// it is GitHub's token, so reading builds needs scopes a pull-request-only
+// token may lack. "" when the workspace has no Actions source.
+func actionsNote(w *setup.Workspace) string {
+	for _, s := range w.Sources {
+		if setup.ProductOf(s) == setup.Actions {
+			return fmt.Sprintf("GitHub Actions reads with the GitHub token (credential %q), which needs Actions: read and Contents: read "+
+				"on these repositories; widen it at https://github.com/settings/tokens if antler ci says a repository is not found", s.CredentialKey)
+		}
 	}
 	return ""
 }
