@@ -78,6 +78,7 @@ func runSetupEdit(env *Env, spec Spec, flags flagLookup, args []string) error {
 	if change.Set, _, undecided, err = env.setupPicks(picked, flags.String("deployment"), env.mayDetect(flags)); err != nil {
 		return err
 	}
+	dropNote := jenkinsDropNote(w, change)
 	if err := w.Apply(change); err != nil {
 		return err
 	}
@@ -108,6 +109,9 @@ func runSetupEdit(env *Env, spec Spec, flags flagLookup, args []string) error {
 	}
 	if n := actionsNote(w); n != "" {
 		notes = append(notes, n)
+	}
+	if dropNote != "" {
+		notes = append(notes, dropNote)
 	}
 	return env.applySetupChange(flags, setupChange{
 		Title: "SETUP EDIT " + name, ProfilePath: path, Profile: next,

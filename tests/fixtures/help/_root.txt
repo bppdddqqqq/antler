@@ -41,8 +41,8 @@ CI:
                     build
 
 Setup and configuration:
-  setup             connect antler to your Jira, Confluence, GitHub, GitLab or
-                    Bitbucket, a question at a time
+  setup             connect antler to your Jira, Confluence, GitHub, GitLab,
+                    Bitbucket or CI, a question at a time
   auth              manage the credentials antler authenticates with
   profile           install, inspect and remove organisation profiles
   pack              install, update and remove packs of organisation profiles

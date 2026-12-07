@@ -378,3 +378,40 @@ func TestSetupEditReplacesAndEmptiesFolders(t *testing.T) {
 		t.Errorf("folders = %v, want none", got)
 	}
 }
+
+const jenkinsWithHandRepos = `{"schema": "3.7", "name": "acme",
+  "sources": {
+    "acme-jira": {"kind": "jira", "host": "jira.example.com", "credentialKey": "jira-example-com", "contract": "jira-dc-11"},
+    "acme-jenkins": {"kind": "jenkins", "host": "jenkins.example.com", "credentialKey": "jenkins-example-com", "contract": "jenkins-2"}
+  },
+  "organisations": {"acme": {"roles": {"issues": "acme-jira", "ci": "acme-jenkins"},
+    "defaults": {"jenkins": {"folders": ["team"], "repos": {"one": {"branches": "team/one.branches"}, "two": {"branches": "team/two.branches"}}}}}}}
+`
+
+const wantDropNote = "dropping Jenkins removes its folders and the jenkins.repos written by hand (2 repositories); setup cannot restore them"
+
+// Spec C7: dropping Jenkins takes jenkins.repos with it, and the preview says
+// so before the one yes, on the flag command's route (the menu's is tested
+// beside it).
+func TestSetupEditDropJenkinsSaysWhatGoesWithIt(t *testing.T) {
+	profiles, _, _ := setupHome(t)
+	writeProfile(t, profiles, "acme.json", jenkinsWithHandRepos)
+	env := workspaceEnv(t, detectServer(t, fixtureAnswers(t)))
+	if err := runOn(env, setupEditRegistration(), "edit", "acme", "--drop", "jenkins", "--dry-run"); err != nil {
+		t.Fatalf("%v\n%s", err, stdoutOf(env))
+	}
+	if out := stdoutOf(env); !strings.Contains(out, wantDropNote) {
+		t.Errorf("stdout lacks %q:\n%s", wantDropNote, out)
+	}
+}
+
+func TestDropNoteWithoutACountOrFolders(t *testing.T) {
+	drop := setup.Change{Drop: []setup.Product{setup.Jenkins}}
+	w := &setup.Workspace{JenkinsRepos: json.RawMessage(`[]`)}
+	if got := jenkinsDropNote(w, drop); got != "dropping Jenkins removes the jenkins.repos written by hand; setup cannot restore them" {
+		t.Errorf("note = %q", got)
+	}
+	if got := jenkinsDropNote(&setup.Workspace{}, drop); got != "" {
+		t.Errorf("a Jenkins with nothing to lose: %q", got)
+	}
+}

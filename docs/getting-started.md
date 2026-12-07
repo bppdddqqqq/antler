@@ -208,7 +208,7 @@ checks.
 - [Writing a profile by hand](configuration.md#setting-up-your-own-organisation),
   or starting from one of `examples/profiles/`.
 - [CI: Jenkins, or GitHub Actions](configuration.md#the-ci-role-and-the-jenkins-section),
-  which `antler setup` does not connect.
+  which `antler setup` writes (the `jenkins.repos` mapping stays by hand).
 - [Packs](configuration.md#packs): an organisation's profiles and skills,
   installed and updated as one.
 - [Project configs](configuration.md#project-configs): a project's own

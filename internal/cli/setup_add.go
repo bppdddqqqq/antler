@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"path/filepath"
+	"slices"
 
 	"github.com/spf13/cobra"
 
@@ -127,6 +128,12 @@ func runSetupAdd(env *Env, spec Spec, flags flagLookup, args []string) error {
 	}
 	if _, err := setup.Roles(products); err != nil {
 		return err
+	}
+	// Refused here, not by SetFolders after detection: by then another
+	// product's anonymous probe has already gone to a server for a write
+	// certain to be refused.
+	if flags.Changed("jenkins-folder") && !slices.Contains(products, setup.Jenkins) {
+		return errors.New("--jenkins-folder names folders of a Jenkins: add --jenkins with its address")
 	}
 	found, err := discoverWarning(env)
 	if err != nil {
@@ -314,7 +321,7 @@ func anyOrganisation(found *config.Discovery) bool {
 	return false
 }
 
-// nonEmpty is ss without its blank entries: --jenkins-folder ” is how an
+// nonEmpty is ss without its blank entries: an empty --jenkins-folder is how an
 // edit says "none", and it must not be listed as a folder named "".
 func nonEmpty(ss []string) []string {
 	out := []string{}

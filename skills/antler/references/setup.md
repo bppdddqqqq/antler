@@ -53,7 +53,7 @@ instead, in this order:
 What the setup verbs write:
 
 - `setup add <name>` writes one profile under `~/.config/antler/profiles/` for the
-  Jira, Confluence, GitHub, GitLab or Bitbucket named by its flags, and
+  Jira, Confluence, GitHub, GitLab, Bitbucket or CI (Jenkins, or GitHub Actions) named by its flags, and
   `defaultOrganisation` for the first one (or with `--default`). It asks a Jira or
   Confluence server anonymously which deployment it is unless `--deployment
   cloud|dc` says, prints every file and key before writing, and writes no

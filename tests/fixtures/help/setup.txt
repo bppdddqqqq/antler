@@ -1,5 +1,5 @@
-connect antler to your Jira, Confluence, GitHub, GitLab or Bitbucket, a question
-at a time
+connect antler to your Jira, Confluence, GitHub, GitLab, Bitbucket or CI, a
+question at a time
 
 Usage:
   antler setup [flags]

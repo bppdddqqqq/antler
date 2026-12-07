@@ -776,3 +776,33 @@ func TestAskFoldersKeepsClearsAndRefuses(t *testing.T) {
 		})
 	}
 }
+
+// An address whose whoAmI answers something that decides nothing (the Jenkins
+// project's own server answers a static {}) is not confirmed as Jenkins: the
+// wizard says so and asks, and a yes connects it on Jenkins' one contract.
+func TestAnUndecidedJenkinsIsConnectedOnlyOnAYes(t *testing.T) {
+	dir := profileHome(t)
+	answers := rehost(fixtureAnswers(t), "ci.jenkins.io", jenkinsHost)
+	auth := basicAuth("u-123", "jtok")
+	answers[[2]string{jenkinsHost, "/me/api/json"}] = httpAnswer{Status: 200, ContentType: "application/json", Auth: auth,
+		Body: `{"id":"u-123","fullName":"Pat Sample"}`}
+	root := jenkinsListing(jenkinsRootListing)
+	root.Auth = auth
+	answers[[2]string{jenkinsHost, jenkinsRoot}] = root
+	srv := detectServer(t, answers)
+	env, log := wizardEnv(t, srv, []string{"jtok"}, []string{"", "1", jenkinsHost, "y", "u-123", "1", "", "y"})
+	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
+		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
+	}
+	out := log.stdout()
+	if !strings.Contains(out, "Could not confirm Jenkins answers at "+jenkinsHost) {
+		t.Errorf("stdout lacks the doubt:\n%s", out)
+	}
+	if countPrompts(log, "Connect anyway?") != 1 {
+		t.Errorf("prompts = %q", log.prompts)
+	}
+	raw, w := readProfile(t, dir, "acme")
+	if i := sourceIndex(w, setup.Jenkins); i < 0 || w.Sources[i].Contract != "jenkins-2" || w.Sources[i].Host != jenkinsHost {
+		t.Errorf("profile:\n%s", raw)
+	}
+}

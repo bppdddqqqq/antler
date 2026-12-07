@@ -85,6 +85,9 @@ func TestJenkinsAddresses(t *testing.T) {
 		"https://jenkins.example.com/job/team/job/repo/":          "jenkins.example.com",
 		"jenkins.example.com:8443":                                "jenkins.example.com:8443",
 		"https://jenkins.example.com/blue/organizations/jenkins/": "jenkins.example.com",
+		// Where a Jenkins behind a sign-in realm sends a browser.
+		"https://jenkins.example.com/securityRealm/commenceLogin?from=%2F": "jenkins.example.com",
+		"https://jenkins.example.com/queue/":                               "jenkins.example.com",
 	} {
 		if got, err := HostOf(Jenkins, in); err != nil || got != want {
 			t.Errorf("HostOf(Jenkins, %q) = %q, %v; want %q", in, got, err, want)
@@ -194,6 +197,17 @@ func TestActionsOnAnotherCredentialIsNotEditable(t *testing.T) {
 	}
 }
 
+func TestActionsWithNoGitHubSourceSaysSo(t *testing.T) {
+	raw := `{"schema": "3.7", "name": "acme",
+  "sources": {"acme-actions": {"kind": "github", "host": "api.github.com", "credentialKey": "api-github-com", "contract": "github-actions-saas-v3", "public": true}},
+  "organisations": {"acme": {"roles": {"ci": "acme-actions"}}}}`
+	_, err := Editable([]byte(raw))
+	var ne *NotEditableError
+	if !errors.As(err, &ne) || !strings.Contains(ne.Reason, "has no GitHub source for it to share") {
+		t.Errorf("err = %v", err)
+	}
+}
+
 func TestAnUnknownJenkinsSettingIsNotEditable(t *testing.T) {
 	raw := strings.Replace(fmt.Sprintf(jenkinsProfile, ""), `"folders": ["team"]`, `"folders": ["team"], "timeout": 5`, 1)
 	_, err := Editable([]byte(raw))
@@ -271,6 +285,9 @@ func TestFoldersNeedJenkins(t *testing.T) {
 	}
 	if err := j.SetFolders([]string{"a/b"}); err == nil || err.Error() != `"a/b" is not a top-level Jenkins folder: a name without /` {
 		t.Errorf("err = %v", err)
+	}
+	if err := j.SetFolders([]string{"a", "b", "a", " b "}); err != nil || !reflect.DeepEqual(j.JenkinsFolders, []string{"a", "b"}) {
+		t.Errorf("duplicates kept: %v, %v", j.JenkinsFolders, err)
 	}
 	if err := j.Apply(Change{Folders: []string{}}); err != nil {
 		t.Fatal(err)

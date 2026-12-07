@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"reflect"
+	"slices"
 	"strings"
 
 	"github.com/bppdddqqqq/antler/pkg/config"
@@ -201,7 +202,10 @@ func (w *Workspace) readSources(v json.RawMessage) error {
 	if i := w.source(Actions); i >= 0 {
 		a := w.Sources[i]
 		g := w.source(GitHub)
-		if g < 0 || w.Sources[g].Host != a.Host || w.Sources[g].CredentialKey != a.CredentialKey {
+		if g < 0 {
+			return notEditable("source %s is GitHub Actions, and this profile has no GitHub source for it to share", a.Name)
+		}
+		if w.Sources[g].Host != a.Host || w.Sources[g].CredentialKey != a.CredentialKey {
 			return notEditable("source %s is GitHub Actions on a credential other than its GitHub source's", a.Name)
 		}
 	}
@@ -633,7 +637,10 @@ func checkFolders(workspace string, hasJenkins bool, folders []string) ([]string
 		if f == "" || strings.Contains(f, "/") {
 			return nil, fmt.Errorf("%q is not a top-level Jenkins folder: a name without /", f)
 		}
-		out = append(out, f)
+		// A folder listed twice would be listed twice by ci jobs.
+		if !slices.Contains(out, f) {
+			out = append(out, f)
+		}
 	}
 	return out, nil
 }

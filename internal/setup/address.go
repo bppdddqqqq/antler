@@ -18,7 +18,8 @@ var rootRoutes = map[Product][]string{
 	Bitbucket:  {"/projects/", "/users/", "/dashboard"},
 	// What Jenkins serves at its root, so a link to a job or a view is a link
 	// into the server and not a server under a context path.
-	Jenkins: {"/job/", "/view/", "/me/", "/blue/", "/manage/", "/computer/", "/user/", "/login/", "/whoAmI/"},
+	Jenkins: {"/job/", "/view/", "/me/", "/blue/", "/manage/", "/computer/", "/user/", "/login/", "/whoAmI/",
+		"/securityRealm/", "/queue/", "/people/", "/configure"},
 }
 
 // The two code hosts A2 refuses by name, in the words both HostOf and Detect

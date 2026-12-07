@@ -380,6 +380,7 @@ func (e *Env) menuEdit(ctx context.Context, r workspaceRow) error {
 	if err != nil || change == nil {
 		return err
 	}
+	dropNote := jenkinsDropNote(w, *change)
 	if err := w.Apply(*change); err != nil {
 		return err
 	}
@@ -402,6 +403,9 @@ func (e *Env) menuEdit(ctx context.Context, r workspaceRow) error {
 	}
 	if len(change.Set) > 0 && change.Set[0].Product == setup.Actions {
 		notes = append(notes, actionsNote(w))
+	}
+	if dropNote != "" {
+		notes = append(notes, dropNote)
 	}
 	return e.previewThenWrite(setupChange{
 		Title: "SETUP EDIT " + r.profile, ProfilePath: path, Profile: next,

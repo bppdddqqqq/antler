@@ -484,3 +484,16 @@ func TestTheMenuChangesJenkinsFolders(t *testing.T) {
 		t.Errorf("stdout:\n%s", out)
 	}
 }
+
+// Spec C7 on the menu's route: the same note, before the one yes.
+func TestTheMenuDropJenkinsSaysWhatGoesWithIt(t *testing.T) {
+	dir := profileHome(t)
+	installWorkspaces(t, dir, "", map[string]string{"acme": jenkinsWithHandRepos})
+	env, log := wizardEnv(t, nil, nil, []string{"e", "acme", "3", "2", "n", "q"})
+	if err := env.menu(context.Background()); err != nil {
+		t.Fatalf("%v\n%s", err, log.stdout())
+	}
+	if out := log.stdout(); !strings.Contains(out, wantDropNote) {
+		t.Errorf("stdout lacks %q:\n%s", wantDropNote, out)
+	}
+}

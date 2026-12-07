@@ -638,3 +638,18 @@ func TestFirstReadForACIOnlyWorkspace(t *testing.T) {
 		}
 	}
 }
+
+// --jenkins-folder names folders of a Jenkins that is not being connected: a
+// local refusal, so it is made before another product's address is probed.
+func TestSetupAddRefusesJenkinsFoldersWithoutJenkinsBeforeAnyRequest(t *testing.T) {
+	setupHome(t)
+	srv := detectServer(t, fixtureAnswers(t))
+	env := workspaceEnv(t, srv)
+	err := runOn(env, setupAddRegistration(), "add", "acme", "--jira", "example.atlassian.net", "--jenkins-folder", "team", "--dry-run")
+	if err == nil || !strings.Contains(err.Error(), "--jenkins-folder") || !strings.Contains(err.Error(), "--jenkins") {
+		t.Fatalf("err = %v", err)
+	}
+	if n := len(srv.Seen()); n != 0 {
+		t.Fatalf("%d requests were sent before the refusal", n)
+	}
+}

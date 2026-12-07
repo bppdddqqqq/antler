@@ -14,7 +14,7 @@
       "a host on a context path (https://example.com/jira): a source's host is a hostname only",
       "any authenticated listing, so sign-in counts (projects, spaces, repositories) stay unmeasured"
     ],
-    "added_jenkins": "2026-12-07, the same way: eight requests, four paths on each Jenkins host, VPN connected for jenkins-sso."
+    "added_jenkins": "2026-12-07, the same way: eight requests, four paths on each Jenkins host, VPN connected for jenkins-sso. Sanitised as above, with one addition: the jenkins-sso whoAmI answer keeps anonymous, authenticated and name as measured, because they are Jenkins own constants for an unauthenticated caller (hudson.security.WhoAmI) and say nothing about a person or a server."
   },
   "hosts": {
     "atlassian-cloud": "example.atlassian.net: an Atlassian Cloud site with Jira and Confluence",

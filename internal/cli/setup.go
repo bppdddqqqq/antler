@@ -20,7 +20,7 @@ import (
 // wizard that asks the same engine's questions at a terminal
 // (setup_wizard.go).
 
-const setupHelp = "connect antler to your Jira, Confluence, GitHub, GitLab or Bitbucket, a question at a time"
+const setupHelp = "connect antler to your Jira, Confluence, GitHub, GitLab, Bitbucket or CI, a question at a time"
 
 // setupRegistration is the wizard, and the noun the setup verbs hang under.
 // A read, as `antler tui` is (A13): it asks before every write it makes and

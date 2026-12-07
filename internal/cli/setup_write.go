@@ -9,6 +9,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 
@@ -568,6 +569,31 @@ func actionsNote(w *setup.Workspace) string {
 		}
 	}
 	return ""
+}
+
+// jenkinsDropNote says, before the one yes, what dropping Jenkins takes with
+// it that the summary's after-state would not show: the folders, and the
+// jenkins.repos mapping a person wrote by hand, which setup never models and
+// so cannot put back (spec C7). It is read from w before the change is
+// applied, and is empty when the change drops no Jenkins or there is nothing
+// beyond the source to lose.
+func jenkinsDropNote(w *setup.Workspace, c setup.Change) string {
+	if !slices.Contains(c.Drop, setup.Jenkins) || (len(w.JenkinsFolders) == 0 && w.JenkinsRepos == nil) {
+		return ""
+	}
+	var lost []string
+	if len(w.JenkinsFolders) > 0 {
+		lost = append(lost, "its folders")
+	}
+	if w.JenkinsRepos != nil {
+		var m map[string]json.RawMessage
+		if json.Unmarshal(w.JenkinsRepos, &m) == nil {
+			lost = append(lost, fmt.Sprintf("the jenkins.repos written by hand (%d repositories)", len(m)))
+		} else {
+			lost = append(lost, "the jenkins.repos written by hand")
+		}
+	}
+	return "dropping Jenkins removes " + strings.Join(lost, " and ") + "; setup cannot restore them"
 }
 
 // tryLines is the wizard's closing step (I2, review M1), chosen from what it
