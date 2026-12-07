@@ -130,10 +130,10 @@ func TestAskManyTakesNumbersOrFallsBack(t *testing.T) {
 
 // Ctrl-D ends the wizard wherever it is asked, with nothing written: the
 // error is its own sentence and still io.EOF underneath. Every question of a
-// first run is tried in turn -- the products, the address, the email, the
-// token, the project, the name and the preview itself.
+// first run is tried in turn -- the products, what runs the builds, the
+// address, the email, the token, the project, the name and the preview itself.
 func TestCtrlDAtAnyPromptStopsTheWizard(t *testing.T) {
-	answers := []string{"1 2", "example.atlassian.net", "person@example.invalid", "<token>", "1", "", "y"}
+	answers := []string{"1 2", "", "example.atlassian.net", "person@example.invalid", "<token>", "1", "", "y"}
 	for stop := range answers {
 		t.Run(fmt.Sprintf("at question %d", stop+1), func(t *testing.T) {
 			dir := profileHome(t)

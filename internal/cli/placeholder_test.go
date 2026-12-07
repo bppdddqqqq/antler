@@ -167,7 +167,7 @@ func TestAuthSetupSkipsTheCloudExamplesPlaceholder(t *testing.T) {
 func TestStartingFromTheDataCenterExampleAsksNoTokenForItsPlaceholders(t *testing.T) {
 	dir := profileHome(t)
 	srv := detectServer(t, fixtureAnswers(t))
-	env, log := wizardEnv(t, srv, nil, []string{"x", "jira-confluence-dc.json",
+	env, log := wizardEnv(t, srv, nil, []string{"x", "jira-confluence-dc.json", "",
 		"jira.example.com", "confluence.example.com", "bitbucket.example.com", "ABC", "PROJ/app", "", "y", "q"})
 	env.examplesDirForTest = filepath.Join("..", "..", "examples", "profiles")
 	if err := env.menu(context.Background()); err != nil {
@@ -201,7 +201,7 @@ func TestStartingFromTheDataCenterExampleAsksNoTokenForItsPlaceholders(t *testin
 func TestTheWizardAsksNoTokenForAnExamplesPlaceholder(t *testing.T) {
 	profileHome(t)
 	srv := detectServer(t, fixtureAnswers(t))
-	env, log := wizardEnv(t, srv, nil, []string{"1", "jira.example.com", "", "", "y"})
+	env, log := wizardEnv(t, srv, nil, []string{"1", "", "jira.example.com", "", "", "y"})
 	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
 		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
 	}

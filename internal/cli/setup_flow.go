@@ -13,6 +13,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/bppdddqqqq/antler/internal/ci"
 	"github.com/bppdddqqqq/antler/internal/render"
 	"github.com/bppdddqqqq/antler/internal/setup"
 	"github.com/bppdddqqqq/antler/internal/write"
@@ -120,6 +121,11 @@ type signedIn struct {
 	login    string
 	projects []tracker.Project
 	repos    []string
+	// folders are the folders at a Jenkins' root, when foldersListed;
+	// foldersErr is the first line of why the root could not be listed.
+	folders       []string
+	foldersListed bool
+	foldersErr    string
 }
 
 // addFlow walks one workspace from what the person uses to a written,
@@ -139,8 +145,12 @@ func (e *Env) addFlow(ctx context.Context, start *setup.Workspace) error {
 	var def *wizardDefaults
 	var chosen []productChoice
 	if start != nil {
+		// An example's products are its answer to the first question; the
+		// second is still asked (C7), as a first run asks it.
 		def = defaultsFrom(start)
-		chosen = def.products
+		if chosen, err = e.askBuilds(def.products); err != nil {
+			return err
+		}
 	} else {
 		if chosen, err = e.askProducts(); err != nil {
 			return err
@@ -179,6 +189,20 @@ func (e *Env) addFlow(ctx context.Context, start *setup.Workspace) error {
 	if err != nil {
 		return err
 	}
+	folders, err := e.askJenkinsFolders(picks, seen)
+	if err != nil {
+		return err
+	}
+	// C3: GitHub Actions reads with GitHub's token. One typed in this run is
+	// still in memory, so it is tried on the first repository; a stored one
+	// is never read to check it, and the preview names what it needs instead.
+	actionsChecked := false
+	if _, ok := pickOf(picks, setup.Actions); ok {
+		if h, typed := held[setup.CredentialKey(setup.GitHubHost)]; typed && len(repos) > 0 {
+			fmt.Fprintln(out, e.checkActions(ctx, h, repos[0]))
+			actionsChecked = true
+		}
+	}
 
 	// Step 7: the name, re-asked while it is taken (Review Focus 3).
 	found, err := discoverWarning(e)
@@ -195,11 +219,14 @@ func (e *Env) addFlow(ctx context.Context, start *setup.Workspace) error {
 	}
 
 	// Step 8: the preview, and the one yes.
-	return e.previewAndWrite(v, found, dir, name, picks, project, repos, held)
+	return e.previewAndWrite(v, found, dir, name, picks, project, repos, folders, held, actionsChecked)
 }
 
-// askProducts is the first question (A1), asked again while the answer is
-// not one workspace: nothing chosen, two code hosts, a product twice.
+// askProducts is the first two questions (A1, C1): what the person uses, then
+// what runs their builds. Both are asked again while the answers are not one
+// workspace. A product twice or two code hosts is said before the builds are
+// asked about, since no answer there mends it; nothing chosen at all is said
+// after, since Jenkins alone is a workspace.
 func (e *Env) askProducts() ([]productChoice, error) {
 	all := productChoices()
 	for range 3 {
@@ -224,6 +251,19 @@ func (e *Env) askProducts() ([]productChoice, error) {
 			fmt.Fprintf(e.Stdout, "  a workspace has one %s; add a second workspace for the other\n", twice)
 			continue
 		}
+		if len(products) > 0 {
+			if _, err := setup.Roles(products); err != nil {
+				fmt.Fprintf(e.Stdout, "  %s\n", err)
+				continue
+			}
+		}
+		if chosen, err = e.askBuilds(chosen); err != nil {
+			return nil, err
+		}
+		products = products[:0]
+		for _, c := range chosen {
+			products = append(products, c.p)
+		}
 		if _, err := setup.Roles(products); err != nil {
 			fmt.Fprintf(e.Stdout, "  %s\n", err)
 			continue
@@ -233,9 +273,48 @@ func (e *Env) askProducts() ([]productChoice, error) {
 	return nil, errNoAnswer("choice of products")
 }
 
+// askBuilds is C1's question: Jenkins, GitHub Actions where GitHub was
+// chosen, or Enter for neither. The answer goes after the products, so GitHub
+// is located before Actions is placed beside it. A CI already among them --
+// an example's -- is left to the answer, not kept beside it: a workspace has
+// one, and a person who answers neither connects none.
+func (e *Env) askBuilds(chosen []productChoice) ([]productChoice, error) {
+	var out []productChoice
+	github := false
+	for _, c := range chosen {
+		if !c.p.IsCI() {
+			out = append(out, c)
+		}
+		github = github || c.p == setup.GitHub
+	}
+	i, err := e.askChoiceOrNone(setupBuildsQuestion, setupBuildsOptions(github), "neither")
+	if err != nil {
+		return nil, err
+	}
+	switch i {
+	case 0:
+		out = append(out, productChoice{setup.Jenkins, ""})
+	case 1:
+		out = append(out, productChoice{setup.Actions, setup.GitHubHost})
+	}
+	return out, nil
+}
+
+// pickOf is p's pick, when p was picked.
+func pickOf(picks []setup.Pick, p setup.Product) (setup.Pick, bool) {
+	for _, pk := range picks {
+		if pk.Product == p {
+			return pk, true
+		}
+	}
+	return setup.Pick{}, false
+}
+
 // locateAll is steps 2 and 3 for every chosen product. Confluence on the
 // Cloud site Jira was just found on is used, not asked (D3 step 2), and one
-// the person did not choose is offered, never added unasked.
+// the person did not choose is offered, never added unasked. GitHub Actions is
+// never located: it is GitHub's own host answering builds (C3), so it is
+// placed beside GitHub, and left out when GitHub is.
 func (e *Env) locateAll(ctx context.Context, chosen []productChoice, def *wizardDefaults) ([]setup.Pick, error) {
 	out := e.Stdout
 	confluenceChosen := false
@@ -245,6 +324,14 @@ func (e *Env) locateAll(ctx context.Context, chosen []productChoice, def *wizard
 	var picks []setup.Pick
 	cloudSite := ""
 	for _, c := range chosen {
+		if c.p == setup.Actions {
+			if _, ok := pickOf(picks, setup.GitHub); !ok {
+				fmt.Fprintln(out, "  GitHub Actions is left out with GitHub.")
+				continue
+			}
+			picks = append(picks, setup.Pick{Product: setup.Actions, Host: setup.GitHubHost, Contract: setup.ActionsContract})
+			continue
+		}
 		if c.p == setup.Confluence && cloudSite != "" {
 			fmt.Fprintf(out, "  Confluence answers on %s too, so it is connected there.\n", render.Line(cloudSite))
 			picks = append(picks, setup.Pick{Product: setup.Confluence, Host: cloudSite, Contract: "confluence-cloud"})
@@ -284,9 +371,9 @@ func (e *Env) locateAll(ctx context.Context, chosen []productChoice, def *wizard
 // detection that cannot tell asks Cloud or own server rather than guessing;
 // a host that is not that product, not an API, or not answering is said and
 // the address asked again, three times in all, then the product is left
-// out with a sentence. A code host has one contract, so one detection does
-// not confirm is the person's to connect anyway. ok is false for a product
-// left out.
+// out with a sentence. A code host or Jenkins has one contract, so one
+// detection does not confirm is the person's to connect anyway. ok is false
+// for a product left out.
 //
 // current is the host an edit (the menu's "an address") is changing, "" for
 // a new product. Enter keeps it -- nothing asked of any server, nothing
@@ -332,7 +419,7 @@ func (e *Env) locate(ctx context.Context, c productChoice, def, current string) 
 		case d.Outcome == setup.Found:
 			fmt.Fprintf(out, "  %s at %s: %s\n", p.Name(), render.Line(host), render.Line(d.Phrase()))
 			return setup.Pick{Product: p, Host: host, Contract: d.Contract}, d, true, nil
-		case d.Outcome == setup.Ask && !p.CodeHost():
+		case d.Outcome == setup.Ask && !p.SingleContract():
 			fmt.Fprintf(out, "  %s at %s: %s\n", p.Name(), render.Line(host), render.Line(d.Why))
 			i, err := e.askChoice(fmt.Sprintf("Is %s Atlassian Cloud or your company's own server?", render.Line(host)),
 				[]string{"Atlassian Cloud", "Our own server"})
@@ -341,7 +428,7 @@ func (e *Env) locate(ctx context.Context, c productChoice, def, current string) 
 			}
 			contract, _ := setup.ContractFor(p, []string{"cloud", "dc"}[i])
 			return setup.Pick{Product: p, Host: host, Contract: contract}, d, true, nil
-		case p.CodeHost():
+		case p.SingleContract():
 			fmt.Fprintf(out, "Could not confirm %s answers at %s: %s.\n", p.Name(), render.Line(host), render.Line(d.Why))
 			yes, err := e.askYes("Connect anyway?", false)
 			if err != nil {
@@ -404,6 +491,12 @@ func (e *Env) askTokens(ctx context.Context, v vaultStore, picks []setup.Pick) (
 		}
 		fmt.Fprintln(out)
 		printServiceHeader(e, svc)
+		// C4: Actions sends this same token, so what it needs is said before
+		// the token is typed, while it can still be issued with it.
+		if _, ok := pickOf(byKey[key], setup.Actions); ok {
+			fmt.Fprintln(out, "  GitHub Actions reads with this token too: give it Actions (read), Contents (read), Pull requests (read) "+
+				"and Metadata (read) on the repositories antler covers; Actions (write) only for re-run, dispatch and cancel")
+		}
 		account, err := accountFor(e, v, svc, "")
 		if errors.Is(err, errNothingEntered) {
 			fmt.Fprintf(out, "  skipped, %s\n", skipReason(err))
@@ -487,8 +580,9 @@ func signInRefusal(host string, err error) string {
 // signIn asks src's server who cred authenticates as, with the token still
 // only in memory (A8), on the identify `antler auth test` and whoami use; then
 // reads the counts the "✓ Signed in as" line reports, best-effort: a listing
-// that fails drops its count, never the sign-in. Jira's projects and GitHub's
-// repositories are kept for the questions after it.
+// that fails drops its count, never the sign-in. Jira's projects, GitHub's
+// repositories and the folders at a Jenkins' root are kept for the questions
+// after it.
 func (e *Env) signIn(ctx context.Context, src setup.Source, cred transport.Credential, picks []setup.Pick) (signedIn, string, error) {
 	var s signedIn
 	t := setupTarget(src)
@@ -528,6 +622,23 @@ func (e *Env) signIn(ctx context.Context, src setup.Source, cred transport.Crede
 					s.repos = append(s.repos, r.Ref.String())
 				}
 			}
+		case pk.Product == setup.Jenkins && ciAdapters[pk.Contract].CI != nil:
+			// One listing of the root and nothing under it (the anti-goal):
+			// jenkins.folders names top-level folders only. A listing that
+			// fails keeps its reason, which the folder question says before
+			// it asks for names instead.
+			jobs, err := ciAdapters[pk.Contract].CI(adapterDeps{Deps: deps}).Jobs(ctx, nil)
+			if err != nil {
+				s.foldersErr = firstLine(err.Error())
+				break
+			}
+			s.foldersListed = true
+			for _, j := range jobs {
+				if j.Kind == "folder" {
+					s.folders = append(s.folders, j.Path[len(j.Path)-1])
+				}
+			}
+			line += " · Jenkins: " + counted(len(s.folders), false, "folder")
 		}
 	}
 	return s, line, nil
@@ -686,6 +797,117 @@ func (e *Env) askRepos(code setup.Pick, picks []setup.Pick, listed, def []string
 	return nil, errNoAnswer("list of repositories")
 }
 
+// askJenkinsFolders is step 6 for Jenkins (C2.4): the folders its root holds,
+// offered by number when the sign-in listed them and typed otherwise. A root
+// the sign-in found no folder in is said, and nothing asked: a typed name
+// could only be one the server does not have.
+func (e *Env) askJenkinsFolders(picks []setup.Pick, seen map[string]signedIn) ([]string, error) {
+	pk, ok := pickOf(picks, setup.Jenkins)
+	if !ok {
+		return nil, nil
+	}
+	s := seen[setup.CredentialKey(pk.Host)]
+	if s.foldersListed && len(s.folders) == 0 {
+		fmt.Fprintf(e.Stdout, "  Jenkins at %s has no folders at its root, so none is set; list its jobs with antler ci jobs --all\n",
+			render.Line(pk.Host))
+		return nil, nil
+	}
+	return e.askFolders(s.folders, nil, s.foldersErr)
+}
+
+// askFolders asks the Jenkins folders antler lists: numbers from listed, or
+// names. Names are split on commas alone, since a folder's name may hold a
+// space, and each is written exactly as typed or listed. def is the folders
+// a workspace has, which Enter keeps and "-" clears; with none, Enter and "-"
+// are both no folders. why, when the listing failed, is said first.
+func (e *Env) askFolders(listed, def []string, why string) ([]string, error) {
+	out := e.Stdout
+	if why != "" {
+		fmt.Fprintf(out, "  could not list Jenkins' folders (%s); type their names instead\n", render.Line(why))
+	}
+	how := "names"
+	if len(listed) > 0 {
+		for i, f := range listed {
+			fmt.Fprintf(out, "  %d) %s\n", i+1, render.Line(f))
+		}
+		how = "numbers or names"
+	}
+	prompt := fmt.Sprintf("Which Jenkins folders should antler list? (%s, separated by commas; Enter to skip)", how)
+	shown := strings.Join(def, ", ")
+	if len(def) > 0 {
+		prompt = fmt.Sprintf("Which Jenkins folders should antler list? (%s, separated by commas; - for none, or Enter to keep them)", how)
+	}
+	for range 3 {
+		got, err := e.ask(prompt, shown)
+		if err != nil {
+			return nil, err
+		}
+		switch {
+		case len(def) > 0 && got == shown:
+			// Kept as they were, not split again: a name may hold a comma.
+			return def, nil
+		case got == "", got == "-" && len(def) == 0:
+			return nil, nil
+		case got == "-":
+			return []string{}, nil
+		}
+		var folders []string
+		bad := ""
+		for _, f := range strings.Split(got, ",") {
+			f = strings.TrimSpace(f)
+			if f == "" {
+				continue
+			}
+			if n, err := strconv.Atoi(f); err == nil && len(listed) > 0 {
+				if n < 1 || n > len(listed) {
+					bad = fmt.Sprintf("%d is not one of the numbers listed", n)
+					break
+				}
+				f = listed[n-1]
+			}
+			folders = append(folders, f)
+		}
+		if bad == "" {
+			// Checked by the rule the write applies, on a workspace that has
+			// a Jenkins to hold them.
+			check := &setup.Workspace{Name: "check", Sources: []setup.Source{{Kind: string(setup.Jenkins)}}}
+			err := check.SetFolders(folders)
+			if err == nil {
+				return folders, nil
+			}
+			bad = err.Error()
+		}
+		fmt.Fprintf(out, "  %s\n", bad)
+	}
+	return nil, errNoAnswer("list of Jenkins folders")
+}
+
+// checkActions reads repo's workflows with h, the GitHub token typed in this
+// run and still only in memory, as GitHub Actions will read them (C3). It
+// returns the line to say either way: a check never blocks the write, since
+// the token signed in already and can be widened later without setup.
+func (e *Env) checkActions(ctx context.Context, h heldToken, repo string) string {
+	src := setup.Source{Name: h.svc.Source, Kind: h.svc.Kind, Host: h.svc.Host, CredentialKey: h.svc.Key, Contract: setup.ActionsContract}
+	t := setupTarget(src)
+	c, err := e.newHeldClient(t, credentialFor(h.svc, h.account, h.token))
+	if err == nil {
+		ct, _ := pkgclient.ContractByID(setup.ActionsContract)
+		deps := pkgclient.Deps{Client: c, Contract: ct, Source: config.Source{
+			Name: src.Name, Kind: src.Kind, Host: src.Host, CredentialKey: src.CredentialKey, Contract: src.Contract,
+		}}
+		owner, name, _ := strings.Cut(repo, "/")
+		var jobs []ci.Job
+		jobs, err = ciAdapters[setup.ActionsContract].CI(adapterDeps{Deps: deps}).Jobs(ctx, ci.JobPath{owner, name})
+		if err == nil {
+			return fmt.Sprintf("✓ GitHub Actions: %s in %s", counted(len(jobs), false, "workflow"), render.Line(repo))
+		}
+	}
+	// The server's answer ends this sentence, so its own full stop is dropped.
+	why := strings.TrimSuffix(firstLine(err.Error()), ".")
+	return fmt.Sprintf("! GitHub Actions could not read %s's workflows: %s. The GitHub token needs Actions: read and Contents: read "+
+		"(https://github.com/settings/tokens); GitHub Actions is connected anyway.", render.Line(repo), render.Line(why))
+}
+
 // askName is step 7: the workspace's name, its suggestion the site's (or the
 // example's). A name any installed document uses -- as a profile, an
 // organisation, a source or a project, the sources this workspace would
@@ -740,11 +962,16 @@ func wizardGate() write.Gate {
 // it, the summary, the tokens it would store, and one yes -- then the
 // profile and (for the first workspace) defaultOrganisation through the
 // setup engine, and each held token through auth add's storeCredential.
-func (e *Env) previewAndWrite(v vaultStore, found *config.Discovery, dir, name string,
-	picks []setup.Pick, project string, repos []string, held map[string]heldToken) error {
+// actionsChecked is whether GitHub Actions' check was said already; when it
+// was not, the preview says what GitHub's token needs for it.
+func (e *Env) previewAndWrite(v vaultStore, found *config.Discovery, dir, name string, picks []setup.Pick,
+	project string, repos, folders []string, held map[string]heldToken, actionsChecked bool) error {
 	out := e.Stdout
 	w, err := setup.New(name, picks, project, repos)
 	if err != nil {
+		return err
+	}
+	if err := w.SetFolders(folders); err != nil {
 		return err
 	}
 	raw := w.Render()
@@ -771,6 +998,9 @@ func (e *Env) previewAndWrite(v vaultStore, found *config.Discovery, dir, name s
 		}
 	}
 	if n := noRepoNote(w); n != "" {
+		notes = append(notes, n)
+	}
+	if n := actionsNote(w); n != "" && !actionsChecked {
 		notes = append(notes, n)
 	}
 	// The default moves only on the first workspace (the anti-goal); the

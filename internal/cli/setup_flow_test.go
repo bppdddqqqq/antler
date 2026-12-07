@@ -4,8 +4,12 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
+	"io"
+	"net/url"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -116,7 +120,7 @@ func TestTheFirstRunConnectsJiraAndConfluenceOnOneCloudSite(t *testing.T) {
 	dir := profileHome(t)
 	srv := detectServer(t, cloudSiteAnswers(t, basicAuth("person@example.invalid", "tok")))
 	env, log := wizardEnv(t, srv, []string{"tok"},
-		[]string{"1 2", "https://example.atlassian.net/browse/KEY-1", "person@example.invalid", "1", "", "y"})
+		[]string{"1 2", "", "https://example.atlassian.net/browse/KEY-1", "person@example.invalid", "1", "", "y"})
 	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
 		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
 	}
@@ -199,7 +203,7 @@ func TestThePluginLineIsOfferedOnlyWhileThePluginIsNotInstalled(t *testing.T) {
 			profileHome(t)
 			srv := detectServer(t, cloudSiteAnswers(t, basicAuth("person@example.invalid", "tok")))
 			env, log := wizardEnv(t, srv, []string{"tok"},
-				[]string{"1 2", "example.atlassian.net", "person@example.invalid", "", "", "y"})
+				[]string{"1 2", "", "example.atlassian.net", "person@example.invalid", "", "", "y"})
 			if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
 				t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
 			}
@@ -235,7 +239,7 @@ func TestTheWizardNeverAsksTheOSCredentialStore(t *testing.T) {
 	profileHome(t)
 	srv := detectServer(t, cloudSiteAnswers(t, basicAuth("person@example.invalid", "tok")))
 	env, log := wizardEnv(t, srv, []string{"tok"},
-		[]string{"1 2", "example.atlassian.net", "person@example.invalid", "", "", "y"})
+		[]string{"1 2", "", "example.atlassian.net", "person@example.invalid", "", "", "y"})
 	v, err := env.vault()
 	if err != nil {
 		t.Fatal(err)
@@ -257,7 +261,7 @@ func TestNothingIsWrittenBeforeThePreviewsYes(t *testing.T) {
 	dir := profileHome(t)
 	srv := detectServer(t, cloudSiteAnswers(t, basicAuth("person@example.invalid", "tok")))
 	env, log := wizardEnv(t, srv, []string{"tok"},
-		[]string{"1 2", "example.atlassian.net", "person@example.invalid", "", "", "n"})
+		[]string{"1 2", "", "example.atlassian.net", "person@example.invalid", "", "", "n"})
 	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
 		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
 	}
@@ -286,7 +290,7 @@ func TestTheWizardReasksATakenName(t *testing.T) {
 		t.Fatal(err)
 	}
 	srv := detectServer(t, fixtureAnswers(t))
-	env, log := wizardEnv(t, srv, []string{""}, []string{"3", "", "example", "acme", "y"})
+	env, log := wizardEnv(t, srv, []string{""}, []string{"3", "", "", "example", "acme", "y"})
 	if err := env.addFlow(context.Background(), nil); err != nil {
 		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
 	}
@@ -327,7 +331,7 @@ func TestGitHubAsksNoAddress(t *testing.T) {
 		ContentType: "application/json", Auth: auth,
 		Body: `[{"name":"tool","full_name":"octo-example/tool"},{"name":"site","full_name":"octo-example/site"}]`}
 	srv := detectServer(t, answers)
-	env, log := wizardEnv(t, srv, []string{"ghtok"}, []string{"3", "1", "", "y"})
+	env, log := wizardEnv(t, srv, []string{"ghtok"}, []string{"3", "", "1", "", "y"})
 	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
 		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
 	}
@@ -361,7 +365,7 @@ func TestASignInRefusalOffersAnotherToken(t *testing.T) {
 	answers[[2]string{"jira.acme.example.invalid", "/rest/api/2/project"}] = httpAnswer{Status: 200, ContentType: "application/json",
 		Auth: auth, Body: readFixture(t, "jira", "projects-dc.json")}
 	srv := detectServer(t, answers)
-	env, log := wizardEnv(t, srv, []string{"bad", "good"}, []string{"1", "jira.acme.example.invalid", "", "", "", "y"})
+	env, log := wizardEnv(t, srv, []string{"bad", "good"}, []string{"1", "", "jira.acme.example.invalid", "", "", "", "y"})
 	log.at = func(prompt string) {
 		if strings.HasPrefix(prompt, "Write these?") {
 			vaultEmpty(t, env)
@@ -390,7 +394,7 @@ func TestTheWizardsProfileHoldsNoToken(t *testing.T) {
 	dir := profileHome(t)
 	srv := detectServer(t, cloudSiteAnswers(t, basicAuth("person@example.invalid", "s3cr3t-value")))
 	env, log := wizardEnv(t, srv, []string{"s3cr3t-value"},
-		[]string{"1 2", "example.atlassian.net", "person@example.invalid", "", "", "y"})
+		[]string{"1 2", "", "example.atlassian.net", "person@example.invalid", "", "", "y"})
 	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
 		t.Fatalf("%v", err)
 	}
@@ -417,7 +421,7 @@ func TestASignInThatMeetsAWebPageIsNotBlamedOnTheToken(t *testing.T) {
 	answers[[2]string{"jira.acme.example.invalid", "/rest/api/2/myself"}] = httpAnswer{Status: 200, ContentType: "text/html",
 		Auth: "Bearer tok", Body: "<!DOCTYPE html><html><body>Sign in</body></html>"}
 	srv := detectServer(t, answers)
-	env, log := wizardEnv(t, srv, []string{"tok"}, []string{"1", "jira.acme.example.invalid", "", "n", "", "", "y"})
+	env, log := wizardEnv(t, srv, []string{"tok"}, []string{"1", "", "jira.acme.example.invalid", "", "n", "", "", "y"})
 	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
 		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
 	}
@@ -437,7 +441,7 @@ func TestASignInThatMeetsAWebPageIsNotBlamedOnTheToken(t *testing.T) {
 func TestTheProductQuestionIsAskedAgainUntilItIsOneWorkspace(t *testing.T) {
 	profileHome(t)
 	srv := detectServer(t, fixtureAnswers(t))
-	env, log := wizardEnv(t, srv, []string{""}, []string{"3 4", "4 5", "3", "", "", "n"})
+	env, log := wizardEnv(t, srv, []string{""}, []string{"3 4", "4 5", "3", "", "", "", "n"})
 	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
 		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
 	}
@@ -449,5 +453,326 @@ func TestTheProductQuestionIsAskedAgainUntilItIsOneWorkspace(t *testing.T) {
 	}
 	if countPrompts(log, "numbers") != 3 {
 		t.Errorf("prompts %q", log.prompts)
+	}
+}
+
+// C1: Enter at both questions is no workspace at all. It is said, and both
+// are asked again; Ctrl-D then stops the wizard.
+func TestNothingChosenIsAskedAgain(t *testing.T) {
+	profileHome(t)
+	env, log := wizardEnv(t, nil, nil, []string{"", "", "<EOF>"})
+	err := runSetup(env, Spec{}, flagLookup{}, nil)
+	if !errors.Is(err, io.EOF) {
+		t.Fatalf("err = %v, want the stop\nstdout:\n%s", err, log.stdout())
+	}
+	out := log.stdout()
+	if !strings.Contains(out, "choose at least one of Jira, Confluence, GitHub, GitLab, Bitbucket or Jenkins") {
+		t.Errorf("stdout:\n%s", out)
+	}
+	if n := strings.Count(out, setupProductsQuestion); n != 2 {
+		t.Errorf("the product question was asked %d times, want 2\n%s", n, out)
+	}
+	if n := countPrompts(log, "number (Enter for neither)"); n != 1 {
+		t.Errorf("the builds question was asked %d times, want 1: %q", n, log.prompts)
+	}
+}
+
+// C1: GitHub Actions runs only beside GitHub, so without it the choice is
+// never offered and there is no wrong pair to refuse.
+func TestActionsIsOfferedOnlyWithGitHub(t *testing.T) {
+	profileHome(t)
+	env, log := wizardEnv(t, nil, nil, []string{"1", "<EOF>"})
+	err := runSetup(env, Spec{}, flagLookup{}, nil)
+	if !errors.Is(err, io.EOF) {
+		t.Fatalf("err = %v, want the stop\nstdout:\n%s", err, log.stdout())
+	}
+	out := log.stdout()
+	if !strings.Contains(out, "What runs your builds?\n  1) Jenkins\n") || strings.Contains(out, "GitHub Actions") {
+		t.Errorf("stdout:\n%s", out)
+	}
+}
+
+// jenkinsHost is the measured Jenkins moved off example.com, whose names are
+// an example's placeholders that no token is asked for (I1).
+const jenkinsHost = "jenkins.acme.example.invalid"
+
+// jenkinsRoot is the request jenkinsv2 lists a server's root with.
+var jenkinsRoot = "/api/json?" + url.Values{"tree": {"jobs[name,_class,color,disabled,buildable,url," +
+	"property[branch[_class]],lastBuild[number,result,building,timestamp,duration]]"}}.Encode()
+
+// jenkinsRootListing holds a folder, an organisation folder (which counts as
+// one) and a job (which does not), two of them named with what a person's
+// folder names hold: a space and letters outside ASCII.
+const jenkinsRootListing = `{"jobs":[{"_class":"com.cloudbees.hudson.plugins.folder.Folder","name":"Team Alpha"},` +
+	`{"_class":"jenkins.branch.OrganizationFolder","name":"týmová"},` +
+	`{"_class":"org.jenkinsci.plugins.workflow.job.WorkflowJob","name":"loose-job"}]}`
+
+// jenkinsAnswers is jenkinsHost: the measured anonymous whoAmI, the sign-in
+// as u-123 (Jenkins' documented /me shape, unmeasured), and root as the
+// signed-in answer to the root listing.
+func jenkinsAnswers(t *testing.T, root httpAnswer) map[[2]string]httpAnswer {
+	t.Helper()
+	answers := rehost(fixtureAnswers(t), "jenkins.example.com", jenkinsHost)
+	auth := basicAuth("u-123", "jtok")
+	answers[[2]string{jenkinsHost, "/me/api/json"}] = httpAnswer{Status: 200, ContentType: "application/json", Auth: auth,
+		Body: `{"id":"u-123","fullName":"Pat Sample"}`}
+	root.Auth = auth
+	answers[[2]string{jenkinsHost, jenkinsRoot}] = root
+	return answers
+}
+
+func jenkinsListing(body string) httpAnswer {
+	return httpAnswer{Status: 200, ContentType: "application/json", Body: body}
+}
+
+// C1, C2: Jenkins on its own is a workspace, as Confluence alone is. Its
+// address is detected anonymously, its user id and token signed in with, and
+// the root's folders -- an organisation folder among them, a job not --
+// offered by number and written exactly as Jenkins names them (Review Focus 1).
+func TestTheWizardConnectsJenkinsAlone(t *testing.T) {
+	dir := profileHome(t)
+	srv := detectServer(t, jenkinsAnswers(t, jenkinsListing(jenkinsRootListing)))
+	env, log := wizardEnv(t, srv, []string{"jtok"}, []string{"", "1", jenkinsHost, "u-123", "1,2", "", "y"})
+	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
+		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
+	}
+	raw, w := readProfile(t, dir, "acme")
+	if len(w.Sources) != 1 || w.Sources[0].Name != "acme-jenkins" || w.Sources[0].Contract != "jenkins-2" ||
+		w.Roles[config.RoleCI] != "acme-jenkins" {
+		t.Errorf("profile:\n%s", raw)
+	}
+	if want := []string{"Team Alpha", "týmová"}; !reflect.DeepEqual(w.JenkinsFolders, want) || !strings.Contains(raw, `"týmová"`) {
+		t.Errorf("folders %q, want %q:\n%s", w.JenkinsFolders, want, raw)
+	}
+	vaultHas(t, env, "jenkins-acme-example-invalid", "jtok", "u-123", "https://"+jenkinsHost)
+	out := log.stdout()
+	for _, want := range []string{"✓ Signed in as u-123 (Pat Sample) · Jenkins: 2 folders", "  1) Team Alpha\n  2) týmová\n"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("stdout lacks %q:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "loose-job") {
+		t.Errorf("a job was offered as a folder:\n%s", out)
+	}
+	if !strings.HasSuffix(out, "Try: antler ci jobs\n") {
+		t.Errorf("stdout does not end with the first read:\n%s", out)
+	}
+}
+
+// Review Focus 1: a typed answer is split on commas only, so a folder name
+// with a space in it stays one name.
+func TestTypedFolderNamesSplitOnCommasOnly(t *testing.T) {
+	dir := profileHome(t)
+	srv := detectServer(t, jenkinsAnswers(t, jenkinsListing(jenkinsRootListing)))
+	env, log := wizardEnv(t, srv, []string{"jtok"}, []string{"", "1", jenkinsHost, "u-123", "Team Alpha, beta", "", "y"})
+	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
+		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
+	}
+	raw, w := readProfile(t, dir, "acme")
+	if want := []string{"Team Alpha", "beta"}; !reflect.DeepEqual(w.JenkinsFolders, want) {
+		t.Errorf("folders %q, want %q:\n%s", w.JenkinsFolders, want, raw)
+	}
+}
+
+// Review Focus 4: a token that signs in but may not list the root is still a
+// token that signed in. The folders are typed instead, after one sentence
+// saying why.
+func TestAFolderListingThatFailsFallsBackToTypedNames(t *testing.T) {
+	dir := profileHome(t)
+	srv := detectServer(t, jenkinsAnswers(t, httpAnswer{Status: 403, ContentType: "text/html;charset=utf-8",
+		Body: "<!DOCTYPE html><html><body>Access Denied</body></html>"}))
+	env, log := wizardEnv(t, srv, []string{"jtok"}, []string{"", "1", jenkinsHost, "u-123", "team", "", "y"})
+	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
+		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
+	}
+	out := log.stdout()
+	if !strings.Contains(out, "✓ Signed in as u-123 (Pat Sample)\n") || !strings.Contains(out, "could not list Jenkins' folders (") {
+		t.Errorf("stdout:\n%s", out)
+	}
+	if !log.asked("Which Jenkins folders should antler list? (names, separated by commas; Enter to skip)") {
+		t.Errorf("prompts %q", log.prompts)
+	}
+	raw, w := readProfile(t, dir, "acme")
+	if want := []string{"team"}; !reflect.DeepEqual(w.JenkinsFolders, want) {
+		t.Errorf("folders %q, want %q:\n%s", w.JenkinsFolders, want, raw)
+	}
+	vaultHas(t, env, "jenkins-acme-example-invalid", "jtok", "u-123", "https://"+jenkinsHost)
+}
+
+// C2.4: a root with no folder has none to offer. Nothing is asked, nothing is
+// written, and the way to list its jobs is named.
+func TestAJenkinsWithNoFoldersSaysHowToList(t *testing.T) {
+	dir := profileHome(t)
+	srv := detectServer(t, jenkinsAnswers(t, jenkinsListing(
+		`{"jobs":[{"_class":"org.jenkinsci.plugins.workflow.job.WorkflowJob","name":"loose-job"}]}`)))
+	env, log := wizardEnv(t, srv, []string{"jtok"}, []string{"", "1", jenkinsHost, "u-123", "", "y"})
+	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
+		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
+	}
+	if log.asked("Jenkins folders") {
+		t.Errorf("asked for folders: %q", log.prompts)
+	}
+	out := log.stdout()
+	if !strings.Contains(out, "  Jenkins at "+jenkinsHost+" has no folders at its root, so none is set; list its jobs with antler ci jobs --all\n") {
+		t.Errorf("stdout:\n%s", out)
+	}
+	if !strings.HasSuffix(out, "Try: antler ci jobs --all\n") {
+		t.Errorf("stdout does not end with the first read:\n%s", out)
+	}
+	raw, w := readProfile(t, dir, "acme")
+	if w.JenkinsFolders != nil || strings.Contains(raw, `"jenkins": {`) {
+		t.Errorf("profile:\n%s", raw)
+	}
+}
+
+// githubAnswers is api.github.com: the measured anonymous probe, and the
+// sign-in and repository listing octo-example's token reads.
+func githubAnswers(t *testing.T) map[[2]string]httpAnswer {
+	t.Helper()
+	answers := fixtureAnswers(t)
+	auth := "Bearer ghtok"
+	answers[[2]string{"api.github.com", "/user"}] = httpAnswer{Status: 200, ContentType: "application/json", Auth: auth,
+		Body: `{"login":"octo-example","name":"Octo Example"}`}
+	answers[[2]string{"api.github.com", "/user/repos?affiliation=owner&per_page=30"}] = httpAnswer{Status: 200,
+		ContentType: "application/json", Auth: auth,
+		Body: `[{"name":"tool","full_name":"octo-example/tool"},{"name":"site","full_name":"octo-example/site"}]`}
+	return answers
+}
+
+// workflowsOfTool is the request githubv3 lists octo-example/tool's
+// workflows with.
+const workflowsOfTool = "/repos/octo-example/tool/actions/workflows?per_page=100"
+
+// actionsTokenLine is C4's line under the GitHub token's header.
+const actionsTokenLine = "  GitHub Actions reads with this token too: give it Actions (read), Contents (read), Pull requests (read) " +
+	"and Metadata (read) on the repositories antler covers; Actions (write) only for re-run, dispatch and cancel\n"
+
+// C3, C4: Actions asks no address and no token of its own. What GitHub's
+// token needs for it is said before the token is asked for, and the token,
+// still only in memory, reads the first repository's workflows as a check.
+func TestTheWizardConnectsGitHubWithActions(t *testing.T) {
+	dir := profileHome(t)
+	answers := githubAnswers(t)
+	answers[[2]string{"api.github.com", workflowsOfTool}] = httpAnswer{Status: 200, ContentType: "application/json",
+		Auth: "Bearer ghtok", Body: `{"total_count":2,"workflows":[` +
+			`{"id":1,"name":"Go","path":".github/workflows/go.yml","state":"active"},` +
+			`{"id":2,"name":"Release","path":".github/workflows/release.yml","state":"active"}]}`}
+	env, log := wizardEnv(t, detectServer(t, answers), []string{"ghtok"}, []string{"3", "2", "1", "", "y"})
+	log.at = func(prompt string) {
+		if strings.Contains(prompt, "token (not echoed)") && !strings.Contains(log.stdout(), actionsTokenLine) {
+			t.Errorf("the token was asked for before what it needs for GitHub Actions was said:\n%s", log.stdout())
+		}
+	}
+	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
+		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
+	}
+	out := log.stdout()
+	for _, want := range []string{"  2) GitHub Actions (experimental)\n", actionsTokenLine,
+		"✓ GitHub Actions: 2 workflows in octo-example/tool\n"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("stdout lacks %q:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, "GitHub Actions reads with the GitHub token") {
+		t.Errorf("the preview repeats what the check already showed:\n%s", out)
+	}
+	raw, w := readProfile(t, dir, "github")
+	if i := sourceIndex(w, setup.Actions); i < 0 || w.Sources[i].Name != "github-actions" ||
+		w.Sources[i].CredentialKey != "api-github-com" || w.Roles[config.RoleCI] != "github-actions" {
+		t.Errorf("profile:\n%s", raw)
+	}
+	vaultHas(t, env, "api-github-com", "ghtok", "", "https://api.github.com")
+}
+
+// C3: the check warns and never blocks. The token is GitHub's, already
+// signed in with, and can be widened later without running setup again.
+func TestAnActionsCheckThatFailsStillConnects(t *testing.T) {
+	dir := profileHome(t)
+	answers := githubAnswers(t)
+	answers[[2]string{"api.github.com", workflowsOfTool}] = httpAnswer{Status: 404, ContentType: "application/json",
+		Auth: "Bearer ghtok", Body: `{"message":"Not Found","documentation_url":"https://docs.github.com/rest","status":"404"}`}
+	env, log := wizardEnv(t, detectServer(t, answers), []string{"ghtok"}, []string{"3", "2", "1", "", "y"})
+	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
+		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
+	}
+	out := log.stdout()
+	for _, want := range []string{"! GitHub Actions could not read octo-example/tool's workflows: ",
+		"The GitHub token needs Actions: read and Contents: read (https://github.com/settings/tokens); GitHub Actions is connected anyway.\n"} {
+		if !strings.Contains(out, want) {
+			t.Errorf("stdout lacks %q:\n%s", want, out)
+		}
+	}
+	if strings.Contains(out, ".. The GitHub token") {
+		t.Errorf("the server's full stop was kept before the sentence's own:\n%s", out)
+	}
+	raw, w := readProfile(t, dir, "github")
+	if sourceIndex(w, setup.Actions) < 0 || w.Roles[config.RoleCI] != "github-actions" {
+		t.Errorf("profile:\n%s", raw)
+	}
+}
+
+// Review Focus 3: a second GitHub workspace finds GitHub's token already in
+// the vault. Setup never reads a stored token to check it, so no token is
+// asked, nothing is sent to Actions, and the preview says what the token
+// needs instead.
+func TestActionsOnAStoredGitHubTokenSendsNoCheck(t *testing.T) {
+	dir := profileHome(t)
+	srv := detectServer(t, fixtureAnswers(t))
+	env, log := wizardEnv(t, srv, nil, []string{"3", "2", "octo-example/tool", "", "y"})
+	if err := env.Store.Put("api-github-com", transport.Credential{Token: "NOTAREALTOKEN", Kind: transport.KindBearer,
+		Host: "https://api.github.com"}); err != nil {
+		t.Fatal(err)
+	}
+	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
+		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
+	}
+	for _, r := range srv.Seen() {
+		if strings.Contains(r.URL.Path, "/actions/") || r.Header.Get("Authorization") != "" {
+			t.Errorf("sent %s %s%s", r.Method, r.Host, r.URL.RequestURI())
+		}
+	}
+	out := log.stdout()
+	if !strings.Contains(out, `GitHub Actions reads with the GitHub token (credential "api-github-com")`) ||
+		strings.Contains(out, "GitHub Actions reads with this token too") || strings.Contains(out, "✓ GitHub Actions") {
+		t.Errorf("stdout:\n%s", out)
+	}
+	raw, w := readProfile(t, dir, "github")
+	if sourceIndex(w, setup.Actions) < 0 {
+		t.Errorf("profile:\n%s", raw)
+	}
+}
+
+// askFolders as the menu's Edit will ask it, with the folders a workspace
+// has: Enter keeps them as they are, - clears them, and an answer that is no
+// folder -- a number past the list, a path -- is said and asked again.
+func TestAskFoldersKeepsClearsAndRefuses(t *testing.T) {
+	profileHome(t)
+	listed := []string{"Team Alpha", "týmová"}
+	for _, c := range []struct {
+		name  string
+		def   []string
+		lines []string
+		want  []string
+		said  string
+	}{
+		{"Enter keeps", []string{"a, b", "c"}, []string{""}, []string{"a, b", "c"}, ""},
+		{"- clears", []string{"a"}, []string{"-"}, []string{}, ""},
+		{"- with nothing to clear", nil, []string{"-"}, nil, ""},
+		{"a number past the list", nil, []string{"3", "2"}, []string{"týmová"}, "3 is not one of the numbers listed"},
+		{"a path", nil, []string{"team/repo", "team"}, []string{"team"}, `"team/repo" is not a top-level Jenkins folder`},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			env, log := wizardEnv(t, nil, nil, c.lines)
+			got, err := env.askFolders(listed, c.def, "")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if !reflect.DeepEqual(got, c.want) {
+				t.Errorf("got %#v, want %#v", got, c.want)
+			}
+			if c.said != "" && !strings.Contains(log.stdout(), c.said) {
+				t.Errorf("stdout lacks %q:\n%s", c.said, log.stdout())
+			}
+		})
 	}
 }

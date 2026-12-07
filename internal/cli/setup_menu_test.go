@@ -107,7 +107,7 @@ func TestTheMenuListsWorkspacesWithoutAskingAServer(t *testing.T) {
 func TestStartFromAnExampleWritesOnceAfterThePreview(t *testing.T) {
 	dir := profileHome(t)
 	srv := detectServer(t, fixtureAnswers(t))
-	env, log := wizardEnv(t, srv, []string{""}, []string{"x", "2", "owner/repo", "", "y", "q"})
+	env, log := wizardEnv(t, srv, []string{""}, []string{"x", "2", "", "owner/repo", "", "y", "q"})
 	env.examplesDirForTest = filepath.Join("..", "..", "examples", "profiles")
 	log.at = func(prompt string) {
 		if strings.HasPrefix(prompt, "Write these?") {
@@ -139,7 +139,7 @@ func TestStartFromAnExampleWritesOnceAfterThePreview(t *testing.T) {
 func TestStartingFromTheGitLabExampleAsksNoAddress(t *testing.T) {
 	dir := profileHome(t)
 	srv := detectServer(t, fixtureAnswers(t))
-	env, log := wizardEnv(t, srv, []string{""}, []string{"x", "gitlab-com.json", "grp/proj", "", "y", "q"})
+	env, log := wizardEnv(t, srv, []string{""}, []string{"x", "gitlab-com.json", "", "grp/proj", "", "y", "q"})
 	env.examplesDirForTest = filepath.Join("..", "..", "examples", "profiles")
 	if err := env.menu(context.Background()); err != nil {
 		t.Fatalf("%v\n%s", err, log.stdout())
@@ -362,9 +362,9 @@ func TestImportingAnExampleOverAnInstalledOrganisationIsRefused(t *testing.T) {
 func TestEnterAtAnExamplesAddressQuestionAsksAgainAndSendsNothing(t *testing.T) {
 	profileHome(t)
 	srv := detectServer(t, fixtureAnswers(t))
-	// x, the first example, then Enter at every address question (Jira's
-	// three tries, then Confluence's), then out of the menu.
-	env, log := wizardEnv(t, srv, nil, []string{"x", "1", "", "", "", "", "", "", "q"})
+	// x, the first example, Enter for no builds, then Enter at every address
+	// question (Jira's three tries, then Confluence's), then out of the menu.
+	env, log := wizardEnv(t, srv, nil, []string{"x", "1", "", "", "", "", "", "", "", "q"})
 	env.examplesDirForTest = filepath.Join("..", "..", "examples", "profiles")
 	log.at = func(prompt string) {
 		if strings.HasPrefix(prompt, "Write these?") || strings.Contains(prompt, "token") {

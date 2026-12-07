@@ -100,13 +100,27 @@ func (e *Env) printOptions(title string, options []string) {
 // askChoice is one of options, by its number or as it is written (a
 // workspace's name, "none"); the index is from 0.
 func (e *Env) askChoice(title string, options []string) (int, error) {
+	return e.askChoiceOrNone(title, options, "")
+}
+
+// askChoiceOrNone is askChoice where Enter is an answer too: none, which the
+// prompt names, and which typed out is the same answer; it is -1. With none
+// empty, Enter answers nothing, as askChoice's does.
+func (e *Env) askChoiceOrNone(title string, options []string, none string) (int, error) {
 	e.printOptions(title, options)
+	prompt := "  number: "
+	if none != "" {
+		prompt = fmt.Sprintf("  number (Enter for %s): ", none)
+	}
 	for range 3 {
-		got, err := e.readLine("  number: ")
+		got, err := e.readLine(prompt)
 		if err != nil {
 			return -1, setupStopped(err)
 		}
 		got = strings.TrimSpace(got)
+		if none != "" && (got == "" || strings.EqualFold(got, none)) {
+			return -1, nil
+		}
 		if n, err := strconv.Atoi(got); err == nil && n >= 1 && n <= len(options) {
 			return n - 1, nil
 		}

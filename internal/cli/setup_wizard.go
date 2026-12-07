@@ -52,3 +52,17 @@ func setupProductOptions() []string {
 		"GitLab on your company's own server", "Bitbucket (your company's own server)",
 	}
 }
+
+// setupBuildsQuestion is C1's, straight after the products: what fills the
+// workspace's ci role, in the words of somebody who has never heard of one.
+const setupBuildsQuestion = "What runs your builds?"
+
+// setupBuildsOptions are its choices. GitHub Actions runs only beside GitHub,
+// so it is offered only then, and no answer can be a pair Roles refuses; it
+// carries its support tier as the README's table does (C8).
+func setupBuildsOptions(github bool) []string {
+	if github {
+		return []string{"Jenkins", "GitHub Actions (experimental)"}
+	}
+	return []string{"Jenkins"}
+}

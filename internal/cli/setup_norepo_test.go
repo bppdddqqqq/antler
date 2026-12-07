@@ -114,7 +114,7 @@ func TestTheWizardSaysWhatSkippingTheRepositoryCosts(t *testing.T) {
 		Body: `{"login":"octo-example","name":"Octo Example"}`}
 	answers[[2]string{"api.github.com", "/user/repos?affiliation=owner&per_page=30"}] = httpAnswer{Status: 200,
 		ContentType: "application/json", Auth: auth, Body: `[]`}
-	env, log := wizardEnv(t, detectServer(t, answers), []string{"ghtok"}, []string{"3", "", "", "y"})
+	env, log := wizardEnv(t, detectServer(t, answers), []string{"ghtok"}, []string{"3", "", "", "", "y"})
 	if err := runSetup(env, Spec{}, flagLookup{}, nil); err != nil {
 		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
 	}
