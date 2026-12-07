@@ -132,7 +132,9 @@ type wireJob struct {
 
 func kindOf(class string) string {
 	switch {
-	case strings.HasSuffix(class, ".Folder"):
+	// A GitHub Organization or Bitbucket Team/Project folder holds jobs exactly
+	// as a Folder does, and setup offers folders by this kind.
+	case strings.HasSuffix(class, ".Folder"), strings.HasSuffix(class, ".OrganizationFolder"):
 		return "folder"
 	case strings.HasSuffix(class, ".WorkflowMultiBranchProject"):
 		return "multibranch"

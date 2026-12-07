@@ -15,6 +15,10 @@ do.
 
 ## Unreleased
 
+### --json
+
+`antler ci jobs --json`: a GitHub Organization or Bitbucket Team/Project folder on Jenkins reports `kind` `folder`, where it reported `other`.
+
 ## 2.37.0
 
 ### The first public release

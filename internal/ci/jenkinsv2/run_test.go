@@ -205,7 +205,7 @@ func TestRunRefusesWhatIsNotARunnableJob(t *testing.T) {
 	for body, want := range map[string]string{
 		`{"_class":"org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject","buildable":true}`: `(multibranch), and ci run starts only a pipeline or a freestyle job`,
 		`{"_class":"com.cloudbees.hudson.plugins.folder.Folder","buildable":false}`:                           `(folder)`,
-		`{"_class":"jenkins.branch.OrganizationFolder","buildable":true}`:                                     `"jenkins.branch.OrganizationFolder" (other)`,
+		`{"_class":"jenkins.branch.OrganizationFolder","buildable":true}`:                                     `"jenkins.branch.OrganizationFolder" (folder)`,
 		`{"_class":"org.jenkinsci.plugins.workflow.job.WorkflowJob","buildable":false,"disabled":true}`:       `it is disabled`,
 	} {
 		w, got, _ := writeRig(t, false, func(m, p string) answer { return answer{200, body, ""} })

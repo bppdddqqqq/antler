@@ -112,6 +112,24 @@ func TestAMultibranchProjectWithoutDisabledIsEnabled(t *testing.T) {
 	}
 }
 
+// TestAnOrganisationFolderIsAFolder pins the kind of a GitHub Organization or
+// Bitbucket Team/Project folder. The class name jenkins.branch.OrganizationFolder
+// is the Jenkins branch-api plugin's and was NOT measured: no organisation
+// folder exists on either server antler is checked against (2026-12-07), so
+// the case rests on the plugin's own class name, not on a server's answer.
+func TestAnOrganisationFolderIsAFolder(t *testing.T) {
+	cases := map[string]string{
+		"jenkins.branch.OrganizationFolder":                                     "folder",
+		"com.cloudbees.hudson.plugins.folder.Folder":                            "folder",
+		"org.jenkinsci.plugins.workflow.multibranch.WorkflowMultiBranchProject": "multibranch",
+	}
+	for class, want := range cases {
+		if got := kindOf(class); got != want {
+			t.Errorf("kindOf(%q) = %q, want %q", class, got, want)
+		}
+	}
+}
+
 func TestARunningBuildIsNotASuccess(t *testing.T) {
 	a, _ := serve(t, func(p string) (int, string) {
 		if strings.HasSuffix(p, "/12/api/json") {
