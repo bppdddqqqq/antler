@@ -13,7 +13,8 @@
       "a host behind a sign-in portal with the VPN down (the hosts here resolve only on the VPN; off it curl cannot resolve them, which is the unreachable case)",
       "a host on a context path (https://example.com/jira): a source's host is a hostname only",
       "any authenticated listing, so sign-in counts (projects, spaces, repositories) stay unmeasured"
-    ]
+    ],
+    "added_jenkins": "2026-12-07, the same way: eight requests, four paths on each Jenkins host, VPN connected for jenkins-sso."
   },
   "hosts": {
     "atlassian-cloud": "example.atlassian.net: an Atlassian Cloud site with Jira and Confluence",
@@ -21,7 +22,9 @@
     "confluence-dc": "confluence.example.com: Confluence Data Center at the root path",
     "bitbucket-dc": "bitbucket.example.com: Bitbucket Data Center",
     "github-com": "api.github.com",
-    "gitlab-com": "gitlab.com"
+    "gitlab-com": "gitlab.com",
+    "jenkins-sso": "jenkins.example.com: Jenkins behind a sign-in realm, anonymous read off",
+    "ci-jenkins-io": "ci.jenkins.io: the Jenkins project's own Jenkins, behind an Apache that answers every /api/json path with a static {}"
   },
   "answers": [
     {
@@ -482,6 +485,116 @@
         "message": "401 Unauthorized"
       },
       "means": "gitlab.com refuses an anonymous version read, in GitLab's JSON error shape, which still proves GitLab answers at the host."
+    },
+    {
+      "host": "jenkins-sso",
+      "path": "/whoAmI/api/json",
+      "status": 200,
+      "contentType": "application/json;charset=utf-8",
+      "headers": {
+        "server": "nginx/1.30.8",
+        "x-jenkins": "<present>"
+      },
+      "body": "json",
+      "json": {
+        "_class": "hudson.security.WhoAmI",
+        "anonymous": true,
+        "authenticated": true,
+        "authorities": [
+          "<string>"
+        ],
+        "name": "anonymous"
+      },
+      "means": "Jenkins, anonymously, read off: whoAmI still answers, and its _class is the classifier."
+    },
+    {
+      "host": "jenkins-sso",
+      "path": "/",
+      "status": 403,
+      "contentType": "text/html;charset=utf-8",
+      "headers": {
+        "server": "nginx/1.30.8",
+        "x-jenkins": "<present>"
+      },
+      "body": "html",
+      "text": "<html><head><meta http-equiv='refresh' content='1;url=/securityRealm/commenceLogin'/></head><body>placeholder page</body></html>",
+      "means": "A 403 web page meta-refreshing to the sign-in realm. HTML, not JSON: it decides nothing, so the classifier does not ask it."
+    },
+    {
+      "host": "jenkins-sso",
+      "path": "/login",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "headers": {
+        "server": "nginx/1.30.8",
+        "x-jenkins": "<present>"
+      },
+      "body": "html",
+      "text": "<!DOCTYPE html><html><head><title>placeholder</title></head><body>placeholder page</body></html>",
+      "means": "The sign-in page, HTML under a 200. HTML, not JSON: it decides nothing, so the classifier does not ask it."
+    },
+    {
+      "host": "jenkins-sso",
+      "path": "/api/json?tree=_class",
+      "status": 403,
+      "contentType": "text/html;charset=utf-8",
+      "headers": {
+        "server": "nginx/1.30.8",
+        "x-jenkins": "<present>"
+      },
+      "body": "html",
+      "text": "<html><head><meta http-equiv='refresh' content='1;url=/securityRealm/commenceLogin'/></head><body>placeholder page</body></html>",
+      "means": "Anonymous read is off, so the API root refuses with a web page. HTML, not JSON: it decides nothing, so the classifier does not ask it."
+    },
+    {
+      "host": "ci-jenkins-io",
+      "path": "/whoAmI/api/json",
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "server": "Apache"
+      },
+      "body": "json",
+      "json": {},
+      "means": "Apache's static {}, not Jenkins: whoAmI cannot decide here, so this lands on Ask."
+    },
+    {
+      "host": "ci-jenkins-io",
+      "path": "/",
+      "status": 403,
+      "contentType": "text/html;charset=utf-8",
+      "headers": {
+        "server": "Jetty(12.1.14)",
+        "x-jenkins": "<present>"
+      },
+      "body": "html",
+      "text": "<html><head><title>placeholder</title></head><body>placeholder page</body></html>",
+      "means": "A 403 web page. HTML, not JSON: it decides nothing, so the classifier does not ask it."
+    },
+    {
+      "host": "ci-jenkins-io",
+      "path": "/login",
+      "status": 200,
+      "contentType": "text/html;charset=utf-8",
+      "headers": {
+        "server": "Jetty(12.1.14)",
+        "x-jenkins": "<present>"
+      },
+      "body": "html",
+      "text": "<!DOCTYPE html><html><head><title>placeholder</title></head><body>placeholder page</body></html>",
+      "means": "The sign-in page, HTML under a 200. HTML, not JSON: it decides nothing, so the classifier does not ask it."
+    },
+    {
+      "host": "ci-jenkins-io",
+      "path": "/api/json?tree=_class",
+      "status": 200,
+      "contentType": "application/json",
+      "headers": {
+        "server": "Apache"
+      },
+      "body": "json",
+      "json": {},
+      "means": "Apache's static {} on every /api/json path, so it decides nothing; whoAmI is the one path asked."
     }
   ]
 }

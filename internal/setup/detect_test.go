@@ -96,6 +96,10 @@ func TestTheClassifierReadsTheMeasuredAnswers(t *testing.T) {
 		{Bitbucket, "bitbucket.example.com", Found, "bitbucket-dc-10", "dc", false},
 		{GitHub, "api.github.com", Found, "github-saas-v3", "saas", false},
 		{GitLab, "gitlab.com", Found, "gitlab-saas-v4", "saas", false},
+		// ci.jenkins.io's Apache answers every /api/json path with a static
+		// {}, so no body there can name Jenkins: it is asked, not guessed.
+		{Jenkins, "jenkins.example.com", Found, "jenkins-2", "dc", false},
+		{Jenkins, "ci.jenkins.io", Ask, "", "", false},
 	} {
 		pr := &fixtureProber{t: t, answers: answers}
 		d := Detect(context.Background(), c.product, c.host, pr)
@@ -326,6 +330,7 @@ func TestThePhraseSaysWhatWasFound(t *testing.T) {
 		{Detection{Product: Jira, Host: "jira.example.com", Outcome: Found, Contract: "jira-dc-11"}, "your company's own server (jira-dc-11)"},
 		{Detection{Product: GitHub, Host: GitHubHost, Outcome: Found, Contract: "github-saas-v3"}, "GitHub.com (github-saas-v3)"},
 		{Detection{Product: Jira, Host: "x", Outcome: Ask}, "could not tell; antler setup add takes --deployment cloud or --deployment dc"},
+		{Detection{Product: Jenkins, Host: "ci.jenkins.io", Outcome: Ask}, "could not confirm Jenkins answers there; antler setup add connects it without asking"},
 		{Detection{Product: Jira, Host: "jira.example.com", Outcome: Absent}, "no Jira answers at jira.example.com"},
 		// No answer is a VPN question for a company's own server and not for
 		// a service on the internet (E5).
@@ -359,5 +364,28 @@ func TestAProbeTargetCarriesWhatTheHostSays(t *testing.T) {
 		if got.Host != c.host || got.Deployment != c.deployment || got.Public != c.public || got.CredentialKey != "" {
 			t.Errorf("ProbeTarget(%q) = %+v, want deployment %q public %v and no credential", c.host, got, c.deployment, c.public)
 		}
+	}
+}
+
+// A Jenkins that does not serve whoAmI is saying there is none: Absent, as
+// every other classifier's 404.
+func TestAJenkinsThatSaysNotFoundIsAbsent(t *testing.T) {
+	d := Detect(context.Background(), Jenkins, "jenkins.example.com", synthetic{t: t, answers: map[string]transport.ProbeAnswer{
+		"/whoAmI/api/json": jsonAnswer(404, `{"message":"not found"}`)}})
+	if d.Outcome != Absent || d.Contract != "" {
+		t.Errorf("%s %q (%s), want absent", d.Outcome, d.Contract, d.Why)
+	}
+}
+
+// GitHub Actions is the same host as GitHub, so there is no address to ask:
+// nothing is sent.
+func TestActionsHasNothingToDetect(t *testing.T) {
+	pr := &fixtureProber{t: t, answers: map[[2]string]transport.ProbeAnswer{}}
+	d := Detect(context.Background(), Actions, "api.github.com", pr)
+	if d.Outcome != Unsupported || len(pr.asked) != 0 || len(d.Probes) != 0 {
+		t.Errorf("%s, %d requests (%s), want unsupported and none", d.Outcome, len(pr.asked), d.Why)
+	}
+	if !strings.Contains(d.Why, "antler setup add <name> --github --actions") {
+		t.Errorf("why %q does not say how Actions is connected", d.Why)
 	}
 }

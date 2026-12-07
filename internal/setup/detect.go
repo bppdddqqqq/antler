@@ -85,6 +85,7 @@ const (
 	pathAppProps   = "/rest/api/1.0/application-properties"
 	pathMeta       = "/meta"
 	pathVersion    = "/api/v4/version"
+	pathWhoAmI     = "/whoAmI/api/json"
 )
 
 // Detect asks host the questions that tell p's deployment apart, in A6's
@@ -107,6 +108,10 @@ func Detect(ctx context.Context, p Product, host string, pr Prober) Detection {
 		r.github()
 	case GitLab:
 		r.gitlab()
+	case Jenkins:
+		r.jenkins()
+	case Actions:
+		r.decide(Unsupported, whyActions)
 	default:
 		r.decide(Unsupported, fmt.Sprintf("%q is not a product antler setup connects", p))
 	}
@@ -356,6 +361,30 @@ func (r *detection) gitlab() {
 	}
 }
 
+// whyActions is Actions' Unsupported: it is a role GitHub fills at GitHub's
+// own host, so there is no address to ask and nothing is sent.
+const whyActions = "GitHub Actions has no address of its own: it is connected beside GitHub (antler setup add <name> --github --actions)"
+
+// jenkins reads /whoAmI/api/json, which answers anonymously even with
+// anonymous read off (measured on a Jenkins behind a sign-in realm), and
+// names itself by _class. A body shape alone cannot decide: ci.jenkins.io sits
+// behind an Apache that answers every /api/json path with a static {}
+// (measured), so that host lands on Ask rather than being guessed either way.
+func (r *detection) jenkins() {
+	a, ok := r.ask(pathWhoAmI)
+	if !ok {
+		return
+	}
+	switch {
+	case a.json() && a.Status == 200 && a.str("_class") == "hudson.security.WhoAmI":
+		r.found("jenkins-2", "/whoAmI/api/json answered without signing in, with Jenkins' WhoAmI class")
+	case a.Status == 404:
+		r.absent(pathWhoAmI, a, "Jenkins")
+	default:
+		r.decide(Ask, undecided(pathWhoAmI, a))
+	}
+}
+
 // readBody names what a body is and, for a JSON object, its top-level keys in
 // the server's order and their raw values.
 //
@@ -450,7 +479,7 @@ func (d Detection) Phrase() string {
 	case Found:
 		return deploymentWords(d) + " (" + d.Contract + ")"
 	case Ask:
-		if d.Product.CodeHost() {
+		if d.Product.SingleContract() {
 			return fmt.Sprintf("could not confirm %s answers there; antler setup add connects it without asking", d.Product.Name())
 		}
 		return "could not tell; antler setup add takes --deployment cloud or --deployment dc"
