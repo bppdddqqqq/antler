@@ -326,7 +326,9 @@ kind `jenkins` (contract `jenkins-2`), or by a `github` source pinned to
 scheme `basic` whose **account** is the Jenkins user id -- on an SSO-backed
 server that is not the login name or the email -- stored with
 `antler auth add <source> --account <id>`. A server that answers `/me` as
-`anonymous` is a failed credential, not a success.
+`anonymous` is a failed credential, not a success. `antler setup` writes this
+source, the role and `folders` (`antler setup add <name> --jenkins <address>`);
+`repos` below is the part it never asks for and always keeps.
 
 ```json
 "roles":    { "ci": "acme-jenkins" },
@@ -359,7 +361,8 @@ server that is not the login name or the email -- stored with
 
 ### `ci` on GitHub
 
-GitHub Actions answers the same `ci` role and the same commands as Jenkins. It
+GitHub Actions answers the same `ci` role and the same commands as Jenkins.
+`antler setup add <name> --github --actions` writes it, beside GitHub only. It
 is a **second source on the same host, with the same credential key** as the
 code role's source, pinned to `github-actions-saas-v3`:
 

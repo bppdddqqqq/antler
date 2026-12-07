@@ -40,6 +40,45 @@ source. The second source costs one JSON object, and because it shares the
 credential key on the same host, the token, its sign-in check and its host
 binding are the code role's own.
 
+## Setup and the ci role
+
+**Why the builds question is its own, after the product list.** A workspace
+has one `ci` role, and GitHub Actions can fill it only beside GitHub (it rides
+GitHub's host and credential). Offering "Jenkins" and "GitHub Actions" as two
+more products in the list would let a person pick a pair `setup.Roles`
+refuses; asking separately, with Actions offered only when GitHub was chosen,
+leaves no invalid answer to reject.
+
+**Why `jenkins.repos` is carried raw and never asked.** It maps a code
+repository to two multibranch job paths, which only someone who knows the
+server's layout can write, and a wrong one is a silent empty answer rather
+than an error. Setup keeps the value exactly as the profile holds it, so a
+rewrite for another reason loses nothing.
+
+**Why switching CI is refused until a drop.** Replacing Jenkins with Actions
+in one step would discard a hand-written `jenkins.repos` as a side effect of
+an edit that never named it. Requiring `--drop jenkins` first means it is
+lost only by an action someone spelled out.
+
+**Why Jenkins is detected through `/whoAmI/api/json`.** Measured on two
+servers (2026-12-07): a company Jenkins behind an SSO realm answers `/` and
+`/api/json` with a 403 and a redirect to its sign-in page, but answers
+`/whoAmI/api/json` anonymously with a JSON `_class` of
+`hudson.security.WhoAmI`, even with anonymous read off. ci.jenkins.io's Apache
+proxy answers every `/api/json` path with a static `{}`, which a JSON body
+cannot tell from anything else, so it lands on `ask` rather than `found`. The
+`_class` is what decides. A folder kind
+`jenkins.branch.OrganizationFolder` (which the root listing reports as a
+folder) is taken from the branch-api plugin's class name and not measured: no
+server measured had one.
+
+**Why the Actions check never reads a stored token.** Setup checks one
+repository's workflows only with a token typed in this run, which is in
+memory and was just signed in with. A stored token would mean setup reading
+the vault to probe a host on its own initiative, which the credential rules
+rule out; with none typed it prints the permissions note instead, and
+connects Actions anyway.
+
 ## Schema versions
 
 **What an older `antler` does with a newer minor**, kept for anyone reading a

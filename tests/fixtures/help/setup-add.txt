@@ -1,5 +1,5 @@
 create a workspace: a profile for your Jira, Confluence, GitHub, GitLab or
-Bitbucket, shown before it is written
+Bitbucket, and Jenkins or GitHub Actions for builds, shown before it is written
 
 Usage:
   antler setup add <name> [flags]

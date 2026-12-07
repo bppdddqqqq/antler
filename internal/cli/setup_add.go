@@ -45,7 +45,7 @@ func setupWriteFlags() []Flag {
 }
 
 func setupAddRegistration() registration {
-	const help = "create a workspace: a profile for your Jira, Confluence, GitHub, GitLab or Bitbucket, shown before it is written"
+	const help = "create a workspace: a profile for your Jira, Confluence, GitHub, GitLab or Bitbucket, and Jenkins or GitHub Actions for builds, shown before it is written"
 	flags := append(setupAddressFlags(),
 		Flag{Long: "--project", Kind: String, Help: "the key of the Jira project antler issues lists"},
 		Flag{Long: "--repo", Kind: StringSlice, Help: "a repository on the code host, repeatable: owner/repo on GitHub, " +

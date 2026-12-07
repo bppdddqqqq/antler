@@ -1,5 +1,5 @@
-change a workspace's addresses, products, project or repositories, shown before
-it is written
+change a workspace's addresses, products, project, repositories or build
+folders, shown before it is written
 
 Usage:
   antler setup edit <name> [flags]

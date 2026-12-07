@@ -33,11 +33,20 @@ It asks, a question at a time:
    (gitlab.com), GitLab on your company's own server, Bitbucket (your
    company's own server). Type the numbers. GitHub Enterprise Server and
    Bitbucket Cloud are not supported, and `antler setup` says so.
-2. **Each one's address** -- paste whatever is in your browser's address bar
+2. **What runs your builds** -- Jenkins, or "GitHub Actions (experimental)"
+   (offered only when you chose GitHub), or neither. antler recognises a
+   Jenkins at its address without signing in, asks for your Jenkins user id
+   (shown at `https://<your jenkins>/me/`) and an API token (from
+   `/me/security`), and once signed in offers the folders at its root to list
+   by number, or asks you to type their names. GitHub Actions needs no
+   address: it reads with your GitHub token, which setup says must carry the
+   Actions, Contents, Pull requests and Metadata permissions, and, when you
+   type the token in this run, checks one repository's workflows with it.
+3. **Each one's address** -- paste whatever is in your browser's address bar
    (github.com and gitlab.com are not asked). antler asks the server, without
    signing in, which product and deployment answers there: Atlassian Cloud or
    your own server. When it cannot tell, it asks you.
-3. **A token for each server** -- after naming the page where that server
+4. **A token for each server** -- after naming the page where that server
    issues one. On Atlassian Cloud it asks for your account email first, since
    Cloud signs in with email and token together. The token is typed with echo
    off, signed in with while it is still only in memory, and asked for again
@@ -50,11 +59,11 @@ It asks, a question at a time:
    personal access token, the scopes chosen for it -- `read_api` to read,
    `api` to write; a GitHub token, the repositories and permissions the
    [README](../README.md#github) names.
-4. **Your Jira project and your repositories** -- picked from a numbered list
+5. **Your Jira project and your repositories** -- picked from a numbered list
    where the sign-in could read one (Jira's projects, your GitHub
    repositories), or typed.
-5. **A name** for the workspace -- the site's, suggested.
-6. **One preview, and one yes** -- every file it will write and every token it
+6. **A name** for the workspace -- the site's, suggested.
+7. **One preview, and one yes** -- every file it will write and every token it
    will store. Nothing is written before that yes.
 
 What it writes is an ordinary profile, the same format the reference teaches
@@ -99,6 +108,13 @@ you to write by hand. For Jira Cloud at `acme.atlassian.net` with the project
   default Jira project is `ACME`.
 - **One credential**, in the vault under `acme-atlassian-net`, bound to
   `https://acme.atlassian.net`: antler refuses to send it anywhere else.
+
+Choosing Jenkins or GitHub Actions adds one more source and the `ci` role
+that names it, and a `jenkins` section (`folders`) or, for Actions, nothing
+beyond the GitHub source's own repositories. A workspace runs its builds on
+one of them: to switch, `antler setup edit <name> --drop jenkins` (or `--drop
+actions`) first. `jenkins.repos`, which joins a pull request to its builds,
+is never asked; write it by hand, and setup keeps it.
 
 The first workspace also becomes your default: `antler setup` writes
 `"defaultOrganisation": "acme"` into `~/.config/antler/config.json`.

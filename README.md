@@ -56,6 +56,8 @@ Bitbucket, GitLab or GitHub.
 
 CI on GitHub means GitHub Actions, as a second `github` source on the same host
 pinned to `github-actions-saas-v3` (see [docs/configuration.md](docs/configuration.md#ci-on-github)).
+`antler setup` offers it, as "GitHub Actions (experimental)", only beside GitHub.
+`antler setup` offers it, as "GitHub Actions (experimental)", only beside GitHub.
 
 Every code host also answers whether a pull request is green: `antler pr checks`
 reads the CI checks reported on its head commit through the code role, with no
@@ -334,38 +336,37 @@ antler pr list        # their open merge requests
 
 ### Jenkins
 
-`antler setup` does not connect Jenkins: add it to the profile `antler setup`
-wrote (`antler profile list` says where) by hand. You need your Jenkins
+Choose Jenkins at "What runs your builds?" in `antler setup` (or give
+`antler setup add <name> --jenkins <address> --jenkins-folder <folder>`). Setup
+recognises a Jenkins at the address without signing in, then asks for your
 **user id**, shown at `https://<your jenkins>/me/`, and an **API token** from
 `https://<your jenkins>/me/security`, which carries your Jenkins user's own
-rights (Jenkins' rule). In the profile, declare the source,
-give it the `ci` role, and say which folders antler lists:
+rights (Jenkins' rule). It signs in with the token before storing it, then
+offers the folders at the server's root by number, or asks you to type their
+names when it cannot list them; those are the folders `antler ci jobs` lists.
+
+```sh
+antler ci jobs        # the jobs in those folders, with their state and last build
+```
+
+One thing stays a hand edit: `jenkins.repos`, how a pull request is joined to
+its builds. Setup never asks for it, and keeps what you wrote there whenever it
+rewrites the profile (`antler profile list` says where the profile is):
 
 ```jsonc
-"sources": {
-  "acme-jenkins": { "kind": "jenkins", "host": "jenkins.example.com",
-                    "credentialKey": "jenkins-example-com", "contract": "jenkins-2" }
-},
-"organisations": {
-  "acme": {
-    "roles":    { "ci": "acme-jenkins" },                    // beside the roles setup wrote
-    "defaults": { "jenkins": { "folders": ["team-folder"] } }
+"defaults": {
+  "jenkins": {
+    "repos": {
+      "repo-one": {
+        "branches":     "team-folder/repo-one.commit.check",
+        "pullRequests": "team-folder/repo-one.pullrequests"
+      }
+    }
   }
 }
 ```
 
-Write `"schema": "3.6"` or later for it, the schema that added `ci`; a
-profile `antler setup` wrote already says `"3.7"`. Then store the token, with
-your user id as the account:
-
-```sh
-antler auth add acme-jenkins --account <your Jenkins user id>
-antler ci jobs        # the jobs in those folders, with their state and last build
-```
-
-A profile with a `ci` role is yours to edit by hand from then on: `antler
-setup edit` refuses it, saying why. How a pull request is joined to its
-builds (`jenkins.repos`), and CI through GitHub Actions instead, are in
+Its shape, and CI through GitHub Actions instead, are in
 [docs/configuration.md](docs/configuration.md#the-ci-role-and-the-jenkins-section).
 
 ### Check it, and more than one

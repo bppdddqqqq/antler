@@ -545,7 +545,10 @@ menu still tests, makes default and deletes those.
 ### `antler setup detect <product> [address]`
 
 Asks a server, without signing in, which product and deployment answers at an
-address: `jira`, `confluence`, `github`, `gitlab` or `bitbucket`. It sends
+address: `jira`, `confluence`, `github`, `gitlab`, `bitbucket` or `jenkins`
+(`actions` is accepted and answers `unsupported` without a request: GitHub
+Actions reads with GitHub's token, so there is no address to ask). Jenkins is
+recognised through `/whoAmI/api/json`, which answers anonymously. It sends
 unauthenticated GETs and nothing else, and follows no redirect, so a sign-in
 portal is never read as a product. Outcomes:
 
@@ -568,8 +571,9 @@ per request sent, never a value from a response); `CHANGELOG.md` has the shape.
 
 ```sh
 antler setup add <name> [--jira ADDR] [--confluence ADDR] [--github]
-                 [--gitlab ADDR] [--bitbucket ADDR] [--project KEY]
-                 [--repo REPO]... [--deployment cloud|dc] [--default]
+                 [--gitlab ADDR] [--bitbucket ADDR] [--jenkins ADDR] [--actions]
+                 [--project KEY] [--repo REPO]... [--jenkins-folder NAME]...
+                 [--deployment cloud|dc] [--default]
                  [--yes] [--dry-run]
 antler setup edit <name> [the same, plus --no-project and --drop PRODUCT]
 antler setup remove <name> [--default OTHER | --no-default]
@@ -583,8 +587,13 @@ without a terminal asks no server -- the write guard approves a dry run, and
 the write queue previews with one, so a probe there would reach a host
 nobody was asked about -- and its summary shows the deployment as `detected
 when written`; `--deployment` decides it in the dry run too. `edit` changes an
-address, adds or drops a product, or sets the project or repositories (`--repo`
-replaces the list, `--repo ''` empties it). `remove` deletes the profile; the
+address, adds or drops a product, or sets the project, repositories or Jenkins
+folders (`--repo` and `--jenkins-folder` replace the list, and `''` empties it).
+`--jenkins` and `--actions` connect the workspace's `ci` role (`--actions` only
+beside GitHub, reading with its token); `--drop jenkins` or `--drop actions`
+disconnects it. A workspace runs its builds on one of them, so switching is
+refused until the current one is dropped, and `jenkins.repos` is never asked:
+setup carries whatever the profile holds. `remove` deletes the profile; the
 default workspace is refused without `--default <other>` or `--no-default`,
 and a token is never removed with it (the output names `antler auth remove`).
 `default` sets `defaultOrganisation` to an installed organisation.

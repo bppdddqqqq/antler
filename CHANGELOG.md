@@ -15,6 +15,9 @@ do.
 
 ## Unreleased
 
+`antler setup` connects Jenkins or GitHub Actions as a workspace's `ci` role,
+in the wizard, in `setup add` and `setup edit`, and in the menu's Edit.
+
 ### --json
 
 `antler ci jobs --json`: a GitHub Organization or Bitbucket Team/Project folder on Jenkins reports `kind` `folder`, where it reported `other`.

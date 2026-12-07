@@ -15,7 +15,7 @@ import (
 )
 
 func setupEditRegistration() registration {
-	const help = "change a workspace's addresses, products, project or repositories, shown before it is written"
+	const help = "change a workspace's addresses, products, project, repositories or build folders, shown before it is written"
 	flags := append(setupAddressFlags(),
 		Flag{Long: "--project", Kind: String, Help: "the key of the Jira project antler issues lists"},
 		Flag{Long: "--no-project", Kind: Bool, Help: "remove the Jira project"},

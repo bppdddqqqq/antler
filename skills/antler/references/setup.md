@@ -23,8 +23,13 @@ instead, in this order:
    example's placeholder (`your-site.atlassian.net`, a host under
    `example.com`): `auth add` refuses, naming the `antler setup edit <name>
    --<product> <your site>` that replaces it, and that is the next step.
-   `antler setup` connects no Jenkins and no GitHub Actions; a `ci` role is a
-   profile the person writes by hand (`docs/configuration.md`).
+   For builds, ask whether the team runs them on Jenkins (an address) or on
+   GitHub Actions (only beside GitHub; it reads with the GitHub token).
+   `antler setup detect jenkins <address>` recognises a Jenkins; `setup add`
+   takes `--jenkins <address>`, `--jenkins-folder <name>` (repeatable) or
+   `--actions`, and `setup edit --drop jenkins|actions` must precede a switch
+   between the two. `jenkins.repos` is never asked: it is a hand edit
+   (`docs/configuration.md`).
 2. **`antler setup detect <product> <address>`** is a read that asks the server,
    without signing in, whether it is Cloud or Data Center. It is not an MCP
    tool: run it in the shell, where the person is asked first (the write guard

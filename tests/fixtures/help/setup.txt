@@ -9,9 +9,10 @@ Available Commands:
   detect        ask a server, without signing in, which product and deployment
                 answers at an address
   add           create a workspace: a profile for your Jira, Confluence, GitHub,
-                GitLab or Bitbucket, shown before it is written
-  edit          change a workspace's addresses, products, project or
-                repositories, shown before it is written
+                GitLab or Bitbucket, and Jenkins or GitHub Actions for builds,
+                shown before it is written
+  edit          change a workspace's addresses, products, project, repositories
+                or build folders, shown before it is written
   remove        delete a workspace's profile, shown first; its tokens stay in
                 the vault until antler auth remove
   default       make a workspace the one antler acts for when nothing else
