@@ -1,6 +1,6 @@
 {
   "name": "antler",
-  "version": "2.37.0",
+  "version": "2.38.0",
   "description": "Antler, the antler command and the agent skills that go with it: read and write tickets, pull requests, diffs and wiki pages from the command line, with a PreToolUse guard that asks before any write to shared state, and a read-only MCP server over the same commands.",
   "author": {
     "name": "bppdddqqqq"

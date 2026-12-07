@@ -15,18 +15,41 @@ do.
 
 ## Unreleased
 
+## 2.38.0
+
 ### Setup connects CI
 
 `antler setup` connects Jenkins or GitHub Actions as a workspace's `ci` role,
+so `antler ci` works straight after setup without editing a profile by hand:
 in the wizard, in `setup add` and `setup edit`, and in the menu's Edit.
 
-`antler setup add` and `antler setup edit` gain `--jenkins <address>`, `--actions` and `--jenkins-folder <folder>` (repeatable; on edit it replaces the list and `--jenkins-folder ''` empties it); `--drop` also takes `jenkins` and `actions`.
+- The wizard asks "What runs your builds?" after "What do you use?", and the
+  first question now says so. Jenkins alone is a workspace of its own.
+- Jenkins: setup recognises a Jenkins at its address without signing in,
+  asks for your Jenkins user id and an API token, signs in with them, and
+  offers the folders at the server's root to list. The mapping from a
+  repository to its builds, `jenkins.repos`, stays a hand edit, and setup
+  keeps it through every edit; dropping Jenkins says that it goes too.
+- GitHub Actions (experimental) is offered beside GitHub and reads with the
+  GitHub token. Setup names the permissions it needs before the token is
+  asked for, and checks one repository's workflows with a token typed in that
+  run.
+- A workspace connects Jenkins or GitHub Actions, not both; switching is
+  refused until the one it has is dropped.
+
+`antler setup add` and `antler setup edit` gain `--jenkins <address>`,
+`--actions` and `--jenkins-folder <folder>` (repeatable; on edit it replaces
+the list, and `--jenkins-folder ''` empties it); `--drop` also takes `jenkins`
+and `actions`.
 
 ### --json
 
-`antler ci jobs --json`: a GitHub Organization or Bitbucket Team/Project folder on Jenkins reports `kind` `folder`, where it reported `other`.
+`antler ci jobs --json`: a GitHub Organization or Bitbucket Team/Project folder
+on Jenkins reports `kind` `folder`, where it reported `other`.
 
-`antler setup detect <product> --json`: `product` now also takes `jenkins` and `actions` (`actions` answers `unsupported` without a request: it reads with GitHub's token), and `antler setup detect jenkins <address>` is new.
+`antler setup detect <product> --json`: `product` now also takes `jenkins` and
+`actions` (`actions` answers `unsupported` without a request: it reads with
+GitHub's token), and `antler setup detect jenkins <address>` is new.
 
 ## 2.37.0
 

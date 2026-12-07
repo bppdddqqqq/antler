@@ -16,7 +16,7 @@ import "runtime/debug"
 // Number is the toolchain's version. .claude-plugin/plugin.json carries the
 // same number, and TestThePluginVersionIsTheToolchainVersion fails the build
 // when the two disagree -- so bumping it means editing both.
-const Number = "2.37.0"
+const Number = "2.38.0"
 
 var value = ""
 
