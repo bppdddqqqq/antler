@@ -31,8 +31,10 @@ It asks, a question at a time:
 
 1. **What you use** -- Jira, Confluence, GitHub (github.com), GitLab
    (gitlab.com), GitLab on your company's own server, Bitbucket (your
-   company's own server). Type the numbers. GitHub Enterprise Server and
-   Bitbucket Cloud are not supported, and `antler setup` says so.
+   company's own server). Type the numbers. Jenkins and GitHub Actions are
+   not on this list: the next question asks about them, and if Jenkins is
+   all you use, press Enter here. GitHub Enterprise Server and Bitbucket
+   Cloud are not supported, and `antler setup` says so.
 2. **What runs your builds** -- Jenkins, or "GitHub Actions (experimental)"
    (offered only when you chose GitHub), or neither. antler recognises a
    Jenkins at its address without signing in, asks for your Jenkins user id

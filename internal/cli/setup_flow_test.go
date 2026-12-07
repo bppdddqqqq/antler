@@ -487,8 +487,27 @@ func TestActionsIsOfferedOnlyWithGitHub(t *testing.T) {
 		t.Fatalf("err = %v, want the stop\nstdout:\n%s", err, log.stdout())
 	}
 	out := log.stdout()
-	if !strings.Contains(out, "What runs your builds?\n  1) Jenkins\n") || strings.Contains(out, "GitHub Actions") {
+	// Only the builds question's own options are graded: the first
+	// question's note names GitHub Actions for everyone.
+	_, builds, _ := strings.Cut(out, "What runs your builds?")
+	if !strings.HasPrefix(builds, "\n  1) Jenkins\n") || strings.Contains(builds, "GitHub Actions") {
 		t.Errorf("stdout:\n%s", out)
+	}
+}
+
+// A stranger who came for Jenkins finds it on no line of the first question,
+// so the question says where it is, and what to answer when it is all they
+// use, before they decide it is not supported.
+func TestTheFirstQuestionSaysBuildsAreAskedNext(t *testing.T) {
+	profileHome(t)
+	env, log := wizardEnv(t, nil, nil, []string{"<EOF>"})
+	if err := runSetup(env, Spec{}, flagLookup{}, nil); !errors.Is(err, io.EOF) {
+		t.Fatalf("err = %v, want the stop\nstdout:\n%s", err, log.stdout())
+	}
+	want := "  6) Bitbucket (your company's own server)\n" +
+		"Jenkins or GitHub Actions? The next question asks what runs your builds; for Jenkins alone, press Enter here.\n"
+	if !strings.Contains(log.stdout(), want) {
+		t.Errorf("stdout lacks %q:\n%s", want, log.stdout())
 	}
 }
 

@@ -57,6 +57,13 @@ func productChoices() []productChoice {
 // look like options and are not, named so nobody hunts for them.
 const setupUnsupportedNote = "GitHub Enterprise Server and Bitbucket Cloud (bitbucket.org) are not supported yet."
 
+// setupBuildsNextNote is said under the first question too, before the
+// unsupported note: CI is the next question (C1), so a stranger who came for
+// Jenkins finds it on no line here and would otherwise read it as one more
+// thing antler does not connect. Jenkins alone is a workspace, and the empty
+// answer is how one is chosen, which nothing else on screen says.
+const setupBuildsNextNote = "Jenkins or GitHub Actions? The next question asks what runs your builds; for Jenkins alone, press Enter here."
+
 // wizardDefaults is what an example offers the questions (A4): each
 // placeholder is a value the person replaces. Its hosts are shown as hints
 // and never as an answer Enter gives (see locate).
@@ -230,7 +237,7 @@ func (e *Env) addFlow(ctx context.Context, start *setup.Workspace) error {
 func (e *Env) askProducts() ([]productChoice, error) {
 	all := productChoices()
 	for range 3 {
-		picked, err := e.askManyNoted(setupProductsQuestion, setupProductOptions(), setupUnsupportedNote)
+		picked, err := e.askManyNoted(setupProductsQuestion, setupProductOptions(), setupBuildsNextNote+"\n"+setupUnsupportedNote)
 		if err != nil {
 			return nil, err
 		}
