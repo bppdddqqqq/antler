@@ -279,3 +279,48 @@ func TestFoldersNeedJenkins(t *testing.T) {
 		t.Errorf("render:\n%s", j.Render())
 	}
 }
+
+func TestMovingGitHubMovesActionsWithIt(t *testing.T) {
+	w, err := Editable(actionsProfile("api-github-com"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := w.Apply(Change{Set: []Pick{{GitHub, "github.example.com", "github-saas-v3"}}}); err != nil {
+		t.Fatal(err)
+	}
+	g, a := w.Sources[w.source(GitHub)], w.Sources[w.source(Actions)]
+	if g.Host != "github.example.com" || a.Host != g.Host || a.Public || a.CredentialKey != g.CredentialKey || a.Contract != ActionsContract {
+		t.Errorf("github = %+v, actions = %+v", g, a)
+	}
+	if _, err := Editable(w.Render()); err != nil {
+		t.Errorf("Editable after the move: %v", err)
+	}
+}
+
+func TestDroppingGitHubUnderActionsIsRefused(t *testing.T) {
+	w, err := Editable(actionsProfile("api-github-com"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	before := string(w.Render())
+	err = w.Apply(Change{Drop: []Product{GitHub}})
+	if err == nil || !strings.Contains(err.Error(), "GitHub Actions needs GitHub in the same workspace") {
+		t.Errorf("err = %v", err)
+	}
+	if string(w.Render()) != before {
+		t.Error("a refused change moved the workspace")
+	}
+}
+
+func TestAnActionsProfileSurvivesAnUnrelatedEdit(t *testing.T) {
+	w, err := Editable(actionsProfile("api-github-com"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := w.Apply(Change{Repos: []string{"acme/gadgets"}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Editable(w.Render()); err != nil {
+		t.Errorf("Editable: %v", err)
+	}
+}

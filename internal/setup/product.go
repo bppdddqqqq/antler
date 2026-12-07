@@ -33,6 +33,9 @@ const (
 	Actions Product = "actions"
 )
 
+// ActionsContract is the contract that makes a github source GitHub Actions.
+const ActionsContract = "github-actions-saas-v3"
+
 // Products in the order the first question lists them. The two CI products
 // are not in it: Jenkins is asked after the rest, and Actions is offered only
 // beside GitHub, so neither belongs in a menu of what a person uses.
@@ -130,7 +133,7 @@ func ContractFor(p Product, deployment string) (string, error) {
 	case Jenkins:
 		return "jenkins-2", nil
 	case Actions:
-		return "github-actions-saas-v3", nil
+		return ActionsContract, nil
 	}
 	return "", fmt.Errorf("%q is not a product antler setup connects", p)
 }
@@ -141,7 +144,7 @@ func deploymentOf(contract string) string {
 	switch contract {
 	case "jira-cloud", "confluence-cloud":
 		return "cloud"
-	case "github-saas-v3", "github-actions-saas-v3", "gitlab-saas-v4":
+	case "github-saas-v3", ActionsContract, "gitlab-saas-v4":
 		return "saas"
 	}
 	return "dc"

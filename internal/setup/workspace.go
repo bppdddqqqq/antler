@@ -40,13 +40,10 @@ type Workspace struct {
 	JenkinsRepos   json.RawMessage
 }
 
-// actionsContract is the contract that makes a github source GitHub Actions.
-const actionsContract = "github-actions-saas-v3"
-
 // ProductOf is the product a source is: GitHub's source pinned to the Actions
 // contract is GitHub Actions, which has no kind of its own.
 func ProductOf(s Source) Product {
-	if s.Kind == string(GitHub) && s.Contract == actionsContract {
+	if s.Kind == string(GitHub) && s.Contract == ActionsContract {
 		return Actions
 	}
 	return Product(s.Kind)
@@ -751,6 +748,15 @@ func (w *Workspace) Apply(c Change) error {
 			s := &w.Sources[i]
 			s.Host, s.Contract = pk.Host, pk.Contract
 			s.SharedDomain, s.Public = hostMarks(pk.Host)
+			// Actions rides GitHub's host and credential, so it moves with
+			// it; Editable refuses a profile where the two disagree.
+			if p == GitHub && !drop[Actions] {
+				if j := w.source(Actions); j >= 0 {
+					a := &w.Sources[j]
+					a.Host = pk.Host
+					a.SharedDomain, a.Public = hostMarks(pk.Host)
+				}
+			}
 			continue
 		}
 		key := CredentialKey(pk.Host)
