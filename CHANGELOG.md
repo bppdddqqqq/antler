@@ -15,6 +15,8 @@ do.
 
 ## Unreleased
 
+### Setup connects CI
+
 `antler setup` connects Jenkins or GitHub Actions as a workspace's `ci` role,
 in the wizard, in `setup add` and `setup edit`, and in the menu's Edit.
 

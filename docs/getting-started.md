@@ -110,8 +110,9 @@ you to write by hand. For Jira Cloud at `acme.atlassian.net` with the project
   `https://acme.atlassian.net`: antler refuses to send it anywhere else.
 
 Choosing Jenkins or GitHub Actions adds one more source and the `ci` role
-that names it, and a `jenkins` section (`folders`) or, for Actions, nothing
-beyond the GitHub source's own repositories. A workspace runs its builds on
+that names it: a `jenkins` section (`folders`) for Jenkins, or, for Actions,
+a second GitHub source on the same token that fills `ci` and reads the
+workspace's GitHub repositories. A workspace runs its builds on
 one of them: to switch, `antler setup edit <name> --drop jenkins` (or `--drop
 actions`) first. `jenkins.repos`, which joins a pull request to its builds,
 is never asked; write it by hand, and setup keeps it.

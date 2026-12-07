@@ -57,7 +57,6 @@ Bitbucket, GitLab or GitHub.
 CI on GitHub means GitHub Actions, as a second `github` source on the same host
 pinned to `github-actions-saas-v3` (see [docs/configuration.md](docs/configuration.md#ci-on-github)).
 `antler setup` offers it, as "GitHub Actions (experimental)", only beside GitHub.
-`antler setup` offers it, as "GitHub Actions (experimental)", only beside GitHub.
 
 Every code host also answers whether a pull request is green: `antler pr checks`
 reads the CI checks reported on its head commit through the code role, with no
