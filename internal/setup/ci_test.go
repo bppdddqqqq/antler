@@ -1,7 +1,9 @@
 package setup
 
 import (
+	"encoding/json"
 	"errors"
+	"fmt"
 	"reflect"
 	"strings"
 	"testing"
@@ -101,5 +103,179 @@ func TestSuggestNameSkipsCIWords(t *testing.T) {
 		if got := SuggestName(host); got != want {
 			t.Errorf("SuggestName(%q) = %q, want %q", host, got, want)
 		}
+	}
+}
+
+const jenkinsProfile = `{
+  "schema": "3.7",
+  "name": "acme",
+  "sources": {
+    "acme-jira": {"kind": "jira", "host": "jira.example.com", "credentialKey": "jira-example-com", "contract": "jira-dc-11"},
+    "acme-jenkins": {"kind": "jenkins", "host": "jenkins.example.com", "credentialKey": "jenkins-example-com", "contract": "jenkins-2"}
+  },
+  "organisations": {"acme": {
+    "roles": {"issues": "acme-jira", "ci": "acme-jenkins"},
+    "defaults": {"jenkins": {"folders": ["team"]%s}}
+  }}
+}`
+
+const handRepos = `, "repos": {"týmový-repo": {"pullRequests": "team/týmový-repo.pullrequests", "branches": "team/týmový-repo.commit.check"}, "other": {"branches": "team/other.branches"}}`
+
+func jenkinsWithRepos() []byte { return []byte(fmt.Sprintf(jenkinsProfile, handRepos)) }
+
+func actionsProfile(actionsKey string) []byte {
+	return []byte(`{
+  "schema": "3.7",
+  "name": "acme",
+  "sources": {
+    "acme-github": {"kind": "github", "host": "api.github.com", "credentialKey": "api-github-com", "contract": "github-saas-v3", "public": true},
+    "acme-actions": {"kind": "github", "host": "api.github.com", "credentialKey": "` + actionsKey + `", "contract": "github-actions-saas-v3", "public": true}
+  },
+  "organisations": {"acme": {
+    "roles": {"issues": "acme-github", "code": "acme-github", "ci": "acme-actions"},
+    "defaults": {"github": {"repos": ["acme/widgets"]}}
+  }}
+}`)
+}
+
+func TestAJenkinsProfileRoundTrips(t *testing.T) {
+	w, err := Editable([]byte(fmt.Sprintf(jenkinsProfile, "")))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(w.JenkinsFolders, []string{"team"}) {
+		t.Errorf("folders = %v", w.JenkinsFolders)
+	}
+	if !reflect.DeepEqual(w.Products(), []Product{Jira, Jenkins}) {
+		t.Errorf("products = %v", w.Products())
+	}
+}
+
+func jenkinsReposOf(t *testing.T, raw []byte) any {
+	t.Helper()
+	var doc map[string]any
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		t.Fatal(err)
+	}
+	d := doc["organisations"].(map[string]any)["acme"].(map[string]any)["defaults"].(map[string]any)
+	return d["jenkins"].(map[string]any)["repos"]
+}
+
+func TestAHandWrittenJenkinsReposSurvivesAnEdit(t *testing.T) {
+	raw := jenkinsWithRepos()
+	w, err := Editable(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := "NEW"
+	if err := w.Apply(Change{Project: &p}); err != nil {
+		t.Fatal(err)
+	}
+	if got, want := jenkinsReposOf(t, w.Render()), jenkinsReposOf(t, raw); !reflect.DeepEqual(got, want) {
+		t.Errorf("jenkins.repos = %v, want %v", got, want)
+	}
+}
+
+func TestAnActionsProfileRoundTrips(t *testing.T) {
+	w, err := Editable(actionsProfile("api-github-com"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(w.Products(), []Product{GitHub, Actions}) {
+		t.Errorf("products = %v", w.Products())
+	}
+}
+
+func TestActionsOnAnotherCredentialIsNotEditable(t *testing.T) {
+	_, err := Editable(actionsProfile("other-key"))
+	var ne *NotEditableError
+	if !errors.As(err, &ne) || !strings.Contains(ne.Reason, "acme-actions") {
+		t.Errorf("err = %v", err)
+	}
+}
+
+func TestAnUnknownJenkinsSettingIsNotEditable(t *testing.T) {
+	raw := strings.Replace(fmt.Sprintf(jenkinsProfile, ""), `"folders": ["team"]`, `"folders": ["team"], "timeout": 5`, 1)
+	_, err := Editable([]byte(raw))
+	var ne *NotEditableError
+	if !errors.As(err, &ne) || !strings.Contains(ne.Reason, "organisations.acme.defaults.jenkins.timeout") {
+		t.Errorf("err = %v", err)
+	}
+}
+
+func TestNewGivesActionsGitHubsCredential(t *testing.T) {
+	w, err := New("acme", []Pick{{GitHub, "api.github.com", "github-saas-v3"}, {Actions, "api.github.com", "github-actions-saas-v3"}}, "", []string{"acme/widgets"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := w.Sources[w.source(Actions)]
+	if s.Name != "acme-actions" || s.Kind != "github" || s.CredentialKey != "api-github-com" || s.Contract != "github-actions-saas-v3" {
+		t.Errorf("source = %+v", s)
+	}
+	if w.Roles[config.RoleCI] != "acme-actions" {
+		t.Errorf("ci = %q", w.Roles[config.RoleCI])
+	}
+	if _, err := Editable(w.Render()); err != nil {
+		t.Errorf("Editable: %v", err)
+	}
+}
+
+func TestDroppingJenkinsTakesItsSettings(t *testing.T) {
+	w, err := Editable(jenkinsWithRepos())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := w.Apply(Change{Drop: []Product{Jenkins}}); err != nil {
+		t.Fatal(err)
+	}
+	if w.source(Jenkins) >= 0 || w.Roles[config.RoleCI] != "" {
+		t.Errorf("jenkins left: %+v %v", w.Sources, w.Roles)
+	}
+	if strings.Contains(string(w.Render()), `"jenkins"`) {
+		t.Errorf("render still holds jenkins:\n%s", w.Render())
+	}
+}
+
+func TestSwitchingCIIsRefusedUntilTheOtherIsDropped(t *testing.T) {
+	w, err := Editable(actionsProfile("api-github-com"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	before := string(w.Render())
+	pick := Pick{Jenkins, "jenkins.example.com", "jenkins-2"}
+	if err := w.Apply(Change{Set: []Pick{pick}}); err == nil || !strings.Contains(err.Error(), "not both") {
+		t.Errorf("err = %v", err)
+	}
+	if string(w.Render()) != before {
+		t.Error("a refused change moved the workspace")
+	}
+	if err := w.Apply(Change{Set: []Pick{pick}, Drop: []Product{Actions}}); err != nil {
+		t.Errorf("switch: %v", err)
+	}
+	if w.source(Jenkins) < 0 || w.source(Actions) >= 0 {
+		t.Errorf("sources = %+v", w.Sources)
+	}
+}
+
+func TestFoldersNeedJenkins(t *testing.T) {
+	w, err := Editable(actionsProfile("api-github-com"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := w.Apply(Change{Folders: []string{"team"}}); err == nil || err.Error() != "folders are Jenkins folders, and acme has no Jenkins" {
+		t.Errorf("err = %v", err)
+	}
+	j, err := Editable([]byte(fmt.Sprintf(jenkinsProfile, "")))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := j.SetFolders([]string{"a/b"}); err == nil || err.Error() != `"a/b" is not a top-level Jenkins folder: a name without /` {
+		t.Errorf("err = %v", err)
+	}
+	if err := j.Apply(Change{Folders: []string{}}); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(j.Render()), `"folders": []`) {
+		t.Errorf("render:\n%s", j.Render())
 	}
 }

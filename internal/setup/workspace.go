@@ -31,6 +31,25 @@ type Workspace struct {
 	Roles                         map[config.Role]string
 	JiraProject, BitbucketProject string
 	Repos                         map[string][]string
+
+	// JenkinsFolders is defaults.jenkins.folders (nil when absent, empty when
+	// written as []). JenkinsRepos is defaults.jenkins.repos exactly as the
+	// profile has it, compacted: setup never asks for it, so a model of it
+	// could only lose what a person wrote by hand (spec C5).
+	JenkinsFolders []string
+	JenkinsRepos   json.RawMessage
+}
+
+// actionsContract is the contract that makes a github source GitHub Actions.
+const actionsContract = "github-actions-saas-v3"
+
+// ProductOf is the product a source is: GitHub's source pinned to the Actions
+// contract is GitHub Actions, which has no kind of its own.
+func ProductOf(s Source) Product {
+	if s.Kind == string(GitHub) && s.Contract == actionsContract {
+		return Actions
+	}
+	return Product(s.Kind)
 }
 
 // NotEditableError is a profile setup cannot read back without loss (D8). The
@@ -139,7 +158,7 @@ func (w *Workspace) readSources(v json.RawMessage) error {
 	if err != nil {
 		return fmt.Errorf("parsing profile: sources: %w", err)
 	}
-	kinds := map[string]bool{}
+	products := map[Product]bool{}
 	for _, name := range names {
 		fields, f, err := orderedObject(srcs[name])
 		if err != nil {
@@ -168,14 +187,26 @@ func (w *Workspace) readSources(v json.RawMessage) error {
 				return fmt.Errorf("parsing profile: sources.%s.%s: %w", name, fk, err)
 			}
 		}
-		if _, err := ParseProduct(s.Kind); err != nil {
+		// "actions" parses as a product but is never a kind: it is GitHub's
+		// source on another contract.
+		if p, err := ParseProduct(s.Kind); err != nil || p.Kind() != s.Kind {
 			return notEditable("source %s is a %s source, which setup does not connect", name, s.Kind)
 		}
-		if kinds[s.Kind] {
-			return notEditable("it has two %s sources", s.Kind)
+		p := ProductOf(s)
+		if products[p] {
+			return notEditable("it has two %s sources", p)
 		}
-		kinds[s.Kind] = true
+		products[p] = true
 		w.Sources = append(w.Sources, s)
+	}
+	// Actions reads GitHub's token, so a source that points anywhere else
+	// would be one setup writes back with the wrong credential.
+	if i := w.source(Actions); i >= 0 {
+		a := w.Sources[i]
+		g := w.source(GitHub)
+		if g < 0 || w.Sources[g].Host != a.Host || w.Sources[g].CredentialKey != a.CredentialKey {
+			return notEditable("source %s is GitHub Actions on a credential other than its GitHub source's", a.Name)
+		}
 	}
 	return nil
 }
@@ -197,10 +228,8 @@ func (w *Workspace) readOrganisation(v json.RawMessage) (string, error) {
 			}
 			for r, src := range roles {
 				switch config.Role(r) {
-				case config.RoleIssues, config.RoleCode, config.RoleWiki:
+				case config.RoleIssues, config.RoleCode, config.RoleWiki, config.RoleCI:
 					w.Roles[config.Role(r)] = src
-				case config.RoleCI:
-					return "", notEditable("it fills the ci role, which setup does not connect")
 				default:
 					return "", notEditable("it fills a %q role, which setup does not know", r)
 				}
@@ -234,6 +263,19 @@ func (w *Workspace) readDefaults(org string, v json.RawMessage) error {
 				err = json.Unmarshal(vals[k], &w.JiraProject)
 			case "bitbucket.project":
 				err = json.Unmarshal(vals[k], &w.BitbucketProject)
+			case "jenkins.folders":
+				folders := []string{}
+				err = json.Unmarshal(vals[k], &folders)
+				if folders == nil {
+					folders = []string{}
+				}
+				w.JenkinsFolders = folders
+			case "jenkins.repos":
+				// Carried raw, never modelled: see Workspace.JenkinsRepos.
+				var buf bytes.Buffer
+				if err = json.Compact(&buf, vals[k]); err == nil {
+					w.JenkinsRepos = json.RawMessage(buf.Bytes())
+				}
 			case "github.repos", "gitlab.repos", "bitbucket.repos":
 				repos := []string{}
 				err = json.Unmarshal(vals[k], &repos)
@@ -305,6 +347,16 @@ func (w *Workspace) Render() []byte {
 	if len(bb.Keys()) > 0 {
 		defaults.Set("bitbucket", bb)
 	}
+	if w.JenkinsFolders != nil || w.JenkinsRepos != nil {
+		jk := jsonorder.New()
+		if w.JenkinsFolders != nil {
+			jk.Set("folders", w.JenkinsFolders)
+		}
+		if w.JenkinsRepos != nil {
+			jk.SetRaw("repos", w.JenkinsRepos)
+		}
+		defaults.Set("jenkins", jk)
+	}
 	if len(defaults.Keys()) > 0 {
 		org.Set("defaults", defaults)
 	}
@@ -353,11 +405,11 @@ func decodeAny(raw []byte) (any, error) {
 	return v, dec.Decode(&v)
 }
 
-// Products is which products the workspace has a source for, in Products
+// Products is which products the workspace has a source for, in AllProducts
 // order.
 func (w *Workspace) Products() []Product {
 	var out []Product
-	for _, p := range Products {
+	for _, p := range AllProducts {
 		if w.source(p) >= 0 {
 			out = append(out, p)
 		}
@@ -368,7 +420,7 @@ func (w *Workspace) Products() []Product {
 // source is the index of p's source, or -1.
 func (w *Workspace) source(p Product) int {
 	for i, s := range w.Sources {
-		if s.Kind == string(p) {
+		if ProductOf(s) == p {
 			return i
 		}
 	}
@@ -415,7 +467,7 @@ func ProbeTarget(host string) config.Target {
 func newSource(workspace string, pk Pick, key string) Source {
 	shared, public := hostMarks(pk.Host)
 	return Source{
-		Name: SourceName(workspace, pk.Product), Kind: string(pk.Product), Host: pk.Host,
+		Name: SourceName(workspace, pk.Product), Kind: pk.Product.Kind(), Host: pk.Host,
 		CredentialKey: key, Contract: pk.Contract, SharedDomain: shared, Public: public,
 	}
 }
@@ -567,6 +619,41 @@ type Change struct {
 	Drop    []Product
 	Project *string
 	Repos   []string
+	// Folders are the Jenkins top-level folders (nil leaves them, empty
+	// clears them).
+	Folders []string
+}
+
+// checkFolders trims folders and refuses what is not a top-level Jenkins
+// folder name, or any folder at all where there is no Jenkins to hold it.
+func checkFolders(workspace string, hasJenkins bool, folders []string) ([]string, error) {
+	if !hasJenkins {
+		return nil, fmt.Errorf("folders are Jenkins folders, and %s has no Jenkins", workspace)
+	}
+	out := make([]string, 0, len(folders))
+	for _, f := range folders {
+		f = strings.TrimSpace(f)
+		if f == "" || strings.Contains(f, "/") {
+			return nil, fmt.Errorf("%q is not a top-level Jenkins folder: a name without /", f)
+		}
+		out = append(out, f)
+	}
+	return out, nil
+}
+
+// SetFolders sets the Jenkins folders a workspace's CI listing starts from.
+// nil leaves them absent.
+func (w *Workspace) SetFolders(folders []string) error {
+	if folders == nil {
+		w.JenkinsFolders = nil
+		return nil
+	}
+	out, err := checkFolders(w.Name, w.source(Jenkins) >= 0, folders)
+	if err != nil {
+		return err
+	}
+	w.JenkinsFolders = out
+	return nil
 }
 
 // Apply makes c, or refuses it and changes nothing.
@@ -603,7 +690,7 @@ func (w *Workspace) Apply(c Change) error {
 		set[pk.Product] = pk
 	}
 	var after []Product
-	for _, p := range Products {
+	for _, p := range AllProducts {
 		if (present[p] && !drop[p]) || set[p].Product != "" {
 			after = append(after, p)
 		}
@@ -619,6 +706,12 @@ func (w *Workspace) Apply(c Change) error {
 	roles, err := Roles(after)
 	if err != nil {
 		return err
+	}
+	var folders []string
+	if c.Folders != nil {
+		if folders, err = checkFolders(w.Name, containsProduct(after, Jenkins), c.Folders); err != nil {
+			return err
+		}
 	}
 	if c.Project != nil && *c.Project != "" && !containsProduct(after, Jira) {
 		return fmt.Errorf("a project is a Jira project key, and %s would have no Jira", w.Name)
@@ -649,7 +742,7 @@ func (w *Workspace) Apply(c Change) error {
 	// Nothing below refuses: w changes only once the whole change is known
 	// to apply.
 	added := map[Product]string{}
-	for _, p := range Products {
+	for _, p := range AllProducts {
 		pk, ok := set[p]
 		if !ok {
 			continue
@@ -662,7 +755,7 @@ func (w *Workspace) Apply(c Change) error {
 		}
 		key := CredentialKey(pk.Host)
 		for _, s := range w.Sources {
-			if s.Host == pk.Host && !drop[Product(s.Kind)] {
+			if s.Host == pk.Host && !drop[ProductOf(s)] {
 				key = s.CredentialKey
 				break
 			}
@@ -682,6 +775,8 @@ func (w *Workspace) Apply(c Change) error {
 			}
 		}
 		switch {
+		case p == Jenkins:
+			w.JenkinsFolders, w.JenkinsRepos = nil, nil
 		case p == Jira:
 			w.JiraProject = ""
 		case p.CodeHost():
@@ -702,6 +797,9 @@ func (w *Workspace) Apply(c Change) error {
 	}
 	if c.Project != nil {
 		w.JiraProject = *c.Project
+	}
+	if c.Folders != nil {
+		w.JenkinsFolders = folders
 	}
 	if c.Repos != nil && code != "" {
 		if len(c.Repos) == 0 {
