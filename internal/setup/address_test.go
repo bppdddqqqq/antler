@@ -109,8 +109,8 @@ func TestParseProduct(t *testing.T) {
 			t.Errorf("ParseProduct(%q) = %q, %v", strings.ToUpper(string(p)), got, err)
 		}
 	}
-	if _, err := ParseProduct("jenkins"); err == nil || !strings.Contains(err.Error(), "jira, confluence, github, gitlab or bitbucket") {
-		t.Errorf("ParseProduct(jenkins) = %v", err)
+	if _, err := ParseProduct("travis"); err == nil || !strings.Contains(err.Error(), "jira, confluence, github, gitlab, bitbucket, jenkins or actions") {
+		t.Errorf("ParseProduct(travis) = %v", err)
 	}
 	for p, code := range map[Product]bool{Jira: false, Confluence: false, GitHub: true, GitLab: true, Bitbucket: true} {
 		if p.CodeHost() != code {

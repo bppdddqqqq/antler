@@ -16,6 +16,9 @@ var rootRoutes = map[Product][]string{
 	Jira:       {"/browse/", "/secure/", "/projects/", "/issues/"},
 	Confluence: {"/display/", "/pages/", "/spaces/"},
 	Bitbucket:  {"/projects/", "/users/", "/dashboard"},
+	// What Jenkins serves at its root, so a link to a job or a view is a link
+	// into the server and not a server under a context path.
+	Jenkins: {"/job/", "/view/", "/me/", "/blue/", "/manage/", "/computer/", "/user/", "/login/", "/whoAmI/"},
 }
 
 // The two code hosts A2 refuses by name, in the words both HostOf and Detect
@@ -111,7 +114,7 @@ func HostOf(p Product, address string) (string, error) {
 	path := strings.TrimRight(u.EscapedPath(), "/")
 
 	switch p {
-	case GitHub:
+	case GitHub, Actions:
 		switch host {
 		case "github.com", "www.github.com", GitHubHost:
 			return GitHubHost, nil

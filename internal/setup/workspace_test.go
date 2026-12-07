@@ -236,7 +236,7 @@ func TestRolesFollowWhatThePersonUses(t *testing.T) {
 	if _, err := Roles([]Product{GitHub, GitLab}); err == nil || !strings.Contains(err.Error(), "one code host") {
 		t.Errorf("two code hosts: %v", err)
 	}
-	if _, err := Roles(nil); err == nil || !strings.Contains(err.Error(), "choose at least one of Jira, Confluence, GitHub, GitLab or Bitbucket") {
+	if _, err := Roles(nil); err == nil || !strings.Contains(err.Error(), "choose at least one of Jira, Confluence, GitHub, GitLab, Bitbucket or Jenkins") {
 		t.Errorf("none: %v", err)
 	}
 }

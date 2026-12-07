@@ -207,7 +207,7 @@ func TestSetupEditNeedsSomethingToChange(t *testing.T) {
 	}{
 		{[]string{"setup", "edit", "github", "--yes"}, "nothing to change: pass an address, --drop, --project, --no-project or --repo"},
 		{[]string{"setup", "edit", "github", "--project", "K", "--no-project", "--yes"}, "not allowed with argument"},
-		{[]string{"setup", "edit", "github", "--drop", "jenkins", "--yes"}, "not a product"},
+		{[]string{"setup", "edit", "github", "--drop", "travis", "--yes"}, "not a product"},
 		{[]string{"setup", "edit", "nosuch", "--project", "K", "--yes"}, `no profile "nosuch" is installed`},
 		{[]string{"setup", "edit", "github", "--project", "K", "--yes"}, "would have no Jira"},
 	} {

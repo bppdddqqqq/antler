@@ -24,10 +24,22 @@ const (
 	GitHub     Product = "github"
 	GitLab     Product = "gitlab"
 	Bitbucket  Product = "bitbucket"
+
+	// Jenkins and Actions fill the ci role. Actions is not a source kind of
+	// its own: it is GitHub's source answering the ci role as well (Kind), so
+	// a person says "GitHub Actions" and the profile still holds one github
+	// source.
+	Jenkins Product = "jenkins"
+	Actions Product = "actions"
 )
 
-// Products in the order every list of them is shown in.
+// Products in the order the first question lists them. The two CI products
+// are not in it: Jenkins is asked after the rest, and Actions is offered only
+// beside GitHub, so neither belongs in a menu of what a person uses.
 var Products = []Product{Jira, Confluence, GitHub, GitLab, Bitbucket}
+
+// AllProducts is every word ParseProduct reads, which Products is not.
+var AllProducts = []Product{Jira, Confluence, GitHub, GitLab, Bitbucket, Jenkins, Actions}
 
 // GitHubHost and GitLabComHost are the two SaaS hosts a person never types
 // (A2): GitHub is always github.com's API host, and gitlab.com is the GitLab
@@ -40,12 +52,12 @@ const (
 // ParseProduct reads a product name, in any case.
 func ParseProduct(s string) (Product, error) {
 	p := Product(strings.ToLower(strings.TrimSpace(s)))
-	for _, q := range Products {
+	for _, q := range AllProducts {
 		if p == q {
 			return p, nil
 		}
 	}
-	return "", fmt.Errorf("%q is not a product antler setup connects: jira, confluence, github, gitlab or bitbucket", s)
+	return "", fmt.Errorf("%q is not a product antler setup connects: jira, confluence, github, gitlab, bitbucket, jenkins or actions", s)
 }
 
 // CodeHost is whether the product fills the code role: GitHub, GitLab and
@@ -53,6 +65,22 @@ func ParseProduct(s string) (Product, error) {
 func (p Product) CodeHost() bool {
 	return p == GitHub || p == GitLab || p == Bitbucket
 }
+
+// Kind is the source kind a product is stored as: GitHub Actions runs on the
+// github source, so it has no kind of its own.
+func (p Product) Kind() string {
+	if p == Actions {
+		return string(GitHub)
+	}
+	return string(p)
+}
+
+// SingleContract is whether the product has one contract and so no
+// deployment to ask about: everything but Jira and Confluence.
+func (p Product) SingleContract() bool { return p != Jira && p != Confluence }
+
+// IsCI is whether the product fills the ci role.
+func (p Product) IsCI() bool { return p == Jenkins || p == Actions }
 
 // Name is the product as a person writes it.
 func (p Product) Name() string {
@@ -67,6 +95,10 @@ func (p Product) Name() string {
 		return "GitLab"
 	case Bitbucket:
 		return "Bitbucket"
+	case Jenkins:
+		return "Jenkins"
+	case Actions:
+		return "GitHub Actions"
 	}
 	return string(p)
 }
@@ -95,6 +127,10 @@ func ContractFor(p Product, deployment string) (string, error) {
 		return "github-saas-v3", nil
 	case GitLab:
 		return "gitlab-saas-v4", nil
+	case Jenkins:
+		return "jenkins-2", nil
+	case Actions:
+		return "github-actions-saas-v3", nil
 	}
 	return "", fmt.Errorf("%q is not a product antler setup connects", p)
 }
@@ -105,7 +141,7 @@ func deploymentOf(contract string) string {
 	switch contract {
 	case "jira-cloud", "confluence-cloud":
 		return "cloud"
-	case "github-saas-v3", "gitlab-saas-v4":
+	case "github-saas-v3", "github-actions-saas-v3", "gitlab-saas-v4":
 		return "saas"
 	}
 	return "dc"

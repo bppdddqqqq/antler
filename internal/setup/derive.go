@@ -13,6 +13,7 @@ import (
 var productLabels = map[string]bool{
 	"jira": true, "confluence": true, "wiki": true, "bitbucket": true, "stash": true,
 	"git": true, "gitlab": true, "code": true, "www": true,
+	"jenkins": true, "ci": true, "build": true, "builds": true,
 }
 
 // SuggestName is the workspace name a host suggests, which the person may
@@ -79,9 +80,15 @@ func CredentialKey(host string) string {
 // Confluence alone is allowed: a workspace that only reads a wiki.
 func Roles(products []Product) (map[config.Role]Product, error) {
 	if len(products) == 0 {
-		return nil, errors.New("choose at least one of Jira, Confluence, GitHub, GitLab or Bitbucket")
+		return nil, errors.New("choose at least one of Jira, Confluence, GitHub, GitLab, Bitbucket or Jenkins")
 	}
 	has := map[Product]bool{}
+	if containsProduct(products, Jenkins) && containsProduct(products, Actions) {
+		return nil, errors.New("a workspace runs its builds on Jenkins or GitHub Actions, not both; drop the one it has first (antler setup edit <name> --drop jenkins, or --drop actions)")
+	}
+	if containsProduct(products, Actions) && !containsProduct(products, GitHub) {
+		return nil, errors.New("GitHub Actions needs GitHub in the same workspace")
+	}
 	var code Product
 	for _, p := range products {
 		has[p] = true
@@ -107,6 +114,12 @@ func Roles(products []Product) (map[config.Role]Product, error) {
 		out[config.RoleWiki] = Confluence
 	case code == GitLab:
 		out[config.RoleWiki] = GitLab
+	}
+	switch {
+	case has[Jenkins]:
+		out[config.RoleCI] = Jenkins
+	case has[Actions]:
+		out[config.RoleCI] = Actions
 	}
 	return out, nil
 }
