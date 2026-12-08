@@ -1,13 +1,17 @@
 # Recording the README's Claude walk
 
-The README shows a short GIF of Claude Code using antler: it asks what is on
-your plate, reads a pull request, queues a review comment, and you approve it.
-It is recorded against an invented project (a bill splitter) in a public
-GitHub repository of yours, so nothing real, no host, no ticket and no
-colleague, appears in it. `run.sh` cuts Claude Code and antler off from your own
-setup (a separate Claude config folder and one demo profile). The setup is done
-once and is not recorded; every take then reuses the same tree and the same
-login, so the recording holds only the session.
+The README shows a short GIF of Claude Code using antler: asked what is on
+your plate, it lists your open issues; asked to comment on one, it queues the
+comment, and you decide it. Record it against a public repository only, so
+nothing private, no host, no ticket and no colleague, appears in it: either an
+invented project (a bill splitter) seeded into a new repository of yours
+(steps 1 to 8), or a public repository that already has issues of yours, which
+needs no seeding (steps 2 and 4 to 8, with that repository in step 4); the
+README's current GIF was recorded the second way, against Antler's own issues.
+`run.sh` cuts Claude Code and antler off from your own setup (a separate Claude
+config folder and one demo profile). The setup is done once and is not
+recorded; every take then reuses the same tree and the same login, so the
+recording holds only the session.
 
 1. Create an empty public repository on GitHub, for example
    `<you>/antler-demo`, with no README, licence or `.gitignore`: `seed.sh`
@@ -47,34 +51,41 @@ login, so the recording holds only the session.
    Code; the script prints the command for the takes, with the tree's path
    (a temporary folder; delete it when you are done).
 
-5. Install a recorder and make the terminal about 100 by 30:
+5. Install a recorder:
 
    ```sh
    brew install asciinema agg
    ```
 
-6. Record a take. Record into a path outside the checkout, so the cast is
-   never committed:
+6. Record a take, into a path outside the checkout so the cast is never
+   committed. Put the tree's real path in place of `<TREE>` (step 4 printed
+   it). `--window-size` fixes the size the session draws at whatever the
+   terminal's own size (some terminals ignore a resize request), and
+   `--overwrite` replaces an earlier take:
 
    ```sh
-   asciinema rec "${TMPDIR:-/tmp}/claude-walk.cast" -c "dev/demo/run.sh --again <TREE>"
+   asciinema rec --overwrite --window-size 100x30 -i 2 "${TMPDIR:-/tmp}/claude-walk.cast" -c "dev/demo/run.sh --again <TREE>"
    ```
 
-   The four beats: ask Claude a question, for example "What's on my plate?";
-   Claude runs `antler status`, opens the pull request's diff and queues a
-   review comment on a line; the strip shows `1 waiting`; you type
-   `/antler-approve 1` and the card turns to sent. Type the approval yourself;
-   nothing else may type an `/antler-*` command.
+   The beats: ask Claude a question, for example "What's on my plate?";
+   Claude runs `antler status` and lists what it found; ask it to comment on
+   one item, and it queues the comment; the strip shows `1 waiting`; you
+   decide it, `/antler-approve 1` (the card turns to sent) or `/antler-deny 1
+   <reason>` (nothing is posted; the README's GIF shows this one). Type the
+   decision yourself; nothing else may type an `/antler-*` command.
 
-   Each take posts a real comment on the pull request, which the next take's
-   Claude would see: before another take, delete the previous take's comment on
-   GitHub.
+   An approved take posts a real comment, which the next take's Claude would
+   see: before another take, delete it on GitHub.
 
-7. Convert, and aim for under 3 MB:
+7. Convert, and aim for under 3 MB. The README's GIF was cut first after
+   Claude's last reply, so it does not end on `/exit` and the resume line: a
+   cast is one JSON header line and then one event per line, so keeping the
+   lines up to that reply is enough. It was converted with:
 
    ```sh
    mkdir -p docs/media
-   agg "${TMPDIR:-/tmp}/claude-walk.cast" docs/media/claude-walk.gif
+   agg --speed 1.6 --idle-time-limit 2 --font-size 16 --last-frame-duration 5 \
+     "${TMPDIR:-/tmp}/claude-walk.cast" docs/media/claude-walk.gif
    ```
 
 8. Check every frame. Extract them and look at each one, and make sure none

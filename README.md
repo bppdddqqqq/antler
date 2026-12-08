@@ -9,6 +9,8 @@ terminal browser, and with skills and a safety guard that let a coding agent
 such as Claude Code use it for you without ever writing to a shared server
 behind your back.
 
+![Claude Code using antler: asked what is on your plate, it lists your open issues; asked to comment on one, it queues the comment, and when you deny it nothing is posted](docs/media/claude-walk.gif)
+
 ```sh
 antler status                 # where everything stands: my issues, my PRs, what waits on me
 antler log                    # what changed since I last looked
