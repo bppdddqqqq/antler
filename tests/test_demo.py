@@ -223,7 +223,9 @@ class SeedTest(unittest.TestCase):
         self.assertTrue(lines[-1].startswith(
             "antler pr create --project octo-sample --repo antler-demo --from add-tip --to main"))
         self.assertFalse([l for l in lines if "--yes" in l])
-        self.assertTrue(all("<<<" in l for l in issues))
+        antler = [l for l in lines if l.startswith("antler ")]
+        self.assertEqual(len(antler), 4)
+        self.assertFalse([l for l in antler if "--description -" in l or "<<<" in l])
 
     def test_print_runs_nothing(self):
         log = os.path.join(self.tmp, "log")

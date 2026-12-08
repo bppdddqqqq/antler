@@ -49,7 +49,6 @@ with open(sys.argv[1], encoding="utf-8") as f:
 ' "$content")"
 
 if [ "$print_only" = 1 ]; then
-  first() { printf '%s\n' "$1" | head -n 1; }
   echo "git ls-remote --heads $url   (any output: refuse, the repository is not empty)"
   echo "git init -b main"
   echo "cp -R $HERE/project/main/. ."
@@ -62,14 +61,14 @@ if [ "$print_only" = 1 ]; then
   echo "git push origin $branch"
   i=0
   while [ "$i" -lt "$n_issues" ]; do
-    line="antler issue create --project $repo --summary $(printf '%q' "$(cget issues "$i" summary)") --description -"
+    line="antler issue create --project $repo --summary $(printf '%q' "$(cget issues "$i" summary)") --description $(printf '%q' "$(cget issues "$i" description)")"
     if [ "$(cget issues "$i" assignToOwner)" = "true" ]; then
       line="$line --assignee $owner"
     fi
-    echo "$line <<< $(first "$(cget issues "$i" description)")"
+    echo "$line"
     i=$((i + 1))
   done
-  echo "antler pr create --project $owner --repo $name --from $branch --to main --title $(printf '%q' "$pr_title") --description - <<< $(first "$pr_desc")"
+  echo "antler pr create --project $owner --repo $name --from $branch --to main --title $(printf '%q' "$pr_title") --description $(printf '%q' "$pr_desc")"
   exit 0
 fi
 
@@ -107,18 +106,20 @@ git add -A
 git commit -m "$pr_commit_msg"
 git push origin "$branch"
 
-# One plain antler line per write, so each asks the person. Never --yes.
+# One plain antler line per write, so each asks the person. Never --yes. The
+# descriptions are invented public text, passed as arguments: antler's
+# confirmation refuses unless stdin is a terminal, so nothing is piped in.
 i=0
 while [ "$i" -lt "$n_issues" ]; do
   summary="$(cget issues "$i" summary)"
   desc="$(cget issues "$i" description)"
   if [ "$(cget issues "$i" assignToOwner)" = "true" ]; then
-    printf '%s' "$desc" | demo_run "$tree" "$vault" antler issue create --project "$repo" --summary "$summary" --description - --assignee "$owner"
+    demo_run "$tree" "$vault" antler issue create --project "$repo" --summary "$summary" --description "$desc" --assignee "$owner"
   else
-    printf '%s' "$desc" | demo_run "$tree" "$vault" antler issue create --project "$repo" --summary "$summary" --description -
+    demo_run "$tree" "$vault" antler issue create --project "$repo" --summary "$summary" --description "$desc"
   fi
   i=$((i + 1))
 done
-printf '%s' "$pr_desc" | demo_run "$tree" "$vault" antler pr create --project "$owner" --repo "$name" --from "$branch" --to main --title "$pr_title" --description -
+demo_run "$tree" "$vault" antler pr create --project "$owner" --repo "$name" --from "$branch" --to main --title "$pr_title" --description "$pr_desc"
 
 echo "demo: seeded $repo (working files in $tree)"
