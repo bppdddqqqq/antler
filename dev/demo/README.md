@@ -21,9 +21,10 @@ login, so the recording holds only the session.
 
 3. Seed the repository: two commits, three issues and a pull request. The
    commits carry your GitHub no-reply identity, not your own git name or
-   address. Each antler write asks you to approve it. Find the credential's name
-   with `antler auth list`; it must be a GitHub credential bound to
-   `api.github.com`. `seed.sh --print` shows every step without running any.
+   address. Each antler write asks you to approve it. The credential's name is
+   the `credentialKey` that `antler auth list --json` gives for a GitHub source
+   bound to `api.github.com` (the plain `antler auth list` leads with the
+   source's name, which is not it). `seed.sh --print` shows every step without running any.
 
    ```sh
    dev/demo/seed.sh <you>/antler-demo <credential>

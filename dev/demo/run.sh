@@ -81,7 +81,7 @@ git clone "https://github.com/$repo.git" "$work"
 demo_run "$tree" "$vault" claude plugin marketplace add "$DEMO_CHECKOUT"
 demo_run "$tree" "$vault" claude plugin install antler@antler
 if ! demo_run "$tree" "$vault" antler whoami; then
-  echo "demo: antler whoami failed. Check that the credential '$cred' is in the vault (antler auth list shows the names) and that it is bound to api.github.com." >&2
+  echo "demo: antler whoami failed. Check that the credential '$cred' is in the vault (it is a credentialKey in antler auth list --json) and that it is bound to api.github.com." >&2
   exit 1
 fi
 
