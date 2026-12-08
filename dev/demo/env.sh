@@ -90,3 +90,28 @@ demo_env() {
     "PATH=$DEMO_CHECKOUT/bin:$PATH" \
     "ANTLER_WRITE_GUARD_BIN=$DEMO_CHECKOUT/bin/antler"
 }
+
+# demo_env_args TREE VAULT: fills DEMO_ENV_ARGS for `env`: an -u for every
+# ANTLER_* variable of the caller's that demo_env does not itself set (a
+# person's ANTLER_PROFILE_PATH adds profiles rather than replacing them, so it
+# would show their own in the recording), then demo_env's lines. Every command
+# run under the demo goes through this, so a caller cannot forget it.
+demo_env_args() {
+  local tree="$1" vault="$2" name line
+  DEMO_ENV_ARGS=()
+  while IFS= read -r name; do
+    case "$name" in
+      ANTLER_CONFIG|ANTLER_VAULT|ANTLER_STATE|ANTLER_CACHE|ANTLER_WRITE_GUARD_BIN) ;;
+      ANTLER_*) DEMO_ENV_ARGS+=(-u "$name") ;;
+    esac
+  done < <(compgen -e)
+  while IFS= read -r line; do DEMO_ENV_ARGS+=("$line"); done < <(demo_env "$tree" "$vault")
+}
+
+# demo_run TREE VAULT COMMAND...: COMMAND under the demo environment.
+demo_run() {
+  local tree="$1" vault="$2"
+  shift 2
+  demo_env_args "$tree" "$vault"
+  env "${DEMO_ENV_ARGS[@]}" "$@"
+}

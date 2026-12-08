@@ -53,13 +53,14 @@ work="$tree/work/${repo##*/}"
 mkdir -p "$tree/work"
 git clone "https://github.com/$repo.git" "$work"
 
-env_lines=()
-while IFS= read -r line; do env_lines+=("$line"); done < <(demo_env "$tree" "$vault")
-
-env "${env_lines[@]}" claude plugin marketplace add "$DEMO_CHECKOUT"
-env "${env_lines[@]}" claude plugin install antler@antler
-env "${env_lines[@]}" antler whoami
+demo_run "$tree" "$vault" claude plugin marketplace add "$DEMO_CHECKOUT"
+demo_run "$tree" "$vault" claude plugin install antler@antler
+if ! demo_run "$tree" "$vault" antler whoami; then
+  echo "demo: antler whoami failed. Check that the credential '$cred' is in the vault (antler auth list shows the names) and that it is bound to api.github.com." >&2
+  exit 1
+fi
 
 echo "demo: tree is $tree; the first claude start asks for a login."
 cd "$work"
-exec env "${env_lines[@]}" claude
+demo_env_args "$tree" "$vault"
+exec env "${DEMO_ENV_ARGS[@]}" claude

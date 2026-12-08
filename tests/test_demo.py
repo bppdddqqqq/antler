@@ -113,12 +113,25 @@ class RunTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         home = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, home, ignore_errors=True)
+        # A person's own ANTLER_PROFILE_PATH adds profiles rather than
+        # replacing them: it stays set here, pointing at a valid decoy, and
+        # demo_run must remove it.
+        decoy = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, decoy, ignore_errors=True)
+        with open(os.path.join(decoy, "decoy.json"), "w") as f:
+            json.dump({"schema": "3.7", "name": "decoy", "confidential": False,
+                       "sources": {"gh": {"kind": "github", "host": "api.github.com",
+                                          "credentialKey": "decoy-cred",
+                                          "contract": "github-saas-v3", "public": True}},
+                       "organisations": {"decoy": {"roles": {"issues": "gh", "code": "gh"}}}}, f)
         env = {k: v for k, v in os.environ.items()
                if not k.startswith(("ANTLER_", "XDG_"))}
-        env.update(_lines(r.stdout))
         env["HOME"] = home
-        out = subprocess.run([BIN, "context", "--list", "--json"], env=env,
-                             capture_output=True, text=True)
+        env["ANTLER_PROFILE_PATH"] = decoy
+        out = subprocess.run(
+            ["bash", "-c", 'source "$1"; demo_run "$2" /x/v.enc "$3" context --list --json',
+             "x", ENV, self.tree, BIN],
+            env=env, capture_output=True, text=True)
         self.assertEqual(out.returncode, 0, out.stderr)
         data = json.loads(out.stdout)
         self.assertEqual([p["name"] for p in data["profiles"]], ["demo"])
