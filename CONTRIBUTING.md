@@ -28,6 +28,8 @@ python3 -m unittest discover -s tests -t tests  # installer, doctor, hooks, rele
 ./install.sh --dry-run && ./doctor.sh --offline --dev
 ```
 
+The README's GIF is recorded with `dev/demo/` (see `dev/demo/README.md`).
+
 When the change touches the terminal browser, also walk it against canned
 data — it never reaches a server:
 

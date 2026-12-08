@@ -198,5 +198,57 @@ class RunTest(unittest.TestCase):
         self.assertEqual(os.listdir(self.tree), ["keep"])
 
 
+SEED = os.path.join(DEMO, "seed.sh")
+
+
+def _seed(*args, env=None):
+    e = dict(os.environ)
+    e.update(env or {})
+    return subprocess.run(["bash", SEED, *args], env=e, capture_output=True, text=True)
+
+
+class SeedTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+
+    def test_print_lists_the_steps_in_order(self):
+        r = _seed("--print", REPO, CRED)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        lines = r.stdout.splitlines()
+        self.assertIn("git ls-remote --heads https://github.com/octo-sample/antler-demo.git", lines[0])
+        issues = [l for l in lines if l.startswith("antler issue create --project octo-sample/antler-demo")]
+        self.assertEqual(len(issues), 3)
+        self.assertEqual(sum(1 for l in issues if "--assignee octo-sample" in l), 1)
+        self.assertTrue(lines[-1].startswith(
+            "antler pr create --project octo-sample --repo antler-demo --from add-tip --to main"))
+        self.assertFalse([l for l in lines if "--yes" in l])
+        self.assertTrue(all("<<<" in l for l in issues))
+
+    def test_print_runs_nothing(self):
+        log = os.path.join(self.tmp, "log")
+        stub = os.path.join(self.tmp, "stubs")
+        os.mkdir(stub)
+        for name in ("git", "antler"):
+            path = os.path.join(stub, name)
+            with open(path, "w") as f:
+                f.write('#!/bin/sh\necho "%s $*" >> "%s"\n' % (name, log))
+            os.chmod(path, 0o755)
+        path = stub + os.pathsep + os.path.dirname(shutil.which("python3")) + os.pathsep + "/usr/bin:/bin"
+        r = _seed("--print", REPO, CRED, env={"PATH": path})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse(os.path.exists(log) and os.path.getsize(log) > 0)
+
+    def test_seed_refuses_bad_arguments(self):
+        for repo, cred in (("a/b c", CRED), ("../x", CRED), ("nobody", CRED), (REPO, 'a"b')):
+            for extra in ((), ("--print",)):
+                r = _seed(*extra, repo, cred)
+                self.assertEqual(r.returncode, 2, (repo, cred, extra, r.stderr))
+
+    def test_seed_parses(self):
+        r = subprocess.run(["bash", "-n", SEED], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

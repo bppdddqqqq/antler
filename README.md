@@ -623,7 +623,8 @@ and then scans every file for the values your installed profiles declare.
 ├── bin/antler                 the built binary (gitignored; ./dev/build-go.sh)
 ├── install.sh, doctor.sh      installer and health check
 ├── dev/                       build, release and checking scripts; path-classes.txt
-│                              says which paths are public
+│                              says which paths are public; demo/ records the
+│                              README's GIF
 ├── setup-tokens.sh            shim for `antler auth setup`
 ├── skills/                    agent skills: the tool and the review process
 ├── plugins/org-<name>/        one organisation's own skills, enabled per clone (a
