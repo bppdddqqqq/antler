@@ -65,6 +65,125 @@ class ProjectTest(unittest.TestCase):
         self.assertEqual(len(content["issues"]), 3)
         self.assertEqual(sum(1 for i in content["issues"] if i.get("assignToOwner")), 1)
 
+BIN = os.path.join(ROOT, "bin", "antler")
+RUN = os.path.join(DEMO, "run.sh")
+ENV = os.path.join(DEMO, "env.sh")
+REPO = "octo-sample/antler-demo"
+CRED = "sample-github"
+
+
+def _needs_bin(test):
+    return unittest.skipUnless(os.path.exists(BIN), "bin/antler not built; ./dev/build-go.sh")(test)
+
+
+def _run(*args, env=None):
+    e = dict(os.environ)
+    for k in ("ANTLER_VAULT", "ANTLER_CONFIG", "XDG_CONFIG_HOME"):
+        e.pop(k, None)
+    e.update(env or {})
+    return subprocess.run(["bash", RUN, *args], env=e, capture_output=True, text=True)
+
+
+def _lines(out):
+    return dict(l.split("=", 1) for l in out.splitlines() if "=" in l)
+
+
+class RunTest(unittest.TestCase):
+    def setUp(self):
+        self.tree = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tree, ignore_errors=True)
+
+    def _load(self, *parts):
+        with open(os.path.join(self.tree, *parts), encoding="utf-8") as f:
+            return json.load(f)
+
+    @_needs_bin
+    def test_prepare_writes_one_profile_naming_the_repo_and_credential(self):
+        r = _run("--prepare-only", self.tree, REPO, CRED)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        prof = self._load("xdg", "antler", "profiles", "demo.json")
+        self.assertEqual(prof["organisations"]["demo"]["defaults"]["github"]["repos"], [REPO])
+        self.assertEqual(prof["sources"]["github-com"]["credentialKey"], CRED)
+        self.assertEqual(self._load("xdg", "antler", "config.json"),
+                         {"defaultOrganisation": "demo"})
+
+    @_needs_bin
+    def test_only_the_demo_profile_resolves(self):
+        r = _run("--prepare-only", self.tree, REPO, CRED)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        home = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, home, ignore_errors=True)
+        env = {k: v for k, v in os.environ.items()
+               if not k.startswith(("ANTLER_", "XDG_"))}
+        env.update(_lines(r.stdout))
+        env["HOME"] = home
+        out = subprocess.run([BIN, "context", "--list", "--json"], env=env,
+                             capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        data = json.loads(out.stdout)
+        self.assertEqual([p["name"] for p in data["profiles"]], ["demo"])
+        self.assertEqual([(s["name"], s["credentialKey"]) for s in data["sources"]],
+                         [("github-com", CRED)])
+        orgs = {o["name"]: o for o in data["organisations"]}
+        self.assertEqual(list(orgs), ["demo"])
+        self.assertTrue(orgs["demo"]["resolvable"])
+
+    @_needs_bin
+    def test_env_points_the_vault_at_the_real_one(self):
+        cases = [
+            ({"ANTLER_VAULT": "/x/v.enc"}, "/x/v.enc"),
+            ({"ANTLER_CONFIG": "/y/config.json"}, "/y/credentials.enc"),
+            ({"XDG_CONFIG_HOME": "/z"}, "/z/antler/credentials.enc"),
+        ]
+        for env, want in cases:
+            tree = tempfile.mkdtemp()
+            self.addCleanup(shutil.rmtree, tree, ignore_errors=True)
+            r = _run("--prepare-only", tree, REPO, CRED, env=env)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertEqual(_lines(r.stdout)["ANTLER_VAULT"], want)
+
+    def test_bad_arguments_are_refused(self):
+        for repo, cred in (("a/b c", CRED), ("../x", CRED), ("nobody", CRED), (REPO, 'a"b')):
+            r = _run("--prepare-only", self.tree, repo, cred)
+            self.assertEqual(r.returncode, 2, (repo, cred, r.stderr))
+            self.assertEqual(os.listdir(self.tree), [])
+
+    def test_template_carries_only_placeholders(self):
+        with open(os.path.join(DEMO, "profile.template.json"), encoding="utf-8") as f:
+            t = json.load(f)
+        self.assertEqual(t["sources"]["github-com"]["credentialKey"], "your-github-credential")
+        self.assertEqual(t["organisations"]["demo"]["defaults"]["github"]["repos"],
+                         ["your-account/your-repo"])
+
+    def test_scripts_parse(self):
+        for f in (RUN, ENV):
+            r = subprocess.run(["bash", "-n", f], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_a_stale_binary_is_refused(self):
+        fake = os.path.join(self.tree, "antler")
+        with open(fake, "w") as f:
+            f.write("#!/bin/sh\necho 'antler 0.0.1 (x, y)'\n")
+        os.chmod(fake, 0o755)
+        plugin = os.path.join(ROOT, ".claude-plugin", "plugin.json")
+        for path in (fake, os.path.join(self.tree, "missing")):
+            r = subprocess.run(
+                ["bash", "-c", 'source "$1"; demo_check_binary "$2" "$3"', "x", ENV, path, plugin],
+                capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, r.stderr)
+            self.assertIn("./dev/build-go.sh", r.stderr)
+
+    @_needs_bin
+    def test_prepare_refuses_a_tree_that_is_not_empty(self):
+        keep = os.path.join(self.tree, "keep")
+        with open(keep, "w") as f:
+            f.write("mine")
+        r = _run("--prepare-only", self.tree, REPO, CRED)
+        self.assertEqual(r.returncode, 1)
+        with open(keep) as f:
+            self.assertEqual(f.read(), "mine")
+        self.assertEqual(os.listdir(self.tree), ["keep"])
+
 
 if __name__ == "__main__":
     unittest.main()

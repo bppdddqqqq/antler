@@ -1,0 +1,28 @@
+{
+  "schema": "3.7",
+  "name": "demo",
+  "confidential": false,
+  "description": "The profile the README's Claude walk runs under: GitHub.com for code and issues. dev/demo/env.sh replaces the two placeholders, your-account/your-repo and your-github-credential, with the repository and the credential name given to dev/demo/run.sh.",
+  "sources": {
+    "github-com": {
+      "kind": "github",
+      "host": "api.github.com",
+      "credentialKey": "your-github-credential",
+      "contract": "github-saas-v3",
+      "public": true
+    }
+  },
+  "organisations": {
+    "demo": {
+      "roles": {
+        "issues": "github-com",
+        "code": "github-com"
+      },
+      "defaults": {
+        "github": {
+          "repos": ["your-account/your-repo"]
+        }
+      }
+    }
+  }
+}
