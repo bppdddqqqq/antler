@@ -1,0 +1,26 @@
+{
+  "branch": "add-tip",
+  "commit": "Add split, which shares a bill out in whole cents",
+  "prCommit": "Add with_tip, which adds a tip to a bill",
+  "pr": {
+    "title": "Add a tip before splitting",
+    "description": "Adds `with_tip(total_cents, percent)`, so a bill can have a tip added before it is passed to `split`.\n\nThe test covers a 15 per cent tip on a round bill."
+  },
+  "issues": [
+    {
+      "summary": "The error for zero people is unclear",
+      "description": "`split(1000, 0)` says \"need at least one person\". It should also say how many people it was given, so the caller can see what went wrong.",
+      "assignToOwner": true
+    },
+    {
+      "summary": "Split a bill by weights",
+      "description": "Some friends ate more than others. Allow `split` to take a weight for each person, so the shares follow the weights and still add up to the total.",
+      "assignToOwner": false
+    },
+    {
+      "summary": "Document the rounding rule",
+      "description": "When a bill does not divide evenly, the first shares get one cent more. Say so in the README, with an example.",
+      "assignToOwner": false
+    }
+  ]
+}
