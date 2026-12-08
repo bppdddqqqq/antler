@@ -197,6 +197,101 @@ class RunTest(unittest.TestCase):
             self.assertEqual(f.read(), "mine")
         self.assertEqual(os.listdir(self.tree), ["keep"])
 
+    @_needs_bin
+    def test_state_names_a_file_whose_parent_exists(self):
+        r = _run("--prepare-only", self.tree, REPO, CRED)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        state = _lines(r.stdout)["ANTLER_STATE"]
+        self.assertFalse(os.path.isdir(state), state)
+        self.assertTrue(os.path.isdir(os.path.dirname(state)), state)
+
+    @_needs_bin
+    def test_claude_connectors_are_off_in_the_demo_config(self):
+        r = _run("--prepare-only", self.tree, REPO, CRED)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIs(self._load("claude", "settings.json")["disableClaudeAiConnectors"], True)
+
+    @_needs_bin
+    def test_the_clone_is_placed_in_the_demo_project(self):
+        r = _run("--prepare-only", self.tree, REPO, CRED)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        tree = os.path.realpath(self.tree)
+        clone = os.path.join(tree, "work", "antler-demo")
+        os.mkdir(clone)
+        home = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, home, ignore_errors=True)
+        env = {k: v for k, v in os.environ.items()
+               if not k.startswith(("ANTLER_", "XDG_"))}
+        env["HOME"] = home
+        out = subprocess.run(
+            ["bash", "-c", 'source "$1"; cd "$4"; demo_run "$2" /x/v.enc "$3" context --json',
+             "x", ENV, tree, BIN, clone],
+            env=env, capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        got = json.loads(out.stdout)
+        self.assertEqual((got["project"], got["rule"], got["placed"]), ("demo-walk", "roots", True), out.stdout)
+
+    def test_the_callers_claude_variables_do_not_reach_the_demo(self):
+        env = {k: v for k, v in os.environ.items()
+               if not k.startswith(("ANTLER_", "XDG_", "ANTHROPIC_", "CLAUDE"))}
+        env.update({"ANTHROPIC_API_KEY": "x", "ANTHROPIC_BASE_URL": "x",
+                    "CLAUDE_CODE_USE_BEDROCK": "1", "CLAUDECODE": "1",
+                    "CLAUDE_CONFIG_DIR": "/elsewhere"})
+        out = subprocess.run(
+            ["bash", "-c", 'source "$1"; demo_run "$2" /x/v.enc env', "x", ENV, self.tree],
+            env=env, capture_output=True, text=True)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        got = _lines(out.stdout)
+        self.assertEqual(got["CLAUDE_CONFIG_DIR"], self.tree + "/claude")
+        self.assertEqual([k for k in got if k.startswith(("ANTHROPIC_", "CLAUDE")) and k != "CLAUDE_CONFIG_DIR"], [])
+
+    def _again(self, tree):
+        log = os.path.join(self.tree, "claude.log")
+        stub = os.path.join(self.tree, "stub")
+        os.makedirs(stub, exist_ok=True)
+        path = os.path.join(stub, "claude")
+        with open(path, "w") as f:
+            f.write('#!/bin/sh\necho "claude $PWD $CLAUDE_CONFIG_DIR" >> "%s"\n' % log)
+        os.chmod(path, 0o755)
+        r = _run("--again", tree, env={"PATH": stub + os.pathsep + os.environ["PATH"]})
+        return r, log
+
+    def test_again_refuses_a_tree_without_the_profile(self):
+        tree = os.path.join(self.tree, "t")
+        os.makedirs(os.path.join(tree, "work", "antler-demo"))
+        r, log = self._again(tree)
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn("demo.json", r.stderr)
+        self.assertFalse(os.path.exists(log))
+
+    @_needs_bin
+    def test_again_refuses_a_tree_without_exactly_one_clone(self):
+        for clones in ((), ("a", "b")):
+            tree = tempfile.mkdtemp(dir=self.tree)
+            r = _run("--prepare-only", tree, REPO, CRED)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            for c in clones:
+                os.mkdir(os.path.join(tree, "work", c))
+            r, log = self._again(tree)
+            self.assertEqual(r.returncode, 1, r.stderr)
+            self.assertIn("exactly one clone", r.stderr)
+            self.assertFalse(os.path.exists(log))
+
+    @_needs_bin
+    def test_again_starts_claude_in_the_clone_under_the_demo_environment(self):
+        r = _run("--prepare-only", self.tree, REPO, CRED)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        os.mkdir(os.path.join(self.tree, "work", "antler-demo"))
+        r, log = self._again(self.tree)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout, "")
+        tree = os.path.realpath(self.tree)
+        with open(log) as f:
+            got = f.read().split()
+        self.assertEqual(got[0], "claude")
+        self.assertEqual([os.path.realpath(x) for x in got[1:]],
+                         [tree + "/work/antler-demo", tree + "/claude"])
+
 
 SEED = os.path.join(DEMO, "seed.sh")
 
@@ -216,7 +311,9 @@ class SeedTest(unittest.TestCase):
         r = _seed("--print", REPO, CRED)
         self.assertEqual(r.returncode, 0, r.stderr)
         lines = r.stdout.splitlines()
-        self.assertIn("git ls-remote --heads https://github.com/octo-sample/antler-demo.git", lines[0])
+        self.assertTrue(lines[0].startswith("#"), lines[0])
+        cmds = [l for l in lines if not l.startswith("#")]
+        self.assertIn("git ls-remote --heads https://github.com/octo-sample/antler-demo.git", cmds[0])
         issues = [l for l in lines if l.startswith("antler issue create --project octo-sample/antler-demo")]
         self.assertEqual(len(issues), 3)
         self.assertEqual(sum(1 for l in issues if "--assignee octo-sample" in l), 1)
@@ -226,6 +323,14 @@ class SeedTest(unittest.TestCase):
         antler = [l for l in lines if l.startswith("antler ")]
         self.assertEqual(len(antler), 4)
         self.assertFalse([l for l in antler if "--description -" in l or "<<<" in l])
+
+    def test_both_commits_carry_the_owners_noreply_identity(self):
+        r = _seed("--print", REPO, CRED)
+        commits = [l for l in r.stdout.splitlines() if " commit -m " in l]
+        self.assertEqual(len(commits), 2)
+        for l in commits:
+            self.assertIn("user.name=octo-sample", l)
+            self.assertIn("user.email=octo-sample@users.noreply.github.com", l)
 
     def test_print_runs_nothing(self):
         log = os.path.join(self.tmp, "log")

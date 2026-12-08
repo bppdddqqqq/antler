@@ -24,6 +24,9 @@ owner="${repo%%/*}"
 name="${repo##*/}"
 url="https://github.com/$repo.git"
 content="$HERE/content.json"
+# The commits go to a public repository: they carry the owner's GitHub no-reply
+# identity, never the person's own git name or e-mail address.
+ident=(-c "user.name=$owner" -c "user.email=$owner@users.noreply.github.com")
 
 # cget FIELD...: one value of content.json, a key or a list index per argument.
 cget() {
@@ -49,15 +52,16 @@ with open(sys.argv[1], encoding="utf-8") as f:
 ' "$content")"
 
 if [ "$print_only" = 1 ]; then
+  echo "# antler lines run under dev/demo's isolated environment; do not copy them into your own shell"
   echo "git ls-remote --heads $url   (any output: refuse, the repository is not empty)"
   echo "git init -b main"
   echo "cp -R $HERE/project/main/. ."
-  echo "git add -A && git commit -m $(printf '%q' "$commit_msg")"
+  echo "git add -A && git ${ident[*]} commit -m $(printf '%q' "$commit_msg")"
   echo "git remote add origin $url"
   echo "git push origin main"
   echo "git switch -c $branch"
   echo "cp -R $HERE/project/add-tip/. ."
-  echo "git add -A && git commit -m $(printf '%q' "$pr_commit_msg")"
+  echo "git add -A && git ${ident[*]} commit -m $(printf '%q' "$pr_commit_msg")"
   echo "git push origin $branch"
   i=0
   while [ "$i" -lt "$n_issues" ]; do
@@ -97,13 +101,13 @@ cd "$seed"
 git init -b main
 cp -R "$HERE/project/main/." .
 git add -A
-git commit -m "$commit_msg"
+git "${ident[@]}" commit -m "$commit_msg"
 git remote add origin "$url"
 git push origin main
 git switch -c "$branch"
 cp -R "$HERE/project/add-tip/." .
 git add -A
-git commit -m "$pr_commit_msg"
+git "${ident[@]}" commit -m "$pr_commit_msg"
 git push origin "$branch"
 
 # One plain antler line per write, so each asks the person. Never --yes. The

@@ -37,7 +37,7 @@ demo_real_vault() {
 # values travel as argv, never inside the Python source.
 demo_tree_init() {
   local tree="$1" repo="$2" cred="$3"
-  mkdir -p "$tree/xdg/antler/profiles" "$tree/state" "$tree/cache" "$tree/claude"
+  mkdir -p "$tree/xdg/antler/profiles" "$tree/xdg/antler/projects" "$tree/state" "$tree/cache" "$tree/claude" "$tree/work"
   python3 -c '
 import json, sys
 template, out, repo, cred = sys.argv[1:5]
@@ -55,6 +55,28 @@ with open(sys.argv[1], "w", encoding="utf-8") as f:
     json.dump({"defaultOrganisation": "demo"}, f)
     f.write("\n")
 ' "$tree/xdg/antler/config.json"
+  # The clone is placed for antler (a project whose root is work/), so the
+  # queue's write tools are registered when a session starts there. It is not
+  # named "demo": a project and an organisation of one name make a bare key
+  # ambiguous.
+  python3 -c '
+import json, sys
+tree, out = sys.argv[1:3]
+with open(out, "w", encoding="utf-8") as f:
+    json.dump({"schema": "3.1", "name": "demo-walk",
+               "organisations": {"primary": "demo"},
+               "roots": [tree + "/work"]}, f, indent=2)
+    f.write("\n")
+' "$tree" "$tree/xdg/antler/projects/demo-walk.json"
+  # Claude Code loads the account's claude.ai connectors (mail, calendar, ...)
+  # unless told not to; a take must not be able to put them on screen. Written
+  # before the plugin install, which adds to this file.
+  python3 -c '
+import json, sys
+with open(sys.argv[1], "w", encoding="utf-8") as f:
+    json.dump({"disableClaudeAiConnectors": True}, f)
+    f.write("\n")
+' "$tree/claude/settings.json"
 }
 
 # demo_check_binary BIN PLUGIN_JSON: the binary exists and is the version the
@@ -84,7 +106,7 @@ demo_env() {
     "XDG_CONFIG_HOME=$tree/xdg" \
     "ANTLER_CONFIG=$tree/xdg/antler/config.json" \
     "ANTLER_VAULT=$vault" \
-    "ANTLER_STATE=$tree/state" \
+    "ANTLER_STATE=$tree/state/seen.json" \
     "ANTLER_CACHE=$tree/cache" \
     "CLAUDE_CONFIG_DIR=$tree/claude" \
     "PATH=$DEMO_CHECKOUT/bin:$PATH" \
@@ -92,7 +114,8 @@ demo_env() {
 }
 
 # demo_env_args TREE VAULT: fills DEMO_ENV_ARGS for `env`: an -u for every
-# ANTLER_* variable of the caller's that demo_env does not itself set (a
+# ANTLER_*, ANTHROPIC_* and CLAUDE* variable of the caller's that demo_env does
+# not itself set (the Claude ones would replace the login the person chose; a
 # person's ANTLER_PROFILE_PATH adds profiles rather than replacing them, so it
 # would show their own in the recording), then demo_env's lines. Every command
 # run under the demo goes through this, so a caller cannot forget it.
@@ -102,7 +125,9 @@ demo_env_args() {
   while IFS= read -r name; do
     case "$name" in
       ANTLER_CONFIG|ANTLER_VAULT|ANTLER_STATE|ANTLER_CACHE|ANTLER_WRITE_GUARD_BIN) ;;
-      ANTLER_*) DEMO_ENV_ARGS+=(-u "$name") ;;
+      ANTLER_*|ANTHROPIC_*) DEMO_ENV_ARGS+=(-u "$name") ;;
+      CLAUDE_CONFIG_DIR) ;;
+      CLAUDE*) DEMO_ENV_ARGS+=(-u "$name") ;;
     esac
   done < <(compgen -e)
   while IFS= read -r line; do DEMO_ENV_ARGS+=("$line"); done < <(demo_env "$tree" "$vault")
