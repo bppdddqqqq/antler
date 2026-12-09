@@ -15,6 +15,24 @@ do.
 
 ## Unreleased
 
+## 2.38.1
+
+### The TUI shows an approve when you go back
+
+A write in `antler tui` now also forgets the Overview's own reads (Needs you
+and My work) and the pull request's activity. Before, approving a pull request
+opened from the Overview and going back still listed it under Needs you with
+its old approval count until the refetch timer or `r`; a create, an assign and
+a new issue left My work just as stale. No `--json` or `--json-raw` shape
+changed.
+
+### A pull request's Diff and Comments rows preview
+
+On a pull request's own screen in `antler tui`, the pane beside the Diff row
+lists the changed files with their counts, and beside the Comments row the
+threads; both were empty. `Tab` does not go into either preview: Enter opens
+the screen it previews. No `--json` or `--json-raw` shape changed.
+
 ## 2.38.0
 
 ### Setup connects CI
