@@ -130,6 +130,9 @@ type fakeCode struct {
 	// pull request that is not open; mergeCalls counts those reads.
 	merge      *forge.MergeCheck
 	mergeCalls int
+	// diffCalls counts diff reads: a preview and the screen it previews
+	// share one.
+	diffCalls int
 }
 
 func (f *fakeCode) Words() forge.Words {
@@ -181,6 +184,7 @@ func (f *fakeCode) PR(_ context.Context, _ forge.RepoRef, _ string, withMergeChe
 }
 
 func (f *fakeCode) Diff(_ context.Context, _ forge.RepoRef, _ string, _ string, _ int, _ int64) (*forge.Diff, error) {
+	f.diffCalls++
 	return f.diff, f.err
 }
 

@@ -734,9 +734,9 @@ func prScreen(c *cache, opts Options, repo forge.RepoRef, id string) Screen {
 	full := prOverview(c, opts, repo, id)
 	overview := func(payload any, width int) (detail, detailFetch) {
 		if r, ok := payload.(menuRow); ok && r.go_ != "overview" {
-			// Only the Overview row shows the pull request. Fetching it from
-			// the Diff row as well would put the wrong thing in the pane and
-			// make Enter's destination unguessable.
+			// Only the Overview row shows the pull request. The other rows
+			// preview where Enter goes, never the pull request, so the pane
+			// always says what Enter opens.
 			return detail{}, nil
 		}
 		return full(payload, width)
@@ -751,8 +751,15 @@ func prScreen(c *cache, opts Options, repo forge.RepoRef, id string) Screen {
 			{key: "x", does: hostWords(opts.Code).Decline}},
 		rowsFn: func() []listRow { return rows },
 		onSelect: func(payload any, width int) (detail, detailFetch) {
-			if r, ok := payload.(menuRow); ok && r.go_ == "activity" {
-				return prActivityDetail(c, opts, repo, id)
+			if r, ok := payload.(menuRow); ok {
+				switch r.go_ {
+				case "activity":
+					return prActivityDetail(c, opts, repo, id)
+				case "diff":
+					return prDiffPreview(c, opts, repo, id)
+				case "comments":
+					return prCommentsPreview(c, opts, repo, id)
+				}
 			}
 			return overview(payload, width)
 		},
@@ -771,6 +778,78 @@ func prScreen(c *cache, opts Options, repo forge.RepoRef, id string) Screen {
 		},
 		onAction: prActions(c, opts, repo, func(any) string { return id }),
 	}
+}
+
+// prDiffPreview is the pane beside the pull request's Diff row: each changed
+// file with its +/- counts, as the diff screen lists them, and the total.
+//
+// The read is the diff screen's own (loadPRDiff, under its key), and run on
+// context.Background rather than the detail's cancellable context: Enter on
+// this row pushes the diff screen while the read may still be out, and that
+// screen finds the key in flight and waits for it rather than asking again.
+// Cancelled by the push, it would land as nothing and leave the screen on
+// "loading..." with no read behind it.
+func prDiffPreview(c *cache, opts Options, repo forge.RepoRef, id string) (detail, detailFetch) {
+	k := prDiffKey(opts.Org, repo, id)
+	title := "Diff #" + id
+	v, _, ok := c.get(k)
+	if !ok {
+		return detail{Title: title, Text: "loading...", keys: []cacheKey{k}},
+			loadOne(k, func(context.Context) tea.Msg { return loadPRDiff(opts, repo, id) })
+	}
+	if err, failed := v.(error); failed {
+		return detail{Title: title, Text: "could not be read: " + render.Line(err.Error()), keys: []cacheKey{k}}, nil
+	}
+	d, _ := v.(*forge.Diff)
+	if d == nil || len(d.Files) == 0 {
+		return detail{Title: title, Rows: []markup.Row{{Text: "(no changes)", Style: "muted"}}, keys: []cacheKey{k}}, nil
+	}
+	var adds, dels int
+	rows := make([]markup.Row, 0, len(d.Files)+2)
+	for _, f := range d.Files {
+		a, r := countChanges(f)
+		adds, dels = adds+a, dels+r
+		rows = append(rows, markup.Row{Text: changeSummary(f) + "  " + render.Line(f.Path), Hang: 2})
+	}
+	head := markup.Row{Text: fmt.Sprintf("%d %s  +%d -%d", len(d.Files), countNoun(len(d.Files), "file"), adds, dels), Style: "heading"}
+	rows = append([]markup.Row{head, {}}, rows...)
+	return detail{Title: title, Rows: rows, keys: []cacheKey{k}}, nil
+}
+
+// prCommentsPreview is the pane beside the pull request's Comments row: each
+// thread as the comments screen lists it. Its read is that screen's own, run
+// uncancelled for the reason prDiffPreview's is.
+func prCommentsPreview(c *cache, opts Options, repo forge.RepoRef, id string) (detail, detailFetch) {
+	k := commentsKey(opts.Org, repo, id)
+	title := "Comments #" + id
+	v, _, ok := c.get(k)
+	if !ok {
+		return detail{Title: title, Text: "loading...", keys: []cacheKey{k}},
+			loadOne(k, func(context.Context) tea.Msg { return loadPRComments(opts, repo, id) })
+	}
+	if err, failed := v.(error); failed {
+		return detail{Title: title, Text: "could not be read: " + render.Line(err.Error()), keys: []cacheKey{k}}, nil
+	}
+	cs, _ := v.([]forge.Comment)
+	if len(cs) == 0 {
+		return detail{Title: title, Rows: []markup.Row{{Text: "(no comments)", Style: "muted"}}, keys: []cacheKey{k}}, nil
+	}
+	rows := []markup.Row{{Text: fmt.Sprintf("%d %s", len(cs), countNoun(len(cs), "thread")), Style: "heading"}, {}}
+	for _, r := range threadRows(cs) {
+		rows = append(rows, markup.Row{Text: strings.TrimSpace(r.Cells[0]), Hang: 2})
+	}
+	if b := c.bound(k); b != nil && b.note != "" {
+		rows = append(rows, markup.Row{}, markup.Row{Text: "(" + b.note + ")", Style: "muted"})
+	}
+	return detail{Title: title, Rows: rows, keys: []cacheKey{k}}, nil
+}
+
+// countNoun is noun as a count of n reads it: "file", "files".
+func countNoun(n int, noun string) string {
+	if n == 1 {
+		return noun
+	}
+	return noun + "s"
 }
 
 // ---------- the diff ----------
@@ -815,7 +894,7 @@ var diffColumns = []column{
 }
 
 func prDiffScreen(c *cache, opts Options, repo forge.RepoRef, id string) Screen {
-	k := scopedKey(opts.Org, "bb", "diff", repo.String(), id)
+	k := prDiffKey(opts.Org, repo, id)
 	files := func() []forge.FileDiff {
 		v, _, ok := c.get(k)
 		if !ok {
@@ -866,15 +945,25 @@ func prDiffScreen(c *cache, opts Options, repo forge.RepoRef, id string) Screen 
 		},
 		onAction: diffActions(c, opts, repo, id),
 		load: func() tea.Cmd {
-			return func() tea.Msg {
-				if opts.Code == nil {
-					return loadedMsg{key: k, err: errNoCodeHost}
-				}
-				d, err := opts.Code.Diff(context.Background(), repo, id, "", diffContextLines, 0)
-				return loadedMsg{key: k, value: d, err: err}
-			}
+			return func() tea.Msg { return loadPRDiff(opts, repo, id) }
 		},
 	}
+}
+
+func prDiffKey(org string, repo forge.RepoRef, id string) cacheKey {
+	return scopedKey(org, "bb", "diff", repo.String(), id)
+}
+
+// loadPRDiff is the diff screen's read, shared with the preview beside the
+// pull request's Diff row so the two fill one entry: the preview's answer is
+// what Enter then opens on, with nothing asked twice.
+func loadPRDiff(opts Options, repo forge.RepoRef, id string) tea.Msg {
+	k := prDiffKey(opts.Org, repo, id)
+	if opts.Code == nil {
+		return loadedMsg{key: k, err: errNoCodeHost}
+	}
+	d, err := opts.Code.Diff(context.Background(), repo, id, "", diffContextLines, 0)
+	return loadedMsg{key: k, value: d, err: err}
 }
 
 // diffContextLines is what the Python TUI asked for, and what `antler pr-diff`
@@ -1046,19 +1135,24 @@ func prCommentsScreen(c *cache, opts Options, repo forge.RepoRef, id string) Scr
 		},
 		onAction: threadActions(c, opts, repo, id, threads),
 		load: func() tea.Cmd {
-			return func() tea.Msg {
-				if opts.Code == nil {
-					return loadedMsg{key: k, err: errNoCodeHost}
-				}
-				if p, ok := opts.Code.(forge.CommentPager); ok {
-					cs, b, err := p.PagedComments(context.Background(), repo, id, commentFetchLimit)
-					return loadedMsg{key: k, value: cs, err: err, bound: pagerBound(b, commentFetchLimit)}
-				}
-				cs, err := opts.Code.Comments(context.Background(), repo, id, commentFetchLimit)
-				return loadedMsg{key: k, value: cs, err: err}
-			}
+			return func() tea.Msg { return loadPRComments(opts, repo, id) }
 		},
 	}
+}
+
+// loadPRComments is the comments screen's read, shared with the preview
+// beside the pull request's Comments row for the reason loadPRDiff is.
+func loadPRComments(opts Options, repo forge.RepoRef, id string) tea.Msg {
+	k := commentsKey(opts.Org, repo, id)
+	if opts.Code == nil {
+		return loadedMsg{key: k, err: errNoCodeHost}
+	}
+	if p, ok := opts.Code.(forge.CommentPager); ok {
+		cs, b, err := p.PagedComments(context.Background(), repo, id, commentFetchLimit)
+		return loadedMsg{key: k, value: cs, err: err, bound: pagerBound(b, commentFetchLimit)}
+	}
+	cs, err := opts.Code.Comments(context.Background(), repo, id, commentFetchLimit)
+	return loadedMsg{key: k, value: cs, err: err}
 }
 
 func commentsKey(org string, repo forge.RepoRef, id string) cacheKey {

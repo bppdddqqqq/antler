@@ -816,6 +816,12 @@ is -- the list it is on refreshed by `r`, `R` or `tui.refetchMinutes`, or the
 pull request itself fetched again once it is older than the refresh interval
 -- so a check the timer saw finish does not stay `running` beside it.
 
+Its other rows preview where Enter goes. Resting on **Diff** shows each
+changed file with its `+N -M` and the total (`3 files  +40 -12`); resting on
+**Comments** shows each thread as the Comments screen lists it, its count on
+top. Each is read once, under the screen's own entry, so Enter then opens on
+what the preview already fetched rather than asking again.
+
 A pull request's description is Markdown on every code host, and is drawn as
 an issue description from GitHub or GitLab is: a `## heading` as a heading, a
 `*`, `-` or `+` item as a `- ` bullet, a fenced block as written.
