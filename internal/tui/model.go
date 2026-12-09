@@ -1583,6 +1583,12 @@ func (m model) handleKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 			m.status = previewHiddenHint
 			return m, nil
 		}
+		// Into the pane only: out of it is always allowed, so focus can never
+		// be stranded in a pane it may not be in.
+		if s := m.current(); m.focus == focusList && s != nil && s.previewOnly != nil && s.previewOnly(m.list.current()) {
+			m.status = previewOnlyHint
+			return m, nil
+		}
 		if m.focus == focusList {
 			m.focus = focusText
 		} else {
@@ -1747,6 +1753,7 @@ func (m *model) toggleHelp() tea.Cmd {
 // way back, because a pane that vanished is the thing a reader asks about.
 const (
 	previewHiddenHint = "detail pane hidden -- p shows it"
+	previewOnlyHint   = "a preview -- Enter opens it"
 	previewShown      = "detail pane shown"
 )
 

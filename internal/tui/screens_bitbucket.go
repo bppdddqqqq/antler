@@ -763,6 +763,10 @@ func prScreen(c *cache, opts Options, repo forge.RepoRef, id string) Screen {
 			}
 			return overview(payload, width)
 		},
+		previewOnly: func(payload any) bool {
+			r, ok := payload.(menuRow)
+			return ok && (r.go_ == "diff" || r.go_ == "comments")
+		},
 		onEnter: func(payload any) tea.Cmd {
 			r, ok := payload.(menuRow)
 			if !ok {

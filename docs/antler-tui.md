@@ -820,7 +820,9 @@ Its other rows preview where Enter goes. Resting on **Diff** shows each
 changed file with its `+N -M` and the total (`3 files  +40 -12`); resting on
 **Comments** shows each thread as the Comments screen lists it, its count on
 top. Each is read once, under the screen's own entry, so Enter then opens on
-what the preview already fetched rather than asking again.
+what the preview already fetched rather than asking again. A preview takes no
+focus: `Tab` on either row stays in the list and says `a preview -- Enter opens
+it`, since commenting, marking and copying belong to the screen Enter opens.
 
 A pull request's description is Markdown on every code host, and is drawn as
 an issue description from GitHub or GitLab is: a `## heading` as a heading, a

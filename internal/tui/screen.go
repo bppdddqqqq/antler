@@ -98,6 +98,12 @@ type Screen struct {
 	onEnter  func(payload any) tea.Cmd
 	onCycle  func() tea.Cmd
 	onAction func(action string, ctx actionContext) tea.Cmd
+	// previewOnly reports whether the pane beside a row is only a preview of
+	// where Enter goes -- a pull request's Diff and Comments -- and so takes
+	// no focus: every key that acts on the pane (c, V, y) belongs to the
+	// screen Enter opens, where it knows which line or thread it is on, and
+	// in the preview it would act on a summary. nil is never.
+	previewOnly func(payload any) bool
 	// scope and sort are what `f` needs to build an assignee picker that
 	// lands somewhere sensible: the filters already in force, and the
 	// ordering the list is under. Both are nil/empty on every screen that is

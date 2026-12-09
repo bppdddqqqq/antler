@@ -102,3 +102,38 @@ func TestEnterOnAPreviewedDiffDoesNotReadItAgain(t *testing.T) {
 		t.Errorf("the diff was read %d times, want once", code.diffCalls)
 	}
 }
+
+// The pane beside Diff and Comments is a preview of where Enter goes, so Tab
+// does not go into it: c, V and y there would act on a summary rather than on
+// the line or thread the screen Enter opens knows it is on. The Overview's
+// pane is the pull request itself and still takes focus.
+func TestTabDoesNotFocusADiffOrCommentsPreview(t *testing.T) {
+	code := &fakeCode{diff: previewDiff(), pr: &forge.PullRequest{ID: 823, State: "open"}}
+	opts := Options{Code: code, Repo: testRepo()}
+	s := newSession(t, opts, 120, 30)
+	s.run(s.m.push(prScreen(s.m.cache, opts, testRepo(), "823")))
+	for _, row := range []string{"diff", "comments"} {
+		s.cursorTo(func(p any) bool { r, ok := p.(menuRow); return ok && r.go_ == row })
+		s.press("tab")
+		if s.m.focus != focusList {
+			t.Fatalf("Tab on the %s row focused its preview", row)
+		}
+		if s.m.status != previewOnlyHint {
+			t.Errorf("Tab on the %s row said %q, want %q", row, s.m.status, previewOnlyHint)
+		}
+	}
+	for i := 0; i < 5; i++ {
+		if r, ok := s.m.list.current().(menuRow); ok && r.go_ == "overview" {
+			break
+		}
+		s.press("k")
+	}
+	s.press("tab")
+	if s.m.focus != focusText {
+		t.Fatal("Tab on the Overview row did not focus the pull request")
+	}
+	s.press("tab")
+	if s.m.focus != focusList {
+		t.Fatal("Tab back out of the Overview's pane did not return to the list")
+	}
+}

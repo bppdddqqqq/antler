@@ -19,9 +19,21 @@ func twoTabOptions(t *testing.T) Options {
 	return dashOptions(t, mineSection, reviewSection)
 }
 
+// twoFileDiffOptions is twoTabOptions with a diff of two files, so a walk can
+// end on a pull request's Diff with its cursor off the first row.
+func twoFileDiffOptions(t *testing.T) Options {
+	t.Helper()
+	opts := twoTabOptions(t)
+	opts.Code.(*fakeCode).diff = previewDiff()
+	return opts
+}
+
 func TestASwitchedAwayTabComesBackAtTheSameDepthRowAndFocus(t *testing.T) {
-	s := newSession(t, twoTabOptions(t), 100, 30)
-	s.press("j", "enter", "j", "tab")
+	s := newSession(t, twoFileDiffOptions(t), 100, 30)
+	// Into the Diff and onto its second file: Tab on the pull request's own
+	// Diff row is refused (a preview takes no focus), so the walk ends a
+	// screen deeper, on a row that does take it.
+	s.press("j", "enter", "j", "enter", "j", "tab")
 	name, selected, depth := s.m.current().Name, s.m.list.Selected, len(s.m.stack)
 	if depth < 2 || selected != 1 || s.m.focus != focusText {
 		t.Fatalf("the walk is not where this test thinks: %v, row %d, focus %v",
@@ -215,8 +227,11 @@ func TestARefetchMarkIsNeverRestoredIntoAnotherTab(t *testing.T) {
 // trying 1, then 0, then 2 is looking for the right menu, not building a
 // history of them, and one Esc goes back to where the first was opened.
 func TestMenuKeysOnAMenuReplaceItAndOneEscReturns(t *testing.T) {
-	s := newSession(t, twoTabOptions(t), 100, 30)
-	s.press("j", "enter", "j", "tab")
+	s := newSession(t, twoFileDiffOptions(t), 100, 30)
+	// Into the Diff and onto its second file: Tab on the pull request's own
+	// Diff row is refused (a preview takes no focus), so the walk ends a
+	// screen deeper, on a row that does take it.
+	s.press("j", "enter", "j", "enter", "j", "tab")
 	name, selected, depth := s.m.current().Name, s.m.list.Selected, len(s.m.stack)
 	if s.m.focus != focusText {
 		t.Fatalf("the walk is not where this test thinks: focus %v", s.m.focus)
