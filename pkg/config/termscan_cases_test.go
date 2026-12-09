@@ -414,6 +414,29 @@ func TestAPathACommitAddsIsReadEvenWithNoLines(t *testing.T) {
 	assertNoTermIn(t, lines, terms)
 }
 
+// A file contentUnread names has its added bytes left unread by the commit
+// scan, as the tree scan leaves a binary file's: the README's GIF, whose
+// compressed bytes matched a short term by chance. Only that path: the same
+// bytes under any other name are still read.
+func TestTheCommitScanLeavesAnUnreadFilesBytesButNoOtherFiles(t *testing.T) {
+	terms := plantedProfileTerms(t)
+	repo := plantRepo(t, "", "Start", "")
+	commitFile(t, repo, "docs/media/claude-walk.gif", "GIF89a\x00ZQXP-1\n", "Add the GIF")
+	other := commitFile(t, repo, "docs/media/other.gif", "GIF89a\x00ZQXP-1\n", "Add another")
+	lines, hits, err := termScan{commits: repo, terms: terms, roster: true}.run()
+	if err != nil {
+		t.Fatal(err)
+	}
+	all := strings.Join(lines, "\n")
+	if strings.Contains(all, "claude-walk.gif") {
+		t.Errorf("the commit scan read the unread GIF's bytes:\n%s", all)
+	}
+	want := "commit " + other[:12] + ": adds docs/media/other.gif:1: planted profile 1 (plant.json), project key 1"
+	if hits != 1 || !strings.Contains(all, want) {
+		t.Errorf("%d hit(s), want 1 saying %q:\n%s", hits, want, all)
+	}
+}
+
 // A note is published with its notes ref, and `git log --all` walks that ref
 // like a branch: a note's text is a line its notes commit adds.
 func TestATermInAGitNoteIsFound(t *testing.T) {

@@ -301,6 +301,19 @@ func scanCommits(repo, span string, terms []term) (int, []string, error) {
 	return commits, hits, nil
 }
 
+// contentUnread names the files whose added bytes the commit scan does not
+// read, each with the reason; their paths are still read. Only an image the
+// person has looked at belongs here: its compressed bytes are no text a term
+// can be in, but a short term matches them by chance -- the README's GIF
+// matched one 38 times, none of them a word. The tree scan already reads only
+// a binary file's path; this is the same for the history, by name, since
+// a NUL byte or -diff alone must not hide a file's lines
+// (TestAPathACommitAddsIsReadEvenWithNoLines). tests/test_path_classes.py's
+// NOT_TEXT lists the same file for the same reason.
+var contentUnread = map[string]string{
+	"docs/media/claude-walk.gif": "the README's recording of Claude Code on the public repository, checked by eye",
+}
+
 // scanAdded reads every line the commits `which` names add, and every path
 // they change, as `git log -p` prints them. A hit is "commit <sha12>: adds
 // <path>:<line>: <where>", the line numbered in the file as that commit left
@@ -370,6 +383,10 @@ func scanAdded(repo, which string, terms []term) ([]string, error) {
 		case bytes.HasPrefix(line, []byte("@@ ")):
 			inHunk, next = true, hunkStart(string(line))
 		case inHunk && line[0] == '+':
+			if _, unread := contentUnread[path]; unread {
+				next++
+				break
+			}
 			for _, tm := range match(line[1:]) {
 				hits = append(hits, fmt.Sprintf("commit %s: adds %s:%d: %s", commit, path, next, tm.where()))
 			}
