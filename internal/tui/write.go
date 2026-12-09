@@ -386,18 +386,30 @@ func (m *model) invalidate(spec writeSpec) {
 		// be.
 		m.cache.dropPrefix("section", string(config.RoleCode))
 		m.dropBoards(org)
+		// The Overview reads the same pull requests on its own keys, each
+		// row with its approvals and whether it still waits on the viewer:
+		// left cached, the Overview a person returns to after an approve
+		// still lists it under Needs you with the old count. Its screen
+		// re-asks for a missing load on the next reload.
+		m.dropOverview(org)
+		// Its activity lists the review or the state change just made.
+		m.cache.drop(prActivityKey(org, spec.Repo, spec.ID))
 	case "comment":
 		m.cache.drop(commentsKey(org, spec.Repo, spec.ID))
 		m.cache.drop(prKey(org, spec.Repo, spec.ID))
+		m.cache.drop(prActivityKey(org, spec.Repo, spec.ID))
 	case "create":
 		m.cache.dropPrefix(scopedParts(org, "bb", "prs", repo)...)
 		m.cache.dropPrefix(scopedParts(org, "bb", "branches", repo)...)
 		m.cache.dropPrefix("section", string(config.RoleCode))
 		m.dropBoards(org)
+		// My work lists the pull requests the viewer opened.
+		m.dropOverview(org)
 	case "assign":
 		// The card's assignee is on its board, and a narrowed board is
-		// narrowed by it.
+		// narrowed by it; My work lists what is assigned to the viewer.
 		m.dropBoards(org)
+		m.dropOverview(org)
 	case "create-issue":
 		// Every list a new issue can appear in, and the issues it was
 		// linked to or filed under, whose detail now shows it.
@@ -406,6 +418,7 @@ func (m *model) invalidate(spec writeSpec) {
 		m.cache.dropPrefix(scopedParts(org, "jira", "jql")...)
 		m.cache.dropPrefix("section", string(config.RoleIssues))
 		m.dropBoards(org)
+		m.dropOverview(org)
 		if p := spec.IssuePlan; p != nil {
 			if p.Intent.Parent != "" {
 				m.cache.drop(issueKeyFor(org, p.Intent.Parent))
@@ -426,6 +439,14 @@ func (m *model) invalidate(spec writeSpec) {
 //
 // A PR comment is not one: a card shows its pull request's number, approvals
 // and CI, and a comment changes none of them.
+// dropOverview forgets the writing organisation's two Overview reads, Needs
+// you and My work. Only that organisation's: another's rows were read from
+// another server, and a write here changed none of them.
+func (m *model) dropOverview(org string) {
+	m.cache.drop(overviewNeedsKey(org))
+	m.cache.drop(overviewWorkKey(org))
+}
+
 func (m *model) dropBoards(org string) {
 	m.cache.dropPrefix("section", string(RoleJiraBoard))
 	m.cache.dropPrefix(scopedParts(org, "jira-board")...)
