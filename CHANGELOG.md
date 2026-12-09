@@ -15,6 +15,39 @@ do.
 
 ## Unreleased
 
+## 2.39.0
+
+### GitHub Actions, measured live
+
+The `ci` role on GitHub Actions was read against github.com for the first
+time, and what differed from the documented responses it was built from is
+fixed. Its writes (`ci rebuild`, `ci run`, `ci abort`) are not measured yet, so
+it stays Experimental.
+
+- **The failing step's log is the step's.** `ci build` and the default `ci log`
+  of a failed run printed the whole job's log as "the failing step", so the
+  post-job cleanup pushed the error out of the 40-line tail. They now cut the
+  step's part out of the job's log, and stop after the last `##[error]` line
+  when the steps cannot be paired with the log.
+- **`ci jobs` shows each workflow's newest run.** It showed `-` for every
+  workflow. That costs one more request per listing, not per workflow.
+- **GitHub's own workflows** (Dependabot's, listed as `dynamic/...`) are no
+  longer marked buildable, and `ci params` and `ci run` refuse one by name
+  rather than saying `no such job`.
+- **A job still running shows how long it has run** in `ci build`, not `0s`.
+
+#### `--json` and `--json-raw`
+
+- A GitHub stage's `failedStepId` is now `<job id>:<step number>` when a step
+  failed (it was the job id alone), and `--step` takes it. A Jenkins
+  `failedStepId` is unchanged.
+- `ci jobs --json` on GitHub carries `last`, the newest run, as Jenkins' does.
+  A dynamic workflow's `buildable` is `false`.
+- A running GitHub stage's `durationMs` is the time since it started.
+- `--json-raw` on GitHub Actions was the normalised document. It is now
+  GitHub's own: the workflow listing's first page for `ci jobs`, the run
+  listing's first page for `ci builds`, and the run for `ci build` and `ci log`.
+
 ## 2.38.1
 
 ### The TUI shows an approve when you go back
