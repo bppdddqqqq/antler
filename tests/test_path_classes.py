@@ -46,7 +46,10 @@ def write(path, body=""):
 # in a UTF-16 export would pass it; a file that is not UTF-8 is read as bytes
 # no term was written in. None is public today. One that has to be is listed
 # here, where a reviewer sees it, never let in silently.
-NOT_TEXT = {}
+NOT_TEXT = {
+    "docs/media/claude-walk.gif": "the README's recording of Claude Code using antler on the public "
+                                  "repository; an image the term scan cannot read, checked by eye instead",
+}
 
 
 def why_not_text(path):
