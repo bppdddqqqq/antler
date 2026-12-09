@@ -57,17 +57,23 @@ type wireRuns struct {
 
 // wireJob is one job of a run: what a log is kept for, and a stage.
 type wireJob struct {
-	ID          int64   `json:"id"`
-	RunID       int64   `json:"run_id"`
-	Name        string  `json:"name"`
-	Status      string  `json:"status"`
-	Conclusion  *string `json:"conclusion"`
-	StartedAt   string  `json:"started_at"`
-	CompletedAt string  `json:"completed_at"`
-	Steps       []struct {
-		Name       string  `json:"name"`
-		Conclusion *string `json:"conclusion"`
-	} `json:"steps"`
+	ID          int64      `json:"id"`
+	RunID       int64      `json:"run_id"`
+	Name        string     `json:"name"`
+	Status      string     `json:"status"`
+	Conclusion  *string    `json:"conclusion"`
+	StartedAt   string     `json:"started_at"`
+	CompletedAt string     `json:"completed_at"`
+	Steps       []wireStep `json:"steps"`
+}
+
+// wireStep is one step of a job. Its timestamps are whole seconds and a
+// step's end is the next one's start, so they cannot cut a log apart; its
+// number is how StepLog names it.
+type wireStep struct {
+	Number     int     `json:"number"`
+	Name       string  `json:"name"`
+	Conclusion *string `json:"conclusion"`
 }
 
 type wireJobs struct {
@@ -79,10 +85,26 @@ type wireJobs struct {
 // numeric id when it is not a file under .github/workflows/ -- a dynamic
 // workflow such as Dependabot's has no file name to type.
 func workflowSegment(w wireWorkflow) string {
-	if name, ok := strings.CutPrefix(w.Path, ".github/workflows/"); ok && name != "" && !strings.Contains(name, "/") {
+	if name, ok := fileName(w); ok {
 		return name
 	}
 	return strconv.FormatInt(w.ID, 10)
+}
+
+// fileName is the workflow's file name under .github/workflows/, and whether
+// it has one.
+func fileName(w wireWorkflow) (string, bool) {
+	name, ok := strings.CutPrefix(w.Path, ".github/workflows/")
+	return name, ok && name != "" && !strings.Contains(name, "/")
+}
+
+// isDynamic is whether w is one of GitHub's own workflows -- Dependabot's,
+// Pages', CodeQL's default setup -- which GitHub lists with a path such as
+// dynamic/dependabot/update-graph (measured): no file in the repository,
+// nothing to read its inputs from, and no workflow_dispatch to run it by.
+func isDynamic(w wireWorkflow) bool {
+	_, ok := fileName(w)
+	return !ok
 }
 
 // stateOf maps a workflow's state: only active builds; disabled_manually,
@@ -95,10 +117,10 @@ func stateOf(state string) ci.JobState {
 }
 
 // toWorkflowJob is a workflow (or its view on one branch) as a ci.Job. Last
-// stays nil: filling it costs a request per workflow listed, or per segment
-// walked (spec D2); ci builds is the read for it.
+// is left to Jobs, which fills it for a listing; one job walked to is read
+// with ci build. A dynamic workflow is never buildable: nobody can run it.
 func toWorkflowJob(p ci.JobPath, kind string, w wireWorkflow) ci.Job {
-	return ci.Job{Path: p, Kind: kind, State: stateOf(w.State), Buildable: w.State == "active", URL: w.HTMLURL}
+	return ci.Job{Path: p, Kind: kind, State: stateOf(w.State), Buildable: w.State == "active" && !isDynamic(w), URL: w.HTMLURL}
 }
 
 func rfc3339(s string) time.Time {

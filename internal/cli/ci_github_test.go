@@ -58,8 +58,8 @@ func TestCIJobsOnGitHubListsTheWorkflowsOfEachRepository(t *testing.T) {
 		!strings.HasSuffix(rows[1], " octo-org/repo-one/lint.yml") || !strings.HasPrefix(rows[1], "disabled") {
 		t.Errorf("jobs:\n%s", out)
 	}
-	if got := r.asked(); !slices.Equal(got, []string{"GET " + ghRepo + "/actions/workflows"}) {
-		t.Errorf("asked %v, want the one repository's workflows", got)
+	if got := r.asked(); !slices.Equal(got, []string{"GET " + ghRepo + "/actions/workflows", "GET " + ghRepo + "/actions/runs"}) {
+		t.Errorf("asked %v, want the one repository's workflows and its newest runs", got)
 	}
 
 	r.forget()

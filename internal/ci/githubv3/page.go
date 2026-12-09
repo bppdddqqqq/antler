@@ -27,8 +27,11 @@ func hasNext(link string) bool { return strings.Contains(link, `rel="next"`) }
 // eachPage reads path a page at a time, decoding each into a fresh T and
 // handing it to take, which answers whether to read on. It stops when take
 // says so, when no next page is linked, or at maxPages; capped is true only
-// in the last case with a next page still linked. q is never modified.
-func eachPage[T any](ctx context.Context, a *Adapter, path string, q url.Values, maxPages int, take func(T) bool) (capped bool, err error) {
+// in the last case with a next page still linked. q is never modified. When
+// first is not nil it receives the first page's bytes, for --json-raw: a
+// concatenation of pages would be a document GitHub never sent, so the code
+// role's listings keep the first page too (pkg/forge/githubv3's comment.go).
+func eachPage[T any](ctx context.Context, a *Adapter, path string, q url.Values, maxPages int, first *[]byte, take func(T) bool) (capped bool, err error) {
 	for page := 1; ; page++ {
 		pq := url.Values{}
 		for k, v := range q {
@@ -38,9 +41,12 @@ func eachPage[T any](ctx context.Context, a *Adapter, path string, q url.Values,
 			pq.Set("page", strconv.Itoa(page))
 		}
 		var v T
-		hdr, err := a.get(ctx, path, pq, &v)
+		raw, hdr, err := a.c.JSONRaw(ctx, path, pq, &v)
 		if err != nil {
-			return false, err
+			return false, rateLimited(err)
+		}
+		if page == 1 && first != nil {
+			*first = raw
 		}
 		if !take(v) || !hasNext(hdr.Get("Link")) {
 			return false, nil

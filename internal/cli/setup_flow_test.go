@@ -662,6 +662,9 @@ func githubAnswers(t *testing.T) map[[2]string]httpAnswer {
 // workflows with.
 const workflowsOfTool = "/repos/octo-example/tool/actions/workflows?per_page=100"
 
+// runsOfTool is the request it reads their newest runs with, after them.
+const runsOfTool = "/repos/octo-example/tool/actions/runs?per_page=100"
+
 // actionsTokenLine is C4's line under the GitHub token's header.
 const actionsTokenLine = "  GitHub Actions reads with this token too: give it Actions (read), Contents (read), Pull requests (read) " +
 	"and Metadata (read) on the repositories antler covers; Actions (write) only for re-run, dispatch and cancel\n"
@@ -676,6 +679,9 @@ func TestTheWizardConnectsGitHubWithActions(t *testing.T) {
 		Auth: "Bearer ghtok", Body: `{"total_count":2,"workflows":[` +
 			`{"id":1,"name":"Go","path":".github/workflows/go.yml","state":"active"},` +
 			`{"id":2,"name":"Release","path":".github/workflows/release.yml","state":"active"}]}`}
+	// Jobs reads the repository's newest runs for each workflow's last one.
+	answers[[2]string{"api.github.com", runsOfTool}] = httpAnswer{Status: 200, ContentType: "application/json",
+		Auth: "Bearer ghtok", Body: `{"total_count":0,"workflow_runs":[]}`}
 	env, log := wizardEnv(t, detectServer(t, answers), []string{"ghtok"}, []string{"3", "2", "1", "", "y"})
 	log.at = func(prompt string) {
 		if strings.Contains(prompt, "token (not echoed)") && !strings.Contains(log.stdout(), actionsTokenLine) {

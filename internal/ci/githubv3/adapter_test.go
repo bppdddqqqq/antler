@@ -2,6 +2,7 @@ package githubv3
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -161,24 +162,62 @@ func TestJobEscapesEachSegmentOnce(t *testing.T) {
 }
 
 func TestJobsListsARepositorysWorkflows(t *testing.T) {
-	a, asked := serve(t, func(http.Header, string, string) (int, string) { return 200, fixture(t, "workflows.json") })
+	a, asked := serve(t, func(_ http.Header, p, _ string) (int, string) {
+		switch p {
+		case repoPath + "/actions/workflows":
+			return 200, fixture(t, "workflows.json")
+		case repoPath + "/actions/runs":
+			return 200, fixture(t, "runs-repo.json")
+		}
+		return 404, `{"message":"Not Found"}`
+	})
 	jobs, err := a.Jobs(context.Background(), repoP)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := uris(*asked); got != repoPath+"/actions/workflows?per_page=100" {
-		t.Errorf("asked %s", got)
+	// Every workflow's newest run comes from one more request, whatever the
+	// number of workflows: the repository's newest page of runs.
+	if got, want := uris(*asked), repoPath+"/actions/workflows?per_page=100\n"+
+		repoPath+"/actions/runs?per_page=100"; got != want {
+		t.Errorf("asked:\n%s\nwant\n%s", got, want)
+	}
+	// --json-raw is GitHub's own listing, not the runs read after it.
+	if string(a.LastRaw()) != fixture(t, "workflows.json") {
+		t.Errorf("LastRaw = %.80s", a.LastRaw())
 	}
 	var got []string
 	for _, j := range jobs {
-		got = append(got, fmt.Sprintf("%s %s %s %v last=%v", strings.Join(j.Path, "/"), j.Kind, j.State, j.Buildable, j.Last))
+		last := "<nil>"
+		if j.Last != nil {
+			last = fmt.Sprintf("#%d", j.Last.Number)
+		}
+		got = append(got, fmt.Sprintf("%s %s %s %v last=%s", strings.Join(j.Path, "/"), j.Kind, j.State, j.Buildable, last))
 	}
 	want := []string{
-		"octo-org/repo-one/ci.yml multibranch enabled true last=<nil>",
-		"octo-org/repo-one/lint.yml multibranch disabled false last=<nil>",
+		// Each workflow's first run on the page, which is newest first.
+		"octo-org/repo-one/ci.yml multibranch enabled true last=#801",
+		"octo-org/repo-one/lint.yml multibranch disabled false last=#797",
 		// A workflow outside .github/workflows/ has no file name to type, so
-		// its numeric id is its segment.
-		"octo-org/repo-one/7001 multibranch enabled true last=<nil>",
+		// its numeric id is its segment; it is GitHub's own, which nobody
+		// can run, so it is not buildable.
+		// With no run on the page, it keeps no Last.
+		"octo-org/repo-one/7001 multibranch enabled false last=<nil>",
+	}
+	for _, j := range jobs {
+		if j.Last != nil && strings.Join(j.Last.Job, "/") != strings.Join(j.Path, "/") {
+			t.Errorf("%v: Last is a build of %v", j.Path, j.Last.Job)
+		}
+	}
+	// A page of runs that cannot be read leaves every Last nil, and the
+	// listing stands.
+	b, _ := serve(t, func(_ http.Header, p, _ string) (int, string) {
+		if p == repoPath+"/actions/workflows" {
+			return 200, fixture(t, "workflows.json")
+		}
+		return 500, `{"message":"boom"}`
+	})
+	if jobs, err := b.Jobs(context.Background(), repoP); err != nil || len(jobs) != 3 || jobs[0].Last != nil {
+		t.Errorf("runs unreadable: %v %v", jobs, err)
 	}
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Errorf("jobs:\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
@@ -213,9 +252,10 @@ func TestJobsFollowsLinkAndStopsAtTenPages(t *testing.T) {
 		t.Errorf("err = %v", err)
 	}
 
-	// With no next page, one page is all that is asked.
+	// With no next page, one page is all that is asked, and then the one
+	// workflow's newest run.
 	b, asked := serve(t, func(http.Header, string, string) (int, string) { return 200, one })
-	if jobs, err := b.Jobs(context.Background(), repoP); err != nil || len(jobs) != 1 || len(*asked) != 1 {
+	if jobs, err := b.Jobs(context.Background(), repoP); err != nil || len(jobs) != 1 || len(*asked) != 2 {
 		t.Errorf("one page: %v %v, asked %d", jobs, err, len(*asked))
 	}
 }
@@ -710,5 +750,26 @@ func TestAJobLogPastTheCapIsReportedCut(t *testing.T) {
 	body, cut, err = readText(&http.Response{Body: io.NopCloser(io.LimitReader(xs{}, ci.LogCap))})
 	if err != nil || cut || len(body) != ci.LogCap {
 		t.Fatalf("exactly the cap: %d bytes, cut %v, err %v", len(body), cut, err)
+	}
+}
+
+func TestJSONRawIsGitHubsOwnRunsAndRun(t *testing.T) {
+	a, _ := serve(t, func(_ http.Header, p, _ string) (int, string) {
+		if strings.HasSuffix(p, "/runs") {
+			return 200, fixture(t, "runs-workflow.json")
+		}
+		return 200, fixture(t, "run-completed.json")
+	})
+	if _, err := a.Builds(context.Background(), wfP, 3); err != nil || string(a.LastRaw()) != fixture(t, "runs-workflow.json") {
+		t.Errorf("Builds: %v, LastRaw = %.80s", err, a.LastRaw())
+	}
+	var r struct {
+		ID int `json:"id"`
+	}
+	if err := json.Unmarshal([]byte(fixture(t, "run-completed.json")), &r); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := a.Build(context.Background(), wfP, r.ID); err != nil || string(a.LastRaw()) != fixture(t, "run-completed.json") {
+		t.Errorf("Build: %v, LastRaw = %.80s", err, a.LastRaw())
 	}
 }

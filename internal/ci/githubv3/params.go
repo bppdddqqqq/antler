@@ -66,6 +66,10 @@ func (a *Adapter) Params(ctx context.Context, p ci.JobPath) ([]ci.ParamDef, erro
 // params is Params for workflow w, already read: a dispatch reads it once for
 // its state and once more would be a request with nothing new in it.
 func (a *Adapter) params(ctx context.Context, p ci.JobPath, w wireWorkflow) ([]ci.ParamDef, error) {
+	if isDynamic(w) {
+		return nil, fmt.Errorf("workflow %s (%q) is one of GitHub's own, with no file in the repository and no workflow_dispatch trigger, so it cannot be run by hand",
+			shown(p[:3]), w.Path)
+	}
 	at := "its default branch"
 	var q url.Values
 	if len(p) == 4 {

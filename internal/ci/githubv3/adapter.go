@@ -26,6 +26,7 @@ import (
 	"path"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/bppdddqqqq/antler/internal/ci"
 	"github.com/bppdddqqqq/antler/internal/render"
@@ -38,13 +39,22 @@ type Adapter struct {
 	// repos is github.repos, owner/name entries: what a bare repository name
 	// is resolved against when a pull request's builds are asked for.
 	repos []string
+	// now is the clock a job still running is timed against.
+	now func() time.Time
+	// lastRaw is the bytes of the last listing's first page or the last run
+	// read, for --json-raw.
+	lastRaw []byte
 }
 
 // New wraps an already-authenticated client for the source's host. repos is
 // github.repos.
 func New(c *transport.Client, repos []string) *Adapter {
-	return &Adapter{c: c, repos: repos}
+	return &Adapter{c: c, repos: repos, now: time.Now}
 }
+
+// LastRaw is GitHub's own bytes for the last read --json-raw can show: a
+// workflow listing's or a run listing's first page, or one run.
+func (a *Adapter) LastRaw() []byte { return a.lastRaw }
 
 // errNoRoot refuses a listing of everything: every repository a token can see
 // is unbounded, and an owner's repositories a search nobody asked for.
@@ -147,8 +157,17 @@ func (a *Adapter) Job(ctx context.Context, p ci.JobPath) (*ci.Job, error) {
 	return nil, tooDeep(p)
 }
 
-// Jobs lists a repository's workflows. A workflow and its branch view have no
-// children; an empty path and an owner are refused (errNoRoot).
+// Jobs lists a repository's workflows, each with its newest run as Last. A
+// workflow and its branch view have no children; an empty path and an owner
+// are refused (errNoRoot).
+//
+// Last costs one request more, whatever the number of workflows: the
+// repository's newest page of runs, of every workflow, newest first, from
+// which each workflow takes its first. The listing was first built without
+// it (spec D2), and measured live it read as a column of "-" beside
+// workflows that had run that morning. A workflow with no run on that page
+// keeps Last nil, as does every workflow when the page cannot be read: Last
+// is never a reason to fail the listing.
 func (a *Adapter) Jobs(ctx context.Context, under ci.JobPath) ([]ci.Job, error) {
 	if len(under) < 2 {
 		return nil, errNoRoot
@@ -157,11 +176,14 @@ func (a *Adapter) Jobs(ctx context.Context, under ci.JobPath) ([]ci.Job, error) 
 		return []ci.Job{}, nil
 	}
 	jobs := []ci.Job{}
+	var ids []int64
+	var first []byte
 	capped, err := eachPage(ctx, a, repoURL(under)+"/actions/workflows", url.Values{"per_page": {strconv.Itoa(perPage)}},
-		workflowPages, func(pg wireWorkflows) bool {
+		workflowPages, &first, func(pg wireWorkflows) bool {
 			for _, w := range pg.Workflows {
 				p := append(append(ci.JobPath{}, under...), workflowSegment(w))
 				jobs = append(jobs, toWorkflowJob(p, "multibranch", w))
+				ids = append(ids, w.ID)
 			}
 			return true
 		})
@@ -172,7 +194,30 @@ func (a *Adapter) Jobs(ctx context.Context, under ci.JobPath) ([]ci.Job, error) 
 		return nil, fmt.Errorf("%s has more than %d pages of %d workflows; antler does not list part of them as though it were all",
 			shown(under), workflowPages, perPage)
 	}
+	a.fillLast(ctx, under, jobs, ids)
+	a.lastRaw = first
 	return jobs, nil
+}
+
+// fillLast sets each job's Last from repository p's newest page of runs,
+// jobs[i] being workflow ids[i].
+func (a *Adapter) fillLast(ctx context.Context, p ci.JobPath, jobs []ci.Job, ids []int64) {
+	var runs wireRuns
+	if _, err := a.get(ctx, repoURL(p)+"/actions/runs", url.Values{"per_page": {strconv.Itoa(perPage)}}, &runs); err != nil {
+		return
+	}
+	newest := map[int64]wireRun{}
+	for _, r := range runs.WorkflowRuns {
+		if _, ok := newest[r.WorkflowID]; !ok {
+			newest[r.WorkflowID] = r
+		}
+	}
+	for i := range jobs {
+		if r, ok := newest[ids[i]]; ok {
+			b := toBuild(jobs[i].Path, r)
+			jobs[i].Last = &b
+		}
+	}
 }
 
 // onBranch is the branch view's rule, one definition for Builds and Build:
@@ -200,14 +245,20 @@ func isWorkflow(seg string, r wireRun) bool {
 }
 
 func (a *Adapter) Builds(ctx context.Context, p ci.JobPath, limit int) ([]ci.Build, error) {
-	builds, _, err := a.builds(ctx, p, limit)
+	builds, _, err := a.buildsRaw(ctx, p, limit, &a.lastRaw)
 	return builds, err
 }
 
 // builds is Builds, and whether its search stopped at the page cap with more
 // runs still linked, so that a caller who found nothing can say the search was
 // bounded rather than that there is nothing.
-func (a *Adapter) builds(ctx context.Context, p ci.JobPath, limit int) (_ []ci.Build, capped bool, _ error) {
+func (a *Adapter) builds(ctx context.Context, p ci.JobPath, limit int) ([]ci.Build, bool, error) {
+	return a.buildsRaw(ctx, p, limit, nil)
+}
+
+// buildsRaw is builds, handing the first page's bytes to first when it is not
+// nil.
+func (a *Adapter) buildsRaw(ctx context.Context, p ci.JobPath, limit int, first *[]byte) (_ []ci.Build, capped bool, _ error) {
 	if err := needWorkflow(p); err != nil {
 		return nil, false, err
 	}
@@ -224,7 +275,7 @@ func (a *Adapter) builds(ctx context.Context, p ci.JobPath, limit int) (_ []ci.B
 		keep = func(r wireRun) bool { return onBranch(p, r) }
 	}
 	builds := []ci.Build{}
-	capped, err := eachPage(ctx, a, workflowURL(p)+"/runs", q, runPages, func(pg wireRuns) bool {
+	capped, err := eachPage(ctx, a, workflowURL(p)+"/runs", q, runPages, first, func(pg wireRuns) bool {
 		for _, r := range pg.WorkflowRuns {
 			if !keep(r) {
 				continue
@@ -283,9 +334,11 @@ func (a *Adapter) Build(ctx context.Context, p ci.JobPath, number int) (*ci.Buil
 // was created) through it, so its refusals are Build's.
 func (a *Adapter) runOn(ctx context.Context, p ci.JobPath, number int) (wireRun, error) {
 	var r wireRun
-	if _, err := a.get(ctx, runURL(p, number), nil, &r); err != nil {
-		return r, missing(err, ci.ErrNoSuchBuild, fmt.Sprintf("run %d of %s", number, shown(p[:2])))
+	raw, _, err := a.c.JSONRaw(ctx, runURL(p, number), nil, &r)
+	if err != nil {
+		return r, missing(rateLimited(err), ci.ErrNoSuchBuild, fmt.Sprintf("run %d of %s", number, shown(p[:2])))
 	}
+	a.lastRaw = raw
 	if !isWorkflow(p[2], r) {
 		return r, fmt.Errorf("%w: run %d of %s is a run of workflow %q, not %q",
 			ci.ErrNoSuchBuild, number, shown(p[:2]), workflowOf(r), p[2])
@@ -302,7 +355,7 @@ func (a *Adapter) runOn(ctx context.Context, p ci.JobPath, number int) (wireRun,
 func (a *Adapter) runJobs(ctx context.Context, p ci.JobPath, id int) ([]wireJob, error) {
 	var jobs []wireJob
 	capped, err := eachPage(ctx, a, runURL(p, id)+"/jobs", url.Values{"per_page": {strconv.Itoa(perPage)}},
-		jobPages, func(pg wireJobs) bool {
+		jobPages, nil, func(pg wireJobs) bool {
 			jobs = append(jobs, pg.Jobs...)
 			return true
 		})

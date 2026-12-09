@@ -777,12 +777,16 @@ server's reply body, which for all three is empty, so it prints nothing.
 ### `ci` on GitHub Actions
 
 Everything above is addressed by the same words; what changes is what a job, a
-build and each write mean. Every statement about GitHub's wire is documented,
-not yet measured.
+build and each write mean. The reads were measured against github.com on
+2026-12-09; the writes' requests are GitHub's documented ones, not yet
+measured.
 
 - **Addressing.** A job path is `owner/repo/<workflow file>` for a workflow
   (`acme/widgets/ci.yml`; a workflow outside `.github/workflows/` is its
-  numeric id), and `owner/repo/<workflow>/<branch>` for that workflow's runs on
+  numeric id -- one of GitHub's own, such as Dependabot's, listed with a path
+  like `dynamic/dependabot/update-graph`, which `ci jobs` shows as not
+  buildable and `ci params` and `ci run` refuse by name, since it has no file
+  and no `workflow_dispatch`), and `owner/repo/<workflow>/<branch>` for that workflow's runs on
   one branch (`acme/widgets/ci.yml/feature/x`; the branch may hold `/`).
   `antler ci jobs owner/repo` lists a repository's workflows; the bare `ci jobs`
   lists those of every `github.repos` entry, and an owner alone, or the root,
@@ -792,7 +796,9 @@ not yet measured.
   `owner/repo` you type is read, and the list only bounds a sweep that names no
   repository and resolves a bare name. One segment that no entry holds is `no
   such job`. A branch view holds that branch's own runs: a pull request's run,
-  and a fork's same-named branch, are not in it.
+  and a fork's same-named branch, are not in it. `ci jobs` shows each
+  workflow's newest run from one more request -- the repository's newest 100
+  runs, of every workflow -- so a workflow with no run among them shows `-`.
 - **A build is a workflow run, and its number is the run id**, not the
   per-workflow `#57` GitHub's page shows, because every endpoint takes the id.
   `ci builds` prints the number to type next: `antler ci build
@@ -836,6 +842,15 @@ not yet measured.
 - **`ci abort` is a plain cancel** (`POST .../runs/{id}/cancel`); force-cancel,
   which skips `always()` steps, is not offered. A run that finished in between
   is reported as no longer cancellable.
+- **The failing step is a step of a job, `<job id>:<step number>`.** GitHub
+  keeps a log per job, not per step, so `ci build`'s tail and `ci log`'s default
+  for a failed run cut the failing step's part out of its job's log: from the
+  step's `##[group]Run` line to the next. When the `Run` lines and the steps
+  that ran do not pair up one to one (a composite action prints one per inner
+  step), nothing is guessed: the job's log is cut after its last `##[error]`
+  line, so the post-job cleanup cannot push the error out of the tail.
+  `--step` takes either form; a job id alone is the whole job's log, as
+  `--stage <job name>` is. A job still running shows the time since it started.
 - **`ci log` reads the run first**, then its jobs' logs, each under a `=== job
   ===` header, newest job first for a tail. GitHub answers a log with a redirect
   to another host; antler follows it with no credential attached. A run's job
@@ -845,6 +860,9 @@ not yet measured.
   refused.
 - **No test results.** GitHub keeps none this role can read, so `ci build`
   shows no failing-tests section.
+- **`--json-raw`** is GitHub's own first page of the workflow listing for `ci
+  jobs` and of the run listing for `ci builds`, and the run itself for `ci
+  build` and `ci log`, as the code role's listings keep their first page.
 - **A write takes the full path when the repository set `github.repos`.** If
   the repository's own `.antler/project.json` or marker carries `github.repos`,
   a short path (`ci.yml/main`) is refused for a write -- type

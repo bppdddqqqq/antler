@@ -1,0 +1,23 @@
+2026-12-09T12:53:34.1000000Z Current runner version: '2.330.0'
+2026-12-09T12:53:34.2000000Z ##[group]Runner Image
+2026-12-09T12:53:34.3000000Z Image: ubuntu-24.04
+2026-12-09T12:53:34.4000000Z ##[endgroup]
+2026-12-09T12:53:35.1000000Z ##[group]Run actions/checkout@v4
+2026-12-09T12:53:35.2000000Z with:
+2026-12-09T12:53:35.3000000Z ##[endgroup]
+2026-12-09T12:53:35.4000000Z ##[group]Fetching the repository
+2026-12-09T12:53:36.1000000Z ##[endgroup]
+2026-12-09T12:53:37.1000000Z ##[group]Run make lint
+2026-12-09T12:53:37.2000000Z make lint
+2026-12-09T12:53:37.3000000Z ##[endgroup]
+2026-12-09T12:53:38.1000000Z lint: ok
+2026-12-09T12:53:45.1000000Z ##[group]Run set -euo pipefail
+2026-12-09T12:53:45.2000000Z set -euo pipefail
+2026-12-09T12:53:45.3000000Z ./check.sh
+2026-12-09T12:53:45.4000000Z ##[endgroup]
+2026-12-09T12:53:47.1000000Z check: 2 hit(s)
+2026-12-09T12:53:47.2000000Z ##[error]Process completed with exit code 1.
+2026-12-09T12:53:47.3000000Z Post job cleanup.
+2026-12-09T12:53:47.4000000Z [command]/usr/bin/git version
+2026-12-09T12:53:47.5000000Z git version 2.56.1
+2026-12-09T12:53:47.6000000Z Cleaning up orphan processes

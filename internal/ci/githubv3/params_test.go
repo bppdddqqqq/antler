@@ -285,3 +285,21 @@ func TestOnIsReadAsAKeyNotABoolean(t *testing.T) {
 		t.Errorf("on decodes as %q, tag %s", key.Value, key.ShortTag())
 	}
 }
+
+func TestParamsRefusesADynamicWorkflowByName(t *testing.T) {
+	a, asked := serve(t, func(_ http.Header, p, _ string) (int, string) {
+		if p == repoPath+"/actions/workflows/7001" {
+			return 200, `{"id":7001,"name":"Dependabot Updates","path":"dynamic/dependabot/dependabot-updates","state":"active"}`
+		}
+		return 404, `{"message":"Not Found"}`
+	})
+	_, err := a.Params(context.Background(), ci.JobPath{"octo-org", "repo-one", "7001"})
+	if err == nil || errors.Is(err, ci.ErrNoSuchJob) || !strings.Contains(err.Error(), "one of GitHub's own") ||
+		!strings.Contains(err.Error(), "cannot be run by hand") {
+		t.Errorf("err = %v", err)
+	}
+	// Its path is no file, and none is asked for.
+	if got := uris(*asked); got != repoPath+"/actions/workflows/7001" {
+		t.Errorf("asked:\n%s", got)
+	}
+}

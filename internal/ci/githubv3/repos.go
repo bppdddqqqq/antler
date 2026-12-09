@@ -229,7 +229,7 @@ func (a *Adapter) Branches(ctx context.Context, repo string) ([]string, error) {
 	p := ci.JobPath{owner, name}
 	names := []string{}
 	capped, err := eachPage(ctx, a, repoURL(p)+"/branches", url.Values{"per_page": {strconv.Itoa(perPage)}},
-		branchPages, func(pg []wireBranch) bool {
+		branchPages, nil, func(pg []wireBranch) bool {
 			for _, b := range pg {
 				names = append(names, b.Name)
 			}

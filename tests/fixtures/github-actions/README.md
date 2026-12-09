@@ -21,6 +21,7 @@ them for shape, are present.
 | `run-other-workflow.json` | the same for a run of `lint.yml` |
 | `jobs.json` | `GET .../actions/runs/{run_id}/jobs`: one failed job with a failed step, one success, one skipped |
 | `job-log-build.txt`, `job-log-test.txt` | `GET .../actions/jobs/{job_id}/logs` after its redirect: plain text with GitHub's timestamp prefix, `##[group]` markers and ANSI colour |
+| `job-log-steps.txt` | a job's log in the shape measured on github.com (2026-12-09): `Set up job`'s opening with no `Run` line, one `##[group]Run` line per declared step, the failing step's `##[error]`, then `Post job cleanup.` |
 | `job-399444497.json` | `GET .../actions/jobs/{job_id}`: the failed job of `jobs.json`, with its `run_id` |
 | `job-399444600.json` | the same for a job of another run (`run_id` 30433660) |
 | `jobs-page2.json` | the second page of `.../runs/{run_id}/jobs`: a cancelled job and one in progress |
