@@ -219,6 +219,22 @@ func TestStepSectionIsTheStepsOwnPartOfTheJobLog(t *testing.T) {
 	}
 }
 
+// A job with no post steps goes straight from its last step to Complete job,
+// whose first line is "Cleaning up orphan processes" (measured): it is not the
+// step's.
+func TestStepSectionEndsWhereCompleteJobOpens(t *testing.T) {
+	log := "2026-12-10T08:45:01.1000000Z Current runner version: '2.330.0'\n" +
+		"2026-12-10T08:45:01.3000000Z ##[group]Run echo \"failing as asked\"\n" +
+		"2026-12-10T08:45:01.3100000Z failing as asked\n" +
+		"2026-12-10T08:45:01.3200000Z ##[error]Process completed with exit code 1.\n" +
+		"2026-12-10T08:45:01.3300000Z Cleaning up orphan processes\n"
+	steps := stepsOf("Set up job", "success", "fail when asked", "failure", "Complete job", "success")
+	got := stepSection(log, steps, 2)
+	if strings.Contains(got, "Cleaning up orphan processes") || !strings.HasSuffix(got, "exit code 1.\n") {
+		t.Errorf("step 2:\n%s", got)
+	}
+}
+
 func TestStepSectionThatCannotPairStopsAtTheLastError(t *testing.T) {
 	log := fixture(t, "job-log-steps.txt")
 	// One declared step fewer than Run lines, as a composite action's inner

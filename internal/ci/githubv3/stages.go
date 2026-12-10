@@ -142,7 +142,9 @@ func logMessage(line string) string {
 // A job log marks no step by name. What it has (measured) is one
 // "##[group]Run <action or first command>" line opening each step the
 // workflow declares, in order, between "Set up job" -- the log's opening,
-// with no such line -- and "Post job cleanup.", which opens the post steps.
+// with no such line -- and "Post job cleanup.", which opens the post steps,
+// or, in a job with none, "Cleaning up orphan processes", which opens
+// Complete job.
 // So when the "Run" lines and the steps that ran between those two pair up
 // one to one, step n's part runs from its line to the next. When they do not
 // -- a composite action prints a "Run" line per inner step, and a step named
@@ -159,7 +161,7 @@ func stepSection(text string, steps []wireStep, n int) string {
 	var heads []int
 	for i, l := range lines {
 		msg := strings.TrimRight(logMessage(l), "\n")
-		if msg == "Post job cleanup." {
+		if msg == "Post job cleanup." || msg == "Cleaning up orphan processes" {
 			end = i
 			break
 		}
