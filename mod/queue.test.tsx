@@ -422,7 +422,12 @@ describe('outcome', () => {
     const quiet = queuedAnswer(it({ id: 1 }))
     expect(quiet).toContain('The outcome reaches you with your next request.')
     expect(quiet).toMatch(/failure or denial always arrives as an \[antler-queue\] message/)
+    // Said where the agent certainly reads it: a quiet write never wakes it, and
+    // a Bash line cannot carry `then`, so a next step that hangs on the outcome
+    // has to take the write back and queue it again through its tool.
+    expect(quiet).toContain('If your next step needs this outcome, take it back (queue_remove 1) and queue it again with its write tool, mcp__antler__<group>_<verb>, and `then`')
     const cont = queuedAnswer(it({ id: 1, then: 'merge it' }))
+    expect(cont).not.toContain('queue_remove')
     expect(cont).toContain('The outcome arrives as an [antler-queue] message.')
     expect(cont).toMatch(/failure or denial always does/)
     const sub = queuedAnswer(it({ id: 1, agent: 'a1' }))

@@ -57,7 +57,14 @@ const where = (item: Item): string =>
     ? `In a subagent, the outcome goes to the main conversation; name antler write #${item.id} in your report and do not wait for it. A failure or denial goes there too.`
     : item.then !== undefined
       ? `The outcome arrives as an [antler-queue] message. A failure or denial always does.`
-      : `The outcome reaches you with your next request. A failure or denial always arrives as an [antler-queue] message.`
+      // A sent outcome without `then` wakes nobody, and a Bash line cannot
+      // carry `then`: an agent that queued one and must act on the result
+      // (read the run a dispatch started, catch a build before it ends) sat
+      // idle until the person's next message (measured). Said here, where the
+      // agent certainly reads it, with the way out.
+      : `The outcome reaches you with your next request. A failure or denial always arrives as an [antler-queue] message. ` +
+        `If your next step needs this outcome, take it back (queue_remove ${item.id}) and queue it again with its write tool, ` +
+        'mcp__antler__<group>_<verb>, and `then`: that wakes you when it is sent, and a Bash line cannot carry `then`.'
 
 // The text the agent reads. The queued answer is an ordinary result, not an
 // error: an error invites the agent to "fix" the command and run it again. It

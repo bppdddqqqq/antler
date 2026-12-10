@@ -234,9 +234,13 @@ user's decisions, not yours to infer from context.
   the queue is the user's approval: do not ask again, do not retry. A sent write's
   `→` line is antler's result, so do not read it back to check; read one back only
   when your next step needs something that line does not show (after `pr edit`,
-  its reviewers). If your next step needs its result, set `then` on the write
-  tool (or `request_writes`) to be woken; a failure or denial always arrives as
-  an `[antler-queue]` message. A write line must be a plain `antler …` line (no
+  its reviewers). A sent write wakes nobody unless it carries `then`, and a
+  plain `antler …` line cannot carry it: **when your next step hangs on the
+  outcome** -- a new ticket's key, the run a `ci run` starts, a build to catch
+  before it ends -- queue it with its write tool (`mcp__antler__<group>_<verb>`,
+  loaded with ToolSearch) or `request_writes`, and set `then`, or the outcome
+  waits for the user's next message; a failure or denial always arrives as an
+  `[antler-queue]` message. A write line must be a plain `antler …` line (no
   pipe, no `cd … &&`, no `$(…)`); a queued write is tied to the directory it was
   queued from, so do not remove that worktree until the outcome arrives. Chains,
   mistakes, files and subagents: `references/writes.md`.
