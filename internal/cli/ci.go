@@ -340,11 +340,15 @@ func runCIJobs(env *Env, spec Spec, flags flagLookup, args []string) error {
 		}
 		if len(jobs) == 0 {
 			// A leaf job has no children; show it rather than an empty list.
+			// A folder with nothing in it -- a repository with no workflows --
+			// stays an empty list: shown as a row, it read as a job.
 			j, err := c.Job(ctx, p)
 			if err != nil {
 				return ciListErr(err, p)
 			}
-			jobs = []ci.Job{*j}
+			if j.Kind != "folder" {
+				jobs = []ci.Job{*j}
+			}
 		}
 	case all:
 		if jobs, err = c.Jobs(ctx, nil); err != nil {
@@ -787,6 +791,13 @@ func runCILog(env *Env, spec Spec, flags flagLookup, args []string) error {
 		fmt.Fprintf(env.Stderr, ", cut at %s; the log continues on the server", ciLogCapText)
 	}
 	fmt.Fprintln(env.Stderr, "]")
+	if strings.TrimSpace(doc.Text) == "" && b.Running {
+		// GitHub serves a job's log only once the job has finished (measured):
+		// an empty log of a running build is that, not a build that printed
+		// nothing, and silence read as the latter.
+		fmt.Fprintf(env.Stderr, "[the build is still running, and the server has no log for it yet; try again when it finishes (antler ci build %s#%d)]\n",
+			ciPath(p), b.Number)
+	}
 	// A tail is the part of the log somebody asked for, and the error is at
 	// its end, so --max-chars does not cut it. Only --full is capped, and the
 	// cap keeps the end for the same reason.

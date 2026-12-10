@@ -417,29 +417,41 @@ func jobHeader(j wireJob) string { return "=== " + render.Line(j.Name) + " ===\n
 // tail it reads from the last job backwards only until it has tailLines
 // lines, so the common `ci log` costs one or two job logs rather than all of
 // them; the header of every job it shows is kept, and only log lines count.
+// When no job it read has a line yet -- GitHub serves none while a job runs
+// -- it is empty rather than headers alone, so the caller can say so.
 func (a *Adapter) Console(ctx context.Context, p ci.JobPath, number, tailLines int) (string, bool, error) {
+	text, cut, lines, err := a.console(ctx, p, number, tailLines)
+	if err == nil && lines == 0 {
+		return "", cut, nil
+	}
+	return text, cut, err
+}
+
+// console is Console, and how many log lines it read.
+func (a *Adapter) console(ctx context.Context, p ci.JobPath, number, tailLines int) (string, bool, int, error) {
 	// Read first so that a run of another workflow is refused, and number 0
 	// resolved, before any log is.
 	b, err := a.Build(ctx, p, number)
 	if err != nil {
-		return "", false, err
+		return "", false, 0, err
 	}
 	jobs, err := a.runJobs(ctx, p, b.Number)
 	if err != nil {
-		return "", false, err
+		return "", false, 0, err
 	}
 	if tailLines <= 0 {
 		var sb strings.Builder
-		truncated := false
+		truncated, lines := false, 0
 		for _, j := range jobs {
 			text, cut, err := a.jobLog(ctx, p, j)
 			if err != nil {
-				return "", false, err
+				return "", false, 0, err
 			}
 			truncated = truncated || cut
+			lines += lineCount(text)
 			sb.WriteString(jobHeader(j) + text)
 		}
-		return sb.String(), truncated, nil
+		return sb.String(), truncated, lines, nil
 	}
 	var parts []string
 	need, truncated := tailLines, false
@@ -447,7 +459,7 @@ func (a *Adapter) Console(ctx context.Context, p ci.JobPath, number, tailLines i
 	for ; i >= 0 && need > 0; i-- {
 		text, capped, err := a.jobLog(ctx, p, jobs[i])
 		if err != nil {
-			return "", false, err
+			return "", false, 0, err
 		}
 		text, cut := tail(text, need)
 		truncated = truncated || cut || capped
@@ -461,7 +473,7 @@ func (a *Adapter) Console(ctx context.Context, p ci.JobPath, number, tailLines i
 	for k := len(parts) - 1; k >= 0; k-- {
 		sb.WriteString(parts[k])
 	}
-	return sb.String(), truncated, nil
+	return sb.String(), truncated, tailLines - need, nil
 }
 
 // readText reads and closes a plain-text body, capped at ci.LogCap, as

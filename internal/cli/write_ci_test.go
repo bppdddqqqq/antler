@@ -173,12 +173,18 @@ func TestCIAbortStopsARunningBuildAfterShowingIt(t *testing.T) {
 	for _, want := range []string{
 		"ABORT team-folder/deploy-one #12?",
 		"cause: (the server gave no cause)",
-		"running for: ",
+		"started: 20",
 		"asked the CI server to stop team-folder/deploy-one #12",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("missing %q in:\n%s", want, out)
 		}
+	}
+	// The plugin's queue sends a write only when its dry run made again reads
+	// exactly as the one approved, so nothing in the preview may move with the
+	// clock: "running for" did, and no abort of a running build could be sent.
+	if strings.Contains(out, "running for") {
+		t.Errorf("the preview moves with the clock:\n%s", out)
 	}
 	if w := r.sentWrites(); len(w) != 1 || w[0].method != "POST" || w[0].path != deployOne+"/12/stop" || w[0].body != "" {
 		t.Fatalf("sent %+v", w)

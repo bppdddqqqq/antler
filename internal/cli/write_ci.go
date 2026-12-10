@@ -5,7 +5,6 @@ import (
 	"errors"
 	"fmt"
 	"strings"
-	"time"
 
 	"github.com/spf13/cobra"
 
@@ -292,12 +291,16 @@ func runCIAbort(env *Env, spec Spec, flags flagLookup, args []string) error {
 	if cause == "" {
 		cause = "(the server gave no cause)"
 	}
-	running := "unknown"
-	if !b.Started.IsZero() {
-		running = ciDur(time.Since(b.Started))
+	// When it started, never how long it has run: the plugin's queue sends a
+	// write only if its dry run, made again at the send, reads exactly as the
+	// one approved, and an elapsed time never does -- no abort of a running
+	// build could be sent through it (measured on GitHub Actions).
+	started := ciWhen(b.Started)
+	if started == "" {
+		started = "unknown"
 	}
-	summary := fmt.Sprintf("  ABORT %s #%d?\n    cause: %s\n    running for: %s",
-		ciPath(p), b.Number, render.Line(cause), running)
+	summary := fmt.Sprintf("  ABORT %s #%d?\n    cause: %s\n    started: %s",
+		ciPath(p), b.Number, render.Line(cause), started)
 	if b.URL != "" {
 		summary += "\n    " + render.Line(b.URL)
 	}

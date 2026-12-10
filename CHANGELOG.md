@@ -35,6 +35,16 @@ it stays Experimental.
   longer marked buildable, and `ci params` and `ci run` refuse one by name
   rather than saying `no such job`.
 - **A job still running shows how long it has run** in `ci build`, not `0s`.
+- **`ci abort` can be sent through the plugin's queue.** Its confirmation said
+  how long the build had been running, which is never the same twice, and the
+  queue sends a write only when its dry run made again reads exactly as the one
+  approved: every approval sent the abort back to wait. It now says when the
+  build started. This applies to Jenkins too.
+- **`ci log` of a running GitHub build says the log is not there yet.** GitHub
+  serves a job's log only once the job has finished, and the log printed
+  nothing.
+- **`ci jobs` of a repository with no workflows** says `(no jobs)` instead of
+  listing the repository itself as a row.
 
 #### `--json` and `--json-raw`
 

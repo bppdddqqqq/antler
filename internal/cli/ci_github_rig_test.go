@@ -132,6 +132,11 @@ func newGHWriteRig(t *testing.T, settings string, inRepo bool) *ghWriteRig {
 			return 200, done
 		case "/actions/runs/30433651":
 			return 200, running
+		case "/actions/runs/30433651/jobs":
+			// One job still running, whose log GitHub does not serve yet: its
+			// logs request falls through to the 404 below.
+			return 200, `{"total_count":1,"jobs":[{"id":399444700,"run_id":30433651,"name":"publish",` +
+				`"status":"in_progress","conclusion":null,"started_at":"2026-11-17T11:07:15Z","steps":[]}]}`
 		case "/actions/runs/30433660":
 			return 200, ghFixture(t, "run-other-workflow.json")
 		case "/actions/runs/30433650/jobs", "/actions/runs/610/jobs":

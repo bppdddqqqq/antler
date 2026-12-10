@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -553,5 +554,50 @@ func TestPROnGitHubOfARepositoryOutsideGithubReposStillGetsABuildLine(t *testing
 	}
 	if !slices.Contains(r.asked(), "GET /repos/octo-org/repo-two/actions/runs") {
 		t.Errorf("repo-two's runs were not read: %v", r.asked())
+	}
+}
+
+// GitHub serves a job's log only once the job has finished (measured): ci log
+// of a running build says so rather than printing nothing.
+func TestCILogOfARunningBuildSaysTheLogIsNotThereYet(t *testing.T) {
+	r := newGHWriteRig(t, ghCentral, false)
+	var stderr bytes.Buffer
+	r.env.Stderr = &stderr
+	out, err := r.run(ciLogRegistration(), "log", "octo-org/repo-one/ci.yml#30433651")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(stderr.String(), "the build is still running, and the server has no log for it yet") {
+		t.Errorf("stderr:\n%s\nstdout:\n%s", stderr.String(), out)
+	}
+	// A finished build's log carries no such note.
+	stderr.Reset()
+	if _, err := r.run(ciLogRegistration(), "log", "octo-org/repo-one/ci.yml#30433650"); err != nil ||
+		strings.Contains(stderr.String(), "still running") {
+		t.Errorf("finished: %v\n%s", err, stderr.String())
+	}
+}
+
+// A repository with no workflows is an empty listing, not a row for the
+// repository itself, which read as a job.
+func TestCIJobsOfARepositoryWithNoWorkflowsListsNone(t *testing.T) {
+	r := newGHWriteRig(t, ghCentral, false)
+	r.override = func(_, path string, _ map[string][]string) (int, string, bool) {
+		if path == ghRepo+"/actions/workflows" {
+			return 200, `{"total_count":0,"workflows":[]}`, true
+		}
+		return 0, "", false
+	}
+	out, err := r.run(ciJobsRegistration(), "jobs", "octo-org/repo-one")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rows := ghRows(out); len(rows) != 1 || rows[0] != "(no jobs)" {
+		t.Errorf("jobs:\n%s", out)
+	}
+	// A workflow, which has no children, is still shown as itself.
+	out, err = r.run(ciJobsRegistration(), "jobs", "octo-org/repo-one/ci.yml")
+	if err != nil || len(ghRows(out)) != 1 {
+		t.Errorf("one workflow: %v\n%s", err, out)
 	}
 }
