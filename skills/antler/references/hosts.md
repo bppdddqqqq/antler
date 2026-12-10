@@ -80,7 +80,10 @@ override). `pr activity` is refused by name. A diff is read page by page up to
 - **Pull requests**: `pr merge --method merge|squash|rebase`, where the default is
   the first method the repository allows, said in the confirmation. `mergeable=`
   reads `unknown` until GitHub has finished computing it, and `pr merge` refuses
-  that as "try again shortly". No default reviewers are added and no groups exist:
+  that as "try again shortly". Merging one pull request sends every other one
+  into the same branch back there for some seconds (10-30 measured), so queue
+  merges into one branch one at a time, never as one chain: the chain's second
+  merge fails. No default reviewers are added and no groups exist:
   name people with `--reviewer`; `--reviewer-group` is refused by name. A reviewer
   filter (`--reviewing`, `--reviewer`) means a review still *requested*, and a
   filtered listing costs one search plus one read per row. `pr activity` is refused

@@ -119,6 +119,10 @@ var mergeMethods = []string{"merge", "squash", "rebase"}
 // with push access, and one that is missing rules nothing out, so a missing
 // flag is treated as allowed and, when none were reported at all, nothing is
 // sent and the server decides as it always did.
+//
+// Measured on github.com (2026-12-10, a repository allowing all three, a token
+// with push access): the three flags came back, the default sent "merge", and
+// merge, squash and rebase each landed on the base branch as named.
 func (a *Adapter) ChooseMergeMethod(ctx context.Context, repo forge.RepoRef, want string) (string, bool, error) {
 	if want != "" {
 		known := false

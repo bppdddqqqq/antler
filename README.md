@@ -84,7 +84,7 @@ shape that no real server has answered yet, or is young enough to change.
 | Confluence Data Center | Supported | daily reads in the same organisation; recorded pages, spaces and searches |
 | Jenkins | Beta | builds and logs read from a company server and recorded; rebuild, run and abort only ever dry-run there; the log tail's paging unmeasured |
 | Jira Cloud, Confluence Cloud | Beta | a synthetic corpus the terminal walk replays; spot checks against one Cloud site, not daily use; Confluence is read through the v1 REST API Cloud marks deprecated ([which calls](docs/antler.md#confluence-cloud-the-v1-rest-api)) |
-| GitHub | Beta | antler's own repository's issues and pull requests go through it; its replay corpus is synthetic, and slug lookup and merge methods are unmeasured |
+| GitHub | Beta | antler's own repository's issues and pull requests go through it; every merge method and the repository listing for an account, an organisation and another user measured on github.com; its replay corpus is synthetic |
 | GitLab | Beta | a synthetic gitlab.com corpus; the comment-anchor contract measured on gitlab.com; no daily use |
 | GitHub Actions (`ci` on GitHub) | Beta | every read, re-run, dispatch (on a branch with `/` in its name too) and cancel measured against github.com in 2.39.0; no daily use |
 
