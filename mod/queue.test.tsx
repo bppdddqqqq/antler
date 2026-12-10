@@ -428,6 +428,10 @@ describe('outcome', () => {
     expect(quiet).toContain('If your next step needs this outcome, take it back (queue_remove 1) and queue it again with its write tool, mcp__antler__<group>_<verb>, and `then`')
     const cont = queuedAnswer(it({ id: 1, then: 'merge it' }))
     expect(cont).not.toContain('queue_remove')
+    // A chain is queued again whole, through request_writes, not a write tool.
+    const chain = queuedAnswer(it({ id: 2, steps: [] }))
+    expect(chain).toContain('queue it again with request_writes and `then`')
+    expect(chain).not.toContain('mcp__antler__<group>_<verb>')
     expect(cont).toContain('The outcome arrives as an [antler-queue] message.')
     expect(cont).toMatch(/failure or denial always does/)
     const sub = queuedAnswer(it({ id: 1, agent: 'a1' }))
