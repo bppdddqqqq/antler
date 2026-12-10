@@ -1,9 +1,10 @@
 # GitHub Actions fixtures
 
 Hand-written in GitHub's documented REST shape (the Actions endpoints of the
-REST API, v3): **documented shape, not measured; Task 11 of the 2026-11-18
-ci-github-actions plan measures them** and corrects these files where the
-server disagrees.
+REST API, v3), then checked against github.com in 2.39.0 (2026-12-09/10): every
+read, and a re-run, a dispatch and a cancel sent for real. Where the server
+disagreed the adapter was fixed and a fixture added in the measured shape
+(`job-log-steps.txt`); the rest are still hand-written, not recorded.
 
 Owners and repositories are `octo-org`/`repo-one`; hosts end in `.invalid`.
 Only the fields the `internal/ci/githubv3` adapter reads, plus a few around

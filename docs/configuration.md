@@ -414,9 +414,10 @@ code role's source, pinned to `github-actions-saas-v3`:
   is reported in words, and nothing is retried (GitHub says a retry extends a
   secondary limit).
 
-Every statement here about what GitHub's server returns is **its documented
-shape, not yet measured** against a live server, which is why `ci` on GitHub
-is Experimental (see the README's support tiers).
+What GitHub's server returns was measured against github.com in 2.39.0:
+every read, and a re-run, a dispatch and a cancel sent for real. Nobody uses
+it daily yet, which is why `ci` on GitHub is Beta (see the README's support
+tiers).
 
 ### GitLab and GitHub address one list for every role
 

@@ -1067,12 +1067,14 @@ One is **documented, not measured**, and says so in its fixtures:
 
 ### GitHub Actions quirks encoded here
 
-**Documented shape, not measured.** Unlike the GitLab and Jira sections, nothing
-below was read off a live server when it was written: `tests/fixtures/github-actions/`
-is hand-written from GitHub's REST documentation (its README says so), and the
-2026-11-18 ci-github-actions plan ends with a read-only measurement the
-maintainer runs by hand. A claim here that the measurement contradicts is
-corrected in place, as the others in this file were. The reasoning is in
+**Written from the documentation, then measured.** Unlike the GitLab and Jira
+sections, nothing below was read off a live server when it was written:
+`tests/fixtures/github-actions/` is hand-written from GitHub's REST
+documentation (its README says so). It was then measured against github.com in
+2.39.0 -- every read, and a re-run, a dispatch and a cancel sent for real --
+and what the measurement contradicted was corrected in place (the failing
+step's log slice, a workflow's newest run in `ci jobs`, GitHub's own `dynamic/`
+workflows, a running job's duration). The reasoning is in
 `docs/superpowers/specs/2026-11-18-ci-github-actions-design.md` (D1-D10);
 what follows is what a later reader would otherwise get wrong.
 
@@ -1142,8 +1144,8 @@ what follows is what a later reader would otherwise get wrong.
   that would claim the run had none. A dispatch is `POST /workflows/{wf}/dispatches`
   with `"ref":"refs/heads/<branch>"` and every input as a string; `Params` reads
   the file at the same `refs/heads` ref, so a tag of the branch's name cannot make
-  the inputs shown and the file run two different files. **The `refs/heads/` form
-  of a dispatch ref is unmeasured -- the plan's Task 11 checks it.** An abort is a
+  the inputs shown and the file run two different files. The `refs/heads/` form
+  was measured in 2.39.0, on a branch with `/` in its name too. An abort is a
   plain `POST /runs/{id}/cancel` (202; a 409 is a run that finished in between);
   force-cancel is not offered, as it skips `always()` steps. `--from` is refused
   because the run object does not report its dispatch inputs.
