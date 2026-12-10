@@ -294,14 +294,19 @@ func dispatchRig(t *testing.T, workflow, yml string, code int, reply string) (*W
 }
 
 func TestRunDispatchesEveryInputAsAStringOnTheFullyQualifiedBranch(t *testing.T) {
-	w, s, got := dispatchRig(t, fixture(t, "workflow-ci.json"), dispatchYML, 204, "")
+	// html_url names the file at the default branch, here trunk; the dispatch
+	// is on main.
+	wf := strings.Replace(fixture(t, "workflow-ci.json"), "/blob/main/", "/blob/trunk/", 1)
+	w, s, got := dispatchRig(t, wf, dispatchYML, 204, "")
 	ctx := context.Background()
 	plan, err := w.PlanRun(ctx, branchP, 0, []ci.Override{{Name: "ticket", Value: "KEY-1"}, {Name: "notify", Value: "true"}})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if plan.JobURL == "" || len(plan.Params) != 5 {
-		t.Errorf("plan = %+v", plan)
+	// The link is the file the inputs were read from: at the branch, not at
+	// the default branch html_url names.
+	if want := "https://github.invalid/octo-org/repo-one/blob/" + strings.Join(branchP[3:], "/") + "/.github/workflows/ci.yml"; plan.JobURL != want || len(plan.Params) != 5 {
+		t.Errorf("plan = %+v, want JobURL %s", plan, want)
 	}
 	q, err := w.Run(ctx, plan)
 	if err != nil {
@@ -451,5 +456,16 @@ func TestTheWriterIsTheOnlyWayToAPost(t *testing.T) {
 	var _ ci.CI = (*Adapter)(nil)
 	if _, ok := any(New(nil, nil)).(ci.Writer); ok {
 		t.Error("the reader is a ci.Writer")
+	}
+}
+
+func TestFileAtBranchEscapesEachSegmentAndKeepsAnUnknownShape(t *testing.T) {
+	w := wireWorkflow{Path: ".github/workflows/ci.yml", HTMLURL: "https://github.invalid/o/r/blob/main/.github/workflows/ci.yml"}
+	if got := fileAtBranch(w, "probe/a b#1"); got != "https://github.invalid/o/r/blob/probe/a%20b%231/.github/workflows/ci.yml" {
+		t.Errorf("got %s", got)
+	}
+	odd := wireWorkflow{Path: "dynamic/x", HTMLURL: "https://github.invalid/o/r/actions/workflows/x"}
+	if got := fileAtBranch(odd, "main"); got != odd.HTMLURL {
+		t.Errorf("got %s", got)
 	}
 }

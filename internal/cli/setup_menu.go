@@ -487,7 +487,7 @@ func (e *Env) askChange(ctx context.Context, w *setup.Workspace) (*setup.Change,
 		}
 		if containsProduct(present, setup.GitHub) && !containsProduct(present, setup.Actions) {
 			options = append(options, productChoice{p: setup.Actions, host: setup.GitHubHost})
-			labels = append(labels, "GitHub Actions (experimental)")
+			labels = append(labels, "GitHub Actions")
 		}
 		if len(options) == 0 {
 			return nil, errors.New("every product is already here")

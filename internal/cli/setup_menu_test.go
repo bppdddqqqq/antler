@@ -435,7 +435,7 @@ func TestTheMenuAddsJenkinsWithTypedFolders(t *testing.T) {
 func TestTheMenuAddsActionsWithTheNote(t *testing.T) {
 	dir := profileHome(t)
 	installWorkspaces(t, dir, "", map[string]string{"other": otherWorkspace})
-	env, log := wizardEnv(t, nil, nil, []string{"e", "other", "2", "GitHub Actions (experimental)", "y", "q"})
+	env, log := wizardEnv(t, nil, nil, []string{"e", "other", "2", "GitHub Actions", "y", "q"})
 	if err := env.menu(context.Background()); err != nil {
 		t.Fatalf("%v\n%s", err, log.stdout())
 	}

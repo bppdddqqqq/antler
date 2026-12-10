@@ -692,7 +692,7 @@ func TestTheWizardConnectsGitHubWithActions(t *testing.T) {
 		t.Fatalf("%v\nstdout:\n%s", err, log.stdout())
 	}
 	out := log.stdout()
-	for _, want := range []string{"  2) GitHub Actions (experimental)\n", actionsTokenLine,
+	for _, want := range []string{"  2) GitHub Actions\n", actionsTokenLine,
 		"✓ GitHub Actions: 2 workflows in octo-example/tool\n"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("stdout lacks %q:\n%s", want, out)

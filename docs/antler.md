@@ -777,9 +777,8 @@ server's reply body, which for all three is empty, so it prints nothing.
 ### `ci` on GitHub Actions
 
 Everything above is addressed by the same words; what changes is what a job, a
-build and each write mean. The reads were measured against github.com on
-2026-12-09; the writes' requests are GitHub's documented ones, not yet
-measured.
+build and each write mean. Every read and write below was measured against
+github.com in December 2026.
 
 - **Addressing.** A job path is `owner/repo/<workflow file>` for a workflow
   (`acme/widgets/ci.yml`; a workflow outside `.github/workflows/` is its
@@ -836,12 +835,19 @@ measured.
   aliases, merge keys or tags is refused rather than half-read. Every input is
   sent as a string, defaults included, so the confirmation is what runs. `--from`
   is refused: GitHub does not report the inputs a run was dispatched with.
-  GitHub answers `204` with no run, so `queueUrl` is usually `""` and the output
-  names `antler ci builds`. The dispatch sends `"ref": "refs/heads/<branch>"`
-  (not yet measured).
+  GitHub answers `204` with no run (measured), so `queueUrl` is `""` and the
+  output names `antler ci builds`. The dispatch sends `"ref":
+  "refs/heads/<branch>"`, and the run starts on that ref with each input exactly
+  as shown (measured with a branch holding `/` and an input holding spaces,
+  quotes and non-ASCII). The confirmation links the workflow's file at that
+  branch.
 - **`ci abort` is a plain cancel** (`POST .../runs/{id}/cancel`); force-cancel,
-  which skips `always()` steps, is not offered. A run that finished in between
-  is reported as no longer cancellable.
+  which skips `always()` steps, is not offered. GitHub answers `202` and the
+  run ends `aborted` (measured). A run that has finished is refused before
+  anything is sent, and one that finishes in between is reported as no longer
+  cancellable. Its confirmation says when the run started, never how long it
+  has run, so the plugin's queue, which sends a write only if its dry run made
+  again reads the same, can send it.
 - **The failing step is a step of a job, `<job id>:<step number>`.** GitHub
   keeps a log per job, not per step, so `ci build`'s tail and `ci log`'s default
   for a failed run cut the failing step's part out of its job's log: from the

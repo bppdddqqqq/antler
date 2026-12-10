@@ -58,7 +58,7 @@ Bitbucket, GitLab or GitHub.
 
 CI on GitHub means GitHub Actions, as a second `github` source on the same host
 pinned to `github-actions-saas-v3` (see [docs/configuration.md](docs/configuration.md#ci-on-github)).
-`antler setup` offers it, as "GitHub Actions (experimental)", only beside GitHub.
+`antler setup` offers it, as "GitHub Actions", only beside GitHub.
 
 Every code host also answers whether a pull request is green: `antler pr checks`
 reads the CI checks reported on its head commit through the code role, with no
@@ -86,7 +86,7 @@ shape that no real server has answered yet, or is young enough to change.
 | Jira Cloud, Confluence Cloud | Beta | a synthetic corpus the terminal walk replays; spot checks against one Cloud site, not daily use; Confluence is read through the v1 REST API Cloud marks deprecated ([which calls](docs/antler.md#confluence-cloud-the-v1-rest-api)) |
 | GitHub | Beta | antler's own repository's issues and pull requests go through it; its replay corpus is synthetic, and slug lookup and merge methods are unmeasured |
 | GitLab | Beta | a synthetic gitlab.com corpus; the comment-anchor contract measured on gitlab.com; no daily use |
-| GitHub Actions (`ci` on GitHub) | Experimental | reads measured against github.com (2.39.0); re-run, dispatch and cancel not yet measured |
+| GitHub Actions (`ci` on GitHub) | Beta | every read, re-run, dispatch (on a branch with `/` in its name too) and cancel measured against github.com in 2.39.0; no daily use |
 
 GitHub Enterprise Server and Bitbucket Cloud are not supported: `antler setup`
 names them and stops.

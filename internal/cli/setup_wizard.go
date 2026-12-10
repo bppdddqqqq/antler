@@ -62,7 +62,7 @@ const setupBuildsQuestion = "What runs your builds?"
 // carries its support tier as the README's table does (C8).
 func setupBuildsOptions(github bool) []string {
 	if github {
-		return []string{"Jenkins", "GitHub Actions (experimental)"}
+		return []string{"Jenkins", "GitHub Actions"}
 	}
 	return []string{"Jenkins"}
 }

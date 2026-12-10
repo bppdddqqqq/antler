@@ -35,7 +35,7 @@ It asks, a question at a time:
    not on this list: the next question asks about them, and if Jenkins is
    all you use, press Enter here. GitHub Enterprise Server and Bitbucket
    Cloud are not supported, and `antler setup` says so.
-2. **What runs your builds** -- Jenkins, or "GitHub Actions (experimental)"
+2. **What runs your builds** -- Jenkins, or "GitHub Actions"
    (offered only when you chose GitHub), or neither. antler recognises a
    Jenkins at its address without signing in, asks for your Jenkins user id
    (shown at `https://<your jenkins>/me/`) and an API token (from

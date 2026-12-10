@@ -7,6 +7,8 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"net/url"
+	"strings"
 	"time"
 
 	"github.com/bppdddqqqq/antler/internal/ci"
@@ -170,8 +172,24 @@ func (w *Writer) PlanRun(ctx context.Context, p ci.JobPath, from int, overrides 
 	if err != nil {
 		return nil, err
 	}
-	plan.JobURL = wf.HTMLURL
+	plan.JobURL = fileAtBranch(wf, p[3])
 	return plan, nil
+}
+
+// fileAtBranch is the page of workflow w's file at branch: GitHub's html_url
+// names it at the default branch, but the inputs a dispatch shows are read at
+// its branch, and the link beside them showed another file (measured). When
+// html_url is not the /blob/<branch>/<path> shape, it is kept as it is.
+func fileAtBranch(w wireWorkflow, branch string) string {
+	repo, rest, ok := strings.Cut(w.HTMLURL, "/blob/")
+	if !ok || !strings.HasSuffix(rest, "/"+w.Path) || w.Path == "" {
+		return w.HTMLURL
+	}
+	parts := strings.Split(branch, "/")
+	for i, s := range parts {
+		parts[i] = url.PathEscape(s)
+	}
+	return repo + "/blob/" + strings.Join(parts, "/") + "/" + w.Path
 }
 
 // dispatch is the dispatch's JSON body. Every input is sent, defaults

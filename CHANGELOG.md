@@ -19,10 +19,11 @@ do.
 
 ### GitHub Actions, measured live
 
-The `ci` role on GitHub Actions was read against github.com for the first
-time, and what differed from the documented responses it was built from is
-fixed. Its writes (`ci rebuild`, `ci run`, `ci abort`) are not measured yet, so
-it stays Experimental.
+The `ci` role on GitHub Actions was measured against github.com for the first
+time: every read, and `ci run` (on a branch with `/` in its name too), `ci
+rebuild` and `ci abort` sent for real. What differed from the documented
+responses it was built from is fixed, and it moves from Experimental to Beta:
+`antler setup` offers it as "GitHub Actions".
 
 - **The failing step's log is the step's.** `ci build` and the default `ci log`
   of a failed run printed the whole job's log as "the failing step", so the
@@ -45,6 +46,15 @@ it stays Experimental.
   nothing.
 - **`ci jobs` of a repository with no workflows** says `(no jobs)` instead of
   listing the repository itself as a row.
+- **`ci run`'s confirmation links the workflow file at the branch it runs on**,
+  the file its inputs were read from, not the default branch's.
+
+### A queued write says how to be woken by its outcome
+
+A write queued as a plain `antler` line cannot carry `then`, so its sent
+outcome reaches the agent only with the person's next message. Its `QUEUED`
+answer now says so, and how to take it back and queue it through its write
+tool with `then`. No `--json` or `--json-raw` shape changed.
 
 #### `--json` and `--json-raw`
 
