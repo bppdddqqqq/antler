@@ -54,7 +54,10 @@ responses it was built from is fixed, and it moves from Experimental to Beta:
 A write queued as a plain `antler` line cannot carry `then`, so its sent
 outcome reaches the agent only with the person's next message. Its `QUEUED`
 answer now says so, and how to take it back and queue it through its write
-tool with `then`. No `--json` or `--json-raw` shape changed.
+tool with `then`. And a write the person approved that went back to wait,
+because its dry run changed before the send, is now told to the agent at once,
+with what it reads now; before, only the person saw it. No `--json` or
+`--json-raw` shape changed.
 
 #### `--json` and `--json-raw`
 

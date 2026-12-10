@@ -135,7 +135,15 @@ migrated once.
   also asked every 15 seconds, so an outcome is not stranded if the engine
   neither redraws nor closes the pane on Esc. Antler output in it is fenced as
   data; a deny reason is the person's words, verbatim, in a fence it cannot
-  close. Items still waiting are not reported.
+  close. Items still waiting are not reported, with one exception: a single
+  write the person approved whose re-preview moved, which goes back to
+  waiting (Ruling 4), is told to the agent at once in an `[antler-queue]`
+  message of its own (`rewaitedMessage`), with its new preview fenced, and
+  submitted as a failure is. No outcome would ever name it, and an agent left
+  with only the person's word that something "changed" could neither say what
+  nor take the write back (measured: an abort whose confirmation held a
+  running time went back on every approval). A routine's write is not told:
+  the agent did not queue it.
 - **`request_writes`.** The tool `mcp__antler__request_writes` takes
   `commands` and an optional `why`, queues them as one chain item and returns
   at once. The answer names each step with the preview it was queued with,

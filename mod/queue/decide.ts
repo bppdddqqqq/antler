@@ -30,7 +30,7 @@ import {
 } from './model'
 import type { Decision, Item, Press, Step, Told } from './model'
 import { PANE } from './open'
-import { clean, kindOf, outcomeMessage } from './outcome'
+import { clean, kindOf, outcomeMessage, rewaitedMessage } from './outcome'
 import { previewAgain } from './prepare'
 import { decidedText } from './summary'
 import type { Preflight } from '../types'
@@ -327,6 +327,23 @@ async function repreview($: EngineInterface, item: Parameters<typeof previewAgai
   }
 }
 
+// Tells the agent that a write it queued went back to wait (`rewaitedMessage`),
+// into the running main turn when there is one, as a failure would be. A
+// routine's item is the routine's, which the agent did not queue: it is not
+// told. A delivery that fails costs the agent the message, never the person
+// the write: it still waits in the list.
+async function tellRewaited($: EngineInterface, item: Item, now: Item): Promise<void> {
+  if (item.origin !== undefined) return
+  try {
+    const titles = await cardTitles($, [item]).catch(() => undefined)
+    const text = rewaitedMessage(item, now, titles?.get(item.id))
+    await recordQuietly($, text, [item])
+    await $.prompt.submit({ text, ...(mainTurn ? { wait: false } : {}) })
+  } catch {
+    // Nothing more to do: the person has the toast and the list.
+  }
+}
+
 // A single write: previewed again, then sent, then settled as soon as its own
 // send is over. A preview that moved sends it back to `waiting` for the person
 // to decide again on what it would do now (Ruling 4), reported to nobody yet.
@@ -349,6 +366,7 @@ async function runSingle($: EngineInterface, was: Item, d: Decision): Promise<vo
       // False: no longer approved (told already); nothing to say then.
       if (await returnToWaiting($, item.id, { preview: r.preview, previewOk: r.previewOk, previewAt: r.previewAt })) {
         toast($, `antler write #${item.id} changed while it waited: check it and approve again`)
+        await tellRewaited($, item, { ...item, preview: r.preview, previewOk: r.previewOk })
       }
       return
     }

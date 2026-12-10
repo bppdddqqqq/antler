@@ -103,7 +103,10 @@ So:
    corrected write as a new one.
    **How you are told.** A failure, a timed-out send, a denial or a chain step
    that did not run always arrives as an `[antler-queue]` message, promptly:
-   act on it. When every write was sent, the outcome is one line per write, with
+   act on it. So does a write the user approved that went back to wait
+   because its dry run, made again before the send, changed: tell the user what
+   changed if you can see it, and do not queue it again (take it back with
+   `queue_remove` if it is no longer the write you meant). When every write was sent, the outcome is one line per write, with
    `→` antler's result line (`posted comment #55`, `created PROJ-7`; `sent` when
    it printed none), and it is not a reason for a turn: it reaches you with your
    next request, without waking you. Sent writes are done, and that line is

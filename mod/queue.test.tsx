@@ -4094,18 +4094,26 @@ describe('decide', () => {
     expect(m).toContain('#4.3 not run')
   })
 
-  test('a single write whose preview changed waits again, told to nobody; a re-preview that cannot run is NOT SENT', async ($, on) => {
+  test('a single write whose preview changed waits again and the agent is told at once; a re-preview that cannot run is NOT SENT', async ($, on) => {
     const w = world(on, { queue: [one(1), one(2)] })
     const f = await fresh(w, { previewSeq: ['would comment', 'moved'] })
     await approve(f.e, [1, 2], 'command')
     await settled(f)
     expect(f.real).toEqual(['1'])
     expect(w.store().find((i) => i.id === 2)).toMatchObject({ status: 'waiting', preview: 'moved' })
+    // The agent queued #2 and the person approved it, yet it did not go: no
+    // outcome would ever name a waiting item, so it is told now, with what the
+    // write reads now, fenced.
+    expect(f.told.length).toBe(1)
+    expect(f.told[0]).toContain('[antler-queue] antler write #2')
+    expect(f.told[0]).toContain('approved but NOT SENT')
+    expect(f.told[0]).toContain('back with them to decide again')
+    expect(f.told[0]).toMatch(/```[^]*moved[^]*```/)
     // #2 waits again, so #1's quiet round is held until the hold is up.
     f.pass(125_000)
     await maybeDeliver(f.e)
-    expect(f.told.length).toBe(1)
-    expect(f.told[0]).not.toContain('#2')
+    expect(f.told.length).toBe(2)
+    expect(f.told[1]).not.toContain('#2')
     // antler no longer reads the appended flag as a dry run: nothing ran, and
     // the write and the chain step are told as NOT SENT.
     const w2 = world(on, { queue: [one(5), one(6, { steps: [step(1), step(2)] })] })
@@ -4117,6 +4125,16 @@ describe('decide', () => {
     expect(f2.told[0]).toMatch(/#5 failed[^]*NOT SENT/)
     expect(f2.told[0]).toMatch(/#6\.1 failed[^]*NOT SENT/)
     expect(f2.told[0]).toContain('#6.2 not run')
+  })
+
+  test('a routine\'s write whose preview changed waits again and the agent, which did not queue it, is not told', async ($, on) => {
+    const w = world(on, { queue: [one(3, { origin: { routine: 'review', key: 'k', label: 'l' } })] })
+    const f = await fresh(w, { previewSeq: ['moved'] })
+    await approve(f.e, [3], 'command')
+    await settled(f)
+    expect(f.real).toEqual([])
+    expect(w.store().find((i) => i.id === 3)).toMatchObject({ status: 'waiting', preview: 'moved' })
+    expect(f.told).toEqual([])
   })
 
   test('separate items: one failing does not stop the next', async ($, on) => {

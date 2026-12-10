@@ -114,7 +114,8 @@ none). Show details draws the whole preview, a chain step by step.
 **What approving does.** The dry run is made again first, however recently
 the write was queued -- for a chain, again just before each step runs. A
 write whose preview changed since is not sent: it goes back to waiting with
-the new one for you to look at again, and a chain's step whose preview
+the new one for you to look at again, and the agent that queued it is told
+so, with what it reads now, so it can say what changed; a chain's step whose preview
 changed fails and stops the chain there. Otherwise the write runs as queued,
 from the directory it was queued in (a shared write queued in a linked
 worktree may be stored with the repository's main working tree instead, when
