@@ -27,6 +27,10 @@ bin/antler
 # where a local run of it would. Per-platform artifacts, like bin/antler.
 /dist/
 
+# What `nix build` links its output to, in the directory it runs in.
+/result
+/result-*
+
 # Dependencies are fetched by the go tool, not committed.
 vendor/
 

@@ -164,6 +164,32 @@ This needs Go 1.27 or newer, and puts `antler` in `$(go env GOPATH)/bin` (or
 `$GOBIN`). It installs the binary alone, so `antler setup`'s *Start from an
 example* finds no examples beside it; everything else works the same.
 
+### Nix (Linux, Apple Silicon macOS)
+
+The repository is a flake. Its package builds `antler` from source, with the
+Go suite as its check, and installs the binary, its shell completions, the
+example profiles `antler setup` offers, and the Claude Code plugin's tree in
+`share/antler`:
+
+```sh
+nix profile install github:bppdddqqqq/antler/vX.Y.Z
+```
+
+In a flake of your own, take `packages.<system>.default`, or
+`overlays.default` for `pkgs.antler`:
+
+```nix
+inputs.antler.url = "github:bppdddqqqq/antler/vX.Y.Z";
+inputs.antler.inputs.nixpkgs.follows = "nixpkgs";
+```
+
+`share/antler` is laid out as the repository is, so it is a marketplace root
+for the plugin, and its `bin/antler` runs the package's own binary: the
+plugin's MCP server and write guard find it even where `antler` is not on
+`PATH`. This
+is initial support: there is no NixOS or Home Manager module, and
+configuration stays with `antler setup`, as on every other route.
+
 ### From source
 
 What you need:

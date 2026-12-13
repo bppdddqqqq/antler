@@ -15,6 +15,16 @@ do.
 
 ## Unreleased
 
+### Nix
+
+The repository is a flake. `nix build github:bppdddqqqq/antler` builds
+`antler` from source, runs the Go suite as its check, and installs the
+binary, its shell completions, the example profiles `antler setup` offers and
+the Claude Code plugin's tree at `share/antler`, whose `bin/antler` runs the
+package's own build. `overlays.default` adds `pkgs.antler`. It is initial
+support: there is no NixOS or Home Manager module yet, and configuration stays
+with `antler setup`. No `--json` or `--json-raw` shape changed.
+
 ## 2.39.0
 
 ### GitHub Actions, measured live

@@ -59,6 +59,7 @@ test -z "$(gofmt -l .)" && go vet ./... && go test ./...
 python3 -m unittest discover -s tests -t tests
 python3 dev/tui-walk.py --bin "$PWD/bin/antler"
 claude plugin validate . && claude plugin validate .claude-plugin/plugin.json
+nix flake check        # where Nix is installed: the package, with the Go suite as its check
 ```
 
 Commit the bump and the changelog together ("Bump to X.Y.Z and move the

@@ -37,6 +37,13 @@ data — it never reaches a server:
 python3 dev/tui-walk.py --bin "$PWD/bin/antler"
 ```
 
+When it touches the Nix package (`flake.nix`, `nix/`) or `go.sum`, and Nix is
+at hand:
+
+```sh
+nix flake check                                 # builds the package: the Go suite, then the binary and the plugin's guard
+```
+
 When it touches the Claude Code plugin (`.claude-plugin/`, `mod/`, `hooks/`):
 
 ```sh
@@ -106,7 +113,12 @@ different readers:
 - **A new write command** is named in full in the write lists of both
   `skills/antler/SKILL.md` and `AGENTS.md`; the suite counts them.
 - **A version bump** edits `internal/version.Number` and
-  `.claude-plugin/plugin.json` together.
+  `.claude-plugin/plugin.json` together. The Nix package reads the number from
+  the Go source, so it needs no edit.
+- **A dependency change** (`go.sum`) takes a new `vendorHash` in
+  `nix/package.nix`, which only a Nix build can compute: set `lib.fakeHash`,
+  build, and copy the hash the mismatch reports. `tests/test_nix_package.py`
+  fails until it is taken, and says so.
 
 ## Tests
 
