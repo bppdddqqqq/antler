@@ -15,6 +15,8 @@ do.
 
 ## Unreleased
 
+## 2.39.1
+
 ### Nix
 
 The repository is a flake. `nix build github:bppdddqqqq/antler` builds
