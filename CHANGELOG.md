@@ -27,8 +27,6 @@ package's own build. `overlays.default` adds `pkgs.antler`. It is initial
 support: there is no NixOS or Home Manager module yet, and configuration stays
 with `antler setup`. No `--json` or `--json-raw` shape changed.
 
-## 2.39.0
-
 ### GitHub Actions, measured live
 
 The `ci` role on GitHub Actions was measured against github.com for the first
