@@ -90,6 +90,18 @@ export type World = {
   // The write counter as the engine hands it back at a resume: a value kept
   // with the conversation (`lasts: 'transcript'`) comes back as a `state.set`.
   seq?: number
+  // The session's permission mode as the engine says it (unset, `auto`).
+  mode?: string
+  // What `$.tool.check` answers about a call: by default no rule matches and the
+  // mode asks. `throws`: the check fails.
+  rules?: (tool: string, command: string) => { decision: string; rule?: string } | 'throws'
+  // Auto mode's classifier: its verdict on a write's command line; by default
+  // it allows. `throws`: the call fails; `hangs`: it never answers.
+  judge?: (command: string, input: Record<string, unknown>) => { decision: string; reason?: string } | 'throws' | 'hangs'
+  // The test's own `$`, which the agent's calls are raised on.
+  engine?: unknown
+  // No classifier stands between the call and the tool, as in bypassPermissions.
+  noClassifier?: boolean
 }
 export const CWD = '/work/web'
 
@@ -186,6 +198,39 @@ export function world(on: On, w: World = {}) {
   // What the last write of each value asked to last as (`lasts`): the last
   // write decides whether a resume brings it back.
   const lasting = new Map<string, string | undefined>()
+  const setMode = (mode: string) => { cells.set('engine/mode/', { value: mode, version: (cells.get('engine/mode/')?.version ?? 0) + 1 }) }
+  setMode(w.mode ?? 'auto')
+  // Every rule check asked, and every command line the classifier judged.
+  const checked: { tool: string; command: string }[] = []
+  const judged: string[] = []
+  on('tool.check', async (_$, e, next) => {
+    // Answered only for the mod's own question about a queued write. Any other
+    // call, its dialog's included, is the engine's to check.
+    if (next.origin.plugin !== 'antler' || (e.tool !== 'Bash' && !e.tool.startsWith('mcp__antler__'))) return next(e)
+    const command = String((e.input as { command?: string } | undefined)?.command ?? '')
+    checked.push({ tool: e.tool, command })
+    const r = w.rules?.(e.tool, command) ?? { decision: 'ask' }
+    if (r === 'throws') throw new Error('no answer')
+    return r as never
+  })
+  on('tool.judge', async (_$, e) => {
+    const input = e.input as Record<string, unknown>
+    judged.push(String(input.command))
+    const r = w.judge?.(String(input.command), input) ?? { decision: 'allow' }
+    if (r === 'hangs') return new Promise(() => undefined) as never
+    if (r === 'throws') throw new Error('no answer')
+    return r as never
+  })
+  // The call the mod makes as the agent: judged, then run, as auto mode does it.
+  on('agent.call', async (_$, e) => {
+    const tool = (w.engine as unknown as { tool: { judge: (x: unknown) => Promise<{ decision: string; reason?: string }>; run: (x: unknown) => Promise<unknown> } }).tool
+    const call = { tool: e.tool, input: e.input, tool_use_id: 'judge-1' }
+    if (!w.noClassifier) {
+      const v = await tool.judge(call)
+      if (v.decision !== 'allow') return { deny: v.reason ?? 'denied' } as never
+    }
+    return { value: await tool.run({ tool: e.tool, ...(e.input as object), tool_use_id: 'judge-1' }) } as never
+  })
   if (w.legacyQueue) cells.set('antler/queue/', { value: { shape: 'queue-3', value: w.legacyQueue }, version: 1 })
   if (w.legacyOutbox) cells.set('antler/outbox/', { value: { shape: 'queue-3', value: w.legacyOutbox }, version: 1 })
   const prompts: string[] = []
@@ -202,6 +247,7 @@ export function world(on: On, w: World = {}) {
   })
   on('session.end', async (_$, e) => ({ sessionId: e.sessionId }))
   on('turn.complete', async () => ({ text: 'x' }))
+  on('turn.start', async (_$, e) => ({ turnId: e.turnId }))
   const registered: string[] = []
   const resolved: string[] = []
   // Each registration as the plugin made it.
@@ -474,6 +520,9 @@ export function world(on: On, w: World = {}) {
   }
   return {
     clock,
+    checked,
+    judged,
+    setMode,
     prompts,
     told,
     appends,

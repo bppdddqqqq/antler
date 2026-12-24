@@ -1,5 +1,6 @@
 import type { EngineInterface } from 'claude-code'
 
+import { armAuto } from './auto'
 import { DECISION_COMMANDS } from './commands'
 import { queueActive } from './gate'
 import type { Item } from './model'
@@ -60,6 +61,9 @@ export async function announce($: EngineInterface, item: Item): Promise<void> {
   try {
     $.ui.toast(`antler write #${item.id} queued`)
     await syncCommand($)
+    // Every way a write is queued ends here. In a turn this does nothing: the
+    // turn's end starts it. A background agent's write has no such end.
+    await armAuto($)
   } catch {
     // The strip still says it is waiting.
   }

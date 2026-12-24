@@ -228,6 +228,7 @@ export async function stageWrite(
         command: argv.map(quote).join(' '),
         bin,
         argv,
+        ...(c.path ? { path: c.path } : {}),
         stdin,
         cwd: at,
         scope,

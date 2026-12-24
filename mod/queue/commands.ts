@@ -1,5 +1,6 @@
 import type { EngineInterface } from 'claude-code'
 
+import { autoCommand } from './auto'
 import { approve, deny, dismiss, strike } from './decide'
 import type { IdReport } from './decide'
 import { listQueue, setStrip } from './model'
@@ -20,6 +21,7 @@ export const DECISION_COMMANDS = [
   { name: 'antler-strike', description: 'Strike one step of a routine chain, with a reason; the rest is sent when you approve it', argumentHint: '<id>.<n> <reason>' },
   { name: 'antler-dismiss', description: 'Dismiss a routine chain: nothing is sent and nothing is reworked', argumentHint: '<id>' },
   { name: 'antler-strip', description: 'Show or hide the strip naming the waiting antler writes', argumentHint: '[on|off]' },
+  { name: 'antler-auto-approve', description: "Send the agent's antler writes by itself: on (auto mode's classifier judges each), bypass (everything, never asks), off", argumentHint: '[on|off|bypass]' },
 ] as const
 
 // Ids as `1` or `#1`, split on spaces or commas. A step id (`4.1`) and anything
@@ -120,5 +122,6 @@ export async function decisionAnswer($: EngineInterface, command: string, args: 
     const shown = await setStrip($, a === '' ? (was) => !was : a === 'on')
     return `The antler strip is ${shown ? 'shown' : 'hidden'}.`
   }
+  if (command === 'antler-auto-approve') return autoCommand($, args)
   return `${command} is not a decision command`
 }

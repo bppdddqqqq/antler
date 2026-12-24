@@ -3,7 +3,7 @@ import type { EngineInterface } from 'claude-code'
 
 import { removeSnapshot, run, verifySnapshot, withFlag } from './cli'
 
-import type { Card, CardFinal, Item, Status, Step, Told } from '../types'
+import type { AutoLevel, Card, CardFinal, Item, Status, Step, Told } from '../types'
 
 export type { Item, Status, Step, Told }
 
@@ -42,6 +42,11 @@ export const told = atom({ plugin: 'antler', key: 'told' } as const, {} as Recor
 // Whether the strip above the prompt is drawn (`/antler-strip`); on until the
 // person turns it off, and kept for the session.
 export const stripVisible = atom({ plugin: 'antler', key: 'stripVisible' } as const, true)
+
+// Auto-approve (`auto.ts`): the level typed in this session, null for the
+// setting's, and the countdown under way.
+const autoLevelAtom = atom({ plugin: 'antler', key: 'autoLevel' } as const, null as AutoLevel | null)
+const autoArmedAtom = atom({ plugin: 'antler', key: 'autoArmed' } as const, null as number | null)
 
 // Set when an agent's turn ends with writes still pending, so the strip
 // draws in its warning colour; the next turn starting clears it.
@@ -847,37 +852,71 @@ export function stripShown($: EngineInterface): Promise<boolean> {
   return read($, stripVisible)
 }
 
+export async function setAutoLevel($: EngineInterface, level: AutoLevel): Promise<void> {
+  await update($, autoLevelAtom, () => level)
+}
+
+export function storedAutoLevel($: EngineInterface): Promise<AutoLevel | null> {
+  return read($, autoLevelAtom)
+}
+
+export async function setAutoArmed($: EngineInterface, seconds: number | null): Promise<void> {
+  if ((await read($, autoArmedAtom)) !== seconds) await update($, autoArmedAtom, () => seconds)
+}
+
+export function autoArmed($: EngineInterface): Promise<number | null> {
+  return read($, autoArmedAtom)
+}
+
+// Writes down why each waiting write was left to the person, or that nothing
+// holds it now; null, that nothing is known of any.
+export async function markHeld($: EngineInterface, why: ReadonlyMap<number, string | null> | null): Promise<void> {
+  await update($, queue, (q) =>
+    q.map((i): Item => {
+      if (i.status !== 'waiting' || (why !== null && !why.has(i.id))) return i
+      const { held, ...rest } = i
+      void held
+      const now = why?.get(i.id) ?? null
+      return now === null ? rest : { ...rest, held: now }
+    }))
+}
+
 // One waiting item as the strip names it: a routine's by its label
 // (`#7 review #1210 · 5`), else `#4 chain of 2`, or `#1 pr approve 840` (its
 // argv up to the first flag, so a long `-m` body never reaches the strip).
 const stripEntry = (i: Item): string => {
   // Single-line, and nothing the agent or a server wrote can drive the terminal.
   const line = (s: string) => s.trim().replace(/[\u0000-\u001f\u007f-\u009f]/g, '')
-  if (i.origin !== undefined) return line(`#${i.id} ${i.origin.label}`)
-  if (i.steps !== undefined && i.steps.length > 1) return `#${i.id} chain of ${i.steps.length}`
+  const why = i.held === undefined ? '' : ` (${i.held})`
+  if (i.origin !== undefined) return line(`#${i.id} ${i.origin.label}${why}`)
+  if (i.steps !== undefined && i.steps.length > 1) return line(`#${i.id} chain of ${i.steps.length}${why}`)
   const words: string[] = []
   for (const a of i.argv.slice(1)) {
     if (a.startsWith('-')) break
     words.push(a)
   }
-  return line(`#${i.id} ${words.join(' ')}`)
+  return line(`#${i.id} ${words.join(' ')}${why}`)
 }
 
 // The strip's one line for the waiting items, cut to `cols`: whole entries
 // while they fit, then `…`, and the closing hint always kept. Where even that
-// is too wide the line is cut hard. null when nothing waits.
-export function stripText(items: readonly Item[], cols: number): string | null {
+// is too wide the line is cut hard. null when nothing waits, unless
+// auto-approve is on, which is said the whole time it is.
+export function stripText(items: readonly Item[], cols: number, auto?: { level: AutoLevel; armed: number | null }): string | null {
+  const cut = (s: string) => (s.length <= cols ? s : `${s.slice(0, Math.max(0, cols - 1))}…`)
+  const level = auto?.level ?? 'off'
+  const BYPASS = 'BYPASS: writes are sent without asking'
   const w = items.filter((i) => i.status === 'waiting').sort((a, b) => a.id - b.id)
-  if (w.length === 0) return null
-  const head = `antler · ${w.length} waiting`
+  if (w.length === 0) return level === 'off' ? null : cut(`antler · ${level === 'bypass' ? BYPASS : 'auto-approve on'}`)
+  const says = level === 'off' ? '' : level === 'bypass' ? ` · ${BYPASS}` : auto?.armed != null ? ` · auto-approving in ${auto.armed}s` : ' · auto-approve on'
+  const head = `antler · ${w.length} waiting${says}`
   const tail = '/antler-queue to review'
   const entries = w.map(stripEntry)
   for (let k = entries.length; k >= 0; k--) {
     const line = [head, ...(k > 0 ? [entries.slice(0, k).join(' · ') + (k < entries.length ? ' …' : '')] : []), tail].join('  ')
     if (line.length <= cols) return line
   }
-  const full = `${head}  ${tail}`
-  return full.length <= cols ? full : `${full.slice(0, Math.max(0, cols - 1))}…`
+  return cut(`${head}  ${tail}`)
 }
 
 // Approved and not finished: what delivery waits for.

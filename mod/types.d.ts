@@ -10,6 +10,9 @@
 // preview (Ruling 4). Nothing ever goes back from `inflight`.
 export type Status = 'waiting' | 'approved' | 'inflight' | 'sent' | 'failed' | 'denied'
 
+// How far the person lets writes go without a press (`/antler-auto-approve`).
+export type AutoLevel = 'off' | 'on' | 'bypass'
+
 // One labelled value of a write's card: what a call or a queued command line says.
 export type Field = { label: string; value: string }
 
@@ -56,6 +59,8 @@ export type Step = {
   n: number
   command: string
   argv: string[]
+  // As an item's.
+  path?: string[]
   confirms: boolean
   previewKind: 'dry-run' | 'none'
   snapshot?: string
@@ -106,6 +111,10 @@ export type Item = {
   // As the agent wrote it (a `--yes` in it is kept, it may be a flag's value);
   // `send` appends its own when `confirms`.
   argv: string[]
+  // The command's words as antler read them (`['pr', 'merge']`), wherever the
+  // flags stand in argv: what a permission rule is asked about. Absent on an
+  // item an earlier build stored.
+  path?: string[]
   // What the write reaches: a server, how antler resolves here, or local state.
   scope: 'shared' | 'config' | 'local'
   // The command defines `--yes`, so `send` passes it; one that does not would refuse it.
@@ -151,6 +160,8 @@ export type Item = {
   // changed. Auto-approve's `on` never takes such a write again: one that reads
   // differently every time would go round for ever.
   rewaited?: true
+  // Why auto-approve's `on` left it to the person, as last judged.
+  held?: string
   // As a step's: sent by a `bypass` approval on a dry run that had changed.
   changed?: true
   // Set only on the value `claimStep` hands to `send`: which step of the chain
@@ -242,6 +253,10 @@ declare module 'claude-code' {
       told: Shaped<Record<string, Told[] | 'quiet'>>
       // Whether the strip above the prompt is drawn (`/antler-strip`).
       stripVisible: boolean
+      // The level `/antler-auto-approve` set for this session; null, the setting's.
+      autoLevel: AutoLevel | null
+      // The countdown under way, in seconds; null when none is.
+      autoArmed: number | null
       // Whether this session is the orchestrator (`/antler-orchestrator on`);
       // kept across a reload, so session.start restarts its timers.
       orchestrating: boolean

@@ -37,6 +37,7 @@ func TestALineThatTypesAQueueCommandIsAskedAbout(t *testing.T) {
 		"tmux send-keys -t w /antler-strike\\ 7.2\\ later Enter":                                    "/antler-strike",
 		"printf '%s\\n' '/antler-dismiss 7' > /dev/ttys004":                                         "/antler-dismiss",
 		"tmux send-keys -t w '/antler-strip off' Enter":                                             "/antler-strip",
+		"tmux send-keys -t w '/antler-auto-approve bypass' Enter":                                   "/antler-auto-approve",
 		"tmux send-keys -t w '/antler-orchestrator on' Enter":                                       "/antler-orchestrator",
 		"tmux send-keys -t w '/antler:antler-approve 3' Enter":                                      "antler-approve",
 		"tmux send-keys -t w '/an''tler-approve 3' Enter":                                           "/antler-approve",

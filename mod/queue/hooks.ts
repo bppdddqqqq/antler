@@ -4,6 +4,7 @@ import { classify, forgetBinary, listWrites, removeSnapshot, resolveBinary, writ
 import type { WriteTool } from './cli'
 import { fieldsFromInput, requestContent, toolTitle } from './fields'
 import type { Card } from '../types'
+import { armAuto, cancelAuto, pauseAuto } from './auto'
 import { parseCommand, plainSuggestion } from './command'
 import { decisionAnswer } from './commands'
 import { isInteractive, queueActive, refreshPlaced, setInteractive } from './gate'
@@ -12,6 +13,7 @@ import { setAlert, dropPending, enqueue, latch, linkCard, listQueue, migrateQueu
 import { NOT_HERE, PANE, PANE_TITLE, forgetCommand, announce, syncCommand } from './open'
 import { forgetList, surfaceLeft } from './pane'
 import { queuedAnswer } from './outcome'
+import { registerJudge } from './judge'
 import { byPerson, notThePerson } from './person'
 import { checkWrite, stageWrite } from './prepare'
 import { REMOVE_TOOL, removeQueued } from './remove'
@@ -157,6 +159,7 @@ const REVIEW = 'Review them'
 const DISCARD = 'Discard and continue'
 
 export function registerQueue(on: On): void {
+  registerJudge(on)
   // The matchers keep these registrations from being bare: the engine refuses a
   // second bare registration of an event, and a pattern every session and
   // every turn satisfies changes nothing else.
@@ -235,7 +238,7 @@ export function registerQueue(on: On): void {
   // A write tool's call, queued as its Bash line would be. `request_writes`
   // and `queue_remove` share the prefix and have their own hooks above. A
   // failure refuses: a tool call has no guard prompt behind it to fall through to.
-  on('tool.call', { tool: /^mcp__antler__(?!(request_writes|queue_remove)$)/ }, async ($, e) => {
+  on('tool.call', { tool: /^mcp__antler__(?!(request_writes|queue_remove|judge_write)$)/ }, async ($, e) => {
     const r = await writeToolCall($, e)
     if ('deny' in r) return r
     await linkSafely($, e.tool_use_id, async () => {
@@ -278,10 +281,11 @@ export function registerQueue(on: On): void {
   // person. One the person did not type decides nothing (`person.ts`), first,
   // wherever it was run: the strip too, which is what tells the person a
   // write waits.
-  on('command.run', { command: /^antler-(approve|approve-all|deny|deny-all|strike|dismiss|strip)$/ }, async ($, e) => {
+  on('command.run', { command: /^antler-(approve|approve-all|deny|deny-all|strike|dismiss|strip|auto-approve)$/ }, async ($, e) => {
     try {
       if (!byPerson(e.origin)) {
-        const what = e.command === 'antler-strip' ? 'shows or hides the strip naming the waiting antler writes' : 'decides antler writes'
+        const what = e.command === 'antler-strip' ? 'shows or hides the strip naming the waiting antler writes'
+          : e.command === 'antler-auto-approve' ? 'says which antler writes are sent without asking' : 'decides antler writes'
         return { text: notThePerson($, e.command, what, e.origin) }
       }
       if ((await listQueue($)).length === 0 && !(await queueActive($))) return { text: NOT_HERE }
@@ -303,6 +307,7 @@ export function registerQueue(on: On): void {
   // shared bound; an approved or in-flight send and the ready items are left to settle and be told.
   on('session.end', { reason: /^/ }, async ($, e, next) => {
     cancelDelivery()
+    await cancelAuto($).catch(() => undefined)
     await dropPending($).catch(() => 0)
     return next(e)
   })
@@ -310,14 +315,19 @@ export function registerQueue(on: On): void {
   on('turn.complete', { reason: /^/ }, async ($, e, next) => {
     // A message that wakes the agent from now on starts a turn of its own. A
     // subagent's run ending inside the main turn ends nothing of it.
-    if (e.agentId === undefined) setMainTurn(false)
+    if (e.agentId === undefined) {
+      setMainTurn(false)
+      pauseAuto(e.reason !== 'answer')
+    }
     refreshPlaced()
     void syncCommand($)
     // The directory may have become placed since session.start (C4): idempotent.
     if (isInteractive()) void registerTools($)
     // An outcome whose submit threw or was dropped is not left stranded.
     if ((await readyItems($).catch(() => [])).length > 0) offerDelivery($)
-    const n = await waiting($).catch(() => 0)
+    // Where auto-approve takes them, it says itself what goes and what is left.
+    const taken = e.agentId === undefined && isInteractive() && (await armAuto($))
+    const n = taken ? 0 : await waiting($).catch(() => 0)
     if (n > 0) $.ui.toast(`${plural(n)} still waiting`)
     await setAlert($, n > 0).catch(() => undefined)
     return next(e)
@@ -327,7 +337,11 @@ export function registerQueue(on: On): void {
   // One of the main loop's is where a message that wakes the agent can enter
   // (`setMainTurn`); a subagent's is not.
   on('turn.start', async ($, e, next) => {
-    if (e.agentId === undefined) setMainTurn(true)
+    if (e.agentId === undefined) {
+      setMainTurn(true)
+      pauseAuto(false)
+      await cancelAuto($).catch(() => undefined)
+    }
     await setAlert($, false).catch(() => undefined)
     return next(e)
   })

@@ -18,6 +18,19 @@
   "types": "./mod/types.d.ts",
   "mcpServers": "./.claude-plugin/mcp.json",
   "userConfig": {
+    "autoApprove": {
+      "type": "string",
+      "title": "Write queue: auto-approve",
+      "description": "What a new session starts with. on: when the agent's turn ends, the antler writes auto mode's classifier allows are sent and the rest wait for you; it needs auto mode. off: every write waits for you. /antler-auto-approve changes it for a session, and is the only way to bypass.",
+      "default": "off",
+      "options": ["off", "on"]
+    },
+    "autoApproveSeconds": {
+      "type": "number",
+      "title": "Write queue: auto-approve countdown (seconds)",
+      "description": "How long after the agent's turn ends auto-approve sends, 0 to 600.",
+      "default": 5
+    },
     "reviewEveryMinutes": {
       "type": "number",
       "title": "PR review: interval (minutes)",

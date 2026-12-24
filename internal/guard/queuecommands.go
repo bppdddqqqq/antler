@@ -14,7 +14,7 @@ import (
 var queueCommands = []string{
 	"antler-queue",
 	"antler-approve", "antler-approve-all", "antler-deny", "antler-deny-all",
-	"antler-strike", "antler-dismiss", "antler-strip",
+	"antler-strike", "antler-dismiss", "antler-strip", "antler-auto-approve",
 	"antler-orchestrator",
 }
 

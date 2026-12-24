@@ -161,6 +161,7 @@ export function chainOf(staged: readonly Item[], why: string | undefined, cwd: s
       n: k + 1,
       command: p.command,
       argv: p.argv,
+      ...(p.path !== undefined ? { path: p.path } : {}),
       confirms: p.confirms,
       previewKind: p.previewKind,
       ...(p.snapshot !== undefined ? { snapshot: p.snapshot } : {}),

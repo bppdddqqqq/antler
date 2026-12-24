@@ -2123,7 +2123,7 @@ describe('pane', () => {
     await queue1($)
     expect(w.toasts).toContain('antler write #1 queued')
     expect(w.opens).toEqual([])
-    expect(queueCommands(w.commands)).toEqual(['antler-queue', 'antler-approve', 'antler-approve-all', 'antler-deny', 'antler-deny-all', 'antler-strike', 'antler-dismiss', 'antler-strip'])
+    expect(queueCommands(w.commands)).toEqual(['antler-queue', 'antler-approve', 'antler-approve-all', 'antler-deny', 'antler-deny-all', 'antler-strike', 'antler-dismiss', 'antler-strip', 'antler-auto-approve'])
   })
 
   test('the strip counts waiting writes and names them', async ($, on) => {
@@ -2167,7 +2167,6 @@ describe('pane', () => {
   })
 
   test('the strip turns to the warning colour when a turn ends with writes pending, and goes with the queue', async ($, on) => {
-    on('turn.start', async () => ({ turnId: 't1' }))
     const w = world(on)
     await start($)
     await queue1($, 1)
@@ -2221,7 +2220,7 @@ describe('pane', () => {
     await w.clock.settle()
     await bash($, 'antler pr comment 7 -m x')
     await w.clock.settle()
-    expect(w.commands).toEqual(['antler-queue', 'antler-approve', 'antler-approve-all', 'antler-deny', 'antler-deny-all', 'antler-strike', 'antler-dismiss', 'antler-strip'])
+    expect(w.commands).toEqual(['antler-queue', 'antler-approve', 'antler-approve-all', 'antler-deny', 'antler-deny-all', 'antler-strike', 'antler-dismiss', 'antler-strip', 'antler-auto-approve'])
     expect(requestRegs(w)).toEqual(['request_writes'])
     expect(w.toasts).toContain('antler write #1 queued')
     const band = await mount($, BAND)
@@ -2683,7 +2682,7 @@ describe('request_writes', () => {
     const r = await call($, [A, B])
     expect(r.result?.startsWith('QUEUED as #')).toBe(true)
     expect(w.toasts.length).toBe(1)
-    expect(queueCommands(w.commands)).toEqual(['antler-queue', 'antler-approve', 'antler-approve-all', 'antler-deny', 'antler-deny-all', 'antler-strike', 'antler-dismiss', 'antler-strip'])
+    expect(queueCommands(w.commands)).toEqual(['antler-queue', 'antler-approve', 'antler-approve-all', 'antler-deny', 'antler-deny-all', 'antler-strike', 'antler-dismiss', 'antler-strip', 'antler-auto-approve'])
     expect(w.opens).toEqual([])
   })
 
@@ -4368,7 +4367,7 @@ describe('decide', () => {
     const w = world(on)
     await start($)
     await w.clock.settle()
-    expect(queueCommands(w.commands)).toEqual(['antler-queue', 'antler-approve', 'antler-approve-all', 'antler-deny', 'antler-deny-all', 'antler-strike', 'antler-dismiss', 'antler-strip'])
+    expect(queueCommands(w.commands)).toEqual(['antler-queue', 'antler-approve', 'antler-approve-all', 'antler-deny', 'antler-deny-all', 'antler-strike', 'antler-dismiss', 'antler-strip', 'antler-auto-approve'])
     expect(w.commandSpecs.filter((c) => c.name !== 'antler-orchestrator').map((c) => [c.name, c.immediate])).toEqual([
       ['antler-queue', true],
       ['antler-approve', true],
@@ -4378,10 +4377,11 @@ describe('decide', () => {
       ['antler-strike', true],
       ['antler-dismiss', true],
       ['antler-strip', true],
+      ['antler-auto-approve', true],
     ])
     await start($)
     await w.clock.settle()
-    expect(queueCommands(w.commands).length).toBe(16)
+    expect(queueCommands(w.commands).length).toBe(18)
   })
 
   test('commands: are not registered where the queue is not active', async ($, on) => {
@@ -4395,7 +4395,7 @@ describe('decide', () => {
     const w = world(on, { placed: false })
     await start($)
     await w.clock.settle()
-    for (const c of ['antler-approve', 'antler-approve-all', 'antler-deny', 'antler-deny-all', 'antler-strike', 'antler-dismiss', 'antler-strip']) {
+    for (const c of ['antler-approve', 'antler-approve-all', 'antler-deny', 'antler-deny-all', 'antler-strike', 'antler-dismiss', 'antler-strip', 'antler-auto-approve']) {
       const r = await ($ as unknown as { command: { run: (x: unknown) => Promise<{ text?: string }> } }).command.run({ command: c, args: '1 no', origin: { kind: 'composer' } })
       expect(r.text).toContain('no write queue here')
     }
