@@ -522,11 +522,21 @@ Measured on Claude Code 2.1.357, 2026-12-24:
   and denied a merge (`[Merge Without Review]`) and three declines. The mod's
   `tool.judge` hook reads the verdict from `next(e)` and answers `deny`, so the
   call ends there. Four such denials left the session in auto mode.
-- One verdict takes 1 to 6 s, six at once 22 s: hence the 60 s limit, beside
-  the countdown rather than after it.
+- One verdict takes 1 to 6 s, six at once 22 s, and one of two asked together
+  took 35 s: hence the 60 s limit, beside the countdown rather than after it.
 - In `default` mode the call is refused unjudged, and in `bypassPermissions` it
   reaches the tool unjudged. So it is asked in `auto` alone, and the tool,
   `judge_write`, runs nothing whatever happens.
+
+The whole feature was then run in a live session (2.1.358, the same day), its
+writes landing on a real tracker. Under `on`: a comment asked for went out 5 s
+after the turn and woke the agent; a transition under an `ask` rule stayed; a
+comment the person had since said not to post was denied and stayed, while
+another beside it went; Esc with a write queued sent nothing; a draft in the
+prompt box held the send until it was cleared; manual mode judged nothing.
+`bypass`, in manual mode, sent the two held writes at once and a chain at its
+turn's end, with no permission prompt. `/clear` ended it. Not run live: a reload
+mid-turn, a review chain, and enough denials in a row to meet auto mode's limit.
 
 `judge_write` is a tool of its own because the write guard allows a write
 tool's call before any classifier sees it, and asks a person about the Bash

@@ -306,7 +306,7 @@ describe('/antler-auto-approve', () => {
     await pass(w, 60_000)
     expect(w.real).toEqual([])
     expect(w.judged).toEqual([])
-    expect(w.toasts).toContain(`antler auto-approve needs auto mode to judge writes; this session is in ${mode} mode, so 1 antler write is left to you`)
+    expect(w.toasts).toContain(`antler auto-approve needs auto mode to judge writes; this session is in ${mode === 'default' ? 'manual' : mode} mode, so 1 antler write is left to you`)
   })
   }
 

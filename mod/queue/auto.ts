@@ -87,9 +87,11 @@ export async function promptSent<R>($: EngineInterface, e: { command?: unknown; 
   return r
 }
 
+// As the footer names it: the engine's `default` is "manual mode" on screen.
 async function permissionMode($: EngineInterface): Promise<string> {
   try {
     const m = await $.state.get({ plugin: 'engine', key: 'mode' } as const)
+    if (m.value === 'default') return 'manual'
     return typeof m.value === 'string' ? m.value : 'an unknown'
   } catch {
     return 'an unknown'
