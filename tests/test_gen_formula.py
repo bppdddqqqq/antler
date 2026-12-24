@@ -82,17 +82,18 @@ class GenFormula(unittest.TestCase):
             name = "antler_1.2.3_%s_%s.tar.gz" % (goos, goarch)
             want[(os_block, cpu_block)] = {"url": base + name, "sha256": fixture_hash(name)}
         self.assertEqual(blocks(r.stdout), want)
-        self.assertIn('version "1.2.3"', r.stdout)
         self.assertIn('homepage "https://github.com/bppdddqqqq/antler"', r.stdout)
 
-    def test_it_declares_the_licence_after_the_version(self):
-        # The repository's LICENSE is Apache-2.0; `brew info` and Homebrew's
-        # audit read the formula's stanza, which goes after version in the
-        # order Homebrew's style check expects.
+    def test_it_declares_the_licence_and_leaves_the_version_to_the_urls(self):
+        # The repository's LICENSE is Apache-2.0, after homepage in the order
+        # Homebrew's style check expects. A version line is one Homebrew's
+        # audit refuses as redundant: it reads the version from the URLs.
         r = self.gen("1.2.3", SUMS)
         lines = [l.strip() for l in r.stdout.splitlines()]
         self.assertIn('license "Apache-2.0"', lines)
-        self.assertEqual(lines.index('license "Apache-2.0"'), lines.index('version "1.2.3"') + 1)
+        self.assertEqual(lines.index('license "Apache-2.0"'),
+                         lines.index('homepage "https://github.com/bppdddqqqq/antler"') + 1)
+        self.assertEqual([l for l in lines if l.startswith("version ")], [])
 
     def test_windows_is_not_in_the_formula(self):
         r = self.gen("1.2.3", SUMS)

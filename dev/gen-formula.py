@@ -80,8 +80,9 @@ def formula(version, sums, repo):
         "class Antler < Formula",
         '  desc "Tickets, pull requests and wiki pages from the terminal"',
         '  homepage "https://github.com/%s"' % repo,
-        '  version "%s"' % version,
-        # The repository's LICENSE; Homebrew's style check wants it after version.
+        # No version line: Homebrew reads it from the URLs, and its audit
+        # refuses a line that says the same. The licence is the repository's
+        # LICENSE.
         '  license "Apache-2.0"',
     ]
     for goos in ("darwin", "linux"):
