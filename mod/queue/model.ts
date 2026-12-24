@@ -445,6 +445,13 @@ export async function markInflight($: EngineInterface, id: number): Promise<bool
   return ok
 }
 
+// A write put back to wait: marked `rewaited`, and no longer auto-approve's.
+function backToWaiting(i: Item, fresh: Pick<Item, 'preview' | 'previewOk' | 'previewAt'>): Item {
+  const { auto, ...rest } = i
+  void auto
+  return { ...rest, ...fresh, status: 'waiting', rewaited: true }
+}
+
 // The one way back from `approved` to `waiting` (Ruling 4): a single write
 // whose re-preview changed before its send, so the person decides again on
 // what it would do now. A chain step whose preview changed fails that step
@@ -457,7 +464,7 @@ export async function returnToWaiting($: EngineInterface, id: number, fresh: Pic
     ok = false
     if (holders(q, id) > 1) return refuseDuplicate(q, id)
     ok = q.some((i) => i.id === id && i.status === 'approved' && i.steps === undefined)
-    return ok ? q.map((i): Item => (i.id === id ? { ...i, ...fresh, status: 'waiting' } : i)) : q
+    return ok ? q.map((i): Item => (i.id === id ? backToWaiting(i, fresh) : i)) : q
   })
   return ok
 }
@@ -580,7 +587,7 @@ export async function claimStep($: EngineInterface, chainId: number): Promise<It
 // stays struck) and the chain is `failed`; once every step is sent or struck
 // it is `sent`. Only a step that is `inflight` takes a result. Returns the
 // chain as stored after, or null.
-export async function finishStep($: EngineInterface, chainId: number, n: number, r: Pick<Step, 'status' | 'outcome' | 'exitCode' | 'timedOut'>): Promise<Item | null> {
+export async function finishStep($: EngineInterface, chainId: number, n: number, r: Pick<Step, 'status' | 'outcome' | 'exitCode' | 'timedOut' | 'changed'>): Promise<Item | null> {
   let after: Item | null = null
   if (stepHolds.delete(ticket(chainId, n))) releaseInFlight([chainId])
   await update($, queue, (q) => {
@@ -590,7 +597,7 @@ export async function finishStep($: EngineInterface, chainId: number, n: number,
     if (!chain?.steps || chain.steps[k]?.status !== 'inflight') return q
     const failed = r.status !== 'sent'
     const steps = chain.steps.map((s, j): Step => {
-      if (j === k) return { ...s, status: failed ? 'failed' : 'sent', outcome: r.outcome, exitCode: r.exitCode, timedOut: r.timedOut }
+      if (j === k) return { ...s, status: failed ? 'failed' : 'sent', outcome: r.outcome, exitCode: r.exitCode, timedOut: r.timedOut, ...(r.changed ? { changed: true as const } : {}) }
       return failed && j > k && s.status === 'waiting' ? { ...s, status: 'notrun' } : s
     })
     const done = failed || steps.every((s) => s.status === 'sent' || s.status === 'struck')
@@ -882,7 +889,12 @@ export async function unfinished($: EngineInterface): Promise<number> {
 // mirrors `write.Approval`.
 const mint = Symbol('antler-queue decision')
 
-export type Press = 'command' | 'menu' | 'dialog'
+//
+// `auto` and `bypass` are no press: they are the standing approval the person
+// gave with `/antler-auto-approve`, and only `auto.ts` passes them
+// (`tests/test_mod_send_site.py`). `bypass` alone sends a write whose dry run
+// changed since it was queued.
+export type Press = 'command' | 'menu' | 'dialog' | 'auto' | 'bypass'
 
 class DecisionImpl {
   // A true private field makes the type nominal: a plain `{ press, ids }` is

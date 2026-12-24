@@ -79,6 +79,9 @@ def _code(text):
 YES = re.compile(r"""(['"`])--yes\1""")
 APPROVE_CALL = re.compile(r"(?<![\w.])approveBy\s*\(")
 APPROVE_DEF = re.compile(r"function\s+approveBy\s*\(")
+# The press a call of the decide core's `approve` hands it, as written.
+APPROVE_PRESS = re.compile(r"(?<![\w.])(?<!function )approve\s*\(\s*\$\s*,(?:[^()]|\([^()]*\))*,\s*([^,()]+?)\s*\)")
+PERSONS_PRESSES = {"'command'", "'menu'", "'dialog'"}
 SNAPSHOT = re.compile(r"""(['"`])__snapshot\1""")
 SEND_IMPORT = re.compile(r"import\s*\{[^}]*\bsend\b[^}]*\}\s*from\s*'\./model'")
 FROM_CLI = re.compile(r"import\s+(?!type\b)([^;]*?)\s+from\s*['\"](?:\./|\.\./queue/)cli['\"]")
@@ -117,6 +120,18 @@ class TheModHasOneSendSite(unittest.TestCase):
             if calls > 0:
                 callers.add(f)
         self.assertEqual(callers, PRESS_SITES)
+
+    def test_only_auto_passes_an_automatic_press(self):
+        # `/antler-auto-approve` is the person's standing approval, and auto.ts
+        # is where the level they set is read. Anything else naming one of its
+        # presses, or handing `approve` a press it was given, could send with
+        # nobody having approved anything.
+        bad = set()
+        for f, t in self.src.items():
+            for m in APPROVE_PRESS.finditer(t):
+                if m.group(1) not in PERSONS_PRESSES:
+                    bad.add(f)
+        self.assertLessEqual(bad, {"queue/auto.ts"})
 
     def test_send_is_imported_only_where_a_press_is(self):
         importers = {f for f, t in self.src.items() if SEND_IMPORT.search(t)}

@@ -86,7 +86,11 @@ export function setMainTurn(running: boolean): void {
   mainTurn = running
 }
 
-async function listHolds($: EngineInterface): Promise<boolean> {
+export function mainTurnRunning(): boolean {
+  return mainTurn
+}
+
+export async function listHolds($: EngineInterface): Promise<boolean> {
   if (deciding) return true
   let panes: readonly { id: string; isFocused: boolean }[]
   try {
@@ -160,8 +164,9 @@ export async function approve($: EngineInterface, ids: number[], press: Press): 
   holdInFlight(ids)
   let taken: Item[]
   try {
-    taken = (await claimWaiting($, ids, (i) => ({ ...i, status: 'approved' })))
-      .map((i): Item => ({ ...i, status: 'approved' }))
+    const as: Partial<Item> = press === 'auto' || press === 'bypass' ? { status: 'approved', auto: press } : { status: 'approved' }
+    taken = (await claimWaiting($, ids, (i) => ({ ...i, ...as })))
+      .map((i): Item => ({ ...i, ...as }))
       .sort((a, b) => a.id - b.id)
   } catch (e) {
     releaseInFlight(ids)
@@ -288,6 +293,9 @@ async function runAll($: EngineInterface, items: readonly Item[], d: Decision): 
 }
 
 const NOT_PREVIEWED = 'NOT SENT — antler could not preview it again before the send, so it was not sent on a preview nobody saw.'
+// Under `bypass` nobody is asked again, so a changed dry run is accepted, but
+// one that now fails says the write would too: told as a failure, not sent.
+const nowFails = (preview: string): string => `NOT SENT — its dry run now fails, so it was not sent. It now reads:\n${clean(preview)}`
 const NO_SINGLE_PREFLIGHT = 'NOT SENT — it asks for a preflight, which only a chain is checked by, so it was not sent unchecked.'
 
 // Why the re-check could not run, when the reason is plain: the directory the
@@ -362,7 +370,12 @@ async function runSingle($: EngineInterface, was: Item, d: Decision): Promise<vo
       toast($, `antler write #${item.id} could not be previewed again, so it was not sent`)
       return
     }
-    if (!r.same) {
+    const bypass = d.press === 'bypass'
+    if (!r.same && bypass && !r.previewOk) {
+      await settle($, [{ ...item, preview: r.preview, previewOk: false, status: 'failed', outcome: nowFails(r.preview) }])
+      return
+    }
+    if (!r.same && !bypass) {
       // False: no longer approved (told already); nothing to say then.
       if (await returnToWaiting($, item.id, { preview: r.preview, previewOk: r.previewOk, previewAt: r.previewAt })) {
         toast($, `antler write #${item.id} changed while it waited: check it and approve again`)
@@ -370,7 +383,7 @@ async function runSingle($: EngineInterface, was: Item, d: Decision): Promise<vo
       }
       return
     }
-    item = { ...item, preview: r.preview, previewOk: r.previewOk, previewAt: r.previewAt }
+    item = { ...item, preview: r.preview, previewOk: r.previewOk, previewAt: r.previewAt, ...(r.same ? {} : { changed: true as const }) }
     await patchItem($, item.id, (i) => ({ ...i, previewAt: r.previewAt }))
   }
   // The stored copy says the send is out before it runs. Not approved any
@@ -386,7 +399,7 @@ async function runSingle($: EngineInterface, was: Item, d: Decision): Promise<vo
   await settle($, [out])
 }
 
-type StepResult = Pick<Step, 'status' | 'outcome' | 'exitCode' | 'timedOut'>
+type StepResult = Pick<Step, 'status' | 'outcome' | 'exitCode' | 'timedOut' | 'changed'>
 
 // A chain: each step handed out once by `claimStep`, previewed again, sent,
 // and its result written by `finishStep` — after every step handed out, a
@@ -396,7 +409,7 @@ type StepResult = Pick<Step, 'status' | 'outcome' | 'exitCode' | 'timedOut'>
 // is sent.
 async function runChain($: EngineInterface, was: Item, d: Decision): Promise<void> {
   const id = was.id
-  if (was.preflight !== undefined && !(await preflight($, was, was.preflight))) return
+  if (was.preflight !== undefined && !(await preflight($, was, was.preflight, d))) return
   for (;;) {
     const s = await claimStep($, id)
     if (s === null || s.step === undefined) return
@@ -426,9 +439,10 @@ const UNCHECKED = 'NOT SENT — the pull request could not be checked before sen
 // must not discard a good review (`failPreflight`'s `unchecked`). A struck
 // step is never sent, so it is not checked; a step with no dry run has
 // nothing to compare, as in `runStep`. The chain stays `approved` throughout,
-// so no strike, dismissal or withdrawal can take it meanwhile. True: send
-// the steps.
-async function preflight($: EngineInterface, chain: Item, p: Preflight): Promise<boolean> {
+// so no strike, dismissal or withdrawal can take it meanwhile. A `bypass`
+// approval takes a dry run that changed and still passes; the head it never
+// waives. True: send the steps.
+async function preflight($: EngineInterface, chain: Item, p: Preflight, d: Decision): Promise<boolean> {
   const head = await readField($, chain.bin, p.argv, chain.cwd, p.field)
   if ('error' in head) {
     await failPreflight($, chain.id, `${UNCHECKED}${clean(head.error)}`, 'unchecked')
@@ -446,7 +460,7 @@ async function preflight($: EngineInterface, chain: Item, p: Preflight): Promise
       await failPreflight($, chain.id, `${UNCHECKED}step ${s.n}: ${why}`, 'unchecked')
       return false
     }
-    if (!r.same || !r.previewOk) {
+    if ((!r.same && d.press !== 'bypass') || !r.previewOk) {
       await failPreflight($, chain.id, `NOT SENT — step ${s.n}'s preview changed, so nothing of the chain was sent. It now reads:\n${clean(r.preview)}`, 'diff')
       return false
     }
@@ -457,10 +471,14 @@ async function preflight($: EngineInterface, chain: Item, p: Preflight): Promise
 // One step as `claimStep` handed it out. A preview that moved fails the step
 // (decision 8): the chain was approved on what it showed then.
 async function runStep($: EngineInterface, s: Item, d: Decision): Promise<StepResult> {
+  let changed = false
   if (s.previewKind === 'dry-run') {
     const r = await repreview($, s)
     if (r === null) return { status: 'failed', outcome: await notPreviewed($, s.cwd) }
-    if (!r.same) {
+    if (!r.same && d.press === 'bypass') {
+      if (!r.previewOk) return { status: 'failed', outcome: nowFails(r.preview) }
+      changed = true
+    } else if (!r.same) {
       return {
         status: 'failed',
         outcome: `NOT SENT — its preview changed after the chain was approved, so it was not sent and the steps after it were not run. It now reads:\n${clean(r.preview)}`,
@@ -468,7 +486,7 @@ async function runStep($: EngineInterface, s: Item, d: Decision): Promise<StepRe
     }
   }
   const out = await send($, s, d)
-  return { status: out.status === 'sent' ? 'sent' : 'failed', outcome: out.outcome, exitCode: out.exitCode, timedOut: out.timedOut }
+  return { status: out.status === 'sent' ? 'sent' : 'failed', outcome: out.outcome, exitCode: out.exitCode, timedOut: out.timedOut, ...(changed ? { changed: true as const } : {}) }
 }
 
 // How long after a decision, a round of sends or a hook's offer the gate is

@@ -67,6 +67,9 @@ export type Step = {
   // Set with `struck`: the person's reason, or, `held`, a step struck only
   // because another was (the summary), held for rework rather than judged.
   struck?: { reason: string; held?: true }
+  // Its dry run had changed by the time it was sent, and a `bypass` approval
+  // sent it as it then read (`preview`).
+  changed?: true
   // A routine chain's step: the index, in the entries the routine handed
   // over, of the one this step was staged from (entries it refused leave gaps,
   // so `n` alone cannot say which); the steps that belong together (a reply
@@ -137,6 +140,15 @@ export type Item = {
   then?: string
   // The person's words when they denied it.
   reason?: string
+  // Set when auto-approve took it rather than a press of the person's
+  // (`/antler-auto-approve`): which level did. Cleared if it goes back to waiting.
+  auto?: 'auto' | 'bypass'
+  // It was approved once and went back to waiting because its dry run had
+  // changed. Auto-approve's `on` never takes such a write again: one that reads
+  // differently every time would go round for ever.
+  rewaited?: true
+  // As a step's: sent by a `bypass` approval on a dry run that had changed.
+  changed?: true
   // Set only on the value `claimStep` hands to `send`: which step of the chain
   // (whose id it carries) this is. Never stored.
   step?: number
