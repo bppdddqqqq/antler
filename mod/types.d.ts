@@ -32,7 +32,9 @@ export type Card = { id: number; title: string; fields: Field[]; steps?: CardSte
 // first line of its output or of the person's reason, and whether a failed
 // send timed out. A chain's steps are kept the same way; a struck step's line
 // is its reason.
-export type ToldStep = { n: number; status: 'sent' | 'failed' | 'notrun' | 'struck'; line: string; timedOut: boolean; held?: true }
+export type ToldStep = { n: number; status: 'sent' | 'failed' | 'notrun' | 'struck'; line: string; timedOut: boolean; held?: true; changed?: true }
+// `auto`: auto-approve took it, at that level. `changed`: it was sent on a dry
+// run that had changed (`bypass` alone).
 export type Told = {
   id: number
   agent?: string
@@ -40,6 +42,8 @@ export type Told = {
   title: string
   line: string
   timedOut: boolean
+  auto?: 'auto' | 'bypass'
+  changed?: true
   steps?: ToldStep[]
 }
 

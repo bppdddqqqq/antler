@@ -28,7 +28,15 @@ const short = (s: string) => {
 }
 const or = (s: string, none: string) => (s === '' ? none : s)
 
-const headOf = (n: number) => `antler · ${n} decision${n === 1 ? '' : 's'}`
+const CHANGED = ' (changed before it was sent)'
+
+// The head names auto-approve only when all of the round was its doing.
+function headOf(decisions: readonly Told[]): string {
+  const n = decisions.length
+  if (n > 0 && decisions.every((d) => d.auto === 'auto')) return `antler · ${n} auto-approved`
+  if (n > 0 && decisions.every((d) => d.auto === 'bypass')) return `antler · ${n} bypassed`
+  return `antler · ${n} decision${n === 1 ? '' : 's'}`
+}
 
 // The card's lines below its head: one per decided write, one per chain step.
 function cardRows(decisions: readonly Told[]): { key: string; text: string }[] {
@@ -42,7 +50,7 @@ function cardRows(decisions: readonly Told[]): { key: string; text: string }[] {
       continue
     }
     if (d.steps === undefined) {
-      const end = d.status === 'sent' ? `→ ${or(line, '(no output)')}` : `failed: ${or(line, '(no output)')}${d.timedOut ? TIMED : ''}`
+      const end = d.status === 'sent' ? `→ ${or(line, '(no output)')}${d.changed ? CHANGED : ''}` : `failed: ${or(line, '(no output)')}${d.timedOut ? TIMED : ''}`
       rows.push({ key: `d${d.id}`, text: `${ICON[d.status]} ${head} ${end}` })
       continue
     }
@@ -50,7 +58,7 @@ function cardRows(decisions: readonly Told[]): { key: string; text: string }[] {
     for (const s of d.steps) {
       const sl = short(s.line)
       const body = s.status === 'sent'
-        ? `${ICON.sent} sent → ${or(sl, '(no output)')}`
+        ? `${ICON.sent} sent → ${or(sl, '(no output)')}${s.changed ? CHANGED : ''}`
         : s.status === 'failed'
           ? `${ICON.failed} failed: ${or(sl, '(no output)')}${s.timedOut ? TIMED : ''}`
           : s.status === 'struck'
@@ -66,7 +74,7 @@ function cardRows(decisions: readonly Told[]): { key: string; text: string }[] {
 // terminal's own drawing (the first line, dim, where no hook draws the row)
 // and an export say what the card says.
 export function decidedText(decisions: readonly Told[]): string {
-  return [headOf(decisions.length), ...cardRows(decisions).map((r) => r.text)].join('\n')
+  return [headOf(decisions), ...cardRows(decisions).map((r) => r.text)].join('\n')
 }
 
 // The card, in the table of whichever surface draws it.
@@ -74,7 +82,7 @@ function card({ Box, Text }: Elements[RenderSurface], decisions: readonly Told[]
   const bad = decisions.some((d) => d.status !== 'sent')
   return (
     <Box flexDirection="column" borderStyle="round" borderColor={bad ? COLOUR.failed : COLOUR.sent}>
-      <Text key="head" bold>{headOf(decisions.length)}</Text>
+      <Text key="head" bold>{headOf(decisions)}</Text>
       {cardRows(decisions).map((r) => <Text key={r.key}>{r.text}</Text>)}
     </Box>
   )
@@ -86,13 +94,14 @@ const STEP_STATUSES: readonly string[] = ['sent', 'failed', 'notrun', 'struck']
 
 function stepOf(v: unknown): ToldStep | null {
   if (!isRecord(v) || !Number.isFinite(v.n) || !STEP_STATUSES.includes(v.status as string)
-    || typeof v.line !== 'string' || typeof v.timedOut !== 'boolean' || (v.held !== undefined && v.held !== true)) return null
-  return { n: v.n as number, status: v.status as ToldStep['status'], line: v.line, timedOut: v.timedOut, ...(v.held === true ? { held: true as const } : {}) }
+    || typeof v.line !== 'string' || typeof v.timedOut !== 'boolean' || (v.held !== undefined && v.held !== true) || (v.changed !== undefined && v.changed !== true)) return null
+  return { n: v.n as number, status: v.status as ToldStep['status'], line: v.line, timedOut: v.timedOut, ...(v.held === true ? { held: true as const } : {}), ...(v.changed === true ? { changed: true as const } : {}) }
 }
 
 function decisionOf(v: unknown): Told | null {
   if (!isRecord(v) || !Number.isFinite(v.id) || !STATUSES.includes(v.status as string) || typeof v.title !== 'string'
-    || typeof v.line !== 'string' || typeof v.timedOut !== 'boolean' || (v.agent !== undefined && typeof v.agent !== 'string')) return null
+    || typeof v.line !== 'string' || typeof v.timedOut !== 'boolean' || (v.agent !== undefined && typeof v.agent !== 'string')
+    || (v.auto !== undefined && v.auto !== 'auto' && v.auto !== 'bypass') || (v.changed !== undefined && v.changed !== true)) return null
   let steps: ToldStep[] | undefined
   if (v.steps !== undefined) {
     if (!Array.isArray(v.steps)) return null
@@ -110,6 +119,8 @@ function decisionOf(v: unknown): Told | null {
     title: v.title,
     line: v.line,
     timedOut: v.timedOut,
+    ...(v.auto === 'auto' || v.auto === 'bypass' ? { auto: v.auto } : {}),
+    ...(v.changed === true ? { changed: true as const } : {}),
     ...(steps !== undefined ? { steps } : {}),
   }
 }

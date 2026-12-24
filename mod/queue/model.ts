@@ -265,6 +265,8 @@ export async function toldRows($: EngineInterface, items: readonly Item[]): Prom
       title,
       line: i.status === 'sent' ? resultLine(i.outcome) : firstOf(i.status === 'denied' ? i.reason : i.outcome),
       timedOut: i.status === 'failed' && i.timedOut === true,
+      ...(i.auto !== undefined ? { auto: i.auto } : {}),
+      ...(i.changed ? { changed: true as const } : {}),
       ...(i.steps !== undefined && i.status !== 'denied'
         ? {
             steps: i.steps.map((s) => ({
@@ -273,6 +275,7 @@ export async function toldRows($: EngineInterface, items: readonly Item[]): Prom
               line: s.status === 'sent' ? resultLine(s.outcome) : firstOf(s.status === 'struck' ? s.struck?.reason : s.outcome),
               timedOut: s.status === 'failed' && s.timedOut === true,
               ...(s.status === 'struck' && s.struck?.held ? { held: true as const } : {}),
+              ...(s.changed ? { changed: true as const } : {}),
             })),
           }
         : {}),
