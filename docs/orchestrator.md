@@ -21,7 +21,8 @@ You make one Claude Code session the **orchestrator**. Every few minutes it
 finds the pull requests waiting on your review, has a fresh reviewer agent
 and a fresh verifier agent review each, and puts the result in your
 [write queue](write-queue.md) as one chain: a summary, replies, inline
-comments. **Nothing is posted until you approve it there.** It runs on a
+comments. **Nothing is posted until you approve it there** (or have said
+`/antler-auto-approve bypass`, which sends reviews too; `on` never does). It runs on a
 timer in code; the session's own model is never woken for it.
 
 It needs the antler plugin (see the README) and a clone of each repository it
@@ -118,7 +119,8 @@ session stops it too, and every other session's line says so.
 ## What it never does
 
 - **It never posts without you.** It only queues; every post goes through
-  your approval in the write queue, and an approved review is checked against
+  your approval in the write queue, given in advance only by
+  `/antler-auto-approve bypass`, and an approved review is checked against
   the pull request's current head before anything is sent.
 - **It never touches your branches or your working copy.** It fetches into
   remote-tracking refs and `refs/pr-review/<id>`, local only, never pushed.

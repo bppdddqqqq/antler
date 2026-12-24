@@ -3,7 +3,7 @@ import type { EngineInterface } from 'claude-code'
 
 import { removeSnapshot, run, verifySnapshot, withFlag } from './cli'
 
-import type { AutoLevel, Card, CardFinal, Item, Status, Step, Told } from '../types'
+import type { AutoLevel, AutoPhase, Card, CardFinal, Item, Status, Step, Told } from '../types'
 
 export type { Item, Status, Step, Told }
 
@@ -47,6 +47,10 @@ export const stripVisible = atom({ plugin: 'antler', key: 'stripVisible' } as co
 // setting's, and the countdown under way.
 const autoLevelAtom = atom({ plugin: 'antler', key: 'autoLevel' } as const, null as AutoLevel | null)
 const autoArmedAtom = atom({ plugin: 'antler', key: 'autoArmed' } as const, null as number | null)
+// Stored, where a reload in the middle of a turn, or after an Esc, still finds
+// it. `running` until a turn is heard to end: a wrong one makes a write wait, a
+// wrong `idle` would send it.
+const autoPhaseAtom = atom({ plugin: 'antler', key: 'autoPhase' } as const, 'running' as AutoPhase)
 
 // Set when an agent's turn ends with writes still pending, so the strip
 // draws in its warning colour; the next turn starting clears it.
@@ -852,7 +856,16 @@ export function stripShown($: EngineInterface): Promise<boolean> {
   return read($, stripVisible)
 }
 
-export async function setAutoLevel($: EngineInterface, level: AutoLevel): Promise<void> {
+export async function setAutoPhase($: EngineInterface, phase: AutoPhase): Promise<void> {
+  if ((await read($, autoPhaseAtom)) !== phase) await update($, autoPhaseAtom, () => phase)
+}
+
+export function autoPhase($: EngineInterface): Promise<AutoPhase> {
+  return read($, autoPhaseAtom)
+}
+
+// Null: the setting's level again.
+export async function setAutoLevel($: EngineInterface, level: AutoLevel | null): Promise<void> {
   await update($, autoLevelAtom, () => level)
 }
 
@@ -908,7 +921,7 @@ export function stripText(items: readonly Item[], cols: number, auto?: { level: 
   const BYPASS = 'BYPASS: writes are sent without asking'
   const w = items.filter((i) => i.status === 'waiting').sort((a, b) => a.id - b.id)
   if (w.length === 0) return level === 'off' ? null : cut(`antler · ${level === 'bypass' ? BYPASS : 'auto-approve on'}`)
-  const says = level === 'off' ? '' : level === 'bypass' ? ` · ${BYPASS}` : auto?.armed != null ? ` · auto-approving in ${auto.armed}s` : ' · auto-approve on'
+  const says = level === 'off' ? '' : level === 'bypass' ? ` · ${BYPASS}` : auto?.armed === 0 ? ' · auto-approve is waiting' : auto?.armed != null ? ` · auto-approving in ${auto.armed}s` : ' · auto-approve on'
   const head = `antler · ${w.length} waiting${says}`
   const tail = '/antler-queue to review'
   const entries = w.map(stripEntry)

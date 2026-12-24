@@ -1,8 +1,8 @@
 import type { EngineInterface } from 'claude-code'
 
 import { approve, listHolds, mainTurnRunning } from './decide'
-import { ensureJudgeTool, holding } from './judge'
-import { listQueue, markHeld, setAlert, setAutoArmed, setAutoLevel, storedAutoLevel } from './model'
+import { CHANGED, ensureJudgeTool, holding } from './judge'
+import { autoPhase, listQueue, markHeld, setAlert, setAutoArmed, setAutoLevel, setAutoPhase, storedAutoLevel } from './model'
 import type { AutoLevel } from '../types'
 
 // `/antler-auto-approve`: the person's standing approval. When the agent's turn
@@ -36,9 +36,6 @@ export async function autoLevel($: EngineInterface): Promise<AutoLevel> {
 // turn that began meanwhile, or an `off`, stops a send already on its way here.
 let round = 0
 let timer: { cancel: () => void } | undefined
-// The last turn did not end in an answer (Esc, a refusal, an error): nothing
-// goes until one does, a background agent's write included.
-let paused = false
 // What holds each write, as asked since the last turn: a write queued during a
 // countdown starts the countdown again, not the verdicts already asked for.
 let asked = new Map<number, Promise<string | null>>()
@@ -51,8 +48,43 @@ export async function cancelAuto($: EngineInterface): Promise<void> {
   await setAutoArmed($, null)
 }
 
-export function pauseAuto(on: boolean): void {
-  paused = on
+// The main turn ended. Anything but an answer (Esc, a refusal, an error) sends
+// nothing until one does, a background agent's write included.
+export async function turnEnded($: EngineInterface, reason: string): Promise<void> {
+  await setAutoPhase($, reason === 'answer' ? 'idle' : 'paused')
+}
+
+// A main turn began. The number moves first, so nothing already on its way
+// here outlives the wait for the store.
+export async function turnBegan($: EngineInterface): Promise<void> {
+  round += 1
+  await setAutoPhase($, 'running')
+  await cancelAuto($)
+}
+
+// The session ended (`/clear` too, after which the stored state is still
+// there): the standing approval was for that conversation.
+export async function endAuto($: EngineInterface): Promise<void> {
+  round += 1
+  await setAutoLevel($, null)
+  await turnBegan($)
+}
+
+// The person's prompt, from their Enter: hooks run before its turn starts, and
+// what it says may be not to send. A dropped one starts no turn, so what waited
+// starts again. One typed into a running turn changes nothing here, and a
+// command may start none, so it only starts the countdown over.
+export async function promptSent<R>($: EngineInterface, e: { command?: unknown; turnId?: string }, run: () => Promise<R>): Promise<R> {
+  if (e.turnId !== undefined || mainTurnRunning()) return run()
+  await cancelAuto($).catch(() => undefined)
+  const was = await autoPhase($).catch(() => 'running' as const)
+  if (e.command === undefined) await setAutoPhase($, 'running').catch(() => undefined)
+  const r = await run()
+  if (mainTurnRunning()) return r
+  const dropped = typeof r === 'object' && r !== null && 'drop' in r
+  if (dropped) await setAutoPhase($, was).catch(() => undefined)
+  if (dropped || e.command !== undefined) await armAuto($)
+  return r
 }
 
 async function permissionMode($: EngineInterface): Promise<string> {
@@ -87,7 +119,8 @@ export async function armAuto($: EngineInterface): Promise<boolean> {
   timer = undefined
   try {
     const level = await autoLevel($)
-    const items = level === 'off' || paused || mainTurnRunning() ? [] : await waitingItems($)
+    const mayStart = level !== 'off' && !mainTurnRunning() && (await autoPhase($)) === 'idle'
+    const items = mayStart ? await waitingItems($) : []
     if (mine !== round) return false
     if (items.length === 0) {
       await setAutoArmed($, null)
@@ -107,7 +140,7 @@ export async function armAuto($: EngineInterface): Promise<boolean> {
       return false
     }
     for (const i of items) if (!asked.has(i.id)) asked.set(i.id, holding($, i))
-    const verdicts = items.map((i) => ({ id: i.id, was: i.held, why: asked.get(i.id)! }))
+    const verdicts = items.map((i) => ({ id: i.id, at: i.previewAt, was: i.held, why: asked.get(i.id)! }))
     await setAutoArmed($, byDefault.seconds)
     if (mine !== round) return false
     timer = $.clock.after(byDefault.seconds * 1000, () => void due($, mine, verdicts).catch(() => undefined))
@@ -117,20 +150,37 @@ export async function armAuto($: EngineInterface): Promise<boolean> {
   }
 }
 
-// How often the list is asked again while the person is in it.
-const LIST_MS = 1000
+// How often the list and the prompt box are asked again while the person is in one.
+const BUSY_MS = 1000
 
-type Asked = { id: number; was: string | undefined; why: Promise<string | null> }
+// The person is deciding, or writing what may be "don't".
+async function personBusy($: EngineInterface): Promise<boolean> {
+  if (await listHolds($)) return true
+  return (await $.prompt.read()).text.trim() !== ''
+}
 
-// The countdown is over: once every verdict is in and the person is not in the
-// list, what nothing holds is approved in one act, and the rest is said.
+type Asked = { id: number; at: number; was: string | undefined; why: Promise<string | null> }
+
+// The countdown is over: once every verdict is in and the person is in neither
+// the list nor the prompt box, what nothing holds is approved in one act, and the rest is said.
 async function due($: EngineInterface, mine: number, verdicts: readonly Asked[]): Promise<void> {
-  const all = await Promise.all(verdicts.map(async (v) => ({ id: v.id, was: v.was, why: await v.why })))
+  await setAutoArmed($, 0)
+  const judged = await Promise.all(verdicts.map(async (v) => ({ ...v, why: await v.why })))
   if (mine !== round) return
-  if (await listHolds($)) {
-    if (mine === round) timer = $.clock.after(LIST_MS, () => void due($, mine, verdicts).catch(() => undefined))
+  const busy = await personBusy($)
+  if (mine !== round) return
+  if (busy) {
+    timer = $.clock.after(BUSY_MS, () => void due($, mine, verdicts).catch(() => undefined))
     return
   }
+  // A verdict is about what the write read as then. One the person decided
+  // meanwhile is no longer this round's, and one that changed waits for them.
+  const now = new Map((await waitingItems($)).map((i) => [i.id, i]))
+  if (mine !== round) return
+  const all = judged.filter((v) => now.has(v.id)).map((v) => {
+    const i = now.get(v.id)!
+    return i.rewaited || i.previewAt !== v.at ? { ...v, why: v.why ?? CHANGED } : v
+  })
   await setAutoArmed($, null)
   await markHeld($, new Map(all.map((v) => [v.id, v.why])))
   if (mine !== round) return

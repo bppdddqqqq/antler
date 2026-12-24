@@ -502,7 +502,12 @@ carries `auto`, so the message, the card and the agent are told.
 write is queued while no main turn runs, and when the level is typed with
 writes waiting. A generation number is taken at each arming and by whatever
 ends one (a turn starting, a new level, the session ending), and is compared
-again after every await, so a verdict that arrives late sends nothing.
+again after every await, so a verdict that arrives late sends nothing. The
+person's prompt cancels it from Enter (`prompt.submit`), since hooks run before
+its turn starts, and under `on` a draft in the prompt box holds it. Whether a
+turn runs or was interrupted is stored (`autoPhase`), not a module variable: a
+mod reloaded in the middle of a turn would otherwise send a write as it was
+queued. It reads `running` until a turn is heard to end.
 
 **`on` asks auto mode's classifier** (`mod/queue/judge.ts`), because written
 rules cannot tell a comment the person asked for from one they did not.
@@ -533,5 +538,5 @@ asked for it by then; one whose dry run changed under `on` (`rewaited`) is not,
 or a dry run that differs each time would go round for ever.
 
 **`bypass` skips the verdict, not the queue.** It is the one press for which a
-changed dry run is sent as it now reads; a moved head and a dry run that now
-fails still stop it.
+changed dry run is sent as it now reads; a moved head and a dry run that fails
+still stop it. A PR review chain goes too.

@@ -118,15 +118,16 @@ async function ruleOn($: EngineInterface, w: Write): Promise<string | null> {
 // A batch judged at once took 22 s for six (measured), so the wait is longer
 // than one verdict needs. Past it the write is the person's.
 const JUDGE_MS = 60_000
-// What the classifier is shown is what would be sent, so a body is never cut:
-// one past this waits for a person instead.
+// What the classifier is shown is what would be sent, so neither a body nor the
+// dry run is ever cut: one past this waits for a person instead.
 const BODY_MAX = 20_000
-const PREVIEW_MAX = 8_000
+const PREVIEW_MAX = 24_000
+export const CHANGED = 'its dry run changed'
 const NO_VERDICT = 'auto mode gave no verdict'
 
 async function verdictOn($: EngineInterface, id: number, w: Write): Promise<string | null> {
   const command = line(w.argv)
-  if (command.length + (w.stdin ?? '').length > BODY_MAX) return 'too long for auto mode to judge'
+  if (command.length + (w.stdin ?? '').length > BODY_MAX || w.preview.length > PREVIEW_MAX) return 'too long for auto mode to judge'
   asked += 1
   // The number alone could be asked twice at once, by a countdown begun again.
   const write = `#${id} (${asked})`
@@ -138,7 +139,7 @@ async function verdictOn($: EngineInterface, id: number, w: Write): Promise<stri
     })
     const call = $.agent.call({
       tool: JUDGE_TOOL,
-      input: { write, command, ...(w.stdin !== undefined ? { body: w.stdin } : {}), preview: w.preview.slice(0, PREVIEW_MAX) },
+      input: { write, command, ...(w.stdin !== undefined ? { body: w.stdin } : {}), preview: w.preview },
     })
     await Promise.race([call, late])
   } catch {
@@ -161,7 +162,7 @@ export async function holding($: EngineInterface, item: Item): Promise<string | 
     // A review is posted in the person's name on a colleague's pull request,
     // and the orchestrator has its own approval for it.
     if (item.origin !== undefined) return 'a PR review is yours to approve'
-    if (item.rewaited) return 'its dry run changed'
+    if (item.rewaited) return CHANGED
     const writes: readonly (Write & { previewOk: boolean })[] = item.steps ?? [item]
     if (writes.some((w) => !w.previewOk)) return 'its dry run failed'
     const step = (k: number, why: string) => (item.steps === undefined ? why : `step ${k + 1}: ${why}`)

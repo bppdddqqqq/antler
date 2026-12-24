@@ -178,6 +178,13 @@ const tool = ($: unknown, x: Record<string, unknown>) =>
   ($ as { tool: { call: (x: unknown) => Promise<{ deny?: string; result?: unknown }> } }).tool.call(x)
 
 describe('/antler-auto-approve', () => {
+  const BAND = {
+    plugin: 'antler',
+    component: 'AbovePrompt',
+    props: { hasSurvey: false, isWorking: false, maxRows: 6, bodyColumns: 100, scroll: { offset: 0, bodyRows: 6 }, view: {} },
+  }
+  const mount = ($: unknown, spec: object) =>
+    ($ as { ui: { mount: (x: unknown) => Promise<{ find: (t: unknown) => Promise<unknown>; unmount: () => Promise<void> }> } }).ui.mount({ ...spec, surface: 'terminal' })
   // A session in a turn of the agent's, as every write an agent queues is.
   const session = async ($: unknown, on: never, o: World = {}, level?: string) => {
     o.engine = $
@@ -544,6 +551,123 @@ describe('/antler-auto-approve', () => {
     for (const bad of [-1, 601, 'x', undefined]) expect(await said({ autoApprove: 'on', autoApproveSeconds: bad })).toContain('on: 5s after')
     for (const bad of ['bypass', 'x', undefined]) expect(await said({ autoApprove: bad })).toContain('is off')
   })
+
+  const submit = ($: unknown, x: Record<string, unknown> = {}) =>
+    ($ as { prompt: { submit: (x: unknown) => Promise<unknown> } }).prompt.submit({ text: 'wait', wait: false, origin: { kind: 'composer' }, ...x })
+  const stored = async (w: W, key: string) =>
+    (await (w.engine as { state: { get: (r: unknown) => Promise<{ value: unknown }> } }).state.get({ plugin: 'antler', key })).value
+
+  test('a prompt the person sends stops the countdown before its turn starts', async ($, on) => {
+    const w = await session($, on as never, {}, 'on')
+    await bash($, 'antler pr comment 7 -m x')
+    await turnEnds($)
+    await pass(w, 4_000)
+    await submit($)
+    await pass(w, 60_000)
+    expect(w.real).toEqual([])
+    await turnStarts($)
+    await turnEnds($)
+    await pass(w, 5_000)
+    expect(sentIds(w)).toEqual(['7'])
+  })
+
+  test('a prompt that was dropped starts no turn, so the countdown begins again', async ($, on) => {
+    const w = await session($, on as never, { drop: true }, 'on')
+    await bash($, 'antler pr comment 7 -m x')
+    await turnEnds($)
+    await pass(w, 4_000)
+    await submit($)
+    await pass(w, 4_999)
+    expect(w.real).toEqual([])
+    await pass(w, 1)
+    expect(sentIds(w)).toEqual(['7'])
+  })
+
+  test('on: it waits while the prompt box holds a draft', async ($, on) => {
+    const o: World = { draft: 'wait, do' }
+    const w = await session($, on as never, o, 'on')
+    await bash($, 'antler pr comment 7 -m x')
+    await turnEnds($)
+    await pass(w, 30_000)
+    expect(w.real).toEqual([])
+    expect(await stored(w, 'autoArmed')).toBe(0)
+    o.draft = ''
+    await pass(w, 1_000)
+    expect(sentIds(w)).toEqual(['7'])
+  })
+
+  test('a module that has heard no turn end sends nothing: one loaded in the middle of a turn', async ($, on) => {
+    const o: World = { engine: $ }
+    const w = world(on as never, o)
+    await start($)
+    await w.clock.settle()
+    await typed($, 'antler-auto-approve', 'bypass')
+    await bash($, 'antler pr comment 7 -m x')
+    await pass(w, 60_000)
+    expect(w.real).toEqual([])
+    await turnEnds($)
+    await pass(w, 0)
+    expect(sentIds(w)).toEqual(['7'])
+  })
+
+  test('whether a turn runs or was interrupted is kept where a reload finds it', async ($, on) => {
+    const w = await session($, on as never, {}, 'on')
+    await turnEnds($, 'aborted')
+    expect(await stored(w, 'autoPhase')).toBe('paused')
+    await turnStarts($)
+    expect(await stored(w, 'autoPhase')).toBe('running')
+    await turnEnds($)
+    expect(await stored(w, 'autoPhase')).toBe('idle')
+  })
+
+  test('on: a write that changed after it was judged is not sent on that verdict', async ($, on) => {
+    let n = 0
+    const w = await session($, on as never, { previewFor: () => (n++ === 0 ? 'would comment' : 'another') }, 'on')
+    await bash($, 'antler pr comment 7 -m x')
+    await turnEnds($)
+    await pass(w, 1_000)
+    await typed($, 'antler-approve', '1')
+    await pass(w, 60_000)
+    expect(w.real).toEqual([])
+    expect(w.queue()[0]!.held).toBe('its dry run changed')
+  })
+
+  test('bypass: a dry run that failed from the start is not sent', async ($, on) => {
+    const w = await session($, on as never, { previewFor: () => ({ out: '404', exit: 1 }) }, 'bypass')
+    await bash($, 'antler pr comment 7 -m x')
+    await turnEnds($)
+    await pass(w, 2_000)
+    expect(w.real).toEqual([])
+    expect(w.prompts.join()).toContain('NOT SENT')
+  })
+
+  test('on: a dry run too long to show whole waits', async ($, on) => {
+    const w = await session($, on as never, { previewFor: () => 'x'.repeat(30_000) }, 'on')
+    await bash($, 'antler pr comment 7 -m x')
+    await turnEnds($)
+    await pass(w, 5_000)
+    expect(w.judged).toEqual([])
+    expect(w.queue()[0]!.held).toContain('too long')
+  })
+
+  test('the level ends with the session, a /clear too', async ($, on) => {
+    const w = await session($, on as never, {}, 'bypass')
+    await ($ as unknown as Raise).session.end({ reason: 'clear', sessionId: 's1', resume: { id: 's1' } })
+    await start($)
+    await w.clock.settle()
+    expect((await typed($, 'antler-auto-approve', '')).text).toContain('is off')
+  })
+
+  test('a hidden strip still says BYPASS, and nothing else', async ($, on) => {
+    const w = await session($, on as never, {}, 'bypass')
+    await typed($, 'antler-strip', 'off')
+    await bash($, 'antler pr comment 7 -m x')
+    const ui = await mount($, BAND)
+    expect(await ui.find({ type: 'Text', text: /^antler · BYPASS/ })).toBeDefined()
+    expect(await ui.find({ type: 'Text', text: /waiting/ })).toBeUndefined()
+    await ui.unmount()
+    void w
+  })
 })
 
 describe('the strip under auto-approve', () => {
@@ -553,6 +677,7 @@ describe('the strip under auto-approve', () => {
     expect(at(200, [], { level: 'on', armed: null })).toBe('antler · auto-approve on')
     expect(at(200, [], { level: 'bypass', armed: null })).toBe('antler · BYPASS: writes are sent without asking')
     expect(at(200, [one(1)], { level: 'on', armed: 5 })).toBe('antler · 1 waiting · auto-approving in 5s  #1 pr comment 1  /antler-queue to review')
+    expect(at(200, [one(1)], { level: 'on', armed: 0 })).toBe('antler · 1 waiting · auto-approve is waiting  #1 pr comment 1  /antler-queue to review')
     expect(at(200, [one(1, { held: 'Merge Without Review' })], { level: 'on', armed: null })).toBe('antler · 1 waiting · auto-approve on  #1 pr comment 1 (Merge Without Review)  /antler-queue to review')
     expect(at(200, [one(1)], { level: 'off', armed: null })).toBe('antler · 1 waiting  #1 pr comment 1  /antler-queue to review')
   })

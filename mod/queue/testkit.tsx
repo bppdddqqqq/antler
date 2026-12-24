@@ -98,6 +98,9 @@ export type World = {
   // Auto mode's classifier: its verdict on a write's command line; by default
   // it allows. `throws`: the call fails; `hangs`: it never answers.
   judge?: (command: string, input: Record<string, unknown>) => { decision: string; reason?: string } | 'throws' | 'hangs'
+  // What stands in the prompt box; whether a prompt the person sends is dropped.
+  draft?: string
+  drop?: boolean
   // The test's own `$`, which the agent's calls are raised on.
   engine?: unknown
   // No classifier stands between the call and the tool, as in bypassPermissions.
@@ -303,7 +306,9 @@ export function world(on: On, w: World = {}) {
   // `e.wait` says whether the person queued the prompt (false for a plugin's),
   // so a test that needs it drives the decide core on `engine` below.
   const told: string[] = []
+  on('prompt.read', async () => ({ value: { text: w.draft ?? '', cursor: 0 } }))
   on('prompt.submit', async (_$, e) => {
+    if (e.origin?.kind === 'composer') return w.drop ? { drop: 'no' } : { text: e.text }
     if (w.submitFails) {
       w.submitFails--
       throw new Error('submit refused')

@@ -162,7 +162,7 @@ export` and `skill emit`. Not queued:
 ## Letting it approve by itself
 
 `/antler-auto-approve on`, `off` or `bypass`; bare, it says which is set. It
-lasts for the session.
+lasts for the session, and `/clear` ends it.
 
 - **`off`**, the default: every write waits for you.
 - **`on`**: five seconds after the agent's turn ends, auto mode's own
@@ -174,7 +174,7 @@ lasts for the session.
 - **`bypass`**: everything waiting is sent when the turn ends, with no
   countdown and nothing asked: no classifier, no permission rule, and a PR
   review chain too. The strip says `BYPASS` in its warning colour the whole
-  time.
+  time, a hidden strip included.
 
 Either way it is still the queue: writes go in order, each dry run is made
 again just before its send, a chain stops at its first failure, and a review
@@ -185,9 +185,10 @@ were approved automatically.
 
 What `on` always leaves to you: a write the classifier denies or gives no
 verdict on within a minute, one whose dry run failed or came out different
-from what was judged, one too long to be judged whole (20,000 characters), a
+from what was judged, one too long to be judged whole (20,000 characters, or a dry run of 24,000), a
 PR review chain, and any write your own permission rules name under `ask` or
-`deny`. You need no rules; one is for a write you never want sent without you:
+`deny`. You need no rules; one is for a write `on` should never send without you.
+`bypass` reads no rules, a `deny` included:
 
 ```json
 { "permissions": { "ask": ["Bash(antler pr merge *)", "mcp__antler__issue_transition"] } }
@@ -196,14 +197,14 @@ PR review chain, and any write your own permission rules name under `ask` or
 A rule is tried on the line as written and with the command put first, so
 `Bash(antler pr merge *)` also holds `antler --for acme pr merge 7`.
 
-To stop it: type anything (a new turn cancels the countdown, which begins again
-when that turn ends), or `/antler-auto-approve off`. A turn you interrupt with
+To stop it under `on`: start typing (it waits while the prompt box holds a draft,
+and a prompt you send cancels it until that turn ends), or `/antler-auto-approve off`. A turn you interrupt with
 Esc, or one that ends in an error, sends nothing; nor does anything while the
 `/antler-queue` list has the keyboard, under `on`. A background agent's write
 queued while the main agent is idle starts the countdown itself.
 
 Under `bypass` a dry run that came out different is sent as it now reads, and
-the outcome says so; one that now fails is not sent.
+the outcome says so; one that fails is not sent.
 
 Two plugin settings (`/plugin`, antler): `autoApprove` (`off` or `on`) is what a
 new session starts with, and `autoApproveSeconds` (0 to 600) is the countdown.

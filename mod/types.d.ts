@@ -12,6 +12,7 @@ export type Status = 'waiting' | 'approved' | 'inflight' | 'sent' | 'failed' | '
 
 // How far the person lets writes go without a press (`/antler-auto-approve`).
 export type AutoLevel = 'off' | 'on' | 'bypass'
+export type AutoPhase = 'running' | 'paused' | 'idle'
 
 // One labelled value of a write's card: what a call or a queued command line says.
 export type Field = { label: string; value: string }
@@ -255,8 +256,13 @@ declare module 'claude-code' {
       stripVisible: boolean
       // The level `/antler-auto-approve` set for this session; null, the setting's.
       autoLevel: AutoLevel | null
-      // The countdown under way, in seconds; null when none is.
+      // The countdown under way, in seconds; 0 once it is over and something
+      // still holds it; null when none is.
       autoArmed: number | null
+      // Whether auto-approve may start: `idle`, the last main turn ended in an
+      // answer; `paused`, it ended otherwise; `running`, one runs, or none has
+      // been heard to end.
+      autoPhase: AutoPhase
       // Whether this session is the orchestrator (`/antler-orchestrator on`);
       // kept across a reload, so session.start restarts its timers.
       orchestrating: boolean

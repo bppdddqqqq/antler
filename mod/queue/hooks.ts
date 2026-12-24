@@ -4,7 +4,7 @@ import { classify, forgetBinary, listWrites, removeSnapshot, resolveBinary, writ
 import type { WriteTool } from './cli'
 import { fieldsFromInput, requestContent, toolTitle } from './fields'
 import type { Card } from '../types'
-import { armAuto, cancelAuto, pauseAuto } from './auto'
+import { armAuto, endAuto, promptSent, turnBegan, turnEnded } from './auto'
 import { parseCommand, plainSuggestion } from './command'
 import { decisionAnswer } from './commands'
 import { isInteractive, queueActive, refreshPlaced, setInteractive } from './gate'
@@ -180,6 +180,8 @@ export function registerQueue(on: On): void {
     await migrateQueue3($).catch(() => undefined)
     await recoverRunning($).catch(() => undefined)
     offerDelivery($)
+    // A reload took the countdown's timer with it: begun again, or its line cleared.
+    if (isInteractive()) await armAuto($)
     // Never in a session nobody can answer (D8). Not awaited: the probes behind
     // `queueActive` may be slow (as `syncCommand`'s are), and a failure here costs
     // the agent a tool, never the session its start.
@@ -307,17 +309,20 @@ export function registerQueue(on: On): void {
   // shared bound; an approved or in-flight send and the ready items are left to settle and be told.
   on('session.end', { reason: /^/ }, async ($, e, next) => {
     cancelDelivery()
-    await cancelAuto($).catch(() => undefined)
+    await endAuto($).catch(() => undefined)
     await dropPending($).catch(() => 0)
     return next(e)
   })
+
+  on('prompt.submit', async ($, e, next) => (byPerson(e.origin) ? promptSent($, e, () => next(e)) : next(e)))
+    .catch(($, e, next) => next(e))
 
   on('turn.complete', { reason: /^/ }, async ($, e, next) => {
     // A message that wakes the agent from now on starts a turn of its own. A
     // subagent's run ending inside the main turn ends nothing of it.
     if (e.agentId === undefined) {
       setMainTurn(false)
-      pauseAuto(e.reason !== 'answer')
+      await turnEnded($, e.reason).catch(() => undefined)
     }
     refreshPlaced()
     void syncCommand($)
@@ -339,8 +344,7 @@ export function registerQueue(on: On): void {
   on('turn.start', async ($, e, next) => {
     if (e.agentId === undefined) {
       setMainTurn(true)
-      pauseAuto(false)
-      await cancelAuto($).catch(() => undefined)
+      await turnBegan($).catch(() => undefined)
     }
     await setAlert($, false).catch(() => undefined)
     return next(e)

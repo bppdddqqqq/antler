@@ -371,7 +371,8 @@ async function runSingle($: EngineInterface, was: Item, d: Decision): Promise<vo
       return
     }
     const bypass = d.press === 'bypass'
-    if (!r.same && bypass && !r.previewOk) {
+    // Failing is no reason to ask under `bypass`, but it is one not to send.
+    if (bypass && !r.previewOk) {
       await settle($, [{ ...item, preview: r.preview, previewOk: false, status: 'failed', outcome: nowFails(r.preview) }])
       return
     }
@@ -475,8 +476,8 @@ async function runStep($: EngineInterface, s: Item, d: Decision): Promise<StepRe
   if (s.previewKind === 'dry-run') {
     const r = await repreview($, s)
     if (r === null) return { status: 'failed', outcome: await notPreviewed($, s.cwd) }
+    if (d.press === 'bypass' && !r.previewOk) return { status: 'failed', outcome: nowFails(r.preview) }
     if (!r.same && d.press === 'bypass') {
-      if (!r.previewOk) return { status: 'failed', outcome: nowFails(r.preview) }
       changed = true
     } else if (!r.same) {
       return {

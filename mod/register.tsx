@@ -60,7 +60,9 @@ export const register: Register = (on, options) => {
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     // Waiting writes keep their strip wherever the person has gone since (C4).
     const level = await autoLevel($)
-    const stripLine = e.props.hasSurvey || !(await stripShown($)) ? null : stripText(await listQueue($), e.props.bodyColumns, { level, armed: await autoArmed($) })
+    // A hidden strip still says that nothing asks: the one thing not to forget.
+    const shown = await stripShown($)
+    const stripLine = e.props.hasSurvey || (!shown && level !== 'bypass') ? null : stripText(shown ? await listQueue($) : [], e.props.bodyColumns, { level, armed: await autoArmed($) })
     // The review line from its atom alone: what it says is read on a
     // one-minute clock, never here, so a drawing never waits on the disk. A
     // copy before the line had views kept its text there: drawn as nothing.
