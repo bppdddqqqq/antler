@@ -15,6 +15,8 @@ do.
 
 ## Unreleased
 
+## 2.40.0
+
 ### Auto-approve in the write queue
 
 `/antler-auto-approve on|off|bypass`, in an interactive Claude Code session.
