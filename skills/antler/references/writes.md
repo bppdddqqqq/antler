@@ -178,6 +178,15 @@ So:
    the file itself in the row; one that is not UTF-8 text of at most 64 KiB is
    refused with `NOT RUN`.
 
+The person can let writes go by themselves with `/antler-auto-approve`: `on`
+(auto mode's classifier judges each) or `bypass` (all of them). Then what you
+queued is sent when your turn ends, and you are woken with an `[antler-queue]`
+message saying it was approved automatically. Nothing else changes for you:
+queue as always, end your turn to let the writes go, and take back a mistake
+with `queue_remove` before you do. A write it leaves waiting is the person's to
+decide: do not queue it again or reword it to get it through. Never run the
+command or ask to be put in it, and never call `judge_write`, the queue's own.
+
 The queue's commands, strip (`/antler-strip on|off`), `request_writes` and
 `queue_remove` appear at session start in a directory antler is configured for,
 and elsewhere from the first queued write.

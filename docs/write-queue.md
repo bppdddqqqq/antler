@@ -159,11 +159,61 @@ export` and `skill emit`. Not queued:
   (`pr_comment`, `issue_transition`), whose arguments are the command's: a
   call is queued exactly as the Bash line would be.
 
+## Letting it approve by itself
+
+`/antler-auto-approve on`, `off` or `bypass`; bare, it says which is set. It
+lasts for the session.
+
+- **`off`**, the default: every write waits for you.
+- **`on`**: five seconds after the agent's turn ends, auto mode's own
+  classifier has judged each waiting write against what you asked for in the
+  conversation. What it allows is sent as if you had typed
+  `/antler-approve-all`; the rest waits for you, with the reason in the strip
+  and a toast. It needs Claude Code to be in **auto mode**: in any other mode
+  nothing can judge a write, so all of them wait and a toast says so.
+- **`bypass`**: everything waiting is sent when the turn ends, with no
+  countdown and nothing asked: no classifier, no permission rule, and a PR
+  review chain too. The strip says `BYPASS` in its warning colour the whole
+  time.
+
+Either way it is still the queue: writes go in order, each dry run is made
+again just before its send, a chain stops at its first failure, and a review
+chain whose pull request has moved is not sent. Every automatic round is
+announced: a toast names the numbers, the card is headed `2 auto-approved` or
+`2 bypassed`, and the agent is woken with the outcome and told that the writes
+were approved automatically.
+
+What `on` always leaves to you: a write the classifier denies or gives no
+verdict on within a minute, one whose dry run failed or came out different
+from what was judged, one too long to be judged whole (20,000 characters), a
+PR review chain, and any write your own permission rules name under `ask` or
+`deny`. You need no rules; one is for a write you never want sent without you:
+
+```json
+{ "permissions": { "ask": ["Bash(antler pr merge *)", "mcp__antler__issue_transition"] } }
+```
+
+A rule is tried on the line as written and with the command put first, so
+`Bash(antler pr merge *)` also holds `antler --for acme pr merge 7`.
+
+To stop it: type anything (a new turn cancels the countdown, which begins again
+when that turn ends), or `/antler-auto-approve off`. A turn you interrupt with
+Esc, or one that ends in an error, sends nothing; nor does anything while the
+`/antler-queue` list has the keyboard, under `on`. A background agent's write
+queued while the main agent is idle starts the countdown itself.
+
+Under `bypass` a dry run that came out different is sent as it now reads, and
+the outcome says so; one that now fails is not sent.
+
+Two plugin settings (`/plugin`, antler): `autoApprove` (`off` or `on`) is what a
+new session starts with, and `autoApproveSeconds` (0 to 600) is the countdown.
+`bypass` has no setting: it is typed each session.
+
 ## Who decides
 
-Only you. A decision -- every `/antler-approve`, `-approve-all`, `-deny`,
-`-deny-all`, `-strike` and `-dismiss`, and `/antler-queue`, `/antler-strip`
-and every `/antler-orchestrator` verb but `status` -- counts only when Claude
+Only you, by a press or by the standing approval above. A decision -- every `/antler-approve`, `-approve-all`, `-deny`,
+`-deny-all`, `-strike` and `-dismiss`, and `/antler-queue`, `/antler-strip`,
+`/antler-auto-approve` and every `/antler-orchestrator` verb but `status` -- counts only when Claude
 Code stamps it as your own entry: typed at the prompt, sent through the
 Remote Control bridge, or the desktop app's own turn (that a command typed
 in the desktop app arrives that way is read from Claude Code's API, not

@@ -189,7 +189,9 @@ Breaking any of these is a defect even when the suite stays green.
 - **Every mutation goes through one gate.** `write.Confirm` mints an
   `Approval`, `write.Call` requires it; without a terminal it refuses unless
   `--yes`. Never route around it, never hand-roll a mutating request. Every
-  mutating command takes `--dry-run`.
+  mutating command takes `--dry-run`. In the write queue what passes it is the
+  person's press, or their standing `/antler-auto-approve`, which only
+  `mod/queue/auto.ts` spends.
 - **A credential is never stored in the clear, put in argv, printed, logged or
   read from an environment variable.** No `--token` flag on any `antler auth`
   verb, ever. **It is sent only to the host it was stored for**: the vault

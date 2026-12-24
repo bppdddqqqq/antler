@@ -276,7 +276,8 @@ person sees it whatever the model makes of the answer. That holds for every
 decision (`/antler-approve`, `-approve-all`, `-deny`, `-deny-all`, `-strike`,
 `-dismiss`), for `/antler-queue` (it opens with the keyboard on the list, so
 one opened unasked would take keys meant for the prompt), for
-`/antler-strip` (it is what tells the person a write waits), and for every
+`/antler-strip` (it is what tells the person a write waits), for
+`/antler-auto-approve` (it decides every write to come), and for every
 `/antler-orchestrator` verb but `status`.
 
 **What this does not cover: anything that types into the person's
@@ -290,7 +291,7 @@ session's message, a plugin's submit) and not a process with access to the
 terminal. Two things narrow it. The write guard asks before any Bash line
 that names one of these commands runs (`/antler-queue`, `/antler-approve`,
 `-approve-all`, `-deny`, `-deny-all`, `-strike`, `-dismiss`, `-strip`,
-`/antler-orchestrator`, as the mod registers them), wherever it appears in
+`-auto-approve`, `/antler-orchestrator`, as the mod registers them), wherever it appears in
 the line but a quoted heredoc's body that no shell reads; and the skill and
 `AGENTS.md` tell an agent never to type, send-keys or relay an `/antler-*`
 command into a session. A program that writes to the terminal some other way,
@@ -487,3 +488,50 @@ claude --plugin-dir /path/to/antler
 claude plugin validate .claude-plugin/plugin.json   # what the module hooks and calls
 claude plugin test .                                # mod/*.test.tsx
 ```
+
+## Auto-approve: a standing approval
+
+`/antler-auto-approve` (`mod/queue/auto.ts`) is the person deciding in advance.
+It adds no way to send: it calls the decide core's `approve` with the press
+`auto` or `bypass`, which nothing else may pass
+(`test_only_auto_passes_an_automatic_press`), and the claim, the second dry
+run, the order, the send and the telling are what a press gets. The item
+carries `auto`, so the message, the card and the agent are told.
+
+**When.** At the main turn's end (`turn.complete`, reason `answer`), when a
+write is queued while no main turn runs, and when the level is typed with
+writes waiting. A generation number is taken at each arming and by whatever
+ends one (a turn starting, a new level, the session ending), and is compared
+again after every await, so a verdict that arrives late sends nothing.
+
+**`on` asks auto mode's classifier** (`mod/queue/judge.ts`), because written
+rules cannot tell a comment the person asked for from one they did not.
+Measured on Claude Code 2.1.357, 2026-12-24:
+
+- `$.tool.check` reports a matching `ask` or `deny` rule in every mode, and
+  asks no classifier. `Bash(antler pr merge *)` does not match
+  `antler --for x pr merge 7`, so the line is also tried with the command
+  first. A name no registered tool has throws.
+- `$.agent.call` on a tool the mod registered reaches the classifier, which
+  reads the conversation: with one comment asked for, it allowed that comment
+  and denied a merge (`[Merge Without Review]`) and three declines. The mod's
+  `tool.judge` hook reads the verdict from `next(e)` and answers `deny`, so the
+  call ends there. Four such denials left the session in auto mode.
+- One verdict takes 1 to 6 s, six at once 22 s: hence the 60 s limit, beside
+  the countdown rather than after it.
+- In `default` mode the call is refused unjudged, and in `bypassPermissions` it
+  reaches the tool unjudged. So it is asked in `auto` alone, and the tool,
+  `judge_write`, runs nothing whatever happens.
+
+`judge_write` is a tool of its own because the write guard allows a write
+tool's call before any classifier sees it, and asks a person about the Bash
+line. The guard knows no `judge_write`, and must not. The model's own call of
+it is refused.
+
+**A held write is tried again** after the next turn, since the person may have
+asked for it by then; one whose dry run changed under `on` (`rewaited`) is not,
+or a dry run that differs each time would go round for ever.
+
+**`bypass` skips the verdict, not the queue.** It is the one press for which a
+changed dry run is sent as it now reads; a moved head and a dry run that now
+fails still stop it.

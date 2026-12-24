@@ -15,6 +15,17 @@ do.
 
 ## Unreleased
 
+### Auto-approve in the write queue
+
+`/antler-auto-approve on|off|bypass`, in an interactive Claude Code session.
+`on`: when the agent's turn ends, auto mode's classifier judges each queued
+write, what it allows is sent, and the rest waits for you with the reason; it
+needs auto mode. `bypass`: everything queued is sent without asking. Each
+automatic round is announced and wakes the agent. Off by default; the plugin
+settings `autoApprove` and `autoApproveSeconds` set the start of a session, and
+`bypass` is only ever typed. See `docs/write-queue.md`. No `--json` or
+`--json-raw` shape changed.
+
 ## 2.39.1
 
 ### Nix

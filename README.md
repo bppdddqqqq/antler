@@ -535,7 +535,9 @@ downloads anything itself. `./doctor.sh` reports the same.
 - **The write queue.** In an interactive session, an agent's writes wait for
   you in one queue instead of a chat question, named on a strip above the
   prompt; you decide by typing (`/antler-approve 1 2`, `/antler-deny 3
-  reason`) or in the `/antler-queue` list — see
+  reason`) or in the `/antler-queue` list, or let them go by themselves when
+  the agent's turn ends (`/antler-auto-approve on`, judged by auto mode's
+  classifier) — see
   [docs/write-queue.md](docs/write-queue.md).
 - **PR review.** The orchestrator, which is experimental and off until
   `/antler-orchestrator on`: one session that reviews the pull requests

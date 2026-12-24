@@ -12,6 +12,22 @@ import (
 	"github.com/bppdddqqqq/antler/internal/guard"
 )
 
+// The queue's judge_write is how auto-approve asks auto mode's classifier about
+// a write (mod/queue/judge.ts). An opinion of the guard's comes first: an allow
+// would pass every write unjudged, an ask would put each to the person.
+func TestTheGuardHasNoOpinionOnTheQueuesJudge(t *testing.T) {
+	ws := stubWriteSet(t)
+	h := guard.Hook{
+		WriteSet:  func() *guard.WriteSet { return ws },
+		IsProgram: func(any) func(string) bool { return guard.IsCurrentProgram },
+	}
+	var out strings.Builder
+	h.Main(strings.NewReader(`{"tool_name":"mcp__antler__judge_write","tool_input":{"write":"#1 (1)","command":"antler pr merge 7"}}`), &out)
+	if out.String() != "" {
+		t.Errorf("judge_write: %s; want no decision", out.String())
+	}
+}
+
 // I2: the queue decides only on a command whose origin is the person's
 // (mod/queue/person.ts), and Claude Code stamps keystrokes written into a
 // session's terminal by another process -- `tmux send-keys`, a terminal relay,

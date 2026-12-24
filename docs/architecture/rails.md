@@ -1319,6 +1319,12 @@ is the only one and a second guard prompt would be a duplicate. Design reasoning
 `docs/superpowers/specs/2026-11-02-antler-write-queue-design.md`, D1-D11, and for the widening to every non-read,
 `docs/superpowers/specs/2026-11-02-antler-write-queue-everything-but-reads-design.md`.
 
+`/antler-auto-approve` keeps it too: the person's typed command is the
+approval, given in advance, and `mod/queue/auto.ts` spends it through the decide
+core's `approve` alone. An agent cannot type it (`person.ts`, and the guard
+asks about a line that would), and `bypass` cannot be a setting. Its design is
+`docs/architecture/write-queue.md`, "Auto-approve".
+
 The PR review routine's items (`docs/orchestrator.md`) keep the one gate. A
 routine chain's preflight (the expected head, and every step's dry run again)
 is data on the item that the one runner honours before any step, not a second

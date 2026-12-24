@@ -232,7 +232,10 @@ Where a harness runs this toolchain's write queue (Claude Code's), its `/antler-
 commands are the person's alone. Never type, send-keys or relay one into a
 session's terminal (`tmux send-keys`, a terminal relay, a scripted keystroke), and
 never schedule or send one to a session: keystrokes written into a terminal reach
-the queue as the person's own, and it cannot tell them apart.
+the queue as the person's own, and it cannot tell them apart. That includes
+`/antler-auto-approve`, which the person uses to have an agent's writes sent when
+its turn ends: never ask to be put in it, and queue only what you would ask them to
+approve.
 
 ## Guardrails
 

@@ -273,7 +273,9 @@ user's decisions, not yours to infer from context.
 - **The `/antler-*` commands are the person's alone.** Never run, schedule, send
   or relay one (`/loop`, `SendMessage`, `tmux send-keys`, a scripted keystroke):
   keystrokes written into a terminal reach the queue as the person's own, and it
-  cannot tell them apart. Never run `/antler-orchestrator`, and never remove a
+  cannot tell them apart. That includes `/antler-auto-approve`, which the person
+  uses to have your writes sent when your turn ends: never ask to be put in it,
+  and queue only what you would ask them to approve. Never run `/antler-orchestrator`, and never remove a
   review chain the orchestrator queued.
 
 ## Guardrails
