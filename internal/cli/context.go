@@ -27,6 +27,7 @@ func contextRegistration() registration {
 				{Long: "--clear", Kind: Bool, Mutates: true, MutatesScope: scopeConfig, Help: "remove this clone's " + config.MarkerName},
 				{Long: "--force", Kind: Bool, Mutates: true, MutatesScope: scopeConfig, Help: "replace an existing " + config.MarkerName},
 				{Long: "--tracked", Kind: Bool, Mutates: true, MutatesScope: scopeConfig, Help: "with --init: write a marker meant to be committed -- only for an organisation that declares trace: tracked"},
+				{Long: "--export", Kind: String, Mutates: true, MutatesScope: scopeConfig, Help: "write what resolved to this new file for another device, its tokens included and NOT encrypted"},
 			},
 		},
 		help: "show which project, organisation and sources are active, and why",
@@ -46,6 +47,9 @@ func runContext(env *Env, spec Spec, flags flagLookup, args []string) error {
 	if flags.Bool("tracked") && !flags.Bool("init") {
 		return fmt.Errorf("--tracked only goes with --init")
 	}
+	if flags.String("export") != "" && (flags.Bool("list") || flags.Bool("init") || flags.Bool("clear")) {
+		return fmt.Errorf("--export goes alone; run --list, --init or --clear separately")
+	}
 	// --list before the resolution check on purpose: it is the command for
 	// working out why resolution failed, so it has to run when it has.
 	if flags.Bool("list") {
@@ -63,12 +67,15 @@ func runContext(env *Env, spec Spec, flags flagLookup, args []string) error {
 	// "Nothing resolved" is an answer here and not a failure: a caller asks
 	// whether a directory is placed, and an ambiguous one is simply not. Any
 	// other resolution error is a rule that fired and failed, and stays one.
-	if asJSON, _ := env.jsonMode(); asJSON && !flags.Bool("init") &&
+	if asJSON, _ := env.jsonMode(); asJSON && !flags.Bool("init") && flags.String("export") == "" &&
 		(c.ResolutionErr == nil || errors.Is(c.ResolutionErr, config.ErrNothingResolved)) {
 		return contextShowJSONOut(env, c)
 	}
 	if c.ResolutionErr != nil {
 		return resolutionFailure(c)
+	}
+	if path := flags.String("export"); path != "" {
+		return contextExport(env, path)
 	}
 	if flags.Bool("init") {
 		return contextInit(env, flags)

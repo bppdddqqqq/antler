@@ -576,8 +576,8 @@ far each one reaches.
   (AES-256-GCM, mode 0600), each bound to the one host it was stored for. Its
   key is the only thing Antler stores in your OS credential store: the macOS
   Keychain, Secret Service on Linux, or Credential Manager on Windows. Tokens
-  are never written in plain text, never passed as arguments, never printed
-  and never logged, and no environment variable can hold one. Manage them
+  are written in plain text only when you ask with `antler context --export`,
+  and are never passed as arguments, never printed and never logged, and no environment variable can hold one. Manage them
   with `antler auth list`, `test`, `add` and `remove`, and move them to a new
   machine with `antler auth export` and `antler auth import`.
 - **Settings, profiles, packs and project configs** are under

@@ -15,12 +15,17 @@ do.
 
 ## Unreleased
 
+`antler context --export <file>` writes what `antler context` shows to a new
+file for another device: the project's organisations, their repositories and
+**their tokens, not encrypted**. It runs only at a terminal, and no other command writes a token in
+the clear.
+
 ### For programs built on `pkg/`
 
 `transport.Options.RoundTripper` lets a program make the connections itself,
 under the same credential, redirect and retry rules. `transport.CauseOf` says
-why a request got no answer. The `antler` command is unchanged, and no `--json`
-or `--json-raw` shape changed.
+why a request got no answer. `pkg/transfer` reads the file `context --export`
+writes. No `--json` or `--json-raw` shape changed.
 
 ## 2.40.0
 

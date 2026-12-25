@@ -239,7 +239,7 @@ func TestTheWriteCommandsDocumentNamesEveryMutatingFlag(t *testing.T) {
 	if err := json.Unmarshal([]byte(out), &doc); err != nil {
 		t.Fatalf("not JSON: %v\n%s", err, out)
 	}
-	want := []string{"--clear", "--force", "--init", "--seen", "--tracked"}
+	want := []string{"--clear", "--export", "--force", "--init", "--seen", "--tracked"}
 	if strings.Join(doc.MutatingFlags, " ") != strings.Join(want, " ") {
 		t.Fatalf("mutatingFlags %v, want %v; a new Mutates flag needs a case "+
 			"in the guard's corpus, tests/fixtures/guard/cases.json, to cover it", doc.MutatingFlags, want)

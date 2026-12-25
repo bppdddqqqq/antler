@@ -4,16 +4,19 @@ Usage:
   antler context [flags]
 
 Flags:
-      --list      every discovered source, organisation and project, and
-                  the file it came from
-      --init      pin this clone to what resolved -- pick it with --for --
-                  by writing .antler.json at the repository root, excluded
-                  locally
-      --clear     remove this clone's .antler.json
-      --force     replace an existing .antler.json
-      --tracked   with --init: write a marker meant to be committed --
-                  only for an organisation that declares trace: tracked
-  -h, --help      help for context
+      --list            every discovered source, organisation and project,
+                        and the file it came from
+      --init            pin this clone to what resolved -- pick it with
+                        --for -- by writing .antler.json at the repository
+                        root, excluded locally
+      --clear           remove this clone's .antler.json
+      --force           replace an existing .antler.json
+      --tracked         with --init: write a marker meant to be committed
+                        -- only for an organisation that declares trace:
+                        tracked
+      --export string   write what resolved to this new file for another
+                        device, its tokens included and NOT encrypted
+  -h, --help            help for context
 
 Global Flags:
       --for string   act on this project or organisation (see: antler context)

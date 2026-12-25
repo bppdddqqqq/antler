@@ -193,8 +193,10 @@ Breaking any of these is a defect even when the suite stays green.
   person's press, or their standing `/antler-auto-approve`, which only
   `mod/queue/auto.ts` spends.
 - **A credential is never stored in the clear, put in argv, printed, logged or
-  read from an environment variable.** No `--token` flag on any `antler auth`
-  verb, ever. **It is sent only to the host it was stored for**: the vault
+  read from an environment variable.** One exception, asked for by name:
+  `antler context --export <file>` writes the resolved project's tokens
+  unencrypted, to a new 0600 file, and only at a terminal. No `--token` flag on
+  any `antler auth` verb, ever. **It is sent only to the host it was stored for**: the vault
   records that host beside the secret, `transport.New` refuses any credential
   whose host is not the one it sends to (an empty one included), whichever store
   supplied it, and the vault's own judgement lives in

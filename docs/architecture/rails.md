@@ -395,6 +395,16 @@ answer with no error.
   rail is unchanged and is the strictest one here: never written to disk in
   plaintext, never passed as a process argument, never printed, never logged,
   and **no environment-variable fallback**.
+  - **`antler context --export <file>` is the one exception, and a deliberate
+    one.** It writes what `antler context` shows -- every organisation the
+    project binds, with their repositories and tokens -- to a file another device opens (`pkg/transfer`), unencrypted: a
+    transfer should need nothing typed on the other side, and keeping the file
+    safe on the way is the person's to do. It refuses without a terminal, so an
+    agent cannot turn the vault into a file it can read; it creates the file at
+    0600 and never replaces one; it takes no token the project does not use,
+    prints none, and says in its output that the file is not encrypted
+    (`TestContextExportNeverWritesWithoutAPersonATokenOrANewFile`). `auth
+    export` stays the encrypted copy of the whole vault.
   - **There is no `--token` flag on any `antler auth` verb, and there will not
     be.** `add` and `setup` prompt with echo off and refuse when stdin is not
     a terminal, which is why an agent cannot supply a credential at all.

@@ -8,6 +8,7 @@ __pycache__/
 # belong in ~/.config/<tool>/, tokens only in the Keychain.
 config/*/config.json
 *.pat
+*.antler
 .env
 
 # Scratch belonging to the agent tooling, not to the toolchain: isolated

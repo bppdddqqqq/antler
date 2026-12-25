@@ -2666,3 +2666,11 @@ built-in `warn` is bold as well as yellow.
 `antler auth import` merges it in on the other machine. Copy the profile itself by
 hand — it is an ordinary JSON file and carries no secret, only the
 `credentialKey` names.
+
+`antler context --export widgets.antler`, run inside a project, puts everything
+`antler context` shows there in a single file instead: each organisation's
+profile, repositories and tokens. `--for` picks another project or organisation. **That file is not
+encrypted**, so anyone who has it can use the tokens: move it in a way you trust,
+and delete it once it is imported. The command runs only at a terminal and never
+replaces a file. `antler auth import` does not read it; it is for a program built
+on `pkg/transfer`.

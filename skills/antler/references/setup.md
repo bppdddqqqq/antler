@@ -85,6 +85,9 @@ outright when stdin is not a terminal. Ask the user to run them.
   `--verify` in the same run.
 - `antler auth export -o <path>` writes a passphrase-wrapped copy of the vault
   (safe to run); `antler auth import <path>` merges such a copy back in.
+- `antler context --export <path>` writes the project's tokens to a file
+  **unencrypted**. **Never run this**, and never read such a file: it refuses
+  without a terminal, and the person runs it themselves.
 - `antler auth list` says where each credential is stored and `antler auth test`
   checks it against its server — both scoped to the resolved organisation, both
   also taking `--all`, both reads, and neither ever prints a credential. They are

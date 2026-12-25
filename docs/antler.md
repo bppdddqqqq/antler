@@ -120,6 +120,7 @@ antler context --json               # project, organisation, rule, placed, reaso
 antler --for widgets context --init # pin this clone to what resolved
 antler --for widgets context --init --tracked   # ... with a marker meant to be committed
 antler context --clear              # remove the pin
+antler context --export widgets.antler   # all of that for another device, tokens included, NOT encrypted
 ```
 
 `antler context` prints the project, the organisation and `because` -- which
