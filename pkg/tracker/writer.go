@@ -301,3 +301,23 @@ type LinkIntent struct {
 	Remove   bool
 	RemoveID string
 }
+
+// IssueType is one kind of issue a project takes. CreateMeta reads its fields
+// by ID.
+type IssueType struct {
+	ID      string `json:"id"`
+	Name    string `json:"name"`
+	Subtask bool   `json:"subtask,omitempty"`
+}
+
+// IssueTypeLister is a tracker whose projects each choose their issue types.
+// Asked for by type assertion: GitHub and GitLab have one kind, fixed.
+type IssueTypeLister interface {
+	IssueTypes(ctx context.Context, project string) ([]IssueType, error)
+}
+
+// AssigneeFinder answers who an issue can be given to, matching text. A User's
+// ID is what Assign takes.
+type AssigneeFinder interface {
+	Assignable(ctx context.Context, key, text string, limit int) ([]User, error)
+}

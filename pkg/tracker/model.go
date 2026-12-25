@@ -234,6 +234,9 @@ type Transition struct {
 	// ({"name": x} versus {"value": x} versus {"key": x}), and that is a
 	// request-building concern rather than something this model describes.
 	Fields []FieldSchema `json:"fields,omitempty"`
+	// ToID is the target status's id where the tracker has one, which is what
+	// a board's column holds: two statuses may share a name. Not in --json.
+	ToID string `json:"-"`
 }
 
 // Requires is the field ids this transition's screen marks required, in the

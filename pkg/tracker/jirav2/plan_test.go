@@ -71,3 +71,17 @@ func TestTheBacklogIsTheBoardsOwnList(t *testing.T) {
 		t.Errorf("sprints asked for state %q", got)
 	}
 }
+
+func TestAnAssigneeIsSearchedTheWayEachDeploymentTakes(t *testing.T) {
+	for deployment, want := range map[string]struct{ param, id string }{"": {"username", "pat.sample"}, DeploymentCloud: {"query", "acc-1"}} {
+		a, asked := requestHarness(t, `[{"name":"pat.sample","accountId":"acc-1","displayName":"Pat Sample"}]`)
+		a.deployment = deployment
+		got, err := a.Assignable(context.Background(), "SYN-1", "pat", 20)
+		if err != nil || len(got) != 1 || got[0].ID != want.id {
+			t.Fatalf("%q: %+v, %v", deployment, got, err)
+		}
+		if q := (*asked)[0].Query(); q.Get(want.param) != "pat" || q.Get("issueKey") != "SYN-1" {
+			t.Errorf("%q asked %v", deployment, q)
+		}
+	}
+}

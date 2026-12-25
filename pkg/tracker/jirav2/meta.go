@@ -202,6 +202,7 @@ type wireTransition struct {
 	ID   string `json:"id"`
 	Name string `json:"name"`
 	To   struct {
+		ID   string `json:"id"`
 		Name string `json:"name"`
 	} `json:"to"`
 	Fields json.RawMessage `json:"fields"`
@@ -274,7 +275,7 @@ func (a *Adapter) Transitions(ctx context.Context, key string) ([]tracker.Transi
 		if err != nil {
 			return nil, err
 		}
-		out[i] = tracker.Transition{ID: t.ID, Name: t.Name, ToName: t.To.Name, Fields: screen}
+		out[i] = tracker.Transition{ID: t.ID, Name: t.Name, ToName: t.To.Name, ToID: t.To.ID, Fields: screen}
 	}
 	return out, nil
 }
@@ -304,6 +305,58 @@ func (a *Adapter) LinkTypes(ctx context.Context) ([]tracker.LinkType, error) {
 	out := make([]tracker.LinkType, len(d.IssueLinkTypes))
 	for i, t := range d.IssueLinkTypes {
 		out[i] = tracker.LinkType{ID: t.ID, Name: t.Name, Inward: t.Inward, Outward: t.Outward}
+	}
+	return out, nil
+}
+
+var (
+	_ tracker.IssueTypeLister = (*Adapter)(nil)
+	_ tracker.AssigneeFinder  = (*Adapter)(nil)
+)
+
+// IssueTypes are the types project takes, in the server's order.
+func (a *Adapter) IssueTypes(ctx context.Context, project string) ([]tracker.IssueType, error) {
+	var d struct {
+		Values []struct {
+			ID      string `json:"id"`
+			Name    string `json:"name"`
+			Subtask bool   `json:"subtask"`
+		} `json:"values"`
+	}
+	if _, _, err := a.c.JSONRaw(ctx, fmt.Sprintf("/rest/api/2/issue/createmeta/%s/issuetypes", project),
+		url.Values{"maxResults": {"200"}}, &d); err != nil {
+		return nil, err
+	}
+	out := make([]tracker.IssueType, len(d.Values))
+	for i, v := range d.Values {
+		out[i] = tracker.IssueType{ID: v.ID, Name: v.Name, Subtask: v.Subtask}
+	}
+	return out, nil
+}
+
+// Assignable asks Jira who may be given an issue. The parameters are the ones
+// it documents for each deployment; no live server has answered this yet.
+func (a *Adapter) Assignable(ctx context.Context, key, text string, limit int) ([]tracker.User, error) {
+	search := "username"
+	if a.isCloud() {
+		search = "query"
+	}
+	var d []struct {
+		Name        string `json:"name"`
+		AccountID   string `json:"accountId"`
+		DisplayName string `json:"displayName"`
+	}
+	if _, _, err := a.c.JSONRaw(ctx, "/rest/api/2/user/assignable/search",
+		url.Values{"issueKey": {key}, search: {text}, "maxResults": {fmt.Sprint(limit)}}, &d); err != nil {
+		return nil, err
+	}
+	out := make([]tracker.User, len(d))
+	for i, u := range d {
+		id := u.Name
+		if a.isCloud() {
+			id = u.AccountID
+		}
+		out[i] = tracker.User{ID: id, DisplayName: u.DisplayName}
 	}
 	return out, nil
 }
