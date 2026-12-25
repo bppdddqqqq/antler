@@ -27,6 +27,12 @@ under the same credential, redirect and retry rules. `transport.CauseOf` says
 why a request got no answer. `pkg/transfer` reads the file `context --export`
 writes, which also lists each organisation's issue projects.
 
+A program built with the tag `antler_carried` makes every connection through that
+`RoundTripper`, and links neither `net/http` nor any `crypto` package: no
+encryption it does not use. There `pkg/transport/web` stands in for `net/http`,
+and answers cannot be recorded or replayed, nor files uploaded. Without the tag
+`web`'s types are `net/http`'s own, and nothing changes.
+
 `wiki.Page.Blocks` is a Confluence page as structure (`markup.HTMLToBlocks`):
 headings, lists, tables, code, callouts, links and images, an unknown macro by
 its name. `pkg/client` now holds what the command line kept to itself: the link

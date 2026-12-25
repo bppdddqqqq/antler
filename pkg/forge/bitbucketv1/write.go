@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"net/http"
 	"net/url"
 	"sort"
 	"strconv"
@@ -14,6 +13,7 @@ import (
 	"github.com/bppdddqqqq/antler/pkg/forge"
 	"github.com/bppdddqqqq/antler/pkg/jsonorder"
 	"github.com/bppdddqqqq/antler/pkg/transport"
+	"github.com/bppdddqqqq/antler/pkg/transport/web"
 )
 
 // The write half of the adapter. Every method here takes an intent and owns
@@ -364,11 +364,11 @@ func (a *Adapter) slugInDirectory(ctx context.Context, login string) (slug, miss
 func directoryRefusal(err error) int {
 	switch {
 	case errors.Is(err, transport.ErrBadToken):
-		return http.StatusUnauthorized
+		return web.StatusUnauthorized
 	case errors.Is(err, transport.ErrNotFound):
-		return http.StatusNotFound
-	case transport.StatusOf(err) == http.StatusForbidden:
-		return http.StatusForbidden
+		return web.StatusNotFound
+	case transport.StatusOf(err) == web.StatusForbidden:
+		return web.StatusForbidden
 	}
 	return 0
 }

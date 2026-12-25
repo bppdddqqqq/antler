@@ -19,13 +19,13 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"net/http"
 	"net/url"
 	"strconv"
 	"strings"
 
 	"github.com/bppdddqqqq/antler/pkg/tracker"
 	"github.com/bppdddqqqq/antler/pkg/transport"
+	"github.com/bppdddqqqq/antler/pkg/transport/web"
 )
 
 // Adapter reads one GitLab source's issues.
@@ -156,7 +156,7 @@ func validIID(s string) error {
 // identical sentence for the identical reason, and two copies of a refusal
 // are two refusals that drift.
 func FeatureRefusal(err error, project, feature string) error {
-	if transport.StatusOf(err) != http.StatusForbidden {
+	if transport.StatusOf(err) != web.StatusForbidden {
 		return err
 	}
 	return fmt.Errorf("GitLab refused %s for %s (HTTP 403).\n"+
@@ -222,7 +222,7 @@ func (a *Adapter) accessLevel(ctx context.Context, project, field string) string
 // failed -- so the extra request costs nothing a working read would notice.
 func (a *Adapter) explainRefusal(ctx context.Context, err error, project string) error {
 	switch transport.StatusOf(err) {
-	case http.StatusForbidden:
+	case web.StatusForbidden:
 		return FeatureRefusal(err, project, "issues")
 	case 0:
 		// Not an HTTP status at all: a transport failure, or HTML from an SSO

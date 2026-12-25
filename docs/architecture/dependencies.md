@@ -53,3 +53,16 @@ which quietly raises the floor for everyone else, so
 `TestGoDirectiveIsPinnedToTheDecidedFloor` fails the build when that happens.
 After any `go get`, check `go.mod` and put the directive back.
 
+## Built without Go's encryption
+
+A program on `pkg/` whose platform makes the connections has no use for Go's
+TLS, and may have to declare every cipher it ships. An unused one still counts,
+and `net/http` links all of them. So `pkg/` reaches HTTP through
+`pkg/transport/web`: aliases of `net/http` ordinarily, and under the tag
+`antler_carried` a small client that follows redirects and cannot connect.
+
+No `crypto` package survives the tag, hashes included, because `crypto/sha256`
+and `crypto/rand` import the ciphers too. `dev/check-ios-build.sh` fails on one
+in the tagged build, and compares the small client's redirects with
+`net/http`'s, request by request. They differ in one thing: a credential that
+left its host never comes back. The `antler` binary is never built with it.

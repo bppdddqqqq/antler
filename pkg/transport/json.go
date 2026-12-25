@@ -7,9 +7,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net/http"
 	"net/url"
 	"strings"
+
+	"github.com/bppdddqqqq/antler/pkg/transport/web"
 )
 
 var ErrNotJSON = errors.New("response was not JSON")
@@ -31,7 +32,7 @@ func (c *Client) JSON(ctx context.Context, path string, q url.Values, out any) e
 // this PAT" only in X-AUSERNAME, so the header has to survive the decode; the
 // two share one body so the HTML rail cannot be reachable from one and not the
 // other.
-func (c *Client) JSONWithHeaders(ctx context.Context, path string, q url.Values, out any) (http.Header, error) {
+func (c *Client) JSONWithHeaders(ctx context.Context, path string, q url.Values, out any) (web.Header, error) {
 	_, hdr, err := c.JSONRaw(ctx, path, q, out)
 	return hdr, err
 }
@@ -39,7 +40,7 @@ func (c *Client) JSONWithHeaders(ctx context.Context, path string, q url.Values,
 // JSONRaw is JSONWithHeaders plus the undecoded body. --json output is the
 // server's document re-rendered in its original key order, which a decoded Go
 // map cannot give back.
-func (c *Client) JSONRaw(ctx context.Context, path string, q url.Values, out any) ([]byte, http.Header, error) {
+func (c *Client) JSONRaw(ctx context.Context, path string, q url.Values, out any) ([]byte, web.Header, error) {
 	// do rather than Do: a JSON answer is bounded by requestTimeout as a
 	// whole, where Do's bytes are bounded only by silence.
 	resp, err := c.do(ctx, "GET", path, q, nil, "application/json", jsonBody, true)
@@ -224,7 +225,7 @@ func encodeBody(body any) (io.Reader, labelling, error) {
 // headers and the body, with nothing interpreted.
 type Reply struct {
 	Status int
-	Header http.Header
+	Header web.Header
 	Body   []byte
 }
 

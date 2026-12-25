@@ -7,8 +7,9 @@ import (
 	"fmt"
 	"io"
 	"mime"
-	"net/http"
 	"net/url"
+
+	"github.com/bppdddqqqq/antler/pkg/transport/web"
 )
 
 // ErrNotText is a plain-text read -- a CI log -- that an HTML page answered.
@@ -29,7 +30,7 @@ const htmlSniff = 512
 // text, and a tail read from the middle of one starts wherever the offset fell
 // -- possibly at a page some build step printed. Anything else is refused when
 // its first bytes look like a page, which is the JSON path's own test.
-func (c *Client) OpenText(ctx context.Context, path string, q url.Values) (*http.Response, error) {
+func (c *Client) OpenText(ctx context.Context, path string, q url.Values) (*web.Response, error) {
 	resp, err := c.Do(ctx, "GET", path, q, nil, "text/plain")
 	if err != nil {
 		return nil, err

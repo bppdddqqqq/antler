@@ -1,3 +1,5 @@
+//go:build !antler_carried
+
 package transport
 
 import (
@@ -7,11 +9,12 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"net/http"
 	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/bppdddqqqq/antler/pkg/transport/web"
 )
 
 // The porting-parity seam. Options.Replay (in the CLI, $ANTLER_HTTP_REPLAY)
@@ -69,7 +72,7 @@ type recorded struct {
 	Body    json.RawMessage   `json:"body"`
 }
 
-func replayResponse(dir, method, path string, q url.Values, body []byte) (*http.Response, error) {
+func replayResponse(dir, method, path string, q url.Values, body []byte) (*web.Response, error) {
 	key := replayKey(method, path, q, body)
 	fixture := filepath.Join(dir, key)
 	raw, err := os.ReadFile(fixture)
@@ -103,11 +106,11 @@ func replayResponse(dir, method, path string, q url.Values, body []byte) (*http.
 	if status == 0 {
 		status = 200
 	}
-	hdr := http.Header{}
+	hdr := web.Header{}
 	for k, v := range rec.Headers {
 		hdr.Set(k, v)
 	}
-	return &http.Response{
+	return &web.Response{
 		StatusCode: status,
 		Header:     hdr,
 		Body:       io.NopCloser(bytes.NewReader(respBody)),

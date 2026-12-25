@@ -3,13 +3,13 @@ package gitlabv4
 import (
 	"context"
 	"fmt"
-	"net/http"
 	"net/url"
 	"sort"
 	"strconv"
 	"strings"
 
 	"github.com/bppdddqqqq/antler/pkg/tracker"
+	"github.com/bppdddqqqq/antler/pkg/transport/web"
 )
 
 // TotalUnknown is what Search reports when the server did not say how many
@@ -237,7 +237,7 @@ func stateFilter(status string) (string, error) {
 //
 // See TotalUnknown for the measurement. An unparseable header is treated the
 // same as an absent one: a total that cannot be read is not a total.
-func totalOf(hdr http.Header) int {
+func totalOf(hdr web.Header) int {
 	if hdr == nil {
 		return TotalUnknown
 	}

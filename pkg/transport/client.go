@@ -13,8 +13,6 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"net/http"
-	"net/http/httptrace"
 	"net/url"
 	"strconv"
 	"strings"
@@ -23,6 +21,7 @@ import (
 
 	"github.com/bppdddqqqq/antler/internal/version"
 	"github.com/bppdddqqqq/antler/pkg/config"
+	"github.com/bppdddqqqq/antler/pkg/transport/web"
 )
 
 // NetworkHint is the first thing to check when a host does not answer, or
@@ -96,7 +95,7 @@ type Client struct {
 	account  string
 	credKind string
 	scheme   string
-	http     *http.Client
+	http     *web.Client
 	// replay, record, rateDir and userAgent are the caller's Options, fixed
 	// when the client is built. The transport reads none of them from the
 	// environment: a library reading ANTLER_HTTP_RECORD would write a
@@ -128,19 +127,20 @@ type Options struct {
 	UserAgent string
 	// RoundTripper carries the requests in place of Go's own connections, for
 	// a program whose platform should make them, so that the system's proxy,
-	// VPN and certificate trust apply. nil is Go's. Everything above the connection stays: the credential's host
+	// VPN and certificate trust apply. nil is Go's, which a build tagged
+	// antler_carried does not have (package web). Everything above the connection stays: the credential's host
 	// binding, the redirect policy, the limits and the retries.
 	//
 	// It must hand a redirect back rather than follow it: one it followed
 	// would skip the policy that keeps the credential on its host. It must
-	// also call WroteHeaders of the request's httptrace.ClientTrace once a
-	// request may have left. That is what separates "nothing was sent" from
+	// also call web.Sent with the request's context once a request may have
+	// left. That is what separates "nothing was sent" from
 	// ErrMayHaveLanded on a write whose answer was lost.
-	RoundTripper http.RoundTripper
+	RoundTripper web.RoundTripper
 }
 
 // requestTimeout bounds one JSON call or write, from the moment it has a slot
-// to the last byte of its answer. It is what http.Client.Timeout used to be
+// to the last byte of its answer. It is what web.Client.Timeout used to be
 // for every request; the time spent queueing for a slot was never part of it.
 // A var so a test can shorten it.
 var requestTimeout = 30 * time.Second
@@ -152,7 +152,7 @@ var requestTimeout = 30 * time.Second
 // that Timeout covers the body read. A var so a test can shorten it.
 var idleTimeout = 30 * time.Second
 
-// newHTTPClient is the one http.Client this package builds. Its redirect
+// newHTTPClient is the one web.Client this package builds. Its redirect
 // policy is the rail: Go strips Authorization and Cookie when a redirect
 // leaves the original domain and forwards every other header, so a GitLab
 // credential in PRIVATE-TOKEN would follow a 302 to an SSO portal on another
@@ -183,14 +183,14 @@ var idleTimeout = 30 * time.Second
 //
 // It sets no Timeout. How long a request may take is decided per call, in
 // attempt, because a JSON call and a download need different limits.
-func newHTTPClient(host string, rt http.RoundTripper) *http.Client {
-	return &http.Client{
+func newHTTPClient(host string, rt web.RoundTripper) *web.Client {
+	return &web.Client{
 		Transport: rt,
-		CheckRedirect: func(req *http.Request, via []*http.Request) error {
+		CheckRedirect: func(req *web.Request, via []*web.Request) error {
 			if len(via) >= 10 {
 				return fmt.Errorf("stopped after 10 redirects")
 			}
-			if m := via[0].Method; m != http.MethodGet && m != http.MethodHead {
+			if m := via[0].Method; m != web.MethodGet && m != web.MethodHead {
 				return keepsAWrite(req, via[0], host)
 			}
 			downgraded := via[0].URL.Scheme == "https" && req.URL.Scheme != "https"
@@ -206,13 +206,13 @@ func newHTTPClient(host string, rt http.RoundTripper) *http.Client {
 
 // keepsAWrite is newHTTPClient's answer for a redirect of anything but a GET
 // or HEAD: nil to follow it, or the refusal saying why not.
-func keepsAWrite(next, first *http.Request, host string) error {
+func keepsAWrite(next, first *web.Request, host string) error {
 	rw := &redirectedWrite{target: next.URL}
 	if next.Response != nil {
 		rw.status = next.Response.StatusCode
 	}
 	switch {
-	case rw.status != http.StatusTemporaryRedirect && rw.status != http.StatusPermanentRedirect:
+	case rw.status != web.StatusTemporaryRedirect && rw.status != web.StatusPermanentRedirect:
 		rw.why = "following it would send the request again as a GET without its body"
 	case !strings.EqualFold(next.URL.Host, host):
 		rw.why = "that is another host, and antler follows the redirect of anything but a GET only on " +
@@ -221,7 +221,7 @@ func keepsAWrite(next, first *http.Request, host string) error {
 		rw.why = fmt.Sprintf("that is %s where the request was %s, and antler follows the redirect of anything "+
 			"but a GET only on the same host and scheme, where the credential goes with it",
 			next.URL.Scheme, first.URL.Scheme)
-	case first.GetBody == nil && first.Body != nil && first.Body != http.NoBody:
+	case first.GetBody == nil && first.Body != nil && first.Body != web.NoBody:
 		rw.why = notReplayable
 	default:
 		return nil
@@ -272,7 +272,7 @@ func (e *redirectedWrite) to() string {
 // ErrMayHaveLanded exists to stop. Every other redirect says the request
 // belongs somewhere else, so the server did not act on it.
 func (e *redirectedWrite) refusal(host string, write bool) error {
-	if write && e.status == http.StatusSeeOther {
+	if write && e.status == web.StatusSeeOther {
 		return fmt.Errorf("%w: %s answered the write with HTTP 303 %s, which means it was done and the "+
 			"result is there; %w, because following a 303 sends a GET. It may have landed: check it before sending it again",
 			ErrMayHaveLanded, host, e.to(), errWriteRedirected)
@@ -375,7 +375,7 @@ var sleep = func(ctx context.Context, d time.Duration) error {
 // delta-seconds, or an HTTP-date. Anything else, a negative, or a date already
 // past reads as absent -- 0 is "the host asked for nothing", which is what the
 // default ladder is for.
-func parseRetryAfter(h http.Header, now time.Time) time.Duration {
+func parseRetryAfter(h web.Header, now time.Time) time.Duration {
 	v := h.Get("Retry-After")
 	if v == "" {
 		return 0
@@ -386,7 +386,7 @@ func parseRetryAfter(h http.Header, now time.Time) time.Duration {
 		}
 		return time.Duration(secs) * time.Second
 	}
-	when, err := http.ParseTime(v)
+	when, err := web.ParseTime(v)
 	if err != nil {
 		return 0
 	}
@@ -430,7 +430,7 @@ func throttled(se *StatusError, why string) error {
 // only be refused again. The retry, the limiter and Throttled all ask here, so
 // none of them can disagree with the others.
 func throttles(code int, retryAfter time.Duration) bool {
-	return code == http.StatusTooManyRequests || (code == http.StatusForbidden && retryAfter > 0)
+	return code == web.StatusTooManyRequests || (code == web.StatusForbidden && retryAfter > 0)
 }
 
 // Throttled reports whether err is a throttle -- a 429, or a 403 carrying
@@ -459,7 +459,7 @@ func HostWide(err error) bool {
 		return true
 	}
 	var se *StatusError
-	return errors.As(err, &se) && se.Code == http.StatusUnauthorized
+	return errors.As(err, &se) && se.Code == web.StatusUnauthorized
 }
 
 // Do returns the open response; the caller closes the body. The transport
@@ -481,7 +481,7 @@ func HostWide(err error) bool {
 //
 // The body Do hands back is bounded by idleTimeout, not by requestTimeout:
 // Do is the bytes path, and its callers read a body of any length.
-func (c *Client) Do(ctx context.Context, method, path string, q url.Values, body io.Reader, accept string) (*http.Response, error) {
+func (c *Client) Do(ctx context.Context, method, path string, q url.Values, body io.Reader, accept string) (*web.Response, error) {
 	return c.do(ctx, method, path, q, body, accept, streamed, true)
 }
 
@@ -542,7 +542,7 @@ var reservedHeaders = []string{"Authorization", "Private-Token", "Cookie", "Acce
 // which the TUI's issue lists, antler jql, antler issues and antler mine all ride on,
 // so the busiest read path in the tool. That is the kind of wrong that
 // produces no error at all.
-func (c *Client) do(ctx context.Context, method, path string, q url.Values, body io.Reader, accept string, lb labelling, retry bool) (*http.Response, error) {
+func (c *Client) do(ctx context.Context, method, path string, q url.Values, body io.Reader, accept string, lb labelling, retry bool) (*web.Response, error) {
 	// Both at once would record what replay served -- a copy of the corpus
 	// filed as though a server had said it. Refused rather than resolved, so
 	// neither variable silently wins. The words name the CLI's variables
@@ -632,7 +632,7 @@ func (c *Client) do(ctx context.Context, method, path string, q url.Values, body
 //
 // write is do's !retry: Send, every mutation. It decides only how a lost
 // answer is worded.
-func (c *Client) attempt(ctx context.Context, method, path string, q url.Values, body io.Reader, accept string, lb labelling, write bool) (*http.Response, error) {
+func (c *Client) attempt(ctx context.Context, method, path string, q url.Values, body io.Reader, accept string, lb labelling, write bool) (*web.Response, error) {
 	// path may already carry percent-encoding a caller needs preserved
 	// byte-for-byte -- the GitLab adapter escapes a whole namespace/path into
 	// one segment (group%2Fsubgroup%2Fproject) precisely so a "/" inside it is
@@ -676,11 +676,9 @@ func (c *Client) attempt(ctx context.Context, method, path string, q url.Values,
 	// first's (#219).
 	var sent atomic.Bool
 	if write {
-		reqCtx = httptrace.WithClientTrace(reqCtx, &httptrace.ClientTrace{
-			WroteHeaders: func() { sent.Store(true) },
-		})
+		reqCtx = web.OnSent(reqCtx, func() { sent.Store(true) })
 	}
-	req, err := http.NewRequestWithContext(reqCtx, method, u.String(), body)
+	req, err := web.NewRequest(reqCtx, method, u.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -739,7 +737,7 @@ func (c *Client) attempt(ctx context.Context, method, path string, q url.Values,
 	hc := c.http
 	if lb.noRedirect {
 		cp := *c.http
-		cp.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+		cp.CheckRedirect = func(*web.Request, []*web.Request) error { return web.ErrUseLastResponse }
 		hc = &cp
 	}
 	// The clock starts once the slot is held: time spent queueing behind the
@@ -790,7 +788,7 @@ func (c *Client) attempt(ctx context.Context, method, path string, q url.Values,
 	// whose body it could not send again. CheckRedirect never saw it, and a
 	// 3xx is below 400, so without this a write answered so read as done --
 	// B3 by another road. SendReply asks for every 3xx back, and judges it.
-	if !lb.noRedirect && method != http.MethodGet && method != http.MethodHead && isRedirect(resp.StatusCode) {
+	if !lb.noRedirect && method != web.MethodGet && method != web.MethodHead && isRedirect(resp.StatusCode) {
 		io.Copy(io.Discard, io.LimitReader(resp.Body, 4096))
 		resp.Body.Close()
 		lim.release()
@@ -814,9 +812,9 @@ func (c *Client) attempt(ctx context.Context, method, path string, q url.Values,
 		resp.Body.Close()
 		lim.release()
 		switch resp.StatusCode {
-		case http.StatusUnauthorized:
+		case web.StatusUnauthorized:
 			return nil, fmt.Errorf("%w: the %s PAT is invalid or expired", ErrBadToken, c.target.Name)
-		case http.StatusNotFound:
+		case web.StatusNotFound:
 			return nil, fmt.Errorf("%w: %s", ErrNotFound, path)
 		}
 		se := &StatusError{
@@ -849,7 +847,7 @@ func (c *Client) attempt(ctx context.Context, method, path string, q url.Values,
 	return resp, nil
 }
 
-// watch is one request's time limit, in place of http.Client.Timeout: a
+// watch is one request's time limit, in place of web.Client.Timeout: a
 // deadline for a JSON call or a write, or for a body read through Do a window
 // that every arriving byte starts again. It owns the cancel of the request's
 // context, which is how either ends the request.
@@ -932,8 +930,8 @@ func (b *watchedBody) Close() error {
 // isRedirect is a status Go's client would follow, given a Location.
 func isRedirect(code int) bool {
 	switch code {
-	case http.StatusMovedPermanently, http.StatusFound, http.StatusSeeOther,
-		http.StatusTemporaryRedirect, http.StatusPermanentRedirect:
+	case web.StatusMovedPermanently, web.StatusFound, web.StatusSeeOther,
+		web.StatusTemporaryRedirect, web.StatusPermanentRedirect:
 		return true
 	}
 	return false
@@ -942,7 +940,7 @@ func isRedirect(code int) bool {
 // gatewayStatus is a status a proxy in front of the server answers with when
 // the server behind it failed, was unavailable, or did not answer in time.
 func gatewayStatus(code int) bool {
-	return code == http.StatusBadGateway || code == http.StatusServiceUnavailable || code == http.StatusGatewayTimeout
+	return code == web.StatusBadGateway || code == web.StatusServiceUnavailable || code == web.StatusGatewayTimeout
 }
 
 // StatusError is a 4xx or 5xx that is not one of the two translated above.
@@ -1016,11 +1014,11 @@ func CauseOf(err error) error {
 }
 
 // SetSchemeForTest points the client at a local server instead of the target's
-// real host. It exists because scheme and the http.Client are unexported -- the
+// real host. It exists because scheme and the web.Client are unexported -- the
 // alternative was making them public API, which would let production code aim a
 // bearer token at an arbitrary host by assignment. Tests in other packages need
 // it; nothing else may call it.
-func (c *Client) SetSchemeForTest(scheme string, hc *http.Client) {
+func (c *Client) SetSchemeForTest(scheme string, hc *web.Client) {
 	c.scheme = scheme
 	c.http = hc
 }

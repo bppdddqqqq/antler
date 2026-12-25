@@ -4,11 +4,11 @@ import (
 	"context"
 	"errors"
 	"io"
-	"net/http"
 	"net/url"
 	"strings"
 
 	"github.com/bppdddqqqq/antler/pkg/config"
+	"github.com/bppdddqqqq/antler/pkg/transport/web"
 )
 
 // ProbeAnswer is what a host said to one anonymous GET, uninterpreted: the
@@ -82,7 +82,7 @@ func (c *Client) Probe(ctx context.Context, path string) (ProbeAnswer, error) {
 			return ProbeAnswer{}, err
 		}
 	}
-	resp, err := c.do(ctx, http.MethodGet, p, q, nil, "application/json",
+	resp, err := c.do(ctx, web.MethodGet, p, q, nil, "application/json",
 		labelling{contentType: "application/json", noRedirect: true, probe: true}, true)
 	if err != nil {
 		// A throttle the retry gave up on is still the host answering: the

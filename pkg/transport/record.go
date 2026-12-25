@@ -1,3 +1,5 @@
+//go:build !antler_carried
+
 package transport
 
 import (
@@ -5,11 +7,12 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"net/http"
 	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/bppdddqqqq/antler/pkg/transport/web"
 )
 
 // The other half of the replay seam. Options.Record (in the CLI,
@@ -49,7 +52,7 @@ var recordedHeaders = []string{
 // record writes resp to dir under the request's replay key and hands back a
 // response whose body is the bytes it read, closing the original on Close so
 // the host's slot is released exactly when the caller is done with it.
-func record(dir, method, path string, q url.Values, canonical []byte, resp *http.Response) (*http.Response, error) {
+func record(dir, method, path string, q url.Values, canonical []byte, resp *web.Response) (*web.Response, error) {
 	// Decided from the header BEFORE reading, so an attachment is never
 	// pulled into memory just to learn it is not JSON: for Stream the body
 	// read is the download, and it goes to disk as it arrives.

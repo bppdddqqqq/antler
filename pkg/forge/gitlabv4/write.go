@@ -2,7 +2,6 @@ package gitlabv4
 
 import (
 	"context"
-	"crypto/sha1"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -12,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/bppdddqqqq/antler/pkg/forge"
+	"github.com/bppdddqqqq/antler/pkg/forge/gitlabv4/pathsum"
 	"github.com/bppdddqqqq/antler/pkg/jsonorder"
 )
 
@@ -556,7 +556,7 @@ func rangeType(lineType string) any {
 }
 
 func lineCode(path string, ln forge.Line) string {
-	return fmt.Sprintf("%x_%d_%d", sha1.Sum([]byte(path)), ln.SourceLine, ln.DestLine)
+	return fmt.Sprintf("%x_%d_%d", pathsum.Of([]byte(path)), ln.SourceLine, ln.DestLine)
 }
 
 func fileNamed(d *forge.Diff, path string) *forge.FileDiff {
