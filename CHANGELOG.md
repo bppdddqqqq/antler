@@ -15,6 +15,13 @@ do.
 
 ## Unreleased
 
+### For programs built on `pkg/`
+
+`transport.Options.RoundTripper` lets a program make the connections itself,
+under the same credential, redirect and retry rules. `transport.CauseOf` says
+why a request got no answer. The `antler` command is unchanged, and no `--json`
+or `--json-raw` shape changed.
+
 ## 2.40.0
 
 ### Auto-approve in the write queue

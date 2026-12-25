@@ -126,6 +126,17 @@ type Options struct {
 	RateDir string
 	// UserAgent is sent on every request; "" is "antler-cli/<version>".
 	UserAgent string
+	// RoundTripper carries the requests in place of Go's own connections, for
+	// a program whose platform should make them, so that the system's proxy,
+	// VPN and certificate trust apply. nil is Go's. Everything above the connection stays: the credential's host
+	// binding, the redirect policy, the limits and the retries.
+	//
+	// It must hand a redirect back rather than follow it: one it followed
+	// would skip the policy that keeps the credential on its host. It must
+	// also call WroteHeaders of the request's httptrace.ClientTrace once a
+	// request may have left. That is what separates "nothing was sent" from
+	// ErrMayHaveLanded on a write whose answer was lost.
+	RoundTripper http.RoundTripper
 }
 
 // requestTimeout bounds one JSON call or write, from the moment it has a slot
@@ -172,8 +183,9 @@ var idleTimeout = 30 * time.Second
 //
 // It sets no Timeout. How long a request may take is decided per call, in
 // attempt, because a JSON call and a download need different limits.
-func newHTTPClient(host string) *http.Client {
+func newHTTPClient(host string, rt http.RoundTripper) *http.Client {
 	return &http.Client{
+		Transport: rt,
 		CheckRedirect: func(req *http.Request, via []*http.Request) error {
 			if len(via) >= 10 {
 				return fmt.Errorf("stopped after 10 redirects")
@@ -279,7 +291,7 @@ func New(t config.Target, s SecretStore, o Options) (*Client, error) {
 	// matching the Python implementation, which never reaches get_pat() in replay mode either.
 	// Requiring one here would make the parity harness need a real Keychain.
 	if o.Replay != "" {
-		return &Client{target: t, scheme: "https", http: newHTTPClient(t.Host),
+		return &Client{target: t, scheme: "https", http: newHTTPClient(t.Host, o.RoundTripper),
 			replay: o.Replay, record: o.Record, rateDir: o.RateDir, userAgent: o.UserAgent}, nil
 	}
 	origin := Origin(t.Host)
@@ -320,7 +332,7 @@ func New(t config.Target, s SecretStore, o Options) (*Client, error) {
 		account:   account,
 		credKind:  cred.Kind,
 		scheme:    "https",
-		http:      newHTTPClient(t.Host),
+		http:      newHTTPClient(t.Host, o.RoundTripper),
 		replay:    o.Replay,
 		record:    o.Record,
 		rateDir:   o.RateDir,
@@ -763,15 +775,15 @@ func (c *Client) attempt(ctx context.Context, method, path string, q url.Values,
 			// write is a second copy of it -- a comment posted twice, a file
 			// attached twice -- which nothing here can take back.
 			if lb.upload > 0 {
-				return nil, fmt.Errorf("%w: %s did not answer, or the upload was cut off (limit %s). "+
+				return nil, unanswered(err, "%w: %s did not answer, or the upload was cut off (limit %s). "+
 					"It may have landed: check it before sending it again",
 					ErrMayHaveLanded, c.target.Host, lb.upload.Round(time.Second))
 			}
-			return nil, fmt.Errorf("%w: %s did not answer. "+
+			return nil, unanswered(err, "%w: %s did not answer. "+
 				"It may have landed: check it before sending it again",
 				ErrMayHaveLanded, c.target.Host)
 		}
-		return nil, fmt.Errorf("%w: %s. %s", ErrUnreachable, c.target.Host, c.NetworkHint())
+		return nil, unanswered(err, "%w: %s. %s", ErrUnreachable, c.target.Host, c.NetworkHint())
 	}
 	lim.observe(resp.StatusCode, parseRetryAfter(resp.Header, time.Now()))
 	// A redirect Go handed back unfollowed: one naming no Location, or a 307
@@ -974,6 +986,33 @@ func StatusOf(err error) int {
 		return se.Code
 	}
 	return 0
+}
+
+// unansweredError is a request that got no answer. The reason stays out of its
+// text, which is for a person, and out of its Unwrap chain: a request cut off
+// at its time limit ends in context.Canceled, and errors.Is must not read that
+// as the caller's own cancel.
+type unansweredError struct {
+	error
+	cause error
+}
+
+func (e *unansweredError) Unwrap() error { return errors.Unwrap(e.error) }
+
+func unanswered(cause error, format string, args ...any) error {
+	return &unansweredError{error: fmt.Errorf(format, args...), cause: cause}
+}
+
+// CauseOf is why a request got no answer, as the connection reported it, or
+// nil when err is not that. It is for a program deciding what to advise -- an
+// untrusted certificate wants different words than a VPN that is off -- and
+// its text is not for showing: it carries the request's address.
+func CauseOf(err error) error {
+	var u *unansweredError
+	if errors.As(err, &u) {
+		return u.cause
+	}
+	return nil
 }
 
 // SetSchemeForTest points the client at a local server instead of the target's

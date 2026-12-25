@@ -43,7 +43,7 @@ func Anonymous(t config.Target, o Options) *Client {
 		target:    t,
 		anonymous: true,
 		scheme:    "https",
-		http:      newHTTPClient(t.Host),
+		http:      newHTTPClient(t.Host, o.RoundTripper),
 		replay:    o.Replay,
 		record:    o.Record,
 		rateDir:   o.RateDir,

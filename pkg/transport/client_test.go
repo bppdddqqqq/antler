@@ -42,7 +42,7 @@ func newTestClientWith(t *testing.T, srv *httptest.Server, o Options) *Client {
 	// cases below, so it must survive here rather than being replaced by
 	// srv.Client() wholesale -- only the transport (which trusts the test
 	// server's TLS config) is taken from it.
-	c.http = newHTTPClient(host)
+	c.http = newHTTPClient(host, nil)
 	c.http.Transport = srv.Client().Transport
 	return c
 }
@@ -652,7 +652,7 @@ func TestADowngradingTemporaryRedirectOfAWriteIsRefused(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	c.http = newHTTPClient("example.com")
+	c.http = newHTTPClient("example.com", nil)
 	c.http.Transport = tr
 	_, err = c.Send(context.Background(), "POST", "/x", nil, map[string]string{"text": "hi"})
 	if n := reached.Load(); n != 0 {
@@ -673,7 +673,7 @@ func TestATemporaryRedirectWhoseBodyCannotBeReplayedIsRefused(t *testing.T) {
 	}
 	next, _ := http.NewRequest("POST", "https://example.com/y", nil)
 	next.Response = &http.Response{StatusCode: http.StatusTemporaryRedirect}
-	err := newHTTPClient("example.com").CheckRedirect(next, []*http.Request{orig})
+	err := newHTTPClient("example.com", nil).CheckRedirect(next, []*http.Request{orig})
 	var rw *redirectedWrite
 	if !errors.As(err, &rw) {
 		t.Fatalf("got %v, want a refusal", err)
@@ -795,7 +795,7 @@ func TestRedirectToPlainHTTPDropsTheCredential(t *testing.T) {
 			}
 			c.credKind = kind
 			c.account = "someone@example.invalid"
-			c.http = newHTTPClient("example.com")
+			c.http = newHTTPClient("example.com", nil)
 			c.http.Transport = tr
 			resp, err := c.Do(context.Background(), "GET", "/x", nil, nil, "application/json")
 			if err != nil {

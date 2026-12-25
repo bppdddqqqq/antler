@@ -707,6 +707,15 @@ answer with no error.
   retry made there would be the frozen corpus paying for something it never
   asked for -- and that corpus is this repository's specification rather than a
   record of one. Nothing under `antler tui --fixtures` exercises any of this.
+- **A caller may carry the requests, never the rules.**
+  `transport.Options.RoundTripper` replaces Go's connections for a program
+  whose platform should make them. It sits below
+  the host binding, `CheckRedirect`, the limiter and the retries, so it must
+  return a redirect unfollowed and call `WroteHeaders` once a request may have
+  left (`TestACallersRoundTripperCarriesRequestsUnderTheSameRails`,
+  `TestACarrierSaysWhetherAWriteLeft`). The reason a request went unanswered is
+  `CauseOf`, kept out of the error's chain because a time limit ends in
+  `context.Canceled`.
 - **Custom fields resolve by name, never by a hardcoded id.** Config override
   first, then the server's own field list, then give up and return absent —
   absent has to stay distinguishable from empty. A field with the same name is
