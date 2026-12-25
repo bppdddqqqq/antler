@@ -221,6 +221,9 @@ type Comment struct {
 	// Anchor is nil for a comment on the pull request rather than on a line.
 	Anchor  *Anchor   `json:"anchor,omitempty"`
 	Replies []Comment `json:"replies,omitempty"`
+	// ReplyTo is the comment this one answers, on a host that lists a thread
+	// flat (GitHub); 0 where Replies already nests it. Not in --json.
+	ReplyTo int64 `json:"-"`
 }
 
 // Anchor is where an inline comment sits in the diff.

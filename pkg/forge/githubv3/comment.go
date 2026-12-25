@@ -129,6 +129,7 @@ func (a *Adapter) toComment(w wireComment) forge.Comment {
 		Text:    w.Body,
 		Author:  w.User.toUser(a.source),
 		Created: w.CreatedAt,
+		ReplyTo: w.InReplyTo,
 		// GitHub review threads carry a resolution state only through the
 		// GraphQL API. Reporting false here would be a claim; the field stays
 		// at its zero value and `comment resolve` refuses by name rather than
