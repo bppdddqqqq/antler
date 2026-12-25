@@ -3,6 +3,7 @@ package gitlabv4
 import (
 	"context"
 	"net/url"
+	"slices"
 	"strconv"
 
 	"github.com/bppdddqqqq/antler/pkg/markup"
@@ -42,11 +43,31 @@ type wireNote struct {
 // count is returned separately at all -- it is just counted after the filter
 // rather than before it.
 func (a *Adapter) Comments(ctx context.Context, key string, limit int) ([]tracker.Comment, int, error) {
+	out, _, err := a.notes(ctx, key, limit, "asc")
+	return out, len(out), err
+}
+
+var _ tracker.NewestCommenter = (*Adapter)(nil)
+
+// NewestComments reads the notes from the newest. The total is unknown where
+// the page was full: what is left may be comments or system notes.
+func (a *Adapter) NewestComments(ctx context.Context, key string, limit int) ([]tracker.Comment, int, error) {
+	out, read, err := a.notes(ctx, key, limit, "desc")
+	slices.Reverse(out)
+	if limit > 0 && read >= limit {
+		return out, -1, err
+	}
+	return out, len(out), err
+}
+
+// notes are the comments of one page of the activity stream, and how many
+// entries of any kind that page had.
+func (a *Adapter) notes(ctx context.Context, key string, limit int, sort string) ([]tracker.Comment, int, error) {
 	r, err := a.parseKey(key)
 	if err != nil {
 		return nil, 0, err
 	}
-	q := url.Values{"sort": {"asc"}, "order_by": {"created_at"}}
+	q := url.Values{"sort": {sort}, "order_by": {"created_at"}}
 	if limit > 0 {
 		// Asked for BEFORE the filter, which is the honest thing a paged
 		// activity stream allows: GitLab cannot filter system notes
@@ -77,8 +98,8 @@ func (a *Adapter) Comments(ctx context.Context, key string, limit int) ([]tracke
 			Author:  author,
 			Created: n.CreatedAt,
 			Updated: n.UpdatedAt,
-			Body:    tracker.Doc{Rows: markup.MarkdownToLines(n.Body)},
+			Body:    tracker.Doc{Rows: markup.MarkdownToLines(n.Body), Source: n.Body},
 		})
 	}
-	return out, len(out), nil
+	return out, len(list), nil
 }

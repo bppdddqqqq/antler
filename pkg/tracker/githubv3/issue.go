@@ -103,7 +103,7 @@ func (w wireIssue) toIssue(source, repo string) *tracker.Issue {
 		FixVersions:    fixVersions,
 		Created:        w.CreatedAt,
 		Updated:        w.UpdatedAt,
-		Description:    tracker.Doc{Rows: markup.MarkdownToLines(w.Body)},
+		Description:    tracker.Doc{Rows: markup.MarkdownToLines(w.Body), Source: w.Body},
 	}
 }
 

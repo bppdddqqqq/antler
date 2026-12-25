@@ -41,7 +41,7 @@ func (a *Adapter) MergeAt(ctx context.Context, repo forge.RepoRef, id, head, mes
 	return moved(a.merge(ctx, repo, id, message, "", head))
 }
 
-func (a *Adapter) ReviewAt(ctx context.Context, repo forge.RepoRef, id, head, status string) (*forge.Reviewer, error) {
+func (a *Adapter) ReviewAt(ctx context.Context, repo forge.RepoRef, id, head, status, _ string) (*forge.Reviewer, error) {
 	if err := a.headIs(ctx, repo, id, head); err != nil {
 		return nil, err
 	}

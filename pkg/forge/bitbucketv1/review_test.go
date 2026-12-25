@@ -15,7 +15,7 @@ func TestAMergeAndAnApprovalAreForTheCommitThatWasRead(t *testing.T) {
 	if err := a.MergeAt(ctx, repo, "7", "old", ""); !errors.Is(err, forge.ErrHeadMoved) {
 		t.Errorf("a merge of an older head: %v", err)
 	}
-	if _, err := a.ReviewAt(ctx, repo, "7", "old", "approved"); !errors.Is(err, forge.ErrHeadMoved) {
+	if _, err := a.ReviewAt(ctx, repo, "7", "old", "approved", ""); !errors.Is(err, forge.ErrHeadMoved) {
 		t.Errorf("an approval of an older head: %v", err)
 	}
 	if len(s.sent) != 0 {
@@ -24,7 +24,7 @@ func TestAMergeAndAnApprovalAreForTheCommitThatWasRead(t *testing.T) {
 	if err := a.MergeAt(ctx, repo, "7", "new", ""); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := a.ReviewAt(ctx, repo, "7", "new", "approved"); err != nil {
+	if _, err := a.ReviewAt(ctx, repo, "7", "new", "approved", ""); err != nil {
 		t.Fatal(err)
 	}
 	if len(s.sent) != 2 || s.sent[0].method != "POST" || s.sent[1].method != "PUT" {

@@ -36,6 +36,8 @@ once `internal/setup`, detects a server and builds a profile.
 
 `forge.HeadGuard` merges or reviews only the commit the caller read, on all
 three code hosts. `forge.VerdictReader` answers who approved on GitHub and
+GitLab. `tracker.Doc.Source` is a text as its server stores it, for an editor;
+`tracker.NewestCommenter` reads the end of a long conversation on GitHub and
 GitLab. `tracker.BoardPlanWriter` reads a Jira board's backlog and coming
 sprints, ranks issues and moves them between the two; its writes, and the
 answers GitLab's head check depends on, are built from documentation and not

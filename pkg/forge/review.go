@@ -18,8 +18,10 @@ var ErrHeadMoved = errors.New("the pull request has new commits since it was rea
 type HeadGuard interface {
 	// MergeAt is Merge, for head only.
 	MergeAt(ctx context.Context, repo RepoRef, id, head, message string) error
-	// ReviewAt is Review, for head only.
-	ReviewAt(ctx context.Context, repo RepoRef, id, head, status string) (*Reviewer, error)
+	// ReviewAt is Review, for head only. message goes with the verdict on a
+	// host that keeps one, which is GitHub: it takes no request for changes
+	// without. The others leave it out.
+	ReviewAt(ctx context.Context, repo RepoRef, id, head, status, message string) (*Reviewer, error)
 }
 
 // VerdictReader is a host whose pull request does not carry who approved it,

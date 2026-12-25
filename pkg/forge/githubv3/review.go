@@ -45,11 +45,11 @@ func (a *Adapter) MergeAt(ctx context.Context, repo forge.RepoRef, id, head, mes
 
 // ReviewAt pins the review to head: one that a push overtook is recorded on
 // the commit that was read, never on the newer one.
-func (a *Adapter) ReviewAt(ctx context.Context, repo forge.RepoRef, id, head, status string) (*forge.Reviewer, error) {
+func (a *Adapter) ReviewAt(ctx context.Context, repo forge.RepoRef, id, head, status, message string) (*forge.Reviewer, error) {
 	if err := a.headIs(ctx, repo, id, head); err != nil {
 		return nil, err
 	}
-	return a.review(ctx, repo, id, status, head)
+	return a.review(ctx, repo, id, status, head, message)
 }
 
 // reviewPages bounds the walk over a pull request's reviews, a hundred each.

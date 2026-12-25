@@ -250,7 +250,7 @@ func (w *wireIssue) toIssue(host string) *tracker.Issue {
 		AffectsVersions: namesOf(f.Versions),
 		Updated:         f.Updated,
 		Created:         f.Created,
-		Description:     tracker.Doc{Rows: markup.WikiToLines(f.Description)},
+		Description:     tracker.Doc{Rows: markup.WikiToLines(f.Description), Source: f.Description},
 		Attachments:     toAttachments(f.Attachment, host),
 		Links:           toLinks(f.IssueLinks),
 		Subtasks:        toSubtasks(f.Subtasks),

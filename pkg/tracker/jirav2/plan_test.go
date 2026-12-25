@@ -85,3 +85,21 @@ func TestAnAssigneeIsSearchedTheWayEachDeploymentTakes(t *testing.T) {
 		}
 	}
 }
+
+// Cloud's documented keys differ from Data Center's; no Cloud site has
+// answered this yet.
+func TestWhatAnIssueNeedsIsReadFromEitherDeployment(t *testing.T) {
+	for _, key := range []string{"values", "issueTypes"} {
+		a, _ := requestHarness(t, `{"`+key+`":[{"id":"1","name":"Bug"}]}`)
+		if got, err := a.IssueTypes(context.Background(), "SYN"); err != nil || len(got) != 1 || got[0].Name != "Bug" {
+			t.Errorf("%s: %+v, %v", key, got, err)
+		}
+	}
+	for _, key := range []string{"values", "fields"} {
+		a, _ := requestHarness(t, `{"`+key+`":[{"fieldId":"summary","name":"Summary","required":true}]}`)
+		got, err := a.CreateMeta(context.Background(), "SYN", "1")
+		if err != nil || len(got) != 1 || got[0].ID != "summary" || !strings.Contains(string(a.LastRaw()), "summary") {
+			t.Errorf("%s: %+v, %v", key, got, err)
+		}
+	}
+}

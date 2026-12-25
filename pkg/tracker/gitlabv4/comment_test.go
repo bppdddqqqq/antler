@@ -100,3 +100,18 @@ func TestCommentsTranslateA403TheSameWay(t *testing.T) {
 		t.Errorf("got %v, want the disabled-feature refusal", err)
 	}
 }
+
+// The newest are asked for, and answered oldest first like every listing. A
+// full page may hide more, so its total is not known.
+func TestTheNewestCommentsAreAskedForAndTurnedRound(t *testing.T) {
+	a, asked := body(t, []string{oneProject}, notesStream)
+	for limit, want := range map[int]int{4: -1, 50: 2} {
+		cs, total, err := a.NewestComments(context.Background(), "acme/widgets#42", limit)
+		if err != nil || len(cs) != 2 || cs[0].ID != "4" || cs[1].ID != "1" || total != want {
+			t.Errorf("limit %d: %+v, total %d, %v", limit, cs, total, err)
+		}
+	}
+	if !strings.Contains(strings.Join(*asked, " "), "sort=desc") {
+		t.Errorf("asked %v", *asked)
+	}
+}

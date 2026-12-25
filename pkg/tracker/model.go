@@ -16,6 +16,11 @@ import (
 // difference, and so that deciding what a heading IS happens once.
 type Doc struct {
 	Rows []markup.Row
+	// Source is the text as the server stores it, which is what an editor must
+	// start from: Rows have lost the marks a heading or a code block was made
+	// with, and writing them back would strip the original. No --json output
+	// carries it.
+	Source string
 }
 
 // Text is the rows' text half joined, and is what --json emits.

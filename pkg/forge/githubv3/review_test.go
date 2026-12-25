@@ -19,7 +19,7 @@ func TestAMergeAndAVerdictAreForTheCommitThatWasRead(t *testing.T) {
 	if err := a.MergeAt(ctx, repo, "7", "old", ""); !errors.Is(err, forge.ErrHeadMoved) {
 		t.Errorf("a merge of an older head: %v", err)
 	}
-	if _, err := a.ReviewAt(ctx, repo, "7", "old", "approved"); !errors.Is(err, forge.ErrHeadMoved) {
+	if _, err := a.ReviewAt(ctx, repo, "7", "old", "approved", ""); !errors.Is(err, forge.ErrHeadMoved) {
 		t.Errorf("an approval of an older head: %v", err)
 	}
 	if len(rec.calls) != 0 {
@@ -28,11 +28,17 @@ func TestAMergeAndAVerdictAreForTheCommitThatWasRead(t *testing.T) {
 	if err := a.MergeAt(ctx, repo, "7", "new", ""); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := a.ReviewAt(ctx, repo, "7", "new", "approved"); err != nil {
+	if _, err := a.ReviewAt(ctx, repo, "7", "new", "approved", ""); err != nil {
 		t.Fatal(err)
 	}
 	if got := rec.calls[0].Body["sha"]; got != "new" {
 		t.Errorf("the merge was sent for sha %v", got)
+	}
+	if _, sent := rec.calls[1].Body["body"]; sent {
+		t.Error("an approval with no words was sent with a body")
+	}
+	if _, err := a.ReviewAt(ctx, repo, "7", "new", "needs-work", "Why?"); err != nil || rec.calls[2].Body["body"] != "Why?" {
+		t.Errorf("a request for changes needs its reason: %v, %+v", err, rec.calls)
 	}
 	if got := rec.calls[1].Body["commit_id"]; got != "new" {
 		t.Errorf("the review was sent for commit %v", got)

@@ -16,7 +16,7 @@ func (a *Adapter) MergeAt(ctx context.Context, repo forge.RepoRef, id, head, mes
 
 // ReviewAt compares and then reviews: the participants endpoint takes no
 // version, so a push between the two requests is not seen.
-func (a *Adapter) ReviewAt(ctx context.Context, repo forge.RepoRef, id, head, status string) (*forge.Reviewer, error) {
+func (a *Adapter) ReviewAt(ctx context.Context, repo forge.RepoRef, id, head, status, _ string) (*forge.Reviewer, error) {
 	base, err := a.base(repo)
 	if err != nil {
 		return nil, err

@@ -78,11 +78,11 @@ func reviewEvent(status string) (string, error) {
 }
 
 func (a *Adapter) Review(ctx context.Context, repo forge.RepoRef, id string, status string) (*forge.Reviewer, error) {
-	return a.review(ctx, repo, id, status, "")
+	return a.review(ctx, repo, id, status, "", "")
 }
 
 // review records status on commit, or on the current head when it is "".
-func (a *Adapter) review(ctx context.Context, repo forge.RepoRef, id, status, commit string) (*forge.Reviewer, error) {
+func (a *Adapter) review(ctx context.Context, repo forge.RepoRef, id, status, commit, message string) (*forge.Reviewer, error) {
 	base, err := a.base(repo)
 	if err != nil {
 		return nil, err
@@ -94,6 +94,9 @@ func (a *Adapter) review(ctx context.Context, repo forge.RepoRef, id, status, co
 	body := map[string]any{"event": event}
 	if commit != "" {
 		body["commit_id"] = commit
+	}
+	if message != "" {
+		body["body"] = message
 	}
 	raw, sent, err := a.send(ctx, "POST", base+"/pulls/"+url.PathEscape(id)+"/reviews", nil,
 		body)

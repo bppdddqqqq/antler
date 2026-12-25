@@ -321,3 +321,11 @@ type IssueTypeLister interface {
 type AssigneeFinder interface {
 	Assignable(ctx context.Context, key, text string, limit int) ([]User, error)
 }
+
+// NewestCommenter is a tracker whose Comments starts at the oldest, and which
+// can be asked for the end of a long conversation instead. The answer is
+// oldest first; the total is negative where the server gave none and there
+// may be more. Jira's Comments already reads the newest, so it has none.
+type NewestCommenter interface {
+	NewestComments(ctx context.Context, key string, limit int) ([]Comment, int, error)
+}

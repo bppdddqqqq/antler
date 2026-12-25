@@ -176,8 +176,10 @@ func (w wireFieldSchema) toFieldSchema() tracker.FieldSchema {
 // the very same list, and this method has no business duplicating that
 // lookup for one caller and not the other.
 func (a *Adapter) CreateMeta(ctx context.Context, project, issueType string) ([]tracker.FieldSchema, error) {
+	// Data Center answers under "values", Cloud under "fields".
 	var d struct {
 		Values []wireFieldSchema `json:"values"`
+		Fields []wireFieldSchema `json:"fields"`
 	}
 	raw, _, err := a.c.JSONRaw(ctx,
 		fmt.Sprintf("/rest/api/2/issue/createmeta/%s/issuetypes/%s", project, issueType),
@@ -185,9 +187,13 @@ func (a *Adapter) CreateMeta(ctx context.Context, project, issueType string) ([]
 	if err != nil {
 		return nil, err
 	}
-	a.lastRaw = innerDocument(raw, "values")
-	out := make([]tracker.FieldSchema, len(d.Values))
-	for i, v := range d.Values {
+	key, list := "values", d.Values
+	if d.Fields != nil {
+		key, list = "fields", d.Fields
+	}
+	a.lastRaw = innerDocument(raw, key)
+	out := make([]tracker.FieldSchema, len(list))
+	for i, v := range list {
 		out[i] = v.toFieldSchema()
 	}
 	return out, nil
@@ -316,19 +322,23 @@ var (
 
 // IssueTypes are the types project takes, in the server's order.
 func (a *Adapter) IssueTypes(ctx context.Context, project string) ([]tracker.IssueType, error) {
+	type wire struct {
+		ID      string `json:"id"`
+		Name    string `json:"name"`
+		Subtask bool   `json:"subtask"`
+	}
+	// Data Center answers under "values", Cloud under "issueTypes".
 	var d struct {
-		Values []struct {
-			ID      string `json:"id"`
-			Name    string `json:"name"`
-			Subtask bool   `json:"subtask"`
-		} `json:"values"`
+		Values     []wire `json:"values"`
+		IssueTypes []wire `json:"issueTypes"`
 	}
 	if _, _, err := a.c.JSONRaw(ctx, fmt.Sprintf("/rest/api/2/issue/createmeta/%s/issuetypes", project),
 		url.Values{"maxResults": {"200"}}, &d); err != nil {
 		return nil, err
 	}
-	out := make([]tracker.IssueType, len(d.Values))
-	for i, v := range d.Values {
+	list := append(d.Values, d.IssueTypes...)
+	out := make([]tracker.IssueType, len(list))
+	for i, v := range list {
 		out[i] = tracker.IssueType{ID: v.ID, Name: v.Name, Subtask: v.Subtask}
 	}
 	return out, nil

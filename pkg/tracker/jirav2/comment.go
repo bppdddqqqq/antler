@@ -46,7 +46,7 @@ func (w *wireComment) toComment() tracker.Comment {
 		ID:      w.ID,
 		Created: w.Created,
 		Updated: w.Updated,
-		Body:    tracker.Doc{Rows: markup.WikiToLines(w.Body)},
+		Body:    tracker.Doc{Rows: markup.WikiToLines(w.Body), Source: w.Body},
 	}
 	if u := w.Author.toUser(); u != nil {
 		c.Author = *u

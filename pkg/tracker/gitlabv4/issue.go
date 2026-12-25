@@ -107,7 +107,7 @@ func (w *wireIssue) toIssue(project string) *tracker.Issue {
 		Labels:         w.Labels,
 		Updated:        w.UpdatedAt,
 		Created:        w.CreatedAt,
-		Description:    tracker.Doc{Rows: markup.MarkdownToLines(w.Description)},
+		Description:    tracker.Doc{Rows: markup.MarkdownToLines(w.Description), Source: w.Description},
 		Watching:       w.Subscribed,
 		// VoteCount is deliberately NOT filled from `upvotes`.
 		//
