@@ -12,6 +12,8 @@ package wiki
 import (
 	"context"
 	"errors"
+
+	"github.com/bppdddqqqq/antler/pkg/markup"
 )
 
 // ErrPageNotFound is returned when a ref matches no page.
@@ -85,6 +87,10 @@ type Page struct {
 	// owns that conversion because the encoding is the adapter's fact; a caller
 	// handed the raw form would have to know which form it had.
 	Body string `json:"body"`
+	// Blocks is the same page as structure, for a client that can draw a table
+	// or a callout. nil where the server stores Markdown: Body is that Markdown
+	// already. Kept out of --json, whose reader has Body.
+	Blocks []markup.Block `json:"-"`
 }
 
 // Query is a wiki search.

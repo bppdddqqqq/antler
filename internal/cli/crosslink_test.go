@@ -13,6 +13,7 @@ import (
 	"testing"
 
 	"github.com/bppdddqqqq/antler/internal/secret"
+	pkgclient "github.com/bppdddqqqq/antler/pkg/client"
 	"github.com/bppdddqqqq/antler/pkg/config"
 	"github.com/bppdddqqqq/antler/pkg/forge"
 	"github.com/bppdddqqqq/antler/pkg/transport"
@@ -42,7 +43,7 @@ func TestAPullRequestsIssueIsItsBranchsKeyElseItsTitles(t *testing.T) {
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			pr := forge.PullRequest{Title: c.title, Source: forge.Ref{Display: c.branch}}
-			if got := prIssueKeys(pr, prefixes); !reflect.DeepEqual(got, c.want) {
+			if got := pkgclient.PRIssueKeys(pr, prefixes); !reflect.DeepEqual(got, c.want) {
 				t.Fatalf("prIssueKeys = %v, want %v", got, c.want)
 			}
 		})
@@ -53,7 +54,7 @@ func TestAPullRequestsIssueIsItsBranchsKeyElseItsTitles(t *testing.T) {
 // rather than an answer that is always empty.
 func TestNoPrefixesKeepsEveryKeyTheShapeFinds(t *testing.T) {
 	pr := forge.PullRequest{Source: forge.Ref{Display: "fix/UTF-8-and-PROJ-7"}}
-	if got, want := prIssueKeys(pr, nil), []string{"UTF-8", "PROJ-7"}; !reflect.DeepEqual(got, want) {
+	if got, want := pkgclient.PRIssueKeys(pr, nil), []string{"UTF-8", "PROJ-7"}; !reflect.DeepEqual(got, want) {
 		t.Fatalf("prIssueKeys = %v, want %v", got, want)
 	}
 }
@@ -63,8 +64,8 @@ func TestNoPrefixesKeepsEveryKeyTheShapeFinds(t *testing.T) {
 func TestAPullRequestMentionsAnIssueInItsBranchOrItsTitle(t *testing.T) {
 	pr := forge.PullRequest{Title: "PROJ-99: follow-up", Source: forge.Ref{Display: "feature/PROJ-12-grid"}}
 	for key, want := range map[string]bool{"PROJ-12": true, "PROJ-99": true, "PROJ-1": false} {
-		if got := prMentionsIssue(pr, key); got != want {
-			t.Errorf("prMentionsIssue(%s) = %v, want %v", key, got, want)
+		if got := pkgclient.PRMentionsIssue(pr, key); got != want {
+			t.Errorf("pkgclient.PRMentionsIssue(%s) = %v, want %v", key, got, want)
 		}
 	}
 }

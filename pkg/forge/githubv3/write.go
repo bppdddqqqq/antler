@@ -78,6 +78,11 @@ func reviewEvent(status string) (string, error) {
 }
 
 func (a *Adapter) Review(ctx context.Context, repo forge.RepoRef, id string, status string) (*forge.Reviewer, error) {
+	return a.review(ctx, repo, id, status, "")
+}
+
+// review records status on commit, or on the current head when it is "".
+func (a *Adapter) review(ctx context.Context, repo forge.RepoRef, id, status, commit string) (*forge.Reviewer, error) {
 	base, err := a.base(repo)
 	if err != nil {
 		return nil, err
@@ -86,8 +91,12 @@ func (a *Adapter) Review(ctx context.Context, repo forge.RepoRef, id string, sta
 	if err != nil {
 		return nil, err
 	}
+	body := map[string]any{"event": event}
+	if commit != "" {
+		body["commit_id"] = commit
+	}
 	raw, sent, err := a.send(ctx, "POST", base+"/pulls/"+url.PathEscape(id)+"/reviews", nil,
-		map[string]any{"event": event})
+		body)
 	if err != nil || !sent {
 		return nil, err
 	}
@@ -184,6 +193,11 @@ func (a *Adapter) Merge(ctx context.Context, repo forge.RepoRef, id string, mess
 // MergeWith merges the pull request with method, which ChooseMergeMethod has
 // already judged; "" sends no merge_method.
 func (a *Adapter) MergeWith(ctx context.Context, repo forge.RepoRef, id string, message string, method string) error {
+	return a.merge(ctx, repo, id, message, method, "")
+}
+
+// merge merges, for head only when it is not "".
+func (a *Adapter) merge(ctx context.Context, repo forge.RepoRef, id, message, method, head string) error {
 	base, err := a.base(repo)
 	if err != nil {
 		return err
@@ -194,6 +208,9 @@ func (a *Adapter) MergeWith(ctx context.Context, repo forge.RepoRef, id string, 
 	}
 	if method != "" {
 		body["merge_method"] = method
+	}
+	if head != "" {
+		body["sha"] = head
 	}
 	_, _, err = a.send(ctx, "PUT", base+"/pulls/"+url.PathEscape(id)+"/merge", nil, body)
 	return err

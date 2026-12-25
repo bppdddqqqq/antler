@@ -85,6 +85,11 @@ func (a *Adapter) Review(ctx context.Context, repo forge.RepoRef, id string, sta
 }
 
 func (a *Adapter) Merge(ctx context.Context, repo forge.RepoRef, id string, message string) error {
+	return a.merge(ctx, repo, id, message, "")
+}
+
+// merge merges, refusing when head is not "" and is no longer the source.
+func (a *Adapter) merge(ctx context.Context, repo forge.RepoRef, id, message, head string) error {
 	base, err := a.base(repo)
 	if err != nil {
 		return err
@@ -97,6 +102,9 @@ func (a *Adapter) Merge(ctx context.Context, repo forge.RepoRef, id string, mess
 	d, err := a.rawPR(ctx, base, id)
 	if err != nil {
 		return err
+	}
+	if head != "" && headOf(d) != head {
+		return forge.ErrHeadMoved
 	}
 	// The version travels twice, in the query and in the body, because that is
 	// what the Python implementation sends and the request is the contract.

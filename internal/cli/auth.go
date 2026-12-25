@@ -17,10 +17,10 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/bppdddqqqq/antler/internal/secret"
-	"github.com/bppdddqqqq/antler/internal/setup"
 	"github.com/bppdddqqqq/antler/internal/term"
 	pkgclient "github.com/bppdddqqqq/antler/pkg/client"
 	"github.com/bppdddqqqq/antler/pkg/config"
+	"github.com/bppdddqqqq/antler/pkg/setup"
 	"github.com/bppdddqqqq/antler/pkg/transport"
 )
 

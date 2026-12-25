@@ -16,10 +16,10 @@ import (
 
 	"github.com/bppdddqqqq/antler/internal/bitbucket"
 	"github.com/bppdddqqqq/antler/internal/render"
-	"github.com/bppdddqqqq/antler/internal/setup"
 	"github.com/bppdddqqqq/antler/internal/state"
 	"github.com/bppdddqqqq/antler/pkg/config"
 	"github.com/bppdddqqqq/antler/pkg/forge"
+	"github.com/bppdddqqqq/antler/pkg/setup"
 	"github.com/bppdddqqqq/antler/pkg/transport"
 )
 

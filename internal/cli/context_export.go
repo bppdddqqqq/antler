@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/bppdddqqqq/antler/internal/secret"
+	pkgclient "github.com/bppdddqqqq/antler/pkg/client"
 	"github.com/bppdddqqqq/antler/pkg/config"
 	"github.com/bppdddqqqq/antler/pkg/transfer"
 	"github.com/bppdddqqqq/antler/pkg/transport"
@@ -53,7 +54,7 @@ func contextExport(env *Env, path string) error {
 		}
 		scoped := *env
 		scoped.Cfg = c
-		f.Organisations = append(f.Organisations, transfer.Organisation{Name: o, Repositories: exportRepositories(&scoped)})
+		f.Organisations = append(f.Organisations, transfer.Organisation{Name: o, Repositories: exportRepositories(&scoped), Projects: exportProjects(&scoped)})
 		for _, role := range config.AllRoles {
 			if s, ok := c.Resolution.Roles[role]; ok {
 				sources = append(sources, s)
@@ -136,6 +137,18 @@ func exportRepositories(env *Env) []string {
 		repos = append(repos, r)
 	}
 	return repos
+}
+
+// exportProjects is what a listing of issues naming no project covers.
+func exportProjects(env *Env) []string {
+	s, ok := env.Cfg.Resolution.Roles[config.RoleIssues]
+	if !ok {
+		return nil
+	}
+	if s.Kind != "jira" {
+		return pkgclient.Projects(env.Cfg.Eff, s)
+	}
+	return env.jiraProjects("")
 }
 
 // exportProfiles is every document the organisations are made of: their own,

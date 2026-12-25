@@ -1208,7 +1208,7 @@ unmatched entry for it was removed with the request.
   sprints were active at once on one board, one of them weeks past its end
   date. "Ending first" alone would show the overdue one, so (a decision, not
   a measurement) the shown sprint is the one whose start..end holds now,
-  else the one ending first, ties to the lower id (`cli.pickSprint`).
+  else the one ending first, ties to the lower id (`client.PickSprint`).
 - **Q5, board issues (`board/<id>/issue?jql=`)**: `ORDER BY updated DESC` is
   honoured (the one card asked for was the newest of the same search's), and
   `total` counts the JQL's matches on the board. So the activity read stays

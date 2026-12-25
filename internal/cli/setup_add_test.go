@@ -11,9 +11,9 @@ import (
 	"testing"
 
 	"github.com/bppdddqqqq/antler/internal/secret"
-	"github.com/bppdddqqqq/antler/internal/setup"
 	"github.com/bppdddqqqq/antler/internal/write"
 	"github.com/bppdddqqqq/antler/pkg/config"
+	"github.com/bppdddqqqq/antler/pkg/setup"
 	"github.com/bppdddqqqq/antler/pkg/transport"
 )
 

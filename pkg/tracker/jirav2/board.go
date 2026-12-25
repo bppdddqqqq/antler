@@ -147,8 +147,12 @@ type wireSprintList struct {
 // ActiveSprints reads a board's active sprints. A board can have more than
 // one on a server with parallel sprints enabled, so this is a list.
 func (a *Adapter) ActiveSprints(ctx context.Context, board int64) ([]tracker.Sprint, error) {
+	return a.sprints(ctx, board, "active")
+}
+
+func (a *Adapter) sprints(ctx context.Context, board int64, state string) ([]tracker.Sprint, error) {
 	var w wireSprintList
-	raw, _, err := a.c.JSONRaw(ctx, boardPath(board)+"/sprint", url.Values{"state": {"active"}}, &w)
+	raw, _, err := a.c.JSONRaw(ctx, boardPath(board)+"/sprint", url.Values{"state": {state}}, &w)
 	if err != nil {
 		return nil, err
 	}
@@ -201,6 +205,13 @@ func (a *Adapter) QuickFilters(context.Context, int64) ([]tracker.QuickFilter, e
 // Search's own words, for Search's reason: an ignored query answers a
 // different question than the one asked.
 func (a *Adapter) BoardIssues(ctx context.Context, q tracker.BoardIssueQuery, limit int) ([]tracker.BoardCard, int, error) {
+	return a.boardCards(ctx, q, false, limit)
+}
+
+// boardCards reads one of a board's three issue lists -- all of it, one
+// sprint's, the backlog's -- which take the same parameters and answer in the
+// same shape.
+func (a *Adapter) boardCards(ctx context.Context, q tracker.BoardIssueQuery, backlog bool, limit int) ([]tracker.BoardCard, int, error) {
 	if q.JQL != "" && !a.Capabilities().Can(tracker.FeatureRawQuery) {
 		return nil, 0, fmt.Errorf("this tracker cannot run a raw query")
 	}
@@ -220,15 +231,18 @@ func (a *Adapter) BoardIssues(ctx context.Context, q tracker.BoardIssueQuery, li
 	if q.JQL != "" {
 		params.Set("jql", q.JQL)
 	}
-	// Two call sites rather than one path variable, so the conformance walk
-	// sees both templates.
+	// A call site each rather than one path variable, so the conformance walk
+	// sees every template.
 	var w wireSearchPage
 	var raw []byte
 	var err error
-	if q.Sprint != 0 {
+	switch {
+	case backlog:
+		raw, _, err = a.c.JSONRaw(ctx, boardPath(q.Board)+"/backlog", params, &w)
+	case q.Sprint != 0:
 		raw, _, err = a.c.JSONRaw(ctx,
 			boardPath(q.Board)+"/sprint/"+strconv.FormatInt(q.Sprint, 10)+"/issue", params, &w)
-	} else {
+	default:
 		raw, _, err = a.c.JSONRaw(ctx, boardPath(q.Board)+"/issue", params, &w)
 	}
 	if err != nil {

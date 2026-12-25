@@ -9,7 +9,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/bppdddqqqq/antler/internal/render"
-	"github.com/bppdddqqqq/antler/internal/setup"
+	"github.com/bppdddqqqq/antler/pkg/setup"
 	"github.com/bppdddqqqq/antler/pkg/transport"
 )
 

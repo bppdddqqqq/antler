@@ -98,3 +98,28 @@ type BoardReader interface {
 	// with the server's own total.
 	BoardIssues(ctx context.Context, q BoardIssueQuery, limit int) ([]BoardCard, int, error)
 }
+
+// BoardPlanner plans a board: its backlog, its coming sprints, and the order
+// the team works in.
+//
+// Optional, and asked for by type assertion. No Feature declares it: the
+// writes are built from Jira's documentation and have not been measured on a
+// live server, and what they change is an order the whole team sees.
+type BoardPlanner interface {
+	// OpenSprints are the board's active and future sprints, in the server's
+	// order.
+	OpenSprints(ctx context.Context, board int64) ([]Sprint, error)
+	// Backlog is what is on the board and in no open sprint, in rank order, at
+	// most limit, with the server's own total.
+	Backlog(ctx context.Context, q BoardIssueQuery, limit int) ([]BoardCard, int, error)
+}
+
+// BoardPlanWriter is BoardPlanner's writing half.
+type BoardPlanWriter interface {
+	BoardPlanner
+	// Rank puts keys, in their order, directly before one issue or directly
+	// after one. Exactly one of the two is given.
+	Rank(ctx context.Context, keys []string, before, after string) error
+	MoveToSprint(ctx context.Context, sprint int64, keys []string) error
+	MoveToBacklog(ctx context.Context, keys []string) error
+}

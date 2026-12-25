@@ -25,7 +25,21 @@ the clear.
 `transport.Options.RoundTripper` lets a program make the connections itself,
 under the same credential, redirect and retry rules. `transport.CauseOf` says
 why a request got no answer. `pkg/transfer` reads the file `context --export`
-writes. No `--json` or `--json-raw` shape changed.
+writes, which also lists each organisation's issue projects.
+
+`wiki.Page.Blocks` is a Confluence page as structure (`markup.HTMLToBlocks`):
+headings, lists, tables, code, callouts, links and images, an unknown macro by
+its name. `pkg/client` now holds what the command line kept to itself: the link
+between a pull request and its ticket (`PRIssueKeys`, `PRMentionsIssue`) and the
+board as `antler board show` assembles it (`ReadBoard`, `PickSprint`). `pkg/setup`,
+once `internal/setup`, detects a server and builds a profile.
+
+`forge.HeadGuard` merges or reviews only the commit the caller read, on all
+three code hosts. `forge.VerdictReader` answers who approved on GitHub and
+GitLab. `tracker.BoardPlanWriter` reads a Jira board's backlog and coming
+sprints, ranks issues and moves them between the two; its writes, and the
+answers GitLab's head check depends on, are built from documentation and not
+yet measured on a live server. No `--json` or `--json-raw` shape changed.
 
 ## 2.40.0
 

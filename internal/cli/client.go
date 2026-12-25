@@ -7,8 +7,8 @@ import (
 	"github.com/bppdddqqqq/antler/internal/cache"
 	"github.com/bppdddqqqq/antler/internal/envvar"
 	"github.com/bppdddqqqq/antler/internal/secret"
-	"github.com/bppdddqqqq/antler/internal/setup"
 	"github.com/bppdddqqqq/antler/pkg/config"
+	"github.com/bppdddqqqq/antler/pkg/setup"
 	"github.com/bppdddqqqq/antler/pkg/transport"
 )
 

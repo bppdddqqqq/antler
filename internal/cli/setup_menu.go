@@ -12,10 +12,10 @@ import (
 	"strings"
 
 	"github.com/bppdddqqqq/antler/internal/render"
-	"github.com/bppdddqqqq/antler/internal/setup"
 	"github.com/bppdddqqqq/antler/internal/write"
 	pkgclient "github.com/bppdddqqqq/antler/pkg/client"
 	"github.com/bppdddqqqq/antler/pkg/config"
+	"github.com/bppdddqqqq/antler/pkg/setup"
 )
 
 // The menu (D8 as amended), for when something is installed: the workspaces

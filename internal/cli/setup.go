@@ -5,14 +5,14 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/bppdddqqqq/antler/internal/setup"
+	"github.com/bppdddqqqq/antler/pkg/setup"
 	"github.com/bppdddqqqq/antler/pkg/transport"
 )
 
 // ---------- setup ----------
 //
 // `antler setup` connects antler to a person's Jira, Confluence, GitHub,
-// GitLab or Bitbucket. Everything it decides lives in internal/setup; this is
+// GitLab or Bitbucket. Everything it decides lives in pkg/setup; this is
 // the command line around it: `setup detect`, a read that asks a server which
 // deployment answers at an address, and the flag commands that write a
 // workspace -- an ordinary profile, `defaultOrganisation`, nothing else -- each

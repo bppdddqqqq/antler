@@ -10,8 +10,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/bppdddqqqq/antler/internal/setup"
 	"github.com/bppdddqqqq/antler/pkg/config"
+	"github.com/bppdddqqqq/antler/pkg/setup"
 )
 
 func setupEditRegistration() registration {

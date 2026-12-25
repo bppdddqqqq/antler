@@ -295,6 +295,7 @@ func pageFrom(d map[string]any) *wiki.Page {
 		Space:   wiki.Space{Key: strOf(space["key"]), Name: strOf(space["name"])},
 		Version: int(numOf(version["number"])),
 		Body:    markup.HTMLToText(strOf(storage["value"])),
+		Blocks:  markup.HTMLToBlocks(strOf(storage["value"])),
 	}
 }
 

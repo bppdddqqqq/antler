@@ -35,6 +35,11 @@ func (a *Adapter) send(ctx context.Context, method, path string, q url.Values, b
 // mapped onto something else: a reviewer who asked to block a merge and was
 // recorded as merely not-approving would have no way to tell.
 func (a *Adapter) Review(ctx context.Context, repo forge.RepoRef, id string, status string) (*forge.Reviewer, error) {
+	return a.review(ctx, repo, id, status, "")
+}
+
+// review approves or withdraws; an approval is for head only when it is not "".
+func (a *Adapter) review(ctx context.Context, repo forge.RepoRef, id, status, head string) (*forge.Reviewer, error) {
 	var action string
 	switch status {
 	case "approved":
@@ -50,7 +55,11 @@ func (a *Adapter) Review(ctx context.Context, repo forge.RepoRef, id string, sta
 	if err != nil {
 		return nil, err
 	}
-	_, sent, err := a.send(ctx, "POST", a.base(repo)+"/merge_requests/"+id+"/"+action, nil, nil)
+	var body any
+	if head != "" && action == "approve" {
+		body = jsonorder.New().Set("sha", head)
+	}
+	_, sent, err := a.send(ctx, "POST", a.base(repo)+"/merge_requests/"+id+"/"+action, nil, body)
 	if err != nil || !sent {
 		return nil, err
 	}
@@ -91,14 +100,22 @@ func (a *Adapter) ChooseMergeMethod(_ context.Context, _ forge.RepoRef, want str
 // MergeWith sends squash only when a method was chosen, as true for squash and
 // false for merge: an unset method must stay the request it always was.
 func (a *Adapter) MergeWith(ctx context.Context, repo forge.RepoRef, id string, message string, method string) error {
+	return a.merge(ctx, repo, id, message, method, "")
+}
+
+// merge merges, for head only when it is not "".
+func (a *Adapter) merge(ctx context.Context, repo forge.RepoRef, id, message, method, head string) error {
 	var body any
-	if message != "" || method != "" {
+	if message != "" || method != "" || head != "" {
 		b := jsonorder.New()
 		if message != "" {
 			b.Set("merge_commit_message", message)
 		}
 		if method != "" {
 			b.Set("squash", method == "squash")
+		}
+		if head != "" {
+			b.Set("sha", head)
 		}
 		body = b
 	}

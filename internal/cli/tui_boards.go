@@ -11,6 +11,7 @@ import (
 	"github.com/bppdddqqqq/antler/internal/jira"
 	"github.com/bppdddqqqq/antler/internal/render"
 	"github.com/bppdddqqqq/antler/internal/tui"
+	pkgclient "github.com/bppdddqqqq/antler/pkg/client"
 	"github.com/bppdddqqqq/antler/pkg/config"
 	"github.com/bppdddqqqq/antler/pkg/forge"
 	"github.com/bppdddqqqq/antler/pkg/tracker"
@@ -237,7 +238,7 @@ func linkedPR(key string, listed []listedPR) (*tui.JiraCardPR, int) {
 	n := 0
 	for i := range listed {
 		l := &listed[i]
-		if !prMentionsIssue(l.PR, key) {
+		if !pkgclient.PRMentionsIssue(l.PR, key) {
 			continue
 		}
 		n++

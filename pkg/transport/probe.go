@@ -13,7 +13,7 @@ import (
 
 // ProbeAnswer is what a host said to one anonymous GET, uninterpreted: the
 // status, the content type, where a redirect pointed, and the start of the
-// body. Deciding what it means is the caller's (internal/setup's classifier);
+// body. Deciding what it means is the caller's (pkg/setup's classifier);
 // this package never turns a status into a sentence about a product.
 type ProbeAnswer struct {
 	Status      int

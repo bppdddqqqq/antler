@@ -15,10 +15,10 @@ import (
 
 	"github.com/bppdddqqqq/antler/internal/ci"
 	"github.com/bppdddqqqq/antler/internal/render"
-	"github.com/bppdddqqqq/antler/internal/setup"
 	"github.com/bppdddqqqq/antler/internal/write"
 	pkgclient "github.com/bppdddqqqq/antler/pkg/client"
 	"github.com/bppdddqqqq/antler/pkg/config"
+	"github.com/bppdddqqqq/antler/pkg/setup"
 	"github.com/bppdddqqqq/antler/pkg/tracker"
 	"github.com/bppdddqqqq/antler/pkg/transport"
 )

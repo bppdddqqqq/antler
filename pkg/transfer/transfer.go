@@ -40,6 +40,9 @@ type File struct {
 type Organisation struct {
 	Name         string   `json:"name"`
 	Repositories []string `json:"repositories"`
+	// Projects are what its issue tracker lists for this project: a Jira
+	// project's keys, or the repositories holding the issues elsewhere.
+	Projects []string `json:"projects,omitempty"`
 }
 
 // Credential is one stored secret under the key the profile names it by. Host

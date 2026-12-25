@@ -30,8 +30,8 @@ func exportEnv(t *testing.T, forFlag string, store secret.Store) (*Env, *bytes.B
 // The file is what antler context shows: every organisation the project
 // binds, primary first, or only the one --for narrows to.
 func TestContextExportCarriesWhatContextShows(t *testing.T) {
-	inhouse := transfer.Organisation{Name: "inhouse", Repositories: []string{"inhouse/app", "inhouse/lib"}}
-	public := transfer.Organisation{Name: "public", Repositories: []string{"public/antler", "public/site"}}
+	inhouse := transfer.Organisation{Name: "inhouse", Repositories: []string{"inhouse/app", "inhouse/lib"}, Projects: []string{"inhouse/app", "inhouse/lib"}}
+	public := transfer.Organisation{Name: "public", Repositories: []string{"public/antler", "public/site"}, Projects: []string{"public/antler", "public/site"}}
 	for name, c := range map[string]struct {
 		forFlag string
 		orgs    []transfer.Organisation
